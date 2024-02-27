@@ -1,12 +1,13 @@
-import {Htag} from "@/components/Htag";
-import {ButtonC} from "@/components/button";
+
+
 import { Button } from 'primereact/button';
+import {Htag} from "@/components/Htag";
+import {ButtonComponent} from "@/components/button/Button";
 
 export default function Home() {
     return (
-        <>
-           {/* <Htag tag={'h1'}>Текст</Htag>
-            <Button><Htag tag={'p'}>Заказать звонок</Htag></Button>*/}
-        </>
+        <div>
+
+        </div>
     );
 }

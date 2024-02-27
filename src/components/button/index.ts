@@ -1,1 +1,1 @@
-export {ButtonC} from './Button'
+export {ButtonComponent} from './Button'
