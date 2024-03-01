@@ -1,0 +1,33 @@
+@import "src/styles/mixins.sass"
+.main
+  width: 100%
+  margin-top: -120px
+  .container
+    @include container
+    .content
+      display: flex
+      justify-content: space-between
+      align-items: flex-start
+      padding: 2px 5px 60px 80px
+      .info
+        @include flex_sb
+        width: 617px
+        .text
+          .description
+          .list
+            .item
+              display: flex
+              justify-content: flex-start
+              align-items: center
+              gap: 15px
+              .point
+                background-color: #242424
+                width: 10px
+                height: 10px
+                border-radius: 100%
+              .title
+            .body
+              margin-left: 25px
+      .picture
+        margin-top: -30px
+        margin-right: -40px

@@ -1,0 +1,15 @@
+@import "src/styles/mixins.sass"
+.headerMain
+
+  width: 100%
+  height: var(--heightHeaderMain)
+  background-color: var(--white)
+  .container
+    height: 100%
+    margin: 0 auto
+    max-width: 1440px
+    @include flex_sb
+
+    .buttons
+      @include flex_sb
+      gap: 30px

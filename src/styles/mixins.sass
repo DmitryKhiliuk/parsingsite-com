@@ -2,4 +2,13 @@
     font-weight: $fw
     font-size: $fs
     line-height: $lh
-    //letter-spacing: $ls
+
+@mixin flex_sb()
+    display: flex
+    justify-content: space-between
+    align-items: center
+
+@mixin container()
+    height: 100%
+    margin: 0 auto
+    max-width: 1440px

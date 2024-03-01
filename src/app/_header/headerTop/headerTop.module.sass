@@ -1,0 +1,19 @@
+@import "src/styles/mixins.sass"
+.headerTop
+  width: 100%
+  height: var(--heightHeaderTop)
+  background-color: var(--black)
+  color: var(--white)
+
+  .container
+    @include container
+    display: flex
+    justify-content: flex-end
+    align-items: center
+    gap: 40px
+
+    .topItem
+      display: flex
+      justify-content: space-between
+      align-items: center
+      gap: 10px

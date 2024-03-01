@@ -4,7 +4,11 @@
     --dark_green: #279400;
     --black: #242424;
     --grey: #5A7480;
-    --white: #FFFFFF
+    --white: #FFFFFF;
+    --border: rgba(36,36,36,.2);
+    --gradient: linear-gradient(180deg, #60DC00, #E0E0E0);
+    --heightHeaderTop: 34px;
+    --heightHeaderMain: 112px;
 
 }
 *,
@@ -29,6 +33,7 @@ figure,
 figcaption,
 blockquote,
 dl,
+img,
 dd {
     margin: 0;
 }
