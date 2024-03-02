@@ -1,5 +1,43 @@
 @import "src/styles/mixins.sass"
 .menu
+  position: relative
+  .dropdown
+    position: absolute
+    background-color: var(--white)
+    //border: 1px solid var(--border)
+    z-index: 1
+    top: 25px
+    left: 230px
+    padding: 30px
+    visibility: hidden
+    opacity: 0
+    //animation: un .5s forwards
+    filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.2))
+    .dropItem
+      margin-bottom: 20px
+      &:last-child
+        margin-bottom: 0
+      .dropLink
+        display: inline-block
+        position: relative
+        padding: 3px 0
+        &:after
+          content: ''
+          position: absolute
+          width: 100%
+          height: 2px
+          bottom: 0
+          left: 0
+          background-color: var(--dark_green)
+          transform: scaleX(0)
+          transform-origin: bottom right
+          transition: transform 0.3s
+        &:hover
+          color: var(--dark_green)
+          &:after
+            transform-origin: bottom left
+            transform: scaleX(1)
+
   .list
     @include flex_sb
     margin-left: 138px
@@ -7,6 +45,53 @@
     .item
       @include flex_sb
       gap: 30px
+      .link
+        display: inline-block
+        position: relative
+        padding: 3px 0
+        &:after
+          content: ''
+          position: absolute
+          width: 100%
+          height: 2px
+          bottom: 0
+          left: 0
+          background-color: var(--dark_green)
+          transform: scaleX(0)
+          transform-origin: bottom right
+          transition: transform 0.3s
+        &:hover
+          color: var(--dark_green)
+          &:after
+            transform-origin: bottom left
+            transform: scaleX(1)
       .itemDrop
         @include flex_sb
         gap: 5px
+
+      .active
+        color: var(--dark_green)
+  .disableMenu
+    visibility: hidden
+    animation: un .5s forwards
+  .activeMenu
+    visibility: visible
+    animation: ani .5s forwards
+@keyframes ani
+  0%
+    opacity: 0
+    visibility: hidden
+  100%
+    opacity: 1
+    visibility: visible
+
+@keyframes un
+  0%
+    opacity: 1
+    visibility: visible
+  100%
+    opacity: 0
+    visibility: hidden
+
+
+

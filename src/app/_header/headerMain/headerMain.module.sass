@@ -13,3 +13,21 @@
     .buttons
       @include flex_sb
       gap: 30px
+      .icon
+        cursor: pointer
+        transform: translateX(0)
+        animation: visibl .3s forwards
+      .active
+        transform: translateX(250%)
+        animation: ani .3s forwards
+@keyframes ani
+  0%
+    transform: translateX(0)
+  100%
+    transform: translateX(250%)
+@keyframes visibl
+  0%
+    transform: translateX(250%)
+  100%
+    transform: translateX(0)
+
