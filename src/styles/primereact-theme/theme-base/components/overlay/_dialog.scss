@@ -4,10 +4,11 @@
     border: $overlayContentBorder;
 
     .p-dialog-header {
-        border-bottom: $dialogHeaderBorder;
+        //border-bottom: $dialogHeaderBorder;
         background: $dialogHeaderBg;
         color: $dialogHeaderTextColor;
-        padding: $dialogHeaderPadding;
+        //padding: $dialogHeaderPadding;
+        padding: 30px;
         border-top-right-radius: $borderRadius;
         border-top-left-radius: $borderRadius;
 
@@ -29,7 +30,8 @@
     .p-dialog-content {
         background: $overlayContentBg;
         color: $panelContentTextColor;
-        padding: $dialogContentPadding;
+        //padding: $dialogContentPadding;
+        padding: 10px 30px 30px 30px;
 
         &:last-of-type {
             border-bottom-right-radius: $borderRadius;

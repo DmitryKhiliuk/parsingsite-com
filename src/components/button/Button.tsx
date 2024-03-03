@@ -1,3 +1,4 @@
+'use client'
 import React, {ButtonHTMLAttributes, DetailedHTMLProps, ReactElement, ReactNode} from 'react';
 
 import styles from './button.module.css'
@@ -6,18 +7,25 @@ import cn from 'classnames'
 export interface ButtonProps extends DetailedHTMLProps<ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>{
     children: ReactNode;
     apperance: 'primary' | 'secondary' | 'ghost';
+    callBack?: (flag: boolean) => void
+    flag?: boolean
+    type: "submit" | "reset" | "button" | undefined
+
 }
 
-export const ButtonComponent = ({ apperance, children }: ButtonProps):ReactElement | null => {
+export const ButtonComponent = ({ apperance, children, callBack, flag, type }: ButtonProps):ReactElement | null => {
 
+    const onClickHandler = () => {
+        callBack!(!flag)
+    }
 
     return (
         <div>
-            <button className={cn(styles.button, {
+            <button type={type} className={cn(styles.button, {
                 [styles.primary]: apperance === 'primary',
                 [styles.secondary]: apperance === 'secondary',
                 [styles.ghost]: apperance === 'ghost',
-            })}>
+            })} onClick={onClickHandler}>
                 <span className={styles.textContainer}>
                         <span className={styles.text}>{children}</span>
                     </span>

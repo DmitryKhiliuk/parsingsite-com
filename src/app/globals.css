@@ -25,6 +25,9 @@ h1,
 h2,
 h3,
 h4,
+h5,
+h6,
+h7,
 p,
 ul,
 ol,
@@ -70,6 +73,10 @@ button,
 textarea,
 select {
     font: inherit;
+}
+
+.p-dialog-mask {
+    /*background: rgba(0,0,0,.5) !important;*/
 }
 
 

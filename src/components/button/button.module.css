@@ -14,6 +14,12 @@
     transition: 0.5s;
 }
 
+.secondary {
+    background-color: var(--black);
+    color: var(--white)
+}
+
+
 
 .button .item {
     position: absolute;

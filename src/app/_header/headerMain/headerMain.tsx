@@ -12,11 +12,15 @@ import cn from "classnames";
 import {MobileMenu} from "@/app/_header/menu/mobileMenu";
 import Link from "next/link";
 import {MAIN} from "@/const/routes";
+import {Modal} from "@/components/modal";
+import {ModalForm} from "@/components/forms/modalForm";
 
 export const HeaderMain = () => {
 
     const [searchComp, setSearchComp] = useState(false)
+    const [modal, setModal] = useState(false)
 
+    console.log(modal)
     const search = <Image
         src="/icons/sarchIcon.svg"
         width={24}
@@ -32,6 +36,11 @@ export const HeaderMain = () => {
         setSearchComp(false)
     }
 
+    const onModalHandler = (value: boolean) => {
+        console.log(value)
+        setModal(value)
+    }
+
     return (
         <div className={styles.headerMain}>
             <div className={styles.container}>
@@ -44,10 +53,15 @@ export const HeaderMain = () => {
                 </div>
                 <div className={styles.buttons}>
                     <div onClick={onClickHandler} className={cn(styles.icon, searchComp && styles.active)}>{search}</div>
-                    <ButtonComponent apperance={'primary'}><Htag tag={'link'}>Заказать звонок</Htag></ButtonComponent>
+                    <ButtonComponent
+                        type={'button'}
+                        callBack={onModalHandler}
+                        flag={modal}
+                        apperance={'primary'}><Htag tag={'link'}>Заказать звонок</Htag></ButtonComponent>
                 </div>
                 <div className={styles.mobileMenu}><MobileMenu/></div>
             </div>
+            <Modal callBack={onModalHandler} visible={modal}><ModalForm/></Modal>
         </div>
     );
 };
