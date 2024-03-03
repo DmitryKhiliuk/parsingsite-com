@@ -22,8 +22,8 @@ export const Htag = ({ tag, children}: HtagProps):ReactElement | null => {
            return <h6 className={styles.h6}>{children}</h6>
        case "h7":
            return <h6 className={styles.h7}>{children}</h6>
-       case "p":
-           return <p className={styles.button}>{children}</p>
+       case "link":
+           return <p className={styles.link}>{children}</p>
        default:
            return <></>
    }

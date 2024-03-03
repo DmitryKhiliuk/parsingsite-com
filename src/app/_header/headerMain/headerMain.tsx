@@ -9,6 +9,9 @@ import {Menu} from "@/app/_header/menu";
 import {useState} from "react";
 import {InputSearch} from "@/app/_header/inputSearch/inputSearch";
 import cn from "classnames";
+import {MobileMenu} from "@/app/_header/menu/mobileMenu";
+import Link from "next/link";
+import {MAIN} from "@/const/routes";
 
 export const HeaderMain = () => {
 
@@ -32,12 +35,18 @@ export const HeaderMain = () => {
     return (
         <div className={styles.headerMain}>
             <div className={styles.container}>
-                <Logo/>
-                {searchComp?<InputSearch onClose={onClose}/>:<Menu/>}
+                <Link href={MAIN}><Logo/></Link>
+                <div className={styles.navigate}>
+                    {searchComp ?
+                        <div className={styles.input}><InputSearch onClose={onClose}/></div> :
+                        <div className={styles.menu}><Menu/></div>
+                    }
+                </div>
                 <div className={styles.buttons}>
                     <div onClick={onClickHandler} className={cn(styles.icon, searchComp && styles.active)}>{search}</div>
-                    <ButtonComponent apperance={'primary'}><Htag tag={'p'}>Заказать звонок</Htag></ButtonComponent>
+                    <ButtonComponent apperance={'primary'}><Htag tag={'link'}>Заказать звонок</Htag></ButtonComponent>
                 </div>
+                <div className={styles.mobileMenu}><MobileMenu/></div>
             </div>
         </div>
     );

@@ -1,16 +1,19 @@
 .p-accordion {
     .p-accordion-header {
         .p-accordion-header-link {
-            padding: $accordionHeaderPadding;
-            border: $accordionHeaderBorder;
+            //padding: $accordionHeaderPadding;
+            //border: $accordionHeaderBorder;
             color: $accordionHeaderTextColor;
             background: $accordionHeaderBg;
             font-weight: $accordionHeaderFontWeight;
             border-radius: $borderRadius;
             transition: $listItemTransition;
+            position: relative;
 
             .p-accordion-toggle-icon {
-                margin-right: $inlineSpacing;
+                position: absolute;
+                right: 0;
+                //margin-right: $inlineSpacing;
             }
         }
 
@@ -24,7 +27,7 @@
 
         &:not(.p-highlight):not(.p-disabled):hover {
             .p-accordion-header-link {
-                background: $accordionHeaderHoverBg;
+                //background: $accordionHeaderHoverBg;
                 border-color: $accordionHeaderHoverBorderColor;
                 color: $accordionHeaderTextHoverColor;
             }
@@ -42,7 +45,7 @@
             &:hover {
                 .p-accordion-header-link {
                     border-color: $accordionHeaderActiveHoverBorderColor;
-                    background: $accordionHeaderActiveHoverBg;
+                   // background: $accordionHeaderActiveHoverBg;
                     color: $accordionHeaderTextActiveHoverColor;
                 }
             }
@@ -51,7 +54,7 @@
 
     .p-accordion-content {
         padding: $accordionContentPadding;
-        border: $accordionContentBorder;
+        //border: $accordionContentBorder;
         background: $accordionContentBg;
         color: $accordionContentTextColor;
         border-top: 0;

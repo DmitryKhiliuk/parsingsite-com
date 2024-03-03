@@ -11,11 +11,20 @@
     justify-content: flex-end
     align-items: center
     gap: 40px
+    @media (max-width: 1024px)
+      justify-content: center
 
     .topItem
       display: flex
       justify-content: space-between
       align-items: center
       gap: 10px
+
       &:hover
         color: var(--dark_green)
+    .oneItem
+      @media (max-width: 1024px)
+        display: none
+    .threeItem
+      @media (max-width: 1024px)
+        display: none

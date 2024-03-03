@@ -4,30 +4,67 @@
   width: 100%
   height: var(--heightHeaderMain)
   background-color: var(--white)
+  @media (max-width: 1024px)
+    height: 82px
+
   .container
     height: 100%
     margin: 0 auto
     max-width: 1440px
     @include flex_sb
+    @media (max-width: 1024px)
+      padding-left: 25px
+      padding-right: 25px
+
+    .navigate
+      width: 60%
+      .input
+        opacity: 1
+        animation: input .5s forwards
+      .menu
+        opacity: 1
+        animation: menu .5s forwards
+      @media (max-width: 1024px)
+        display: none
 
     .buttons
       @include flex_sb
       gap: 30px
+
       .icon
         cursor: pointer
         transform: translateX(0)
         animation: visibl .3s forwards
+        @media (max-width: 1024px)
+          display: none
+
       .active
         transform: translateX(250%)
         animation: ani .3s forwards
+  .mobileMenu
+    display: none
+    @media (max-width: 1024px)
+      display: block
 @keyframes ani
   0%
     transform: translateX(0)
   100%
     transform: translateX(250%)
+
 @keyframes visibl
   0%
     transform: translateX(250%)
   100%
     transform: translateX(0)
+@keyframes input
+  0%
+    opacity: 0
+  100%
+    opacity: 1
+@keyframes menu
+  0%
+    opacity: 0
+  100%
+    opacity: 1
+
 
