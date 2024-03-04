@@ -1,7 +1,6 @@
 'use client'
 import React, {ReactNode} from 'react';
 import {Dialog} from "primereact/dialog";
-import {ModalForm} from "@/components/forms/modalForm";
 import {Htag} from "@/components/Htag";
 import Image from "next/image";
 
@@ -27,7 +26,7 @@ export const Modal = ({callBack, visible, children}: ModalPropsType) => {
     return (
         <>
             <Dialog header={<Htag tag={'h7'}>Введите свой номер и в течение 15 минут<br/> наш менеджер вам перезвонит</Htag>}
-                    visible={visible}
+                    visible={visible&&window.innerWidth>1024}
                     style={{ width: '577px'}}
                     onHide={onHideHandler}
                     closeIcon={close}

@@ -6,7 +6,7 @@
     line-height: 22.4;
     color: var(--black);
     border: 0 solid var(--green);
-    padding: 10px 20px;
+    padding: 20px 40px;
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -19,6 +19,9 @@
     color: var(--white)
 }
 
+.small {
+    padding: 10px 20px;
+}
 
 
 .button .item {

@@ -10,10 +10,11 @@ export interface ButtonProps extends DetailedHTMLProps<ButtonHTMLAttributes<HTML
     callBack?: (flag: boolean) => void
     flag?: boolean
     type: "submit" | "reset" | "button" | undefined
+    size: string
 
 }
 
-export const ButtonComponent = ({ apperance, children, callBack, flag, type }: ButtonProps):ReactElement | null => {
+export const ButtonComponent = ({ apperance, children, callBack, flag, type, size }: ButtonProps):ReactElement | null => {
 
     const onClickHandler = () => {
         callBack!(!flag)
@@ -25,6 +26,7 @@ export const ButtonComponent = ({ apperance, children, callBack, flag, type }: B
                 [styles.primary]: apperance === 'primary',
                 [styles.secondary]: apperance === 'secondary',
                 [styles.ghost]: apperance === 'ghost',
+                [styles.small]: size === 'small'
             })} onClick={onClickHandler}>
                 <span className={styles.textContainer}>
                         <span className={styles.text}>{children}</span>

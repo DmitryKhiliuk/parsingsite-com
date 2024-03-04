@@ -14,6 +14,7 @@ import Link from "next/link";
 import {MAIN} from "@/const/routes";
 import {Modal} from "@/components/modal";
 import {ModalForm} from "@/components/forms/modalForm";
+import {ModalBooking} from "@/app/_header/modalBooking";
 
 export const HeaderMain = () => {
 
@@ -37,7 +38,6 @@ export const HeaderMain = () => {
     }
 
     const onModalHandler = (value: boolean) => {
-        console.log(value)
         setModal(value)
     }
 
@@ -57,11 +57,13 @@ export const HeaderMain = () => {
                         type={'button'}
                         callBack={onModalHandler}
                         flag={modal}
+                        size={'small'}
                         apperance={'primary'}><Htag tag={'link'}>Заказать звонок</Htag></ButtonComponent>
                 </div>
                 <div className={styles.mobileMenu}><MobileMenu/></div>
             </div>
             <Modal callBack={onModalHandler} visible={modal}><ModalForm/></Modal>
+            <ModalBooking visible={modal} callBack={onModalHandler}/>
         </div>
     );
 };

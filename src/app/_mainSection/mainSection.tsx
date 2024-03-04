@@ -18,7 +18,7 @@ export const MainSection = () => {
             <div className={styles.container}>
                 <header className={styles.header}>
                     <div className={styles.title}>
-                        <Htag tag={'h1'}>Парсинг сайтов<br/> и мониторинг цен</Htag>
+                        <Htag tag={'h1title'}>Парсинг сайтов<br/> и мониторинг цен</Htag>
                     </div>
 
                     <ol className={styles.list}>

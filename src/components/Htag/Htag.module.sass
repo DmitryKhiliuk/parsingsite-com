@@ -1,17 +1,31 @@
 @import "src/styles/mixins.sass"
-.h1
+.h1title
     @include text(600, 88px, 110%)
+    @media (max-width: 1024px)
+        @include text(600, 36px, 110%)
 .h2
     @include text(600, 64px, 110%)
+    @media (max-width: 1024px)
+        @include text(600, 40px, 110%)
 .h3
     @include text(600, 48px, 110%)
+    @media (max-width: 1024px)
+        @include text(600, 32px, 110%)
 .h4
     @include text(700, 32px, 110%)
+    @media (max-width: 1024px)
+        @include text(700, 24px, 110%)
 .h5
     @include text(600, 40px, 130%)
+    @media (max-width: 1024px)
+        @include text(600, 24px, 130%)
 .h6
     @include text(600, 32px, 130%)
+    @media (max-width: 1024px)
+        @include text(600, 20px, 130%)
 .h7
     @include text(600, 20px, 130%)
+    @media (max-width: 1024px)
+        @include text(600, 16px, 130%)
 .link
     @include text(600, 16px, 140%)

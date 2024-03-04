@@ -41,7 +41,7 @@ export const ModalForm = () => {
             {errors.phone && <span>This field is required</span>}
             <input type="submit" style={{display: 'none'}}/>
             <div className={styles.button}>
-                <ButtonComponent apperance={'secondary'} type={'submit'}><Htag tag={'link'}>Отправить
+                <ButtonComponent apperance={'secondary'} size={'large'} type={'submit'}><Htag tag={'link'}>Отправить
                     заявку</Htag></ButtonComponent>
             </div>
             <div className={styles.agreement}>
