@@ -58,7 +58,6 @@ export const Menu = () => {
         return <li key={el.path} className={styles.dropItem}><Link className={cn(styles.dropLink, pathname === el.path && !openServices && styles.active)} href={el.path}><Htag tag={'link'}>{el.name}</Htag></Link></li>
     })
 
-    console.log(openServices)
     return (
 
         <div className={styles.menu}>

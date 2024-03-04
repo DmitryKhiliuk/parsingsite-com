@@ -11,6 +11,7 @@
     justify-content: flex-end
     align-items: center
     gap: 40px
+    position: relative
     @media (max-width: 1024px)
       justify-content: center
 
@@ -20,11 +21,54 @@
       align-items: center
       gap: 10px
 
+      &:hover .img
+        color: var(--green)
+        stroke: var(--green)
+      &:hover .text
+        color: var(--green)
+        stroke: var(--green)
+    .imgDrop
+      margin-left: -33px
       &:hover
-        color: var(--dark_green)
+        stroke: var(--green)
+
     .oneItem
       @media (max-width: 1024px)
         display: none
     .threeItem
       @media (max-width: 1024px)
         display: none
+    .dropElement
+      background-color: var(--white)
+      color: var(--black)
+      filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.2))
+      visibility: hidden
+      opacity: 0
+      padding: 32px 30px
+      position: absolute
+      right: 30%
+      top: 34px
+      z-index: 2
+      @media (max-width: 1024px)
+        right: 20%
+    .activeMenu
+      visibility: hidden
+      animation: un .5s forwards
+    .disableMenu
+      visibility: hidden
+      animation: ani .5s forwards
+@keyframes ani
+  0%
+    opacity: 0
+    visibility: hidden
+  100%
+    opacity: 1
+    visibility: visible
+
+@keyframes un
+  0%
+    opacity: 1
+    visibility: visible
+  100%
+    opacity: 0
+    visibility: hidden
