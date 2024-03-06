@@ -1,0 +1,31 @@
+.item
+  .title
+    margin-bottom: 20px
+  .block
+    background-color: var(--white)
+    color: var(--black)
+    width: 517px
+    height: 100px
+    position: relative
+    z-index: 1
+    animation: bgBlack 0s forwards
+  .blockDark
+    background-color: var(--black)
+    color: var(--white)
+    animation: bgWhite .5s forwards
+
+@keyframes bgBlack
+  0%
+    background-color: var(--white)
+    color: var(--black)
+
+  100%
+    background-color: var(--black)
+    color: var(--white)
+@keyframes bgWhite
+  0%
+    background-color: var(--black)
+    color: var(--white)
+  100%
+    background-color: var(--white)
+    color: var(--black)

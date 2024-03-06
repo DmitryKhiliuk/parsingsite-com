@@ -1,8 +1,7 @@
 import React from 'react';
 import styles from './mainSection.module.sass'
 import {Htag} from "@/components/Htag";
-import Image from "next/image";
-import {list} from "postcss";
+import {Slider} from "@/app/_mainSection/slider";
 
 export const MainSection = () => {
 
@@ -31,7 +30,7 @@ export const MainSection = () => {
                     </ol>
                 </header>
                 <div className={styles.slider}>
-
+                    <Slider/>
                 </div>
             </div>
         </section>
