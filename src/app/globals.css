@@ -7,6 +7,7 @@
     --white: #FFFFFF;
     --border: rgba(36,36,36,.2);
     --gradient: linear-gradient(180deg, #60DC00, #E0E0E0);
+    --gradientGreen: linear-gradient(180deg, var(--green), var(--black));
     --heightHeaderTop: 34px;
     --heightHeaderMain: 112px;
 
