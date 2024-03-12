@@ -2,7 +2,7 @@ import React from 'react';
 import cn from "classnames";
 import {Htag} from "@/components/Htag";
 import styles from './sliderItem.module.sass'
-import {sliderItems} from "@/const/sliderItems";
+import {sliderItems} from "@/data/sliderItems";
 
 interface SliderItemPropsType {
     count: number

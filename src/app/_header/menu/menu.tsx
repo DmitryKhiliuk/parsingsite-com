@@ -8,7 +8,7 @@ import Link from "next/link";
 import {usePathname} from 'next/navigation'
 import cn from "classnames";
 import Drop from '../../../../public/icons/dropBlackIcon.svg'
-import {dropDownLinks, links} from "@/const/menuItems";
+import {dropDownLinks, links} from "@/data/menuItems";
 
 
 export const Menu = () => {

@@ -3,7 +3,7 @@ import styles from './mobileItems.module.sass'
 import {Htag} from "@/components/Htag";
 import cn from "classnames";
 import {Accordion, AccordionTab} from "primereact/accordion";
-import {dropDownLinks, links} from "@/const/menuItems";
+import {dropDownLinks, links} from "@/data/menuItems";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 

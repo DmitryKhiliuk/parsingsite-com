@@ -7,15 +7,22 @@ import {ServiceBodySection} from "@/app/_servicesDetail/serviceBodySection";
 export const ServicesDetail = () => {
     return (
         <section className={styles.main}>
-            <div className={styles.one}><ServiceHeadSection/></div>
-            <ServiceBodySection/>
-            <div className={styles.two}><ServiceHeadSection/></div>
-            <ServiceBodySection/>
-            <div className={styles.three}><ServiceHeadSection/></div>
-            <ServiceBodySection/>
-            <div className={styles.four}><ServiceHeadSection/></div>
-            <ServiceBodySection/>
-
+            <article className={styles.one}>
+                <ServiceHeadSection element={0}/>
+                <ServiceBodySection element={0}/>
+            </article>
+            <article className={styles.two}>
+                <ServiceHeadSection element={1}/>
+                <ServiceBodySection element={1}/>
+            </article>
+            <article className={styles.three}>
+                <ServiceHeadSection element={2}/>
+                <ServiceBodySection element={2}/>
+            </article>
+            <article className={styles.four}>
+                <ServiceHeadSection element={3}/>
+                <ServiceBodySection element={3}/>
+            </article>
         </section>
     );
 };

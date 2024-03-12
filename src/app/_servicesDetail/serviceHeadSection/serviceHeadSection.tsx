@@ -1,22 +1,22 @@
 import React from 'react';
 import styles from './serviceHeadSection.module.sass'
 import {Htag} from "@/components/Htag";
-import {Property} from "csstype";
-import cn from "classnames";
+import {dataDetail} from "@/data/dataServiceDetail";
 
+interface ServiceHeadSectionPropsType {
+    element: number
+}
 
-
-
-export const ServiceHeadSection = () => {
+export const ServiceHeadSection = ({element}: ServiceHeadSectionPropsType) => {
     return (
         <section className={styles.main}>
             <div className={styles.container}>
                 <header className={styles.header}>
                     <div className={styles.title}>
                         <div className={styles.numb}>
-                            <Htag tag={'h5'}>01</Htag>
+                            <Htag tag={'h5'}>{`0${element+1}`}</Htag>
                         </div>
-                        <Htag tag={'h6'}>ПАРСИНГ САЙТОВ</Htag>
+                        <Htag tag={'h6'}>{dataDetail[element].name.toUpperCase()}</Htag>
                     </div>
                     <div className={styles.label}>
                         <span></span>

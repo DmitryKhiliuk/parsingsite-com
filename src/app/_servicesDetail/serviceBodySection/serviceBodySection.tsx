@@ -1,7 +1,15 @@
 import React from 'react';
 import styles from './serviceBodySection.module.sass'
 import Image from "next/image"
-export const ServiceBodySection = () => {
+import {dataDetail} from "@/data/dataServiceDetail";
+import {Htag} from "@/components/Htag";
+import {ButtonComponent} from "@/components/button";
+import Link from "next/link";
+
+interface ServiceBodySectionPropsType {
+    element: number
+}
+export const ServiceBodySection = ({element}: ServiceBodySectionPropsType) => {
 
     const colImg = <Image
         src="/tableColumn.svg"
@@ -13,53 +21,44 @@ export const ServiceBodySection = () => {
     return (
         <div className={styles.main}>
             <div className={styles.container}>
-                <div className={styles.content}>
-                    <div className={styles.info}>
-                        <div className={styles.text}>
-                            <div className={styles.descripton}>
-                                Парсинг — это автоматизированный сбор информации с сайта при помощи специальных программы. Эта программа называется парсер и её задачей является сбор информации с сайта в соответствии с заданными параметрами.
-                            </div>
-                            <div className={styles.list}>
-                                <div className={styles.item}>
-                                    <div className={styles.point}></div>
-                                    <div className={styles.title}>Бизнесы и предприниматели</div>
+                {
+                    <div className={styles.content}>
+                        <div className={styles.info}>
+                            <div className={styles.text}>
+                                <div className={styles.descripton}>
+                                    {dataDetail[element].description}
                                 </div>
-                                <div className={styles.body}>
-                                    Для анализа конкурентов, ценообразования, сбора рыночной информации.
-                                </div>
-                                <div className={styles.item}>
-                                    <div className={styles.point}></div>
-                                    <div className={styles.title}>Маркетологи и рекламные агентства</div>
-                                </div>
-                                <div className={styles.body}>
-                                    Для изучения и анализа поведения потребителей, трендов в отрасли, ценовой политики конкурентов и т.д.
-                                </div>
-                                <div className={styles.item}>
-                                    <div className={styles.point}></div>
-                                    <div className={styles.title}>Финансовые аналитики</div>
-                                </div>
-                                <div className={styles.body}>
-                                    Для сбора финансовой информации, анализа рынка, изменения цен и инвестиционных возможностей.
-                                </div>
-                                <div className={styles.item}>
-                                    <div className={styles.point}></div>
-                                    <div className={styles.title}>Юристы и консультанты</div>
-                                </div>
-                                <div className={styles.body}>
-                                    Для сбора информации и данных для исследований и анализа правовых вопросов.
+                                <div className={styles.list}>
+                                    {dataDetail[element].list.map((item) => {
+                                        return <div key={item.title} className={styles.item}>
+                                            <div className={styles.titleBox}>
+                                                <div className={styles.point}></div>
+                                                <div className={styles.title}><Htag tag={'h7'}>{item.title}</Htag></div>
+                                            </div>
+                                            <div className={styles.body}>
+                                                {item.text}
+                                            </div>
+                                        </div>
+                                    })}
                                 </div>
                             </div>
-
+                            <div className={styles.buttons}>
+                                <ButtonComponent apperance={'primary'} size={'large'} type={'button'}><Htag tag={'link'}>Заказать услугу</Htag></ButtonComponent>
+                                <Link href={'#'} className={styles.link}><Htag tag={'link'}>Узнать подробнее</Htag></Link>
+                            </div>
                         </div>
-                        <div className={styles.buttons}>
-
+                        <div className={styles.picture}>
+                            <Image
+                                src={dataDetail[element].url}
+                                className={styles.img}
+                                fill={true}
+                                objectFit={'cover'}
+                                alt="colImg"
+                                quality={100}
+                            />
                         </div>
                     </div>
-                    <div className={styles.picture}>
-                        {colImg}
-                    </div>
-
-                </div>
+                }
             </div>
         </div>
     );
