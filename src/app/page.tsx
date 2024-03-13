@@ -3,6 +3,7 @@ import {OurServices} from "@/app/_ourServices";
 import {ServicesDetail} from "@/app/_servicesDetail";
 import {AboutMain} from "@/app/_aboutMain";
 import {Numbers} from "@/app/_numbers";
+import {OrderParser} from "@/app/_orderParser";
 
 
 
@@ -15,6 +16,7 @@ export default function Home() {
             <ServicesDetail/>
             <AboutMain/>
             <Numbers/>
+            <OrderParser/>
         </>
     );
 }
