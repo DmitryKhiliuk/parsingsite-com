@@ -4,6 +4,7 @@ import {ServicesDetail} from "@/app/_servicesDetail";
 import {AboutMain} from "@/app/_aboutMain";
 import {Numbers} from "@/app/_numbers";
 import {OrderParser} from "@/app/_orderParser";
+import {ClientSpeaking} from "@/app/_clientSpeaking";
 
 
 
@@ -17,6 +18,7 @@ export default function Home() {
             <AboutMain/>
             <Numbers/>
             <OrderParser/>
+            <ClientSpeaking/>
         </>
     );
 }
