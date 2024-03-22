@@ -1,5 +1,5 @@
 'use client'
-import React, {useRef} from 'react';
+import React, {useRef, useState} from 'react';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
@@ -10,10 +10,23 @@ import {Card} from "@/app/_clientSpeaking/carousel/card";
 import {Htag} from "@/components/Htag";
 import PageDown from "../../../../public/sliderIcons/pageDown.svg";
 import PageUp from "../../../../public/sliderIcons/pageUp.svg";
+import {ModalForm} from "@/components/forms/modalForm";
+import {Modal} from "@/components/modal";
+import {ModalCards} from "@/app/_clientSpeaking/carousel/modalCards";
+import Image from "next/image";
 
 export const Carousel = () => {
 
+    const [modal, setModal] = useState(false)
+    const [modalImg, setModalImg] = useState(-1)
+    const onModalHandler = (value: boolean, index: number) => {
+        setModal(value)
+        setModalImg(index)
+    }
 
+    const onCloseModalHandler = (value: boolean) => {
+        setModal(value)
+    }
 
     let sliderRef:any = useRef(null);
     const next = () => {
@@ -23,10 +36,18 @@ export const Carousel = () => {
         sliderRef.slickPrev();
     };
 
+    const close = <Image
+        src="/icons/headerModalCloseIcon.svg"
+        width={32}
+        height={32}
+        alt="close"
+    />
+
     const settings = {
         dots: false,
+        arrows: false,
         infinite: true,
-        slidesToShow: 3,
+        slidesToShow: 1,
         slidesToScroll: 1,
         autoplay: false,
         speed: 500,
@@ -34,6 +55,7 @@ export const Carousel = () => {
         centerMode: true,
         cssEase: "linear",
         className: "center",
+        variableWidth: true
     };
 
     return (
@@ -48,14 +70,25 @@ export const Carousel = () => {
                         <PageUp onClick={next}/>
                     </div>
                 </div>
-                <Slider ref={slider => {
-                    sliderRef = slider
-                }} {...settings}>
-                    {clientCard.map((el) => {
-                        return <Card img={el.url} key={el.url}/>
-                    })}
-                </Slider>
+                    <Slider {...settings} ref={slider => {
+                        sliderRef = slider
+                    }} >
+                        {clientCard.map((el, index) => {
+                            return <div key={el.url} onClick={()=>onModalHandler(true, index)}>
+                                <Card img={el.url} title={el.title} desc={el.description}/>
+                            </div>
+                        })}
+                    </Slider>
             </div>
+            <Modal callBack={onCloseModalHandler}
+                   visible={modal}
+                   headerStyle={{background: 'rgba(255,255,255,0)', paddingRight: 165}}
+                   contentStyle={{background: 'rgba(255,255,255, 0)'}}
+                   closeIcon={close}
+                   style={{width: '1000px', height: '100vh', boxShadow: 'none'}}
+                   header={''}>
+                <ModalCards index={modalImg}/>
+            </Modal>
         </section>
 
     );

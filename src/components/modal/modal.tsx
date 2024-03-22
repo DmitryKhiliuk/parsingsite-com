@@ -1,16 +1,29 @@
 'use client'
 import React, {ReactNode} from 'react';
-import {Dialog} from "primereact/dialog";
+import {Dialog, DialogProps} from "primereact/dialog";
 import {Htag} from "@/components/Htag";
 import Image from "next/image";
+import {IconType} from "primereact/utils";
 
 interface ModalPropsType {
     callBack: (value: boolean) => void
     visible: boolean
+    header: string
+    style?: {}
+    headerStyle?: {}
+    contentStyle?: {}
+    closeIcon?: IconType<DialogProps>
     children: ReactNode
 }
 
-export const Modal = ({callBack, visible, children}: ModalPropsType) => {
+export const Modal = ({callBack,
+                          visible,
+                          header,
+                          style,
+                          headerStyle,
+                          contentStyle,
+                          closeIcon,
+                          children}: ModalPropsType) => {
 
     const close = <Image
         src="/icons/close.svg"
@@ -25,12 +38,14 @@ export const Modal = ({callBack, visible, children}: ModalPropsType) => {
 
     return (
         <>
-            <Dialog header={<Htag tag={'h7'}>Введите свой номер и в течение 15 минут<br/> наш менеджер вам перезвонит</Htag>}
+            <Dialog header={<div style={{width: '440px'}}><Htag tag={'h7'}>{header}</Htag></div>}
                     visible={visible&&window.innerWidth>1024}
-                    style={{ width: '577px'}}
+                    style={style}
+                    headerStyle={headerStyle}
+                    contentStyle={contentStyle}
                     onHide={onHideHandler}
-                    closeIcon={close}
-                    dismissableMask={true} >
+                    closeIcon={closeIcon}
+                    dismissableMask={false} >
                 {children}
             </Dialog>
         </>

@@ -21,12 +21,18 @@ export const HeaderMain = () => {
     const [searchComp, setSearchComp] = useState(false)
     const [modal, setModal] = useState(false)
 
-    console.log(modal)
     const search = <Image
         src="/icons/sarchIcon.svg"
         width={24}
         height={24}
         alt="searchIcon"
+    />
+
+    const close = <Image
+        src="/icons/close.svg"
+        width={24}
+        height={24}
+        alt="close"
     />
 
     const onClickHandler = () => {
@@ -62,7 +68,11 @@ export const HeaderMain = () => {
                 </div>
                 <div className={styles.mobileMenu}><MobileMenu/></div>
             </div>
-            <Modal callBack={onModalHandler} visible={modal}><ModalForm/></Modal>
+            <Modal callBack={onModalHandler}
+                   visible={modal}
+                   style={{ width: '577px'}}
+                   closeIcon={close}
+                   header={'Введите свой номер и в течение 15 минут наш менеджер вам перезвонит'}><ModalForm/></Modal>
             <ModalBooking visible={modal} callBack={onModalHandler}/>
         </div>
     );

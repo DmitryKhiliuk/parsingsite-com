@@ -1,22 +1,27 @@
-export const clientCard: {url: string, title: string}[] = [
+export const clientCard: {url: string, title: string, description: string}[] = [
     {
         url: '/photo/clientSpeak/screen1.jpeg',
-        title: 'title'
+        title: 'NIKE',
+        description: 'Интернет-маркетолог',
     },
     {
         url: '/photo/clientSpeak/screen2.jpeg',
-        title: 'title'
+        title: 'NIKE',
+        description: 'Интернет-маркетолог',
     },
     {
         url: '/photo/clientSpeak/screen3.jpeg',
-        title: 'title'
+        title: '',
+        description: '',
     },
     {
         url: '/photo/clientSpeak/screen4.png',
-        title: 'title'
+        title: 'NIKE',
+        description: 'Интернет-маркетолог',
     },
     {
         url: '/photo/clientSpeak/screen5.jpeg',
-        title: 'title'
+        title: '',
+        description: '',
     },
 ]

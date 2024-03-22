@@ -1,0 +1,29 @@
+.main
+  background-color: var(--bg_grey)
+  padding-bottom: 140px
+  .container
+    width: 1440px
+    margin: 0 auto
+    .header
+      display: flex
+      justify-content: space-between
+      width: 100%
+    .iconCollapse
+      transform: rotate(0deg)
+      animation: collaps .5s forwards
+    .active
+      transform: rotate(90deg)
+      animation: extend .5s forwards
+
+@keyframes collaps
+  0%
+    transform: rotate(0deg)
+  100%
+    transform: rotate(90deg)
+
+@keyframes extend
+  0%
+    transform: rotate(90deg)
+  100%
+    transform: rotate(0deg)
+
