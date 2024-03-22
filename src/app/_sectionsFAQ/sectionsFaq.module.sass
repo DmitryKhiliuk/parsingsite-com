@@ -4,26 +4,38 @@
   .container
     width: 1440px
     margin: 0 auto
-    .header
+    .title
+      display: flex
+      justify-content: center
+    .subText
+      width: 700px
+      margin: 30px auto 60px auto
+      text-align: center
+    .content
       display: flex
       justify-content: space-between
-      width: 100%
-    .iconCollapse
-      transform: rotate(0deg)
-      animation: collaps .5s forwards
-    .active
-      transform: rotate(90deg)
-      animation: extend .5s forwards
 
-@keyframes collaps
-  0%
-    transform: rotate(0deg)
-  100%
-    transform: rotate(90deg)
+      .accordion
+        background-color: var(--bg_grey)
 
-@keyframes extend
-  0%
-    transform: rotate(90deg)
-  100%
-    transform: rotate(0deg)
+        .header
+          border-top: 1px solid var(--border)
+          background-color: var(--bg_grey)
+          display: flex
+          justify-content: space-between
+          align-items: center
+          gap: 40px
+          width: 700px
+          padding: 30px 0 30px 0
+          align-self: stretch
+          .titleBox
+            display: flex
+            gap: 20px
+            align-items: center
+            .number
+              color: var(--green)
+        .cont
+          width: 700px
+          background-color: var(--bg_grey)
+          padding-bottom: 20px
 

@@ -1,4 +1,19 @@
-.item
-  height: 100px
-  width: 100px
+.iconCollapse
+  transform: rotate(0deg)
+  animation: collaps .5s forwards
+.active
+  transform: rotate(90deg)
+  animation: extend .5s forwards
+
+@keyframes collaps
+  0%
+    transform: rotate(0deg)
+  100%
+    transform: rotate(90deg)
+
+@keyframes extend
+  0%
+    transform: rotate(90deg)
+  100%
+    transform: rotate(0deg)
 
