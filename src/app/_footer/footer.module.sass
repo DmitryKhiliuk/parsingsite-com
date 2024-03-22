@@ -1,0 +1,39 @@
+.main
+  background-color: var(--black)
+  .container
+    width: 1440px
+    margin: 0 auto
+    padding: 80px 0 80px 0
+    display: flex
+    color: var(--white)
+    .box
+      .list
+        display: flex
+        flex-direction: column
+        gap: 15px
+        margin-top: 40px
+        .item
+          transition: color .5s
+          &:hover
+            color: var(--green)
+    .logoBox
+      display: flex
+      flex-direction: column
+      justify-content: space-between
+      width: 700px
+    .menuBox
+      width: 280px
+    .servicesBox
+      width: 280px
+    .contactsBox
+      width: 380px
+      .link
+        margin-top: 40px
+        position: relative
+        &:after
+          content: ''
+          height: 1px
+          width: 33%
+          background-color: var(--green)
+          position: absolute
+          display: inline-block

@@ -1,11 +1,51 @@
 import React from 'react';
 import styles from './footer.module.sass'
+import {Logo} from "@/app/_header/logo";
+import {Htag} from "@/components/Htag";
+import {list} from "postcss";
+import Link from "next/link";
+import {dropDownLinks, links} from "@/data/menuItems";
+import cn from "classnames";
+
+const contacts = ['info@parsingsite.ru', '+7(989)190-27-19', 'Россия, г. Москва, Ленинский пр-кт д 64/2 - 146']
 
 export const Footer = () => {
     return (
-        <div>
-
-        </div>
+        <footer className={styles.main}>
+            <div className={styles.container}>
+                <div className={styles.logoBox}>
+                    <Logo/>
+                    <p>© parsingsite.ru — Парсинг сайтов и мониторинг цен</p>
+                </div>
+                <div className={cn(styles.box, styles.menuBox)}>
+                    <Htag tag={'h6'}>МЕНЮ</Htag>
+                    <ol className={styles.list}>
+                        {links.map((el) => {
+                            return <li key={el.name} className={styles.item}><Link href={el.path}>{el.name}</Link></li>
+                        })}
+                    </ol>
+                </div>
+                <div className={cn(styles.box, styles.servicesBox)}>
+                    <Htag tag={'h6'}>УСЛУГИ</Htag>
+                    <ol className={styles.list}>
+                        {dropDownLinks.map((el) => {
+                            return <li key={el.name} className={styles.item}><Link href={el.path}>{el.name}</Link></li>
+                        })}
+                    </ol>
+                </div>
+                <div className={cn(styles.box, styles.contactsBox)}>
+                    <Htag tag={'h6'}>КОНТАКТЫ</Htag>
+                    <ol className={styles.list}>
+                        {contacts.map((el) => {
+                            return <li key={el} className={styles.item}><Link href={'#'}>{el}</Link></li>
+                        })}
+                    </ol>
+                    <div className={styles.link}>
+                        <Link href={'#'}><Htag tag={'link'}>Написать нам</Htag></Link>
+                    </div>
+                </div>
+            </div>
+        </footer>
     );
 };
 
