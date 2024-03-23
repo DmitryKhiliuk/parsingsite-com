@@ -1,1 +1,1 @@
-export {ServiceSection} from './serviceHeadSection'
+export {ServiceHeadSection} from './serviceHeadSection'

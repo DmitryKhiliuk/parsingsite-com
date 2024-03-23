@@ -4,7 +4,7 @@ ADD package.json package.json
 RUN npm install
 ADD . .
 RUN npm run build
-CMD ["npm", "start"]
+CMD ["npm", "run", "start"]
 EXPOSE 3000
 
 
