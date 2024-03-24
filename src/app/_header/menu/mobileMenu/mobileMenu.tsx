@@ -18,7 +18,7 @@ export const MobileMenu = () => {
         <div className="card flex justify-content-center">
             <Sidebar visible={visible}
                      onHide={() => setVisible(false)}
-                     baseZIndex={-1}
+                     baseZIndex={1}
                      blockScroll={true}
                      style={{width: 1024, padding: 0, borderWidth: 1, borderColor: 'rgba(36,36,36,.2)'}}>
                 <nav className={styles.nav}>

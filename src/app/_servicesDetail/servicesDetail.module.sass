@@ -1,30 +1,36 @@
 @import "src/styles/mixins.sass"
 .main
 
-  .one
+  .item
     background-color: var(--white)
-    height: 926px
     position: sticky
+    @media (max-width: 1024px)
+      position: static
+  .one
+    height: 926px
     top: 174px  //112 + 62
     z-index: 2
   .two
-    background-color: var(--white)
     height: 834px
-    position: sticky
     top: 266px
     margin-top: -120px
     z-index: 3
+    @media (max-width: 1024px)
+      margin-top: 40px
+      height: auto
   .three
-    background-color: var(--white)
     height: 742px
-    position: sticky
     top: 358px
     margin-top: -50px
     z-index: 4
+    @media (max-width: 1024px)
+      height: auto
+      margin-top: 70px
   .four
-    background-color: var(--white)
     height: 650px
-    position: sticky
     top: 450px
     margin-top: -60px
     z-index: 5
+    @media (max-width: 1024px)
+      height: auto
+      margin-top: 70px
