@@ -6,6 +6,9 @@
   display: flex
   animation: bgBlack .2s forwards
   position: relative
+  @media (max-width: 1024px)
+    flex-direction: column
+    height: 650px
   .topDecor
     position: absolute
     display: flex
@@ -17,6 +20,8 @@
     height: 103px
     background-color: var(--green)
     left: 44.3%
+    @media (max-width: 1024px)
+      display: none
   .topDecorSm
     position: absolute
     width: 40px
@@ -25,6 +30,8 @@
     opacity: .5
     top: 103px
     left: calc(50% - 20px)
+    @media (max-width: 1024px)
+      display: none
   .leftSection
     border-right: 1px solid var(--green)
     width: 50%
@@ -33,21 +40,33 @@
     display: flex
     flex-direction: column
     justify-content: space-between
+    @media (max-width: 1024px)
+      border: none
+      height: 331px
+      padding: 40px 25px
     .text
       width: 517px
     .symbols
       display: flex
       justify-content: space-between
       align-items: center
+      @media (max-width: 1024px)
+        flex-direction: column
+        align-items: flex-start
+        margin: 20px 0 20px 0
+        z-index: 5
       .price
         display: flex
         justify-content: flex-start
         align-items: center
         gap: 10px
+        width: 182px
       .pages
         display: flex
         justify-content: space-between
         gap: 30px
+        @media (max-width: 1024px)
+          margin: 30px 0 20px 0
         .arrow
           cursor: pointer
         .arrowWhite
@@ -59,7 +78,8 @@
     background-color: var(--green)
     left: 48.6%
     bottom: 0
-
+    @media (max-width: 1024px)
+      display: none
 
 
 
@@ -69,8 +89,22 @@
     border-left: 1px solid var(--green)
     width: 50%
     height: 100%
+    @media (max-width: 1024px)
+      width: 100%
+      border: none
+      margin-top: 10px
     .image
       margin: 70px 0 0 88px
+      width: 632px
+      height: 398px
+      position: relative
+      @media (max-width: 1024px)
+        width: 100%
+        height: 316px
+        margin: 0 auto
+      .imgSlide
+        object-fit: cover
+
 
 
 
