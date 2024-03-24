@@ -6,6 +6,7 @@ import {list} from "postcss";
 import Link from "next/link";
 import {dropDownLinks, links} from "@/data/menuItems";
 import cn from "classnames";
+import {Accordion, AccordionTab} from "primereact/accordion";
 
 const contacts = ['info@parsingsite.ru', '+7(989)190-27-19', 'Россия, г. Москва, Ленинский пр-кт д 64/2 - 146']
 
@@ -15,10 +16,43 @@ export const Footer = () => {
             <div className={styles.container}>
                 <div className={styles.logoBox}>
                     <Logo/>
+                    <div className={styles.mobile}>
+                        <Accordion>
+                            <AccordionTab
+                                header={<div className={styles.header} ><Htag tag={'h6'}>МЕНЮ</Htag></div>}>
+                                <ol className={styles.listMob}>
+                                    {links.map((el) => {
+                                        return <li key={el.name} className={styles.itemMob}><Link
+                                            href={el.path}>{el.name}</Link></li>
+                                    })}
+                                </ol>
+                            </AccordionTab>
+                            <AccordionTab className={styles.acc}
+                                header={<div className={styles.header}><Htag tag={'h6'}>УСЛУГИ</Htag></div>}>
+                                <ol className={styles.listMob}>
+                                    {dropDownLinks.map((el) => {
+                                        return <li key={el.name} className={styles.itemMob}><Link
+                                            href={el.path}>{el.name}</Link></li>
+                                    })}
+                                </ol>
+                            </AccordionTab>
+                            <AccordionTab className={styles.acc}
+                                header={<div className={styles.header}><Htag tag={'h6'}>КОНТАКТЫ</Htag></div>}>
+                                <ol className={styles.listMob}>
+                                    {contacts.map((el) => {
+                                        return <li key={el} className={styles.itemMob}><Link href={'#'}>{el}</Link></li>
+                                    })}
+                                </ol>
+                            </AccordionTab>
+                        </Accordion>
+                        <div className={styles.linkMob}>
+                            <Link href={'#'}><Htag tag={'link'}>Написать нам</Htag></Link>
+                        </div>
+                    </div>
                     <p>© parsingsite.ru — Парсинг сайтов и мониторинг цен</p>
                 </div>
                 <div className={cn(styles.box, styles.menuBox)}>
-                    <Htag tag={'h6'}>МЕНЮ</Htag>
+                <Htag tag={'h6'}>МЕНЮ</Htag>
                     <ol className={styles.list}>
                         {links.map((el) => {
                             return <li key={el.name} className={styles.item}><Link href={el.path}>{el.name}</Link></li>

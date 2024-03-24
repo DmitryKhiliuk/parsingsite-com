@@ -8,7 +8,8 @@
   position: relative
   @media (max-width: 1024px)
     flex-direction: column
-    height: 650px
+    justify-content: space-between
+    height: auto
   .topDecor
     position: absolute
     display: flex
@@ -39,13 +40,15 @@
     padding: 40px 60px
     display: flex
     flex-direction: column
-    justify-content: space-between
+    justify-content: center
     @media (max-width: 1024px)
       border: none
-      height: 331px
-      padding: 40px 25px
+      height: 350px
+      padding: 40px 25px 0 25px
     .text
       width: 517px
+      @media (max-width: 1024px)
+        width: 100%
     .symbols
       display: flex
       justify-content: space-between
@@ -92,7 +95,7 @@
     @media (max-width: 1024px)
       width: 100%
       border: none
-      margin-top: 10px
+      //margin-top: 30px
     .image
       margin: 70px 0 0 88px
       width: 632px
