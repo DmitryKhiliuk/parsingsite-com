@@ -20,9 +20,11 @@ export const AboutMain = () => {
                     <div className={styles.photo}>
                         <Image
                             src="/photo/aboutMain.jpg"
-                            width={823}
-                            height={400}
+                            fill={true}
+                            //width={823}
+                            //height={400}
                             alt="aboutMain"
+                            className={styles.img}
                         />
                     </div>
                     <div className={styles.description}>
