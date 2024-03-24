@@ -23,7 +23,7 @@ export const Carousel = () => {
         setModal(value)
         setModalImg(index)
     }
-
+    console.log(modal)
     const onCloseModalHandler = (value: boolean) => {
         setModal(value)
     }
@@ -54,8 +54,9 @@ export const Carousel = () => {
         autoplaySpeed: 2000,
         centerMode: true,
         cssEase: "linear",
-        className: "center",
-        variableWidth: true
+        className: styles.slider,
+        variableWidth: true,
+        adaptiveHeight: true
     };
 
     return (

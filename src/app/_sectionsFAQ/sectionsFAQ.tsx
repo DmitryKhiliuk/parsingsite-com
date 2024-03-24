@@ -2,8 +2,6 @@
 import React, {useState} from 'react';
 import styles from './sectionsFaq.module.sass'
 import {Accordion, AccordionTab, AccordionTabChangeEvent} from "primereact/accordion";
-import Image from "next/image";
-import cn from "classnames";
 import {questions} from "@/data/dataFAQSection";
 import {ItemFaq} from "@/app/_sectionsFAQ/itemFAQ";
 import {Htag} from "@/components/Htag";
