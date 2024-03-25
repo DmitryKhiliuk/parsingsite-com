@@ -12,7 +12,9 @@
     align-items: center
     gap: 40px
     position: relative
-    @media (max-width: 1024px)
+    @media (max-width: 1460px)
+      padding: 0 25px
+    @media (max-width: 1088px)
       justify-content: center
 
     .topItem
@@ -33,10 +35,10 @@
         stroke: var(--green)
 
     .oneItem
-      @media (max-width: 1024px)
+      @media (max-width: 1088px)
         display: none
     .threeItem
-      @media (max-width: 1024px)
+      @media (max-width: 1088px)
         display: none
     .dropElement
       background-color: var(--white)
@@ -49,7 +51,7 @@
       right: 30%
       top: 34px
       z-index: 2
-      @media (max-width: 1024px)
+      @media (max-width: 1088px)
         right: 20%
     .activeMenu
       visibility: hidden

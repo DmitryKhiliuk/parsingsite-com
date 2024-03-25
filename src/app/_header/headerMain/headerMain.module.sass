@@ -3,13 +3,16 @@
   height: var(--heightHeaderMain)
   display: flex
   align-items: center
+  @media (max-width: 1088px)
+    height: 82px
   .headerSubMain
     width: 100%
     height: 80px
     //padding: 15px 0
     //background-color: var(--white)
     background-color: rgba(255,255,255, .8)
-    @media (max-width: 1024px)
+    @media (max-width: 1088px)
+      background-color: var(--white)
       height: 82px
 
     .container
@@ -17,19 +20,19 @@
       margin: 0 auto
       max-width: 1440px
       @include flex_sb
-      @media (max-width: 1024px)
-        padding-left: 25px
-        padding-right: 25px
+      @media (max-width: 1460px)
+        padding: 0 25px
 
       .navigate
         width: 60%
+        margin-right: 20px
         .input
           opacity: 1
           animation: input .5s forwards
         .menu
           opacity: 1
           animation: menu .5s forwards
-        @media (max-width: 1024px)
+        @media (max-width: 1088px)
           display: none
 
       .buttons
@@ -40,7 +43,7 @@
           cursor: pointer
           transform: translateX(0)
           animation: visibl .3s forwards
-          @media (max-width: 1024px)
+          @media (max-width: 1088px)
             display: none
 
         .active
@@ -48,7 +51,7 @@
           animation: ani .3s forwards
     .mobileMenu
       display: none
-      @media (max-width: 1024px)
+      @media (max-width: 1088px)
         display: block
 
 @keyframes ani
