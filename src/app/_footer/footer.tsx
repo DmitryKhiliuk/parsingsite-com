@@ -15,7 +15,7 @@ export const Footer = () => {
         <footer className={styles.main}>
             <div className={styles.container}>
                 <div className={styles.logoBox}>
-                    <Logo/>
+                    <Logo size={'large'}/>
                     <div className={styles.mobile}>
                         <Accordion>
                             <AccordionTab

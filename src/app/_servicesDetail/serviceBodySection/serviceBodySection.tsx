@@ -11,13 +11,6 @@ interface ServiceBodySectionPropsType {
 }
 export const ServiceBodySection = ({element}: ServiceBodySectionPropsType) => {
 
-    const colImg = <Image
-        src="/tableColumn.svg"
-        width={768}
-        height={548}
-        alt="colImg"
-    />
-
     return (
         <div className={styles.main}>
             <div className={styles.container}>
@@ -52,7 +45,6 @@ export const ServiceBodySection = ({element}: ServiceBodySectionPropsType) => {
                                 src={dataDetail[element].url}
                                 className={styles.img}
                                 fill={true}
-                                objectFit={'cover'}
                                 alt="colImg"
                                 quality={100}
                             />
