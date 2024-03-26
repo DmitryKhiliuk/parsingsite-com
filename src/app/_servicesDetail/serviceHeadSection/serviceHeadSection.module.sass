@@ -1,13 +1,17 @@
 @import "src/styles/mixins.sass"
 .main
   background-color: var(--white)
+  cursor: pointer
   width: 100%
   border-top: 1px solid var(--border)
   border-top-left-radius: 20px
   border-top-right-radius: 20px
   position: relative
   top: -82px
+  @media (max-width: 1460px)
+    padding: 0 25px
   @media (max-width: 1024px)
+    padding: 0
     top: -72px
   .container
     @include container
@@ -20,6 +24,8 @@
       .title
         @include flex_sb
         gap: 37px
+        @media (max-width: 1024px)
+          gap: 20px
         .numb
           color: var(--green)
 

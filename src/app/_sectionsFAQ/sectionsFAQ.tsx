@@ -32,7 +32,7 @@ export const SectionsFaq = () => {
                         {questions.map((el, index) => {
                             if (index<=2)
                             return <AccordionTab key={el.id} header={<div className={styles.header}>
-                                <div className={styles.titleBox}><span className={styles.number}><Htag tag={'h7'}>{el.id}</Htag></span>{el.title}</div>
+                                <div className={styles.titleBox}><span className={styles.number}>{el.id}</span>{el.title}</div>
                                 <ItemFaq active={active === index}/>
                             </div>}>
                                 <div className={styles.cont}>
@@ -45,7 +45,7 @@ export const SectionsFaq = () => {
                         {questions.map((el, index) => {
                             if (index>2)
                                 return (
-                                    <AccordionTab  key={el.id} header={<div className={styles.header}><div className={styles.titleBox}><span className={styles.number}><Htag tag={'h7'}>{el.id}</Htag></span>{el.title}</div><ItemFaq active={active === index}/></div>}>
+                                    <AccordionTab  key={el.id} header={<div className={styles.header}><div className={styles.titleBox}><span className={styles.number}>{el.id}</span>{el.title}</div><ItemFaq active={active === index}/></div>}>
                                         <div className={styles.cont}>
                                             <p>{el.text}</p>
                                         </div>

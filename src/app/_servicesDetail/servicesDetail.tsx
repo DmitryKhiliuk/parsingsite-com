@@ -15,6 +15,7 @@ export const ServicesDetail = () => {
             <article className={cn(styles.item, styles.two)}>
                 <ServiceHeadSection element={1}/>
                 <ServiceBodySection element={1}/>
+                <div id={'block1'}></div>
             </article>
             <article className={cn(styles.item, styles.three)}>
                 <ServiceHeadSection element={2}/>
