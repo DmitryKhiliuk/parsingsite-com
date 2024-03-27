@@ -2,6 +2,7 @@ import React from 'react';
 import styles from './numbers.module.sass'
 import {RunningLine} from "@/app/_numbers/runningLine";
 import {Htag} from "@/components/Htag";
+import {BackgroundBlock} from "@/components/backgroundBlock";
 
 export const Numbers = () => {
 
@@ -12,9 +13,13 @@ export const Numbers = () => {
             <RunningLine/>
             <div className={styles.numbers}>
                 <div className={styles.item}>
+
                     <div className={styles.line}></div>
                     <div className={styles.text}><p>лет предоставляем парсинг-услуги</p></div>
                     <div className={styles.value}><span><Htag tag={'h2'}>+</Htag></span><Htag tag={'h2'}>5</Htag></div>
+                    {/*<div style={{width: '100%', height: '100%'}}>
+                        <BackgroundBlock/>
+                    </div>*/}
                 </div>
                 <div className={styles.item}>
                     <div className={styles.line}></div>

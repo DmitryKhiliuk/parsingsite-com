@@ -6,7 +6,9 @@ import {PrimeReactProvider} from "primereact/api";
 import "../styles/primereact-theme/themes/mytheme/theme.scss";
 import {Header} from "@/app/_header";
 import {Footer} from "@/app/_footer";
+import {Background} from "@/components/background";
 const manrope = Manrope({ subsets: ["latin"] });
+import styles from './page.module.sass'
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -22,6 +24,9 @@ export default function RootLayout({
         <html lang="ru">
             <body className={manrope.className}>
                 <PrimeReactProvider>
+                    <div className={styles.wrapper}>
+                        <Background/>
+                    </div>
                     <Header/>
                     {children}
                     <Footer/>

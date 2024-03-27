@@ -6,13 +6,16 @@ import {Numbers} from "@/app/_numbers";
 import {OrderParser} from "@/app/_orderParser";
 import {ClientSpeaking} from "@/app/_clientSpeaking";
 import {SectionsFaq} from "@/app/_sectionsFAQ";
+import styles from './page.module.sass'
+import {Background} from "@/components/background";
 
 
 
 
 export default function Home() {
     return (
-        <>
+        <main>
+
             <MainSection/>
             <OurServices/>
             <ServicesDetail/>
@@ -21,6 +24,6 @@ export default function Home() {
             <OrderParser/>
             <ClientSpeaking/>
             <SectionsFaq/>
-        </>
+        </main>
     );
 }
