@@ -5,6 +5,7 @@ import {Htag} from "@/components/Htag";
 import styles from './catalog.module.sass'
 import {CATALOG, MAIN} from "@/const/routes";
 import {SidePanel} from "@/app/catalog/sidePanel";
+import {OrderParser} from "@/app/_orderParser";
 
 export const metadata: Metadata = {
     title: "Каталог",
@@ -31,7 +32,7 @@ export default function RootLayout({
                     {children}
                 </div>
             </div>
-
+            <OrderParser/>
         </div>
     );
 }

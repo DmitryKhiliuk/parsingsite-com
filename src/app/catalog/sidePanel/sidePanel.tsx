@@ -6,6 +6,7 @@ import {companyBase, marketPlaces, menuList} from "@/data/catalogSideSection";
 import {Accordion, AccordionTab} from "primereact/accordion";
 import {Htag} from "@/components/Htag";
 import {LinkComp} from "@/app/catalog/sidePanel/linkComp";
+import Link from "next/link";
 
 
 async function getCategories() {
@@ -54,7 +55,8 @@ async function getTags() {
 
 export const SidePanel = async () => {
     const categories = await getCategories()
-    const tags = await getTags()
+    const tagsResp = await getTags()
+    const tags = tagsResp.filter((el) => el.count !== 0)
 
 
     const getList = (list: string[]) => {
@@ -77,18 +79,18 @@ export const SidePanel = async () => {
             <Accordion className={styles.main} multiple activeIndex={[0,1]}>
                 <AccordionTab header={<div className={styles.categoryTitle}><Htag tag={'h7'}>Категории</Htag></div>}>
                     <nav className={styles.categoryList}>
-                        <div><LinkComp name={'Все категории'} href={`${CATALOG}/all`}/></div>
+                        <div><LinkComp name={'Все категории'} href={`${CATALOG}/categories/all`}/></div>
                         {data.map((el) => {
                             if (el.name === 'Базы компаний' || el.name === 'Маркетплейсы') {
                                 return <Accordion key={el.id}>
                                     <AccordionTab header={<div  style={{display: 'flex', justifyContent: "space-between"}}>
-                                        <div className={styles.item}><LinkComp name={el.name} href={`${CATALOG}/${el.id}`}/></div>
+                                        <div className={styles.item}><LinkComp name={el.name} href={`${CATALOG}/categories/${el.id}`}/></div>
                                         <div className={styles.item} style={{marginRight: 20}}>{el.count}</div>
                                     </div>}>
                                         <ol className={styles.subMenu}>
                                         {(el.name === 'Базы компаний' ? dataCompanyBase : dataMarketPlaces).map((item) => {
                                                 return <li  key={item.id} style={{display: 'flex', justifyContent: "space-between"}}>
-                                                    <div className={styles.subItem}><LinkComp name={item.name} href={`${CATALOG}/${item.id}`}/></div>
+                                                    <div className={styles.subItem}><LinkComp name={item.name} href={`${CATALOG}/categories/${item.id}`}/></div>
                                                     {item.count}
                                                 </li>
                                             })}
@@ -97,7 +99,7 @@ export const SidePanel = async () => {
                                 </Accordion>
                             } else {
                                 return <div key={el.id} style={{display: 'flex', justifyContent: "space-between"}}>
-                                    <div className={styles.item}><LinkComp name={el.name} href={`${CATALOG}/${el.id}`}/></div>
+                                    <div className={styles.item}><LinkComp name={el.name} href={`${CATALOG}/categories/${el.id}`}/></div>
                                     {el.count}
                                 </div>
                             }
@@ -105,9 +107,12 @@ export const SidePanel = async () => {
                     </nav>
                 </AccordionTab>
                 <AccordionTab style={{marginTop: 40}} header={<div className={styles.categoryTitle}><Htag tag={'h7'}>Метки</Htag></div>}>
-                    <nav>
+                    <nav className={styles.tagsList}>
                         {tags.map((el) => {
-                            //return <Link href={el.}></Link>
+                            return <div key={el.id} className={styles.tagsItem}>
+                                <LinkComp name={el.name} href={`${CATALOG}/tags/${el.id}`}/>
+                            </div>
+                            //return <Link className={styles.tagsItem} key={el.id} href={`${CATALOG}/tags/${el.id}`}>{el.name}</Link>
                         })}
                     </nav>
                 </AccordionTab>

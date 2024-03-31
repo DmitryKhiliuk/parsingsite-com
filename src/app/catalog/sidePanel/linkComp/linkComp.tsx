@@ -13,9 +13,6 @@ export const LinkComp = ({href, name}:LinkCompPropsType) => {
 
     const pathname = usePathname()
 
-    console.log(pathname)
-    console.log(href)
-
     return (
         <div className={pathname===href ? styles.link : ''}>
             <Link href={href}>{name}</Link>

@@ -38,7 +38,7 @@ const Catalog = async () => {
 
 
     const products = await getData()
-    permanentRedirect(`/catalog/all`)
+    permanentRedirect(`/catalog/categories/all`)
     return (
         <div>
             {products.map((el) => {
