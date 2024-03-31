@@ -1,15 +1,14 @@
 import React from 'react';
 import styles from './sidePanel.module.sass'
-import {HOST} from "@/const/routes";
+import {CATALOG, HOST} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
-import Link from "next/link";
 import {companyBase, marketPlaces, menuList} from "@/data/catalogSideSection";
 import {Accordion, AccordionTab} from "primereact/accordion";
 import {Htag} from "@/components/Htag";
-import {italic} from "next/dist/lib/picocolors";
+import {LinkComp} from "@/app/catalog/sidePanel/linkComp";
 
 
-async function getData() {
+async function getCategories() {
     const url = `${HOST}/products/categories?per_page=100`;
 
     const requestData = {
@@ -31,10 +30,31 @@ async function getData() {
     return response.json()
 }
 
+async function getTags() {
+    const url = `${HOST}/products/tags?per_page=100`;
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+    return response.json()
+}
+
 export const SidePanel = async () => {
-    const categories = await getData()
-
-
+    const categories = await getCategories()
+    const tags = await getTags()
 
 
     const getList = (list: string[]) => {
@@ -53,28 +73,48 @@ export const SidePanel = async () => {
 
 
     return (
-        <nav className={styles.main}>
-            <Link href={'/catalog/'}>Все категории</Link>
-            {data.map((el) => {
-                if (el.name === 'Базы компаний' || el.name === 'Маркетплейсы') {
-                    return <Accordion key={el.id}>
-                        <AccordionTab header={<Link href={`${el.id}`}>{el.name}</Link>}>
-                            <ol className={styles.subMenu}>
-                                {(el.name === 'Базы компаний' ? dataCompanyBase : dataMarketPlaces).map((item) => {
-                                    return <li key={item.id}><Link href={`${item.id}`}>{item.name}</Link></li>
-                                })}
-                            </ol>
-                        </AccordionTab>
-                    </Accordion>
-                } else {
-                    return <div key={el.id} style={{display: 'flex'}}>
-                        <Link className={styles.item} href={`${el.id}`}>{el.name}</Link>
-                        {el.count}
-                    </div>
-                }
+        <>
+            <Accordion className={styles.main} multiple activeIndex={[0,1]}>
+                <AccordionTab header={<div className={styles.categoryTitle}><Htag tag={'h7'}>Категории</Htag></div>}>
+                    <nav className={styles.categoryList}>
+                        <div><LinkComp name={'Все категории'} href={`${CATALOG}/all`}/></div>
+                        {data.map((el) => {
+                            if (el.name === 'Базы компаний' || el.name === 'Маркетплейсы') {
+                                return <Accordion key={el.id}>
+                                    <AccordionTab header={<div  style={{display: 'flex', justifyContent: "space-between"}}>
+                                        <div className={styles.item}><LinkComp name={el.name} href={`${CATALOG}/${el.id}`}/></div>
+                                        <div className={styles.item} style={{marginRight: 20}}>{el.count}</div>
+                                    </div>}>
+                                        <ol className={styles.subMenu}>
+                                        {(el.name === 'Базы компаний' ? dataCompanyBase : dataMarketPlaces).map((item) => {
+                                                return <li  key={item.id} style={{display: 'flex', justifyContent: "space-between"}}>
+                                                    <div className={styles.subItem}><LinkComp name={item.name} href={`${CATALOG}/${item.id}`}/></div>
+                                                    {item.count}
+                                                </li>
+                                            })}
+                                        </ol>
+                                    </AccordionTab>
+                                </Accordion>
+                            } else {
+                                return <div key={el.id} style={{display: 'flex', justifyContent: "space-between"}}>
+                                    <div className={styles.item}><LinkComp name={el.name} href={`${CATALOG}/${el.id}`}/></div>
+                                    {el.count}
+                                </div>
+                            }
+                        })}
+                    </nav>
+                </AccordionTab>
+                <AccordionTab style={{marginTop: 40}} header={<div className={styles.categoryTitle}><Htag tag={'h7'}>Метки</Htag></div>}>
+                    <nav>
+                        {tags.map((el) => {
+                            //return <Link href={el.}></Link>
+                        })}
+                    </nav>
+                </AccordionTab>
+            </Accordion>
 
-            })}
-        </nav>
+        </>
+
     );
 };
 

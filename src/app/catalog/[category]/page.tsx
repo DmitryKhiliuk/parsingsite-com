@@ -1,10 +1,8 @@
 import React from 'react';
 import OAuth from "oauth-1.0a";
 import crypto from "crypto";
-import {BreadCrumb} from "primereact/breadcrumb";
 import {MenuItem} from "primereact/menuitem";
 import {CATALOG, MAIN} from "@/const/routes";
-import {Logo} from "@/app/_header/logo";
 import Link from "next/link";
 
 interface ProductsPropsType {
@@ -35,7 +33,7 @@ async function getData(category:string) {
     const urlCat = `http://parsingsite.ru/wp-json/wc/v3/products?category=${category}&per_page=100`
     const emptyUrl = `http://parsingsite.ru/wp-json/wc/v3/products?per_page=100`
     const url = category === 'all' ? emptyUrl : urlCat
-    console.log(url)
+
     const requestData = {
         url,
         method: 'GET',
