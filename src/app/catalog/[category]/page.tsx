@@ -1,10 +1,15 @@
 import React from 'react';
 import OAuth from "oauth-1.0a";
 import crypto from "crypto";
+import {BreadCrumb} from "primereact/breadcrumb";
+import {MenuItem} from "primereact/menuitem";
+import {CATALOG, MAIN} from "@/const/routes";
+import {Logo} from "@/app/_header/logo";
+import Link from "next/link";
 
 interface ProductsPropsType {
     params: {
-        product: string
+        category: string
     }
 
 }
@@ -25,9 +30,12 @@ const oauth = new OAuth({
 
 
 
-async function getData(product:string) {
-    const url = `http://parsingsite.ru/wp-json/wc/v3/products/${product}`;
+async function getData(category:string) {
 
+    const urlCat = `http://parsingsite.ru/wp-json/wc/v3/products?category=${category}&per_page=100`
+    const emptyUrl = `http://parsingsite.ru/wp-json/wc/v3/products?per_page=100`
+    const url = category === 'all' ? emptyUrl : urlCat
+    console.log(url)
     const requestData = {
         url,
         method: 'GET',
@@ -46,15 +54,23 @@ async function getData(product:string) {
     return response.json()
 }
 
-const Products = async ({ params: { product } }: ProductsPropsType) => {
 
-    const prod = await getData(product)
+const items: MenuItem[] = [
+    {label: 'Каталог', url: CATALOG},
 
-    console.log(prod)
+]
+const home: MenuItem = {label: 'Главная', url: MAIN}
+
+const Products = async ({ params: { category } }: ProductsPropsType) => {
+
+    const cat = await getData(category)
+
 
     return (
-        <div>
-            {prod.name}
+        <div style={{display: 'flex', flexDirection: 'column'}}>
+            {cat.map((el) => {
+               return <Link key={el.id} href={`${el.id}`}>{el.name}</Link>
+            })}
         </div>
     );
 };

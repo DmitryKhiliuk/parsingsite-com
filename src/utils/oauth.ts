@@ -15,11 +15,3 @@ export const oauth = new OAuth({
     },
 });
 
-export const url = 'http://parsingsite.ru/wp-json/wc/v3/products';
-
-const requestData = {
-    url,
-    method: 'GET',
-};
-
-export const headers = oauth.toHeader(oauth.authorize(requestData));
