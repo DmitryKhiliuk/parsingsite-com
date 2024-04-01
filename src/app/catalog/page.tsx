@@ -4,6 +4,7 @@ import {oauth} from "@/utils/oauth";
 import {HOST} from "@/const/routes";
 import Link from "next/link";
 import {permanentRedirect} from "next/navigation";
+import {ProductCard} from "@/app/catalog/_productCard";
 
 
 async function getData() {
@@ -34,15 +35,15 @@ export const metadata:Metadata = {
     title: "parsingsite.ru | Каталог"
 }
 const Catalog = async () => {
-
-
-
     const products = await getData()
+
+
+
     permanentRedirect(`/catalog/categories/all`)
     return (
         <div>
             {products.map((el) => {
-                return <Link key={el.id} href={'#'} style={{display: 'flex', flexDirection: 'column', marginLeft: 50}}>{el.name}</Link>
+               // return <ProductCard key={el.id} image={el.images[0]}/>
             })}
         </div>
     );

@@ -4,6 +4,8 @@ import crypto from "crypto";
 import {MenuItem} from "primereact/menuitem";
 import {CATALOG, MAIN} from "@/const/routes";
 import Link from "next/link";
+import {ProductCard} from "@/app/catalog/_productCard";
+import styles from './products.module.sass'
 
 interface ProductsPropsType {
     params: {
@@ -63,11 +65,17 @@ const Products = async ({ params: { category } }: ProductsPropsType) => {
 
     const cat = await getData(category)
 
-
     return (
-        <div style={{display: 'flex', flexDirection: 'column'}}>
+        <div className={styles.main}>
             {cat.map((el) => {
-               return <Link key={el.id} href={`${el.id}`}>{el.name}</Link>
+                if (el.images[0]) {
+                    return <ProductCard key={el.id}
+                                        image={el.images[0]!.src}
+                                        title={el.name}
+                                        desc={el.short_description}
+                    />
+                }
+
             })}
         </div>
     );

@@ -26,6 +26,15 @@ module.exports = {
 
         return config
     },
-
+    images: {
+        remotePatterns: [
+            {
+                protocol: 'https',
+                hostname: 'parsingsite.ru',
+                port: '',
+                pathname: '/wp-content/uploads/**',
+            },
+        ],
+    },
     // ...other config
 }
