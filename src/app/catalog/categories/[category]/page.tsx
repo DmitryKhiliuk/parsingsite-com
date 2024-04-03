@@ -68,7 +68,7 @@ const Products = async ({ params: { category } }: ProductsPropsType) => {
     return (
         <div className={styles.main}>
             {cat.map((el) => {
-                if (el.images[0]) {
+                if (el.images[0] && el.status === 'publish') {
                     return <ProductCard key={el.id}
                                         image={el.images[0]!.src}
                                         title={el.name}

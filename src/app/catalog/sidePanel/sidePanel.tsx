@@ -6,7 +6,6 @@ import {companyBase, marketPlaces, menuList} from "@/data/catalogSideSection";
 import {Accordion, AccordionTab} from "primereact/accordion";
 import {Htag} from "@/components/Htag";
 import {LinkComp} from "@/app/catalog/sidePanel/linkComp";
-import Link from "next/link";
 
 
 async function getCategories() {
@@ -32,7 +31,7 @@ async function getCategories() {
 }
 
 async function getTags() {
-    const url = `${HOST}/products/tags?per_page=100`;
+    const url = `${HOST}/products/tags?hide_empty=true&per_page=100`;
 
     const requestData = {
         url,
@@ -55,8 +54,7 @@ async function getTags() {
 
 export const SidePanel = async () => {
     const categories = await getCategories()
-    const tagsResp = await getTags()
-    const tags = tagsResp.filter((el) => el.count !== 0)
+    const tags = await getTags()
 
 
     const getList = (list: string[]) => {
@@ -112,7 +110,6 @@ export const SidePanel = async () => {
                             return <div key={el.id} className={styles.tagsItem}>
                                 <LinkComp name={el.name} href={`${CATALOG}/tags/${el.id}`}/>
                             </div>
-                            //return <Link className={styles.tagsItem} key={el.id} href={`${CATALOG}/tags/${el.id}`}>{el.name}</Link>
                         })}
                     </nav>
                 </AccordionTab>
