@@ -23,7 +23,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <div className={styles.main}>
+        /*<div className={styles.main}>
             <div className={styles.container}>
                 <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                 <div className={styles.title}><Htag tag={'h1'}>Каталог</Htag></div>
@@ -33,6 +33,7 @@ export default function RootLayout({
                 </div>
             </div>
             <OrderParser/>
-        </div>
+        </div>*/
+        <div>{children}</div>
     );
 }

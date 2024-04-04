@@ -1,8 +1,6 @@
 import {ProgressSpinner} from "primereact/progressspinner";
+import {Spinner} from "@/components/spinner";
 
 export default function Loading() {
-    return <ProgressSpinner pt={{
-        spinner: { style: { animationDuration: '1s' } },
-        circle: { style: { stroke: '#60DC00', strokeWidth: 3, animation: 'infinite' } }
-    }}/>
+    return <Spinner/>
 }

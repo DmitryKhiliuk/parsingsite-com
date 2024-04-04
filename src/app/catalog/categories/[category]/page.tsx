@@ -61,7 +61,7 @@ const items: MenuItem[] = [
 ]
 const home: MenuItem = {label: 'Главная', url: MAIN}
 
-const Products = async ({ params: { category } }: ProductsPropsType) => {
+const Products = async ({ params: { category } }: ProductsPropsType, ) => {
 
     const cat = await getData(category)
 

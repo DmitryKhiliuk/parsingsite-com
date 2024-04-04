@@ -3,7 +3,6 @@ import React from 'react';
 import styles from './serviceHeadSection.module.sass'
 import {Htag} from "@/components/Htag";
 import {dataDetail} from "@/data/dataServiceDetail";
-import {DynamicTitle} from "@/app/_servicesDetail/serviceHeadSection/dynamicTitle";
 
 interface ServiceHeadSectionPropsType {
     element: number
