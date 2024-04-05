@@ -3,14 +3,16 @@ import styles from './productCard.module.sass'
 import Image from "next/image";
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
+import Link from "next/link";
 
 interface ProductCardPropsType {
+    id: string
     image: string
     title: string
     desc: string
 }
 
-export const ProductCard = ({image,title, desc}: ProductCardPropsType) => {
+export const ProductCard = ({id, image,title, desc}: ProductCardPropsType) => {
 
     const htmlText = <div dangerouslySetInnerHTML={{ __html: desc }}/>
     return (
@@ -32,9 +34,9 @@ export const ProductCard = ({image,title, desc}: ProductCardPropsType) => {
                 <div className={styles.description}>{htmlText}</div>
             </div>
             <div className={styles.bottomBlock}>
-                <div className={styles.button}>
+                <Link href={`catalogProducts/${id}`} className={styles.button}>
                     <ButtonComponent apperance={'primary'} type={'button'} size={'small'}><Htag tag={'link'}>Подробнее</Htag></ButtonComponent>
-                </div>
+                </Link>
 
             </div>
         </div>

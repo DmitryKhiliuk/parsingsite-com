@@ -17,7 +17,7 @@ export interface ButtonProps extends DetailedHTMLProps<ButtonHTMLAttributes<HTML
 export const ButtonComponent = ({ apperance, children, callBack, flag, type, size }: ButtonProps):ReactElement | null => {
 
     const onClickHandler = () => {
-        callBack!(!flag)
+        callBack&&callBack!(!flag)
     }
 
     return (
