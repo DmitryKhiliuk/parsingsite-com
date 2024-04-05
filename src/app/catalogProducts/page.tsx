@@ -2,10 +2,13 @@ import React from 'react';
 import {oauth} from "@/utils/oauth";
 import styles from './products.module.sass'
 import {ProductCard} from "@/app/catalog/_productCard";
+import {permanentRedirect} from "next/navigation";
 
-async function getProducts() {
+async function getProducts(paramsCategories) {
 
-    const url = `http://parsingsite.ru/wp-json/wc/v3/products?per_page=100`
+    const urlCat = `http://parsingsite.ru/wp-json/wc/v3/products?per_page=100&${paramsCategories}`
+    const emptyUrl = `http://parsingsite.ru/wp-json/wc/v3/products?per_page=100`
+    const url = paramsCategories === '' ? emptyUrl : urlCat
 
 
     const requestData = {
@@ -26,9 +29,15 @@ async function getProducts() {
     return response.json()
 }
 
-const CatalogProducts = async () => {
+const CatalogProducts = async ({
+                                   searchParams
+                               }:{
+    searchParams?: any
+}) => {
 
-    const products = await getProducts()
+    const paramsCategories = searchParams.sideCategories
+
+    const products = await getProducts(paramsCategories)
 
     return (
         <div className={styles.main}>

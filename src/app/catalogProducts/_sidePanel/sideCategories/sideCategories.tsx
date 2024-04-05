@@ -4,6 +4,8 @@ import {LinkComp} from "@/app/catalog/sidePanel/linkComp";
 import {CATALOG} from "@/const/routes";
 import {Accordion, AccordionTab} from "primereact/accordion";
 import {companyBase, marketPlaces, menuList} from "@/data/catalogSideSection";
+import {MoreButton} from "@/app/catalogProducts/_sidePanel/moreButton/moreButton";
+import Link from "next/link";
 
 interface SideCategoriesPropsType {
     categories: any
@@ -29,14 +31,17 @@ export const SideCategories = ({categories}:SideCategoriesPropsType) => {
 
     return (
         <nav className={styles.categoryList}>
-            <div><LinkComp name={'Все категории'} href={`${CATALOG}/categories/all`}/></div>
+            <Link  href={CATALOG}><LinkComp name={'Все категории'} type={'category'}/></Link>
+            {/*<Link href={CATALOG} style={}>Все категории</Link>*/}
             {data.map((el) => {
                 if (el.name === 'Базы компаний' || el.name === 'Маркетплейсы') {
                     return <Accordion key={el.id}>
                         <AccordionTab
                             header={<div style={{display: 'flex', justifyContent: "space-between"}}>
                                 <div className={styles.item}><LinkComp name={el.name}
-                                                                       href={`${CATALOG}/categories/${el.id}`}/>
+                                                                       type={'category'}
+                                                                       id={el.id}
+                                                                       href={`${CATALOG}`}/>
                                 </div>
                                 <div className={styles.item} style={{marginRight: 20}}>{el.count}</div>
                             </div>}>
@@ -47,7 +52,9 @@ export const SideCategories = ({categories}:SideCategoriesPropsType) => {
                                         justifyContent: "space-between"
                                     }}>
                                         <div className={styles.subItem}><LinkComp name={item.name}
-                                                                                  href={`${CATALOG}/categories/${item.id}`}/>
+                                                                                  type={'category'}
+                                                                                  id={item.id}
+                                                                                  href={`${CATALOG}`}/>
                                         </div>
                                         {item.count}
                                     </li>
@@ -58,12 +65,15 @@ export const SideCategories = ({categories}:SideCategoriesPropsType) => {
                 } else {
                     return <div key={el.id} style={{display: 'flex', justifyContent: "space-between"}}>
                         <div className={styles.item}><LinkComp name={el.name}
-                                                               href={`${CATALOG}/categories/${el.id}`}/>
+                                                               type={'category'}
+                                                               id={el.id}
+                                                               href={`${CATALOG}`}/>
                         </div>
                         {el.count}
                     </div>
                 }
             })}
+            {/*<MoreButton type={'categories'}/>*/}
         </nav>
     );
 };

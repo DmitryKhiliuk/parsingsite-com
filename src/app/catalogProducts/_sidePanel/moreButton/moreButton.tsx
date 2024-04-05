@@ -18,7 +18,7 @@ export const MoreButton = ({type}:MoreButtonPropsType) => {
     const pathname = usePathname()
     const { replace } = useRouter()
     const onClickHandler = () => {
-        if (type === 'tags') {
+       /* if (type === 'tags') {
             setVisibleTag(false)
         }
         if (type === 'categories') setVisibleCat(false)
@@ -28,7 +28,7 @@ export const MoreButton = ({type}:MoreButtonPropsType) => {
         params.set('sideCategories', 'per_page=100')
         type === 'tags' ?
         replace(`${pathname}?${params.toString()}#tags`) :
-        replace(`${pathname}?${params.toString()}`)
+        replace(`${pathname}?${params.toString()}`)*/
     }
     
     return (

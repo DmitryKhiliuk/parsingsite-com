@@ -20,6 +20,7 @@ export const ProductCard = ({image,title, desc}: ProductCardPropsType) => {
                     <Image
                         src={image}
                         fill={true}
+                        sizes={''}
                         alt="img"
                         className={styles.img}
                         quality={100}
