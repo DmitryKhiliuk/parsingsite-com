@@ -25,8 +25,6 @@ export const LinkComp = ({href, name, type, id}:LinkCompPropsType) => {
         replace(`${pathname}?${params.toString()}`)
     }
 
-    console.log(params.toString())
-
     return (
         <>
             <div className={(params.toString() === `sideCategories=category%3D${id}` || params.toString() === '' && name === 'Все категории') ? styles.link : ''}

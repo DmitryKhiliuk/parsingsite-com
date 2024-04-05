@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from './sideTags.module.sass'
-import {LinkComp} from "@/app/catalog/sidePanel/linkComp";
 import {CATALOG} from "@/const/routes";
+import {LinkComp} from "@/app/catalogProducts/_sidePanel/linkComp";
 
 interface SideTagsPropsType {
     tags: any
@@ -12,7 +12,7 @@ export const SideTags = ({tags}:SideTagsPropsType) => {
         <nav className={styles.tagsList} id={'tags'}>
             {tags.map((el) => {
                 return <div key={el.id} className={styles.tagsItem}>
-                    <LinkComp name={el.name} href={`${CATALOG}/tags/${el.id}`}/>
+                    <LinkComp type={'tags'} name={el.name} href={`${CATALOG}`} id={el.id}/>
                 </div>
             })}
         </nav>

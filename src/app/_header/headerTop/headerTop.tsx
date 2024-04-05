@@ -17,7 +17,7 @@ export const HeaderTop = () => {
         if (!openServices) setOpenServices(true)
         if (openServices) setOpenServices(false)
     }
-    console.log(openServices)
+
     return (
         <div className={styles.headerTop}>
             <div className={styles.container}>

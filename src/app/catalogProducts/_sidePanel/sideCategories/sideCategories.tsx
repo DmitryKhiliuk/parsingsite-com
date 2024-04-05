@@ -1,11 +1,12 @@
 import React from 'react';
 import styles from './sideCategories.module.sass';
-import {LinkComp} from "@/app/catalog/sidePanel/linkComp";
+
 import {CATALOG} from "@/const/routes";
 import {Accordion, AccordionTab} from "primereact/accordion";
 import {companyBase, marketPlaces, menuList} from "@/data/catalogSideSection";
 import {MoreButton} from "@/app/catalogProducts/_sidePanel/moreButton/moreButton";
 import Link from "next/link";
+import {LinkComp} from "@/app/catalogProducts/_sidePanel/linkComp";
 
 interface SideCategoriesPropsType {
     categories: any

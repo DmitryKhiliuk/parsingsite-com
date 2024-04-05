@@ -39,6 +39,28 @@ async function getProducts(paramsCategories) {
     return response.json()
 }
 
+async function getTitle(paramsTitle) {
+
+    const url = `http://parsingsite.ru/wp-json/wc/v3/products/${paramsTitle}`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+    return response.json()
+}
+
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},
     {label: 'Каталог', url: CATALOG},
@@ -51,15 +73,20 @@ const CatalogProducts = async ({
 }) => {
 
     const paramsCategories = searchParams.sideCategories
+    const idTitle = paramsCategories && parseInt(paramsCategories.match(/\d+/))
+    const type = paramsCategories && paramsCategories.replace(/[^a-zA-Z ]/g, "")
+
 
     const products = await getProducts(paramsCategories)
+    const titleRes = await getTitle(type === 'tag' ? `tags/${idTitle}` : `categories/${idTitle}`)
+
+    const title = titleRes.name
 
     return (
-
         <div className={styles.main}>
             <div className={styles.container}>
                 <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
-                <div className={styles.title}><Htag tag={'h1'}>Каталог</Htag></div>
+                <div className={styles.title}><Htag tag={'h1'}>{title?title:'Каталог'}</Htag></div>
                 <div className={styles.content}>
                     <SidePanel/>
                     <Products products={products}/>

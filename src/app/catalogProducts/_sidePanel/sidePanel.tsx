@@ -66,7 +66,6 @@ export const SidePanel = async () => {
                 <AccordionTab style={{marginTop: 40}}
                               header={<div className={styles.categoryTitle}><Htag tag={'h7'}>Метки</Htag></div>}>
                     <SideTags tags={tags}/>
-                    <MoreButton type={'tags'}/>
                 </AccordionTab>
             </Accordion>
 
