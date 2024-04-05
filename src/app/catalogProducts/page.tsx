@@ -1,13 +1,12 @@
 import React from 'react';
 import {oauth} from "@/utils/oauth";
-import styles from './products.module.sass'
-import {ProductCard} from "@/app/catalogProducts/_productCard";
-import {permanentRedirect} from "next/navigation";
+import styles from './catalogProducts.module.sass'
 import {SidePanel} from "@/app/catalogProducts/_sidePanel";
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
 import {CATALOG, MAIN} from "@/const/routes";
 import type {Metadata} from "next";
+import {Products} from "@/app/catalogProducts/_products";
 
 
 export const metadata: Metadata = {
@@ -56,26 +55,14 @@ const CatalogProducts = async ({
     const products = await getProducts(paramsCategories)
 
     return (
+
         <div className={styles.main}>
             <div className={styles.container}>
                 <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                 <div className={styles.title}><Htag tag={'h1'}>Каталог</Htag></div>
                 <div className={styles.content}>
                     <SidePanel/>
-                    <div className={styles.products}>
-                        {products.map((el) => {
-                            if (el.images[0] && el.status === 'publish') {
-                                return <ProductCard key={el.id}
-                                                    id={el.id}
-                                                    image={el.images[0]!.src}
-                                                    title={el.name}
-                                                    desc={el.short_description}
-
-                                />
-                            }
-
-                        })}
-                    </div>
+                    <Products products={products}/>
                 </div>
             </div>
         </div>
