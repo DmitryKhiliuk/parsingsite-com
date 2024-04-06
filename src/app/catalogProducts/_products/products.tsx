@@ -2,6 +2,8 @@
 import React, {useEffect, useState} from 'react';
 import styles from "@/app/catalogProducts/_products/products.module.sass";
 import {ProductCard} from "./productCard";
+import {DropDownComponent} from "@/components/dropDown";
+import {log} from "node:util";
 
 
 interface ProductsPropsType {
@@ -24,8 +26,29 @@ export const Products = ({products}:ProductsPropsType) => {
 
     }
 
+    const [sort, setSort] = useState('top')
+
+    const onChange = (value: {name: string, code: string }) => {
+        setSort(value.code)
+        console.log(sort)
+        /*if (sort === 'new') {
+           return  data.sort((a,b) => a.date_created > b.date_created)
+        }
+        if (sort === 'old') {
+            return  data.sort((a,b) => a.date_created < b.date_created)
+        }
+        return data*/
+
+    }
+
+
+
     return (
         <div className={styles.main}>
+            <div className={styles.dropdown}>
+                <p>Сортировать</p>
+                <DropDownComponent callBack={onChange}/>
+            </div>
             <div className={styles.products}>
                 {data.map((el, index) => {
                     if (el.images[0] && index < more) {

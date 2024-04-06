@@ -4,7 +4,7 @@ import styles from './catalogProducts.module.sass'
 import {SidePanel} from "@/app/catalogProducts/_sidePanel";
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
-import {CATALOG, MAIN} from "@/const/routes";
+import {CATALOG, HOST, MAIN} from "@/const/routes";
 import type {Metadata} from "next";
 import {Products} from "@/app/catalogProducts/_products";
 
@@ -41,7 +41,7 @@ async function getProducts(paramsCategories) {
 
 async function getTitle(paramsTitle) {
 
-    const url = `http://parsingsite.ru/wp-json/wc/v3/products/${paramsTitle}`
+    const url = `${HOST}/products/${paramsTitle}`
 
     const requestData = {
         url,

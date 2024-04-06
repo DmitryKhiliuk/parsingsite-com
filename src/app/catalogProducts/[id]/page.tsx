@@ -1,4 +1,5 @@
 import React from 'react';
+import {permanentRedirect} from "next/navigation";
 
 interface ProductPropsType {
     params: {
@@ -8,9 +9,11 @@ interface ProductPropsType {
 }
 
 const Product = ({params: {id}}:ProductPropsType) => {
+
+    permanentRedirect(`${id}/desc`)
+
     return (
         <div>
-            {id}
         </div>
     );
 };

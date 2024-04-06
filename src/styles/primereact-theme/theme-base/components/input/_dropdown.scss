@@ -214,17 +214,17 @@ input.p-dropdown-label {
 
             &.p-highlight {
                 color: $highlightTextColor;
-                background: $highlightBg;
+                background: none;
 
                 &.p-focus {
-                    background: $highlightFocusBg;
+                    //background: $highlightFocusBg;
                 }
             }
 
             &:not(.p-highlight):not(.p-disabled) {
                 &.p-focus {
                     color: $inputListItemTextHoverColor;
-                    background: $inputListItemHoverBg;
+                    //background: #FFFFFF;
                 }
             }
 

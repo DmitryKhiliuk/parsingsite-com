@@ -1,5 +1,4 @@
 import React from 'react';
-import {list} from "postcss";
 import Link from "next/link";
 import Image from "next/image";
 import styles from './breadCrumbs.module.sass'
