@@ -3,6 +3,8 @@ import React, {useEffect, useState} from 'react';
 import styles from "@/app/catalogProducts/_products/products.module.sass";
 import {ProductCard} from "./productCard";
 import {DropDownComponent} from "@/components/dropDown";
+import {ButtonComponent} from "@/components/button";
+import {Htag} from "@/components/Htag";
 
 
 
@@ -62,7 +64,10 @@ export const Products = ({products}:ProductsPropsType) => {
 
                 })}
             </div>
-            {data.length > more && <button onClick={onClickHandler}>Загрузить больше</button>}
+            <div className={styles.button} onClick={onClickHandler}>
+                {data.length > more && <ButtonComponent apperance={'secondary'} type={'submit'} size={'large'} ><Htag tag={'link'}>Загрузить больше</Htag></ButtonComponent>}
+            </div>
+
         </div>
 
     );
