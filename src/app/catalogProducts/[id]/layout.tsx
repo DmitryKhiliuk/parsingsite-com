@@ -34,7 +34,7 @@ export default function ProductLayout({
                     </div>
                 </section>
                 <section className={styles.bottomSection}>
-                    <Recomend/>
+                    <Recomend id={params.id}/>
                 </section>
             </div>
         </div>

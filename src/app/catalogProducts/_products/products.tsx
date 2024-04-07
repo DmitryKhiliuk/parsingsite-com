@@ -3,7 +3,7 @@ import React, {useEffect, useState} from 'react';
 import styles from "@/app/catalogProducts/_products/products.module.sass";
 import {ProductCard} from "./productCard";
 import {DropDownComponent} from "@/components/dropDown";
-import {log} from "node:util";
+
 
 
 interface ProductsPropsType {
