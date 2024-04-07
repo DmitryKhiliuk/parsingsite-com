@@ -1,6 +1,10 @@
 .main
   .bread
+    margin: 30px 0 40px
   .mainSection
+    display: flex
+    justify-content: space-between
+
     .imageBox
       width: 330px
       overflow: hidden
@@ -14,7 +18,30 @@
         .img
           object-fit: cover
     .content
+      width: 700px
+      display: flex
+      flex-direction: column
+      justify-content: space-between
+      .text
+        .title
+        .shortDesc
+          margin: 15px 0 10px
+        .categories
+          margin-top: 5px
+          display: flex
+          justify-content: flex-start
+          align-items: center
+          gap: 10px
+          .items
+            text-decoration: underline
+            color: var(--dark_green)
+      .button
+
   .menu
     display: flex
     justify-content: flex-start
     gap: 20px
+    margin-top: 40px
+    border-bottom: 1px solid var(--border)
+
+

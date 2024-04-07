@@ -2,7 +2,6 @@ import * as React from "react";
 import type {Metadata} from "next";
 import {Recomend} from "@/app/catalogProducts/[id]/_recomend";
 import styles from './product.module.sass'
-import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {HeaderProduct} from "@/app/catalogProducts/[id]/headerProduct";
 import {CatalogForm} from "@/components/catalogForm";
 

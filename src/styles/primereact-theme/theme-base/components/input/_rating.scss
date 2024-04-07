@@ -46,7 +46,7 @@
 
         &.p-rating-item-active {
             .p-rating-icon {
-                color: $ratingStarIconOnColor;
+                color: #FFC700;
             }
         }
     }
@@ -55,7 +55,7 @@
         .p-rating-item {
             &:hover {
                 .p-rating-icon {
-                    color: $ratingStarIconHoverColor;
+                    color: #FFC700;
 
                     &.p-rating-cancel {
                         color: $ratingCancelIconHoverColor;
