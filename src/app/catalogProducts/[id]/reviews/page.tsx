@@ -7,6 +7,7 @@ import 'dayjs/locale/ru'
 import {Rating} from "primereact/rating";
 import cn from "classnames";
 import {FeedBackForm} from "@/app/catalogProducts/[id]/reviews/_feedBackForm";
+import {Htag} from "@/components/Htag";
 
 dayjs.locale('ru')
 interface ReviewsPropsType {
@@ -50,7 +51,7 @@ const Reviews = async ({params: {id}}:ReviewsPropsType) => {
                             return <div key={el.id} className={styles.item}>
                                 <div className={styles.date}>{dayjs(el.date_created).format('DD MMMM YYYY')}</div>
                                 <div className={styles.cont}>
-                                    <div className={styles.name}>{el.reviewer ? el.reviewer : 'Аноним'}</div>
+                                    <div className={styles.name}><Htag tag={'h7'}>{el.reviewer ? el.reviewer : 'Аноним'}</Htag></div>
                                     <div className={styles.text} dangerouslySetInnerHTML={{__html: el.review}}/>
                                 </div>
                                 <div className={cn("card flex justify-content-center", styles.rate)}>
@@ -59,8 +60,8 @@ const Reviews = async ({params: {id}}:ReviewsPropsType) => {
                             </div>
                         })}
                     </div> :
-                    <div>
-                        На данный момент у нас нет отзывов, но вы можете поделиться своим мнением.
+                    <div className={styles.emptyText}>
+                        На данный момент у нас нет отзывов, но вы можете поделиться своим мнением.<br/>
                         Ваш отзыв важен для нас. Пожалуйста, поделитесь своими впечатлениями, и оставьте отзыв, чтобы помочь нам стать лучше.
                     </div>
             }

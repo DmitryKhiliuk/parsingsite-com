@@ -1,7 +1,7 @@
 'use client'
 import React from 'react';
 import styles from './feedBackForm.module.sass'
-import {Controller, SubmitHandler, useForm} from "react-hook-form"
+import {Controller, useForm} from "react-hook-form"
 import {Htag} from "@/components/Htag";
 import {Rating} from "primereact/rating";
 import {ButtonComponent} from "@/components/button";

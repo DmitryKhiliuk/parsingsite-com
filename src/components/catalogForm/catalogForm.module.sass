@@ -1,5 +1,33 @@
 .main
   width: 330px
   height: 503px
-  background-color: black
-  border: 1px solid black
+  background-color: var(--bg_form)
+  padding: 20px
+  position: sticky
+  top: 112px
+  .title
+    text-align: center
+  .forms
+    width: 100%
+    .form
+      display: flex
+      flex-direction: column
+      margin-top: 20px
+      label
+        font-size: 12px
+        font-weight: 600
+      .input
+        height: 52px
+        margin-top: 8px
+        border: none
+        border-bottom: 1px solid var(--black)
+        width: 100%
+    .button
+      margin: 40px auto 10px auto
+      text-align: center
+    .agreement
+      color: var(--grey)
+      width: 300px
+      text-align: center
+      margin: 0 auto
+
