@@ -6,6 +6,7 @@ import dayjs from "dayjs";
 import 'dayjs/locale/ru'
 import {Rating} from "primereact/rating";
 import cn from "classnames";
+import {FeedBackForm} from "@/app/catalogProducts/[id]/reviews/_feedBackForm";
 
 dayjs.locale('ru')
 interface ReviewsPropsType {
@@ -63,7 +64,7 @@ const Reviews = async ({params: {id}}:ReviewsPropsType) => {
                         Ваш отзыв важен для нас. Пожалуйста, поделитесь своими впечатлениями, и оставьте отзыв, чтобы помочь нам стать лучше.
                     </div>
             }
-
+            <FeedBackForm/>
         </div>
     );
 };

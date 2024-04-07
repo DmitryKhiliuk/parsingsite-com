@@ -6,6 +6,7 @@
     --grey: #5A7480;
     --white: #FFFFFF;
     --bg_grey: #E0E0E0;
+    --bg_form: #F4F4F6;
     --border: rgba(36,36,36,.2);
     --gradient: linear-gradient(180deg, #60DC00, #E0E0E0);
     --gradientGreen: linear-gradient(180deg, var(--green), var(--black));
