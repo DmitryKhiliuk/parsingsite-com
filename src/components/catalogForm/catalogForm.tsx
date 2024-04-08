@@ -6,15 +6,22 @@ import {InputMask} from "primereact/inputmask";
 import {ButtonComponent} from "@/components/button";
 import {Htag} from "@/components/Htag";
 import {SubmitHandler, useForm} from "react-hook-form";
+import {InputTextarea} from "primereact/inputtextarea";
+import cn from "classnames";
 
+interface CatalogFormPropsType {
+    title: string
+    component: 'catalog' | 'contacts'
+}
 
 type Inputs = {
     name: string
     phone: string
     mail: string
+    message?: string
 }
 
-export const CatalogForm = () => {
+export const CatalogForm = ({title, component}:CatalogFormPropsType) => {
 
     const {
         register,
@@ -27,8 +34,8 @@ export const CatalogForm = () => {
     }
 
     return (
-        <div className={styles.main}>
-            <div className={styles.title}><Htag tag={'h7'}>Отправить заявку</Htag></div>
+        <div className={cn(styles.main, component === 'contacts' && styles.mainCont)}>
+            <div className={cn(styles.title, component === 'contacts' && styles.titleCont)}><Htag tag={'h7'}>{title}</Htag></div>
             <form onSubmit={handleSubmit(onSubmit)} className={styles.forms}>
                 <div className={styles.form}>
                     <label htmlFor="name"><Htag tag={'breadcrumbs'}>Имя</Htag></label>
@@ -48,8 +55,12 @@ export const CatalogForm = () => {
                                placeholder={'info@gmail.com'} {...register("mail")}
                                className={styles.input}/>
                 </div>
-
-                {errors.phone && <span>This field is required</span>}
+                {component === 'contacts' && <div className={styles.form}>
+                    <label htmlFor="message"><Htag tag={'breadcrumbs'}>Ваше сообщение</Htag></label>
+                    <InputTextarea id="message" aria-describedby='message'
+                                   placeholder={'Введите ваше сообщение'} {...register("message")}
+                                   className={styles.area}/>
+                </div>}
                 <input type="submit" style={{display: 'none'}}/>
                 <div className={styles.button}>
                     <ButtonComponent apperance={'secondary'} size={'large'} type={'submit'}><Htag tag={'link'}>Отправить

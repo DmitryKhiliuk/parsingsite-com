@@ -30,7 +30,7 @@ export default function ProductLayout({
                         <div>{children}</div>
                     </div>
                     <div className={styles.post}>
-                        <CatalogForm/>
+                        <CatalogForm title={'Отправить заявку'} component={'catalog'}/>
                     </div>
                 </section>
                 <section className={styles.bottomSection}>
