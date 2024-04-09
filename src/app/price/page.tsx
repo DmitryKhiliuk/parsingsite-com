@@ -4,9 +4,12 @@ import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {CONTACTS, MAIN, PRICE} from "@/const/routes";
 import {Htag} from "@/components/Htag";
 import {PriceServ} from "@/app/price/_priceServ";
-import {Monitoring, Parsing, WEBPrice} from "@/data/price";
+import {Monitoring, monitoringDesc, parserDesc, Parsing, WEBPrice} from "@/data/price";
 import {CatalogForm} from "@/components/catalogForm";
 import Image from "next/image";
+import {InfoCard} from "@/components/infoCard";
+import Link from "next/link";
+import {Example} from "@/app/price/_example";
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},
@@ -39,7 +42,9 @@ const Price = () => {
                     <div className={styles.info}>
                         <div className={styles.icon}>{icon}</div>
                         <div className={styles.infoText}>
-                            <div className={styles.infoDesc}>Парсинг цена, складывается: из часа работы программиста и проект-менеджера</div>
+                            <div className={styles.infoDesc}>Парсинг цена, складывается: из часа работы программиста и
+                                проект-менеджера
+                            </div>
                             <div className={styles.infoPrice}><Htag tag={'h7'}>Час работы 1900₽</Htag></div>
                         </div>
 
@@ -47,8 +52,62 @@ const Price = () => {
                     <CatalogForm title={'Отправить заявку'} component={'price'}/>
                 </div>
             </div>
-
-
+            <div className={styles.monitoringDesc}>
+                <div className={styles.firstCard}>
+                    <Htag tag={'h3'}>Для чего нужен мониторинг цен конкурентов?</Htag>
+                    <div className={styles.firstText}>Цена на парсинг (сбор данных) может зависеть от нескольких
+                        факторов, которые мы рассмотрим в этой статье.
+                    </div>
+                </div>
+                {monitoringDesc.map((el) => {
+                    return <InfoCard key={el.id}
+                                     id={el.id}
+                                     title={el.title}
+                                     text={el.text}
+                                     type={'price'}
+                                     image={<Image
+                                         src={el.src}
+                                         width={40}
+                                         height={40}
+                                         alt={el.title}
+                                     />}
+                    />
+                })}
+            </div>
+            <div className={styles.extraInfo}>
+                <div className={styles.eiIcon}>{icon}</div>
+                <div className={styles.eiText}>В заключение, стоимость парсинга зависит от множества факторов. Стоимость
+                    будет выше, если источник данных сложный, необходимо использование специализированных программ,
+                    объём данных большой, данные должны быть обработаны или имеют высокий уровень конфиденциальности.
+                    Однако, стоимость парсинга данных всегда должна быть обоснована и пропорциональна сложности и объёму
+                    данных.
+                </div>
+            </div>
+            <div className={styles.titleParsingDesc}><Htag tag={'h3'}>Преимущество парсера на заказ</Htag></div>
+            <div className={styles.parserDesc}>
+                {parserDesc.map((el) => {
+                    return <InfoCard key={el.id}
+                                     id={el.id}
+                                     title={el.title}
+                                     text={el.text}
+                                     type={'price'}
+                                     image={<Image
+                                         src={el.src}
+                                         width={40}
+                                         height={40}
+                                         alt={el.title}
+                                     />}
+                    />
+                })}
+                <div className={styles.lastCard}>
+                    <div className={styles.lastCardText}>Вы всегда можете обратиться к нам, для разработки любой программы по парсингу. Parsingsite всегда рад работать над новыми решениями для Вашего бизнеса.</div>
+                    <div className={styles.lastCardButton}><Link href={'#'}><Htag tag={'link'}>Написать нам</Htag></Link></div>
+                </div>
+            </div>
+            <div className={styles.parserExamples}>
+                <div><Htag tag={'h2'}>Примеры парсера</Htag></div>
+                <Example/>
+            </div>
         </div>
     );
 };

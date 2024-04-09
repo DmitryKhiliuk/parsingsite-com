@@ -30,3 +30,65 @@
           .infoDesc
           .infoPrice
             margin-top: 10px
+  .monitoringDesc
+    margin-top: 140px
+    display: grid
+    grid-template-columns: 1fr 1fr 1fr
+    gap: 40px
+    .firstCard
+      width: 454px
+
+      .firstText
+        margin-top: 40px
+  .extraInfo
+    margin-top: 40px
+    width: 100%
+    padding: 30px
+    background-color: var(--bg_form)
+    display: flex
+    justify-content: flex-start
+    align-items: flex-start
+    gap: 20px
+
+
+    .eiIcon
+      width: 24px
+      display: block
+    .eiText
+      max-width: 1336px
+  .titleParsingDesc
+    margin-top: 140px
+    text-align: center
+  .parserDesc
+    margin-top: 60px
+    display: grid
+    grid-template-columns: 1fr 1fr 1fr
+    gap: 40px
+    .lastCard
+      width: 454px
+      background: var(--bg_form)
+      padding: 66px 30px
+      display: flex
+      flex-direction: column
+      justify-content: space-between
+      align-items: center
+      text-align: center
+      .lastCardText
+
+
+      .lastCardButton
+        position: relative
+        &:after
+          content: ''
+          height: 2px
+          width: 100%
+          background-color: var(--green)
+          position: absolute
+          bottom: 0
+          left: 0
+  .parserExamples
+    margin: 140px 0 60px
+
+
+
+
