@@ -11,7 +11,7 @@ import cn from "classnames";
 
 interface CatalogFormPropsType {
     title: string
-    component: 'catalog' | 'contacts'
+    component: 'catalog' | 'contacts' | 'price'
 }
 
 type Inputs = {
@@ -34,7 +34,7 @@ export const CatalogForm = ({title, component}:CatalogFormPropsType) => {
     }
 
     return (
-        <div className={cn(styles.main, component === 'contacts' && styles.mainCont)}>
+        <div className={cn(styles.main, component === 'contacts' && styles.mainCont, component === 'price' && styles.mainPrice)}>
             <div className={cn(styles.title, component === 'contacts' && styles.titleCont)}><Htag tag={'h7'}>{title}</Htag></div>
             <form onSubmit={handleSubmit(onSubmit)} className={styles.forms}>
                 <div className={styles.form}>

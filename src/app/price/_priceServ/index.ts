@@ -1,0 +1,1 @@
+export {PriceServ} from './priceServ'

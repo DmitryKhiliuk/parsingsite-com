@@ -1,9 +1,54 @@
 import React from 'react';
+import styles from './price.module.sass'
+import {BreadCrumbs} from "@/components/BreadCrumbs";
+import {CONTACTS, MAIN, PRICE} from "@/const/routes";
+import {Htag} from "@/components/Htag";
+import {PriceServ} from "@/app/price/_priceServ";
+import {Monitoring, Parsing, WEBPrice} from "@/data/price";
+import {CatalogForm} from "@/components/catalogForm";
+import Image from "next/image";
+
+const crumbs: CrumbsType[] = [
+    {label: 'Главная', url: MAIN},
+    {label: 'Цены', url: PRICE},
+]
+
+const icon = <Image
+    src="/icons/warningCircle.svg"
+    width={24}
+    height={24}
+    alt="icon"
+/>
 
 const Price = () => {
     return (
-        <div>
-            Price
+        <div className={styles.container}>
+            <div className={styles.crumbs}>
+                <BreadCrumbs data={crumbs}/>
+            </div>
+            <div className={styles.title}>
+                <Htag tag={'h1'}>Цены</Htag>
+            </div>
+            <div className={styles.topBlock}>
+                <div className={styles.priceServices}>
+                    <PriceServ title={'Парсинг'} content={Parsing}/>
+                    <PriceServ title={'Мониторинг'} content={Monitoring}/>
+                    <PriceServ title={'Парсинг WEB-приложения'} content={WEBPrice}/>
+                </div>
+                <div className={styles.form}>
+                    <div className={styles.info}>
+                        <div className={styles.icon}>{icon}</div>
+                        <div className={styles.infoText}>
+                            <div className={styles.infoDesc}>Парсинг цена, складывается: из часа работы программиста и проект-менеджера</div>
+                            <div className={styles.infoPrice}><Htag tag={'h7'}>Час работы 1900₽</Htag></div>
+                        </div>
+
+                    </div>
+                    <CatalogForm title={'Отправить заявку'} component={'price'}/>
+                </div>
+            </div>
+
+
         </div>
     );
 };

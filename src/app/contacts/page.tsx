@@ -17,14 +17,6 @@ const crumbs: CrumbsType[] = [
     {label: 'Контакты', url: CONTACTS},
 ]
 
-
-const imageStyles = {
-    fill: '#606060',
-    '&:hover': {
-        fill: '#60DC00'
-    }
-}
-
 const Contacts = () => {
 
 
