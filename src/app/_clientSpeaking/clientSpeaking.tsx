@@ -1,13 +1,14 @@
 'use client'
 import React from 'react';
 import styles from './clientSpeaking.module.sass'
-import {Carousel} from "@/app/_clientSpeaking/carousel";
+import {CarouselComponent} from "@/components/carouselComponent";
+
 
 export const ClientSpeaking = () => {
 
     return (
         <section className={styles.main}>
-            <Carousel />
+            <CarouselComponent />
         </section>
     );
 };

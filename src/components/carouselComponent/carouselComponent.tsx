@@ -3,18 +3,20 @@ import React, {useRef, useState} from 'react';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
-import styles from './carousel.module.sass'
+import styles from './carouselComponent.module.sass'
 import cn from "classnames";
 import {clientCard} from "@/data/clientSpeak";
-import {Card} from "@/app/_clientSpeaking/carousel/card";
-import {Htag} from "@/components/Htag";
-import PageDown from "../../../../public/sliderIcons/pageDown.svg";
-import PageUp from "../../../../public/sliderIcons/pageUp.svg";
-import {Modal} from "@/components/modal";
-import {ModalCards} from "@/app/_clientSpeaking/carousel/modalCards";
-import Image from "next/image";
 
-export const Carousel = () => {
+import {Htag} from "@/components/Htag";
+import PageDown from "../../../public/sliderIcons/pageDown.svg";
+import PageUp from "../../../public/sliderIcons/pageUp.svg";
+import {Modal} from "@/components/modal";
+
+import Image from "next/image";
+import {Card} from "@/components/carouselComponent/card";
+import {ModalCards} from "@/components/carouselComponent/modalCards";
+
+export const CarouselComponent = () => {
 
     const [modal, setModal] = useState(false)
     const [modalImg, setModalImg] = useState(-1)
@@ -70,15 +72,15 @@ export const Carousel = () => {
                         <PageUp onClick={next}/>
                     </div>
                 </div>
-                    <Slider {...settings} ref={slider => {
-                        sliderRef = slider
-                    }} >
-                        {clientCard.map((el, index) => {
-                            return <div key={el.url} onClick={()=>onModalHandler(true, index)}>
-                                <Card img={el.url} title={el.title} desc={el.description}/>
-                            </div>
-                        })}
-                    </Slider>
+                <Slider {...settings} ref={slider => {
+                    sliderRef = slider
+                }} >
+                    {clientCard.map((el, index) => {
+                        return <div key={el.url} onClick={()=>onModalHandler(true, index)}>
+                            <Card img={el.url} title={el.title} desc={el.description}/>
+                        </div>
+                    })}
+                </Slider>
             </div>
             <Modal callBack={onCloseModalHandler}
                    visible={modal}
@@ -93,4 +95,3 @@ export const Carousel = () => {
 
     );
 };
-

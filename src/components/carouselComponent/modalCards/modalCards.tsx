@@ -4,12 +4,10 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
 import {clientCard} from "@/data/clientSpeak";
-import {Card} from "@/app/_clientSpeaking/carousel/card";
 import Image from "next/image";
 import cn from "classnames";
-import PageDown from "../../../../../public/sliderIcons/pageDown.svg";
-import PageUp from "../../../../../public/sliderIcons/pageUp.svg";
-import {PageUpButton} from "@/app/_clientSpeaking/carousel/modalCards/pageUpButton";
+import PageDown from "../../../../public/sliderIcons/pageDown.svg";
+import PageUp from "../../../../public/sliderIcons/pageUp.svg";
 
 interface ModalCardsPropsType {
     index: number
