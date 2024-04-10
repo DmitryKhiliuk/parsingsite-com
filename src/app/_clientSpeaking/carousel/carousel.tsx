@@ -10,7 +10,6 @@ import {Card} from "@/app/_clientSpeaking/carousel/card";
 import {Htag} from "@/components/Htag";
 import PageDown from "../../../../public/sliderIcons/pageDown.svg";
 import PageUp from "../../../../public/sliderIcons/pageUp.svg";
-import {ModalForm} from "@/components/forms/modalForm";
 import {Modal} from "@/components/modal";
 import {ModalCards} from "@/app/_clientSpeaking/carousel/modalCards";
 import Image from "next/image";

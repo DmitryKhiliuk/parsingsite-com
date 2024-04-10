@@ -1,9 +1,42 @@
 import React from 'react';
+import {VideoComponent} from "@/app/about/_videoComponent";
+import styles from './about.module.sass'
+import {BreadCrumbs} from "@/components/BreadCrumbs";
+import {ABOUT, MAIN} from "@/const/routes";
+import {Htag} from "@/components/Htag";
+import {ButtonComponent} from "@/components/button";
+
+const crumbs: CrumbsType[] = [
+    {label: 'Главная', url: MAIN},
+    {label: 'О нас', url: ABOUT},
+]
+
 
 const About = () => {
     return (
-        <div>
-            About
+        <div className={styles.main}>
+            <section className={styles.topSection}>
+                <div className={styles.container}>
+                    <div className={styles.crumbs}><BreadCrumbs data={crumbs}/></div>
+                    <div className={styles.titleBox}>
+                        <div className={styles.title}><Htag tag={'h1'}>Мы - те, кто знает, как извлечь максимум из данных.</Htag></div>
+                        <div className={styles.mainDescBox}>
+                            <div className={styles.titleDesc}>Наши проекты – это ваш ключ к успеху, их можно посмотреть в нашем портфолио, которое всегда актуально и полно новинок.</div>
+                            <div className={styles.titleButton}>
+                                <ButtonComponent apperance={'secondary'} type={'submit'} size={'large'}>
+                                    <Htag tag={'link'}>Написать нам</Htag>
+                                </ButtonComponent>
+                            </div>
+                        </div>
+                    </div>
+                    <div className={styles.video}>
+                        <VideoComponent/>
+                    </div>
+                </div>
+            </section>
+            <section className={styles.secondSection}>
+
+            </section>
         </div>
     );
 };
