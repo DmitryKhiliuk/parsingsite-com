@@ -3,14 +3,18 @@ import styles from './modalCards.module.sass'
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
-import {clientCard} from "@/data/clientSpeak";
 import Image from "next/image";
 import cn from "classnames";
 import PageDown from "../../../../public/sliderIcons/pageDown.svg";
 import PageUp from "../../../../public/sliderIcons/pageUp.svg";
 
 interface ModalCardsPropsType {
-    index: number
+    index: number,
+    data: {
+        url: string,
+        title: string,
+        description: string
+    }[]
 }
 
 const SamplePrevArrow = (props:any) => {
@@ -30,7 +34,7 @@ function SampleNextArrow(props:any) {
         </div>
     )
 }
-export const ModalCards = ({index}:ModalCardsPropsType) => {
+export const ModalCards = ({index, data}:ModalCardsPropsType) => {
 
     const settings = {
         dots: true,
@@ -46,13 +50,11 @@ export const ModalCards = ({index}:ModalCardsPropsType) => {
     return (
         <div className={cn("slider-container", styles.main)}>
             <Slider {...settings}>
-                {clientCard.map((el) => {
+                {data.map((el) => {
                     return <div key={el.url} className={styles.item}>
                         <Image
                             src={el.url}
                             fill={true}
-                            //width={450}
-                            //height={450}
                             objectFit={'contain'}
                             alt="srvice1"
                             className={styles.img}

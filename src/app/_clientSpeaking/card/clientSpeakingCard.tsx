@@ -1,8 +1,6 @@
-import React, {useState} from 'react';
-import styles from './card.module.sass'
+import React from 'react';
+import styles from './clientSpeakingCard.module.sass'
 import Image from "next/image";
-import {ModalForm} from "@/components/forms/modalForm";
-import {Modal} from "@/components/modal";
 import {Htag} from "@/components/Htag";
 import cn from "classnames";
 
@@ -12,7 +10,7 @@ interface CardPropsType {
     desc: string
 }
 
-export const Card = ({img, title, desc}: CardPropsType) => {
+export const ClientSpeakingCard = ({img, title, desc}: CardPropsType) => {
 
 
 
@@ -22,8 +20,6 @@ export const Card = ({img, title, desc}: CardPropsType) => {
                 <Image
                     src={img}
                     fill={true}
-                    //width={450}
-                    //height={450}
                     objectFit={'contain'}
                     alt="srvice1"
                     className={styles.img}

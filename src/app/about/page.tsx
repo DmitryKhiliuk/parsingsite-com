@@ -5,6 +5,8 @@ import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {ABOUT, MAIN} from "@/const/routes";
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
+import {CarouselComponent} from "@/components/carouselComponent";
+import {aboutCard} from "@/data/dataAbout";
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},
@@ -35,7 +37,7 @@ const About = () => {
                 </div>
             </section>
             <section className={styles.secondSection}>
-
+                <CarouselComponent data={aboutCard} title={'Мы предоставляем'} comp={'about'}/>
             </section>
         </div>
     );
