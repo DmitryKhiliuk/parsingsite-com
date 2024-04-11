@@ -2,15 +2,17 @@ import React from 'react';
 import styles from './numbers.module.sass'
 import {RunningLine} from "@/app/_numbers/runningLine";
 import {Htag} from "@/components/Htag";
-import {BackgroundBlock} from "@/components/backgroundBlock";
 
-export const Numbers = () => {
+interface NumbersPropsType {
+    version: 'white' | 'black'
+}
+
+export const Numbers = ({version}: NumbersPropsType) => {
 
 
     return (
         <section className={styles.main}>
-            <div className={styles.block}></div>
-            <RunningLine/>
+            <RunningLine version={version}/>
             <div className={styles.numbers}>
                 <div className={styles.item}>
 

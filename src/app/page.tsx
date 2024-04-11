@@ -20,7 +20,7 @@ export default function Home() {
             <OurServices/>
             <ServicesDetail/>
             <AboutMain/>
-            <Numbers/>
+            <Numbers version={'white'}/>
             <OrderParser/>
             <ClientSpeaking/>
             <SectionsFaq/>

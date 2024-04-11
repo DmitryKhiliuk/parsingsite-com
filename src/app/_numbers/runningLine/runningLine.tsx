@@ -3,6 +3,10 @@ import styles from './runningLine.module.sass'
 import Image from "next/image";
 import cn from "classnames";
 
+interface RunningLinePropsType {
+    version: 'white' | 'black'
+}
+
 
 const item = <div className={styles.item}>
     <Image
@@ -17,9 +21,9 @@ const item = <div className={styles.item}>
 </div>
 
 
-export const RunningLine = () => {
+export const RunningLine = ({version}: RunningLinePropsType) => {
     return (
-        <div className={styles.wrap}>
+        <div className={cn(styles.wrap, version === 'black' && styles.wrapBlack)}>
             <div className={styles.itemsWrap}>
                 <div className={cn(styles.firstHalf, styles.items)}>
                     {item}

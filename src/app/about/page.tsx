@@ -6,7 +6,10 @@ import {ABOUT, MAIN} from "@/const/routes";
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import {CarouselComponent} from "@/components/carouselComponent";
-import {aboutCard} from "@/data/dataAbout";
+import {aboutCard, whyUns} from "@/data/dataAbout";
+import {Numbers} from "@/app/_numbers";
+import {OrderParser} from "@/app/_orderParser";
+import {ArtCard} from "@/components/artCard";
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},
@@ -21,9 +24,12 @@ const About = () => {
                 <div className={styles.container}>
                     <div className={styles.crumbs}><BreadCrumbs data={crumbs}/></div>
                     <div className={styles.titleBox}>
-                        <div className={styles.title}><Htag tag={'h1'}>Мы - те, кто знает, как извлечь максимум из данных.</Htag></div>
+                        <div className={styles.title}><Htag tag={'h1'}>Мы - те, кто знает, как извлечь максимум из
+                            данных.</Htag></div>
                         <div className={styles.mainDescBox}>
-                            <div className={styles.titleDesc}>Наши проекты – это ваш ключ к успеху, их можно посмотреть в нашем портфолио, которое всегда актуально и полно новинок.</div>
+                            <div className={styles.titleDesc}>Наши проекты – это ваш ключ к успеху, их можно посмотреть
+                                в нашем портфолио, которое всегда актуально и полно новинок.
+                            </div>
                             <div className={styles.titleButton}>
                                 <ButtonComponent apperance={'secondary'} type={'submit'} size={'large'}>
                                     <Htag tag={'link'}>Написать нам</Htag>
@@ -39,6 +45,16 @@ const About = () => {
             <section className={styles.secondSection}>
                 <CarouselComponent data={aboutCard} title={'Мы предоставляем'} comp={'about'}/>
             </section>
+            <Numbers version={'black'}/>
+            <section className={styles.whyUns}>
+                <div className={styles.cards}>
+                    {whyUns.map((el) => {
+                        return <ArtCard key={el.id} id={el.id} title={el.title} url={el.url} description={el.description}/>
+                    })}
+                </div>
+            </section>
+            <OrderParser/>
+
         </div>
     );
 };

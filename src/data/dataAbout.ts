@@ -25,3 +25,24 @@ export const aboutCard: {url: string, title: string, description: string}[] = [
         description: 'Знаем, сколько стоит каждая шестеренка.',
     },
 ]
+
+export const whyUns = [
+    {
+        id: '01',
+        url: '/photo/about/Illustration1.svg',
+        title: 'ОПЫТ',
+        description: 'От 8 лет в игре — это не шутки.',
+    },
+    {
+        id: '02',
+        url: '/photo/about/Illustration2.svg',
+        title: 'КОМАНДА',
+        description: 'Один в поле не воин, у нас есть кому помочь.',
+    },
+    {
+        id: '03',
+        url: '/photo/about/Illustration3.svg',
+        title: 'КАЧЕСТВО',
+        description: 'Делаем так, чтобы вы вернулись.',
+    },
+]

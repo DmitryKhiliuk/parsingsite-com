@@ -14,7 +14,7 @@ import {Modal} from "@/components/modal";
 import Image from "next/image";
 import {ModalCards} from "@/components/carouselComponent/modalCards";
 import {ClientSpeakingCard} from "@/app/_clientSpeaking/card";
-import {AboutCard} from "@/app/about/aboutCard";
+import {AboutCard} from "../../app/about/_aboutCard";
 
 interface CarouselComponentPropsType {
     data: {
