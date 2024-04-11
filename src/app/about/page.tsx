@@ -6,10 +6,11 @@ import {ABOUT, MAIN} from "@/const/routes";
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import {CarouselComponent} from "@/components/carouselComponent";
-import {aboutCard, whyUns} from "@/data/dataAbout";
+import {aboutCard, personalData, whyUns} from "@/data/dataAbout";
 import {Numbers} from "@/app/_numbers";
 import {OrderParser} from "@/app/_orderParser";
 import {ArtCard} from "@/components/artCard";
+import {PersonalCard} from "@/app/about/_personalCard";
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},
@@ -47,14 +48,27 @@ const About = () => {
             </section>
             <Numbers version={'black'}/>
             <section className={styles.whyUns}>
+                <div className={styles.whyTitleBox}>
+                    <Htag tag={'h2'}>Почему с нами?</Htag>
+                    <ButtonComponent apperance={'primary'} size={'large'} type={'submit'}>
+                        <Htag tag={'link'}>Связаться с нами</Htag>
+                    </ButtonComponent>
+                </div>
                 <div className={styles.cards}>
                     {whyUns.map((el) => {
                         return <ArtCard key={el.id} id={el.id} title={el.title} url={el.url} description={el.description}/>
                     })}
                 </div>
             </section>
+            <section className={styles.personal}>
+                <Htag tag={'h2'}>Наша команда</Htag>
+                <div className={styles.personalCards}>
+                    {personalData.map((el) => {
+                        return <PersonalCard key={el.id} id={el.id} url={el.url} name={el.name} desc={el.desc}/>
+                    })}
+                </div>
+            </section>
             <OrderParser/>
-
         </div>
     );
 };
