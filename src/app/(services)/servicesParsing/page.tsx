@@ -4,6 +4,12 @@ import {TopSection} from "@/app/(services)/servicesParsing/_topSection";
 import {SecondSection} from "@/app/(services)/servicesParsing/_secondSection";
 import {Advantages} from "@/app/(services)/servicesParsing/_advantages";
 import {Applying} from "@/app/(services)/servicesParsing/_applying";
+import {Competitors} from "@/app/(services)/servicesParsing/_competitors";
+import {OrderParser} from "@/app/_orderParser";
+import {HowItWorks} from "@/app/(services)/servicesParsing/_howItWorks";
+import {ExamplesWorks} from "@/app/(services)/servicesParsing/_examplesWorks";
+import {WhyUs} from "@/app/(services)/servicesParsing/_whyUs";
+
 
 
 const servicesParsing = () => {
@@ -13,6 +19,11 @@ const servicesParsing = () => {
             <SecondSection/>
             <Advantages/>
             <Applying/>
+            <Competitors/>
+            <HowItWorks/>
+            <ExamplesWorks/>
+            <WhyUs/>
+            <OrderParser/>
         </div>
     );
 };

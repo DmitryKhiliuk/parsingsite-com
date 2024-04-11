@@ -70,3 +70,90 @@ export const parserUsing = [
     },
 
 ]
+
+export const competitorsSection = [
+    {
+        id: '01',
+        url: '/services/parsing/competitorsIcons/01.svg',
+        title: 'Цены',
+    },
+    {
+        id: '02',
+        url: '/services/parsing/competitorsIcons/02.svg',
+        title: 'Контакты',
+    },
+    {
+        id: '03',
+        url: '/services/parsing/competitorsIcons/03.svg',
+        title: 'Описания товаров',
+    },
+    {
+        id: '04',
+        url: '/services/parsing/competitorsIcons/04.svg',
+        title: 'Характеристики',
+    },
+    {
+        id: '05',
+        url: '/services/parsing/competitorsIcons/05.svg',
+        title: 'Медиаконтент',
+    },
+    {
+        id: '06',
+        url: '/services/parsing/competitorsIcons/06.svg',
+        title: 'Информацию о скидках и акциях',
+    },
+    {
+        id: '07',
+        url: '/services/parsing/competitorsIcons/07.svg',
+        title: 'Отзывы клиентов',
+    },
+]
+
+export const HowItWorksPhoto = [
+    {
+        id: '01',
+        url: '/services/parsing/hoeItWorksIcons/01.svg',
+        title: 'ОПРЕДЕЛЕНИЕ ПОТРЕБНОСТЕЙ',
+        description: 'Сначала мы тщательно анализируем ваши требования к данным и цели парсинга.',
+    },
+    {
+        id: '02',
+        url: '/services/parsing/hoeItWorksIcons/02.svg',
+        title: 'НАСТРОЙКА ПАРСЕРА',
+        description: 'На основе вашего задания мы настраиваем параметры парсинга для эффективного сбора нужной информации.',
+    },
+    {
+        id: '03',
+        url: '/services/parsing/hoeItWorksIcons/03.svg',
+        title: 'СБОР И ОБРАБОТКА ДАННЫХ',
+        description: 'Парсер автоматически собирает данные с выбранных сайтов, после чего информация обрабатывается и структурируется.',
+    },
+    {
+        id: '04',
+        url: '/services/parsing/hoeItWorksIcons/04.svg',
+        title: 'ДОСТАВКА РЕЗУЛЬТАТОВ',
+        description: 'Обработанные данные предоставляются в удобном для вас формате, готовые канализу и использованию в вашем бизнесе.',
+    },
+]
+
+export const whyUsData = [
+    {
+        id: '01',
+        src: '/services/parsing/whuUsIcons/01.svg',
+        title: '',
+        text: 'Наша команда состоит из опытных специалистов в области веб-разработки и анализа данных'
+    },
+    {
+        id: '02',
+        src: '/services/parsing/whuUsIcons/02.svg',
+        title: '',
+        text: 'Мы предлагаем конкурентоспособные цены и гибкие тарифы'
+    },
+    {
+        id: '03',
+        src: '/services/parsing/whuUsIcons/02.svg',
+        title: '',
+        text: 'Поддержка клиентов 24/7 для решения любых вопросов в процессе работы'
+    },
+
+]

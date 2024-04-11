@@ -56,7 +56,7 @@ const About = () => {
                 </div>
                 <div className={styles.cards}>
                     {whyUns.map((el) => {
-                        return <ArtCard key={el.id} id={el.id} title={el.title} url={el.url} description={el.description}/>
+                        return <ArtCard key={el.id} id={el.id} title={el.title} url={el.url} description={el.description} type={'about'}/>
                     })}
                 </div>
             </section>

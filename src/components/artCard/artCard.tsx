@@ -2,17 +2,19 @@ import React from 'react';
 import styles from './artCard.module.sass'
 import {Htag} from "@/components/Htag";
 import Image from "next/image";
+import cn from "classnames";
 
 interface ArtCardPropsType {
     id: string
     url: string
     title: string
     description: string
+    type: 'about' | 'pars'
 }
 
-export const ArtCard = ({id, url, description, title}:ArtCardPropsType) => {
+export const ArtCard = ({id, url, description, title, type}:ArtCardPropsType) => {
     return (
-        <div className={styles.main}>
+        <div className={cn(styles.main, type === 'pars' && styles.mainPars)}>
             <div className={styles.id}><Htag tag={'h6'}>{id}</Htag></div>
             <div className={styles.url}>
                 <Image
