@@ -1,0 +1,30 @@
+import React from 'react';
+import styles from './sectionSixMonitoring.module.sass'
+import {Htag} from "@/components/Htag";
+import {ButtonComponent} from "@/components/button";
+import {monitoringInfo} from "@/data/monitoringSevice";
+import {ArtCard} from "@/components/artCard";
+
+export const SectionSixMonitoring = () => {
+    return (
+        <section className={styles.main}>
+            <div className={styles.container}>
+                <div className={styles.title}><Htag tag={'h2'}>Вклад парсинга цен в продажи</Htag></div>
+                <div className={styles.box}>
+                    <div className={styles.text}>Парсинг цен из интернет-магазинов играет ключевую роль <br/> в мониторинге цен, позволяя:</div>
+                    <div className={styles.button}>
+                        <ButtonComponent apperance={'primary'} size={'large'} type={'button'}>
+                            <Htag tag={'link'}>Просмотреть примеры</Htag>
+                        </ButtonComponent>
+                    </div>
+                </div>
+                <div className={styles.cards}>
+                    {monitoringInfo.map((el) => {
+                        return <ArtCard key={el.id} id={el.id} url={el.url} title={el.title} description={el.description} type={'monit'}/>
+                    })}
+                </div>
+            </div>
+        </section>
+    );
+};
+

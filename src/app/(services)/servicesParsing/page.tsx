@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './servicesParsing.module.sass'
-import {TopSection} from "@/app/(services)/servicesParsing/_topSection";
+import {TopSection} from "../_topSection";
 import {SecondSection} from "@/app/(services)/servicesParsing/_secondSection";
 import {Advantages} from "@/app/(services)/servicesParsing/_advantages";
 import {Applying} from "@/app/(services)/servicesParsing/_applying";
@@ -9,13 +9,16 @@ import {OrderParser} from "@/app/_orderParser";
 import {HowItWorks} from "@/app/(services)/servicesParsing/_howItWorks";
 import {ExamplesWorks} from "@/app/(services)/servicesParsing/_examplesWorks";
 import {WhyUs} from "@/app/(services)/servicesParsing/_whyUs";
+import {parserServiceTopSection} from "@/data/parserService";
+import {TopImageParsing} from "@/app/(services)/servicesParsing/_topImageParsing";
+
 
 
 
 const servicesParsing = () => {
     return (
         <div className={styles.main}>
-            <TopSection/>
+            <TopSection data={parserServiceTopSection} image={<TopImageParsing/>}/>
             <SecondSection/>
             <Advantages/>
             <Applying/>

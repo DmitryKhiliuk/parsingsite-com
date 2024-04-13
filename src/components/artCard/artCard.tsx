@@ -9,7 +9,7 @@ interface ArtCardPropsType {
     url: string
     title: string
     description: string
-    type: 'about' | 'pars'
+    type: 'about' | 'pars' | 'monit'
 }
 
 export const ArtCard = ({id, url, description, title, type}:ArtCardPropsType) => {
@@ -26,7 +26,7 @@ export const ArtCard = ({id, url, description, title, type}:ArtCardPropsType) =>
                 />
             </div>
             <div className={styles.title}><Htag tag={'h6'}>{title}</Htag></div>
-            <div className={styles.description}>{description}</div>
+            <div className={styles.description}>{type==='monit' ? <Htag tag={'h7'}>{description}</Htag> : description}</div>
         </div>
     );
 };

@@ -1,6 +1,5 @@
-import React, {useState} from 'react';
+import React from 'react';
 import styles from './itemFaq.module.sass'
-import {AccordionTab} from "primereact/accordion";
 import Image from "next/image";
 import cn from "classnames";
 

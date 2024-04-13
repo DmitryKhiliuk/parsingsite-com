@@ -1,9 +1,26 @@
 import React from 'react';
+import {TopSection} from "../_topSection";
+import {monitoringServiceTopSection} from "@/data/monitoringSevice";
+import {TopImageMonitoring} from "@/app/(services)/servicesMonitoring/_topImageMonitoring";
+import {SectionTwoMonitoring} from "@/app/(services)/servicesMonitoring/_sectionTwoMonitoring";
+import {SectionThreeMonitoring} from "@/app/(services)/servicesMonitoring/_sectionThreeMonitoring";
+import {SectionFourMonitoring} from "@/app/(services)/servicesMonitoring/_sectionFourMonitoring";
+import {SectionFiveMonitoring} from "@/app/(services)/servicesMonitoring/_sectionFiveMonitoring";
+import {SectionSixMonitoring} from "@/app/(services)/servicesMonitoring/_sectionSixMonitoring";
+import {SectionSevenMonitoring} from "@/app/(services)/servicesMonitoring/_sectionSevenMonitoring";
+import {ExamplesWorksOfMonitoring} from "@/app/(services)/servicesMonitoring/_examplesWorksOfMonitoring";
 
 const ServicesMonitoring = () => {
     return (
         <div>
-            ServicesMobile
+            <TopSection data={monitoringServiceTopSection} image={<TopImageMonitoring/>}/>
+            <SectionTwoMonitoring/>
+            <SectionThreeMonitoring/>
+            <SectionFourMonitoring/>
+            <SectionFiveMonitoring/>
+            <SectionSixMonitoring/>
+            <SectionSevenMonitoring/>
+            <ExamplesWorksOfMonitoring/>
         </div>
     );
 };
