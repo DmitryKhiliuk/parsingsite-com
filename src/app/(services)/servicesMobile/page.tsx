@@ -1,9 +1,20 @@
 import React from 'react';
+import {TopSection} from "@/app/(services)/_topSection";
+import {mobileServiceTopSection} from "@/data/mobileService";
+import {TopImageMobile} from "@/app/(services)/servicesMobile/_topImageMobile";
+import {SectionTwoMobile} from "@/app/(services)/servicesMobile/_sectionTwoMobile";
+import {SectionThreeMobile} from "@/app/(services)/servicesMobile/_sectionThreeMobile";
+import {SectionFourMobile} from "@/app/(services)/servicesMobile/_sectionFourMobile";
+import {ExamplesWorksOfMobile} from "@/app/(services)/servicesMobile/_examplesWorksOfMobile";
 
 const ServicesMobile = () => {
     return (
         <div>
-            ServicesMobile
+            <TopSection data={mobileServiceTopSection} image={<TopImageMobile/>}/>
+            <SectionTwoMobile/>
+            <SectionThreeMobile/>
+            <SectionFourMobile/>
+            <ExamplesWorksOfMobile/>
         </div>
     );
 };

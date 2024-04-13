@@ -1,0 +1,1 @@
+export {SectionTwoMobile} from './sectionTwoMobile'
