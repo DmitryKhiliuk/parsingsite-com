@@ -1,4 +1,6 @@
 export const HOST: string = 'http://parsingsite.ru/wp-json/wc/v3'
+export const WP: string = 'http://parsingsite.ru/wp-json/wp/v2'
+
 export const MAIN: string = '/'
 export const PRICE: string = '/price'
 export const CATALOG: string = '/catalogProducts'
