@@ -1,0 +1,97 @@
+import React from 'react';
+import {CATALOG, HOST, MAIN} from "@/const/routes";
+import {ProductCard} from "@/app/catalog/_productCard";
+import styles from './products.module.sass'
+import {BreadCrumbs} from "@/components/BreadCrumbs";
+import {Htag} from "@/components/Htag";
+import {oauth} from "@/utils/oauth";
+
+
+async function getData(category:string, count: string) {
+
+    const urlCat = `${HOST}/products?category=${category}&per_page=${count}&status=publish`
+    const emptyUrl = `${HOST}/products?per_page=${count}&status=publish`
+    const url = category === 'all' ? emptyUrl : urlCat
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+    return response.json()
+}
+
+async function getCategory(category:string) {
+
+    const url = `${HOST}/products/categories/${category}`
+
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+    return response.json()
+}
+
+
+
+
+const Products = async ({ params, searchParams }: { params: {category: string}, searchParams: {[key: string]: string} }) => {
+
+    const cat = await getData(params.category,  searchParams.per_page)
+
+    const catForTitle = await getCategory(params.category)
+    const titleCrumbs = params.category === 'all' ? 'Все категории' : catForTitle.name
+    const title = params.category === 'all' ? 'Каталог' : catForTitle.name
+
+    const crumbs: CrumbsType[] = [
+        {label: 'Главная', url: MAIN},
+        {label: 'Каталог', url: CATALOG},
+        {label: titleCrumbs, url: ''},
+    ]
+
+    return (
+        <div className={styles.main}>
+            <div className={styles.topPanel}>
+                <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
+                <div className={styles.title}><Htag tag={'h1'}>{title}</Htag></div>
+            </div>
+            <div className={styles.cards}>
+                {cat.map((el) => {
+                    if (el.images[0]) {
+                        return <ProductCard key={el.id}
+                                            image={el.images[0]!.src}
+                                            title={el.name}
+                                            desc={el.short_description}
+                        />
+                    }
+
+                })}
+            </div>
+        </div>
+
+    );
+};
+
+export default Products;

@@ -55,7 +55,7 @@ export const Menu = () => {
     })
 
     const dropDownItems = dropDownLinks.map((el) => {
-        return <li key={el.path} className={styles.dropItem}><Link className={cn(styles.dropLink, pathname === el.path && !openServices && styles.active)} href={el.path}><Htag tag={'link'}>{el.name}</Htag></Link></li>
+        return <li key={el.name} className={styles.dropItem}><Link className={cn(styles.dropLink, pathname === el.path && !openServices && styles.active)} href={el.path}><Htag tag={'link'}>{el.name}</Htag></Link></li>
     })
 
     return (

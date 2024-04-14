@@ -2,7 +2,7 @@ import {ABOUT, CATALOG, CONTACTS, MAIN, MOBILE, MONIT, PARS, PRICE, WEB} from "@
 
 interface LinksType {
     name: string,
-    path: string
+    path: string | {pathname: string, query: any},
 }
 
 export const links: LinksType[] = [

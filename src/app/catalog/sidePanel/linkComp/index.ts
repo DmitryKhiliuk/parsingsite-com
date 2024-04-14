@@ -1,0 +1,1 @@
+export {LinkComp} from './linkComp'

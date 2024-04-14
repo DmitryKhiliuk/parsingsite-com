@@ -3,7 +3,7 @@ export const WP: string = 'http://parsingsite.ru/wp-json/wp/v2'
 
 export const MAIN: string = '/'
 export const PRICE: string = '/price'
-export const CATALOG: string = '/catalogProducts'
+export const CATALOG: string = '/catalog'
 export const ABOUT: string = '/about'
 export const CONTACTS: string = '/contacts'
 export const PARS: string = '/servicesParsing'
