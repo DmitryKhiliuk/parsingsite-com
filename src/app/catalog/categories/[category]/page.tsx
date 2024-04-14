@@ -5,6 +5,9 @@ import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
 import {oauth} from "@/utils/oauth";
+import {ButtonComponent} from "@/components/button";
+import Link from "next/link";
+import {CategoriesContent} from "@/app/catalog/categories/[category]/_categoriesContent";
 
 
 async function getData(category:string, count: string) {
@@ -61,6 +64,7 @@ const Products = async ({ params, searchParams }: { params: {category: string}, 
 
     const cat = await getData(params.category,  searchParams.per_page)
 
+
     const catForTitle = await getCategory(params.category)
     const titleCrumbs = params.category === 'all' ? 'Все категории' : catForTitle.name
     const title = params.category === 'all' ? 'Каталог' : catForTitle.name
@@ -77,18 +81,7 @@ const Products = async ({ params, searchParams }: { params: {category: string}, 
                 <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                 <div className={styles.title}><Htag tag={'h1'}>{title}</Htag></div>
             </div>
-            <div className={styles.cards}>
-                {cat.map((el) => {
-                    if (el.images[0]) {
-                        return <ProductCard key={el.id}
-                                            image={el.images[0]!.src}
-                                            title={el.name}
-                                            desc={el.short_description}
-                        />
-                    }
-
-                })}
-            </div>
+            <CategoriesContent id={params.category} />
         </div>
 
     );
