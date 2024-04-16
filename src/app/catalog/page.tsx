@@ -6,7 +6,7 @@ export const metadata:Metadata = {
 }
 const Catalog = async () => {
 
-    permanentRedirect(`/catalog/categories/all?per_page=9`)
+    permanentRedirect(`/catalog/categories/all`)
 };
 
 export default Catalog;

@@ -1,1 +1,1 @@
-export {CategoriesContent} from './categoriesContent'
+export {Page} from '../page'

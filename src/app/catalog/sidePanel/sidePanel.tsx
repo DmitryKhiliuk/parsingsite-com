@@ -7,6 +7,7 @@ import {Accordion, AccordionTab} from "primereact/accordion";
 import {Htag} from "@/components/Htag";
 import {LinkComp} from "@/app/catalog/sidePanel/linkComp";
 import Link from "next/link";
+import {CatalogTitle} from "@/app/catalog/_catalogTitle";
 
 
 async function getCategories() {
