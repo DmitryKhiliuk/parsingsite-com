@@ -81,7 +81,7 @@ const Products = async ({ params, searchParams }: { params: {category: string}, 
                 <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                 <div className={styles.title}><Htag tag={'h1'}>{title}</Htag></div>
             </div>
-            <CategoriesContent id={params.category} />
+            <CategoriesContent id={params.category} dataProps={cat}/>
         </div>
 
     );
