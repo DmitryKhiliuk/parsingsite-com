@@ -1,7 +1,12 @@
 import React from 'react';
-import OAuth from "oauth-1.0a";
-import crypto from "crypto";
 import Link from "next/link";
+import {oauth} from "@/utils/oauth";
+import {CATALOG, HOST, MAIN} from "@/const/routes";
+import styles from "@/app/catalogSearch/categories/[category]/products.module.sass";
+import {BreadCrumbs} from "@/components/BreadCrumbs";
+import {Htag} from "@/components/Htag";
+import {ProductCard} from "@/app/catalog/_productCard";
+import {ButtonComponent} from "@/components/button";
 
 interface TagsPropsType {
     params: {
@@ -10,25 +15,32 @@ interface TagsPropsType {
 
 }
 
-const oauth = new OAuth({
-    consumer: {
-        key: 'ck_2b29dc0675bd7e8580f87c975bf0abc7ed2cf94a',
-        secret: 'cs_eb98bf78ee9ff45dbcf17b140c98dfac06f3dafc',
-    },
-    signature_method: 'HMAC-SHA1',
-    hash_function(base_string, key) {
-        return crypto
-            .createHmac('sha1', key)
-            .update(base_string)
-            .digest('base64');
-    },
-});
+async function getData(tag:string, count: string) {
+
+    const url = `${HOST}/products?tag=${tag}&per_page=${count}&status=publish`
 
 
+    const requestData = {
+        url,
+        method: 'GET',
+    };
 
-async function getData(tag:string) {
+    const headers = oauth.toHeader(oauth.authorize(requestData));
 
-    const url = `http://parsingsite.ru/wp-json/wc/v3/products?tag=${tag}&per_page=100`
+    const response = await fetch(url, {
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+    return response.json()
+}
+
+async function getTag(tag:string) {
+
+    const url = `${HOST}/products/tags/${tag}`
 
 
     const requestData = {
@@ -50,18 +62,44 @@ async function getData(tag:string) {
 }
 
 
-const Products = async ({ params: { tag } }: TagsPropsType) => {
+const Tags = async ({ params, searchParams }: { params: {tag: string}, searchParams: {[key: string]: string} }) => {
 
-    const cat = await getData(tag)
+    const tagsProduct = await getData(params.tag, searchParams.per_page)
+    const tagsForTitle = await getTag(params.tag)
 
-
+    const crumbs: CrumbsType[] = [
+        {label: 'Главная', url: MAIN},
+        {label: 'Каталог', url: CATALOG},
+        {label: tagsForTitle.name, url: ''},
+    ]
     return (
-        <div style={{display: 'flex', flexDirection: 'column'}}>
-            {cat.map((el) => {
-               return <Link key={el.id} href={`${el.id}`}>{el.name}</Link>
-            })}
+        <div className={styles.main}>
+            <div className={styles.topPanel}>
+                <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
+                <div className={styles.title}><Htag tag={'h1'}>{tagsForTitle.name}</Htag></div>
+            </div>
+            <div className={styles.cards}>
+                {tagsProduct.map((el) => {
+                    if (el.images[0]) {
+                        return <ProductCard key={el.id}
+                                            id={el.id}
+                                            image={el.images[0]!.src}
+                                            title={el.name}
+                                            desc={el.short_description}
+                        />
+                    }
+
+                })}
+            </div>
+            <div className={styles.button}>
+                <Link scroll={false} href={{query: {per_page: ((+searchParams.per_page + 9).toString())}}}>
+                    <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}><Htag tag={'link'}>Загрузить
+                        еще</Htag></ButtonComponent>
+                </Link>
+            </div>
+
         </div>
     );
 };
 
-export default Products;
+export default Tags;

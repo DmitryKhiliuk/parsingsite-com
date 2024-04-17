@@ -1,12 +1,12 @@
 import React from 'react';
 import {CATALOG, HOST, MAIN} from "@/const/routes";
-import {ProductCard} from "@/app/catalog/_productCard";
+import {ProductCard} from "@/app/catalogSearch/_productCard";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
 import {oauth} from "@/utils/oauth";
 import Link from "next/link";
-import {Button} from "@/app/catalogSearch/categories/[category]/button";
+import {ButtonComponent} from "@/components/button";
 
 
 async function getData(category:string, count: string) {
@@ -87,15 +87,17 @@ const Products = async ({ params, searchParams }: { params: {category: string}, 
                                             image={el.images[0]!.src}
                                             title={el.name}
                                             desc={el.short_description}
+                                            category={params.category}
                         />
                     }
 
                 })}
             </div>
-            <Link scroll={false} href={{query: {per_page: ((+searchParams.per_page + 9).toString())}}}>
-                <button>button</button>
-            </Link>
-
+            <div className={styles.button}>
+                <Link scroll={false} href={{query: {per_page: ((+searchParams.per_page + 9).toString())}}}>
+                    <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}><Htag tag={'link'}>Загрузить еще</Htag></ButtonComponent>
+                </Link>
+            </div>
 
         </div>
 
