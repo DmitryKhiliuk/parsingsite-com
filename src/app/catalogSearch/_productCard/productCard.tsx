@@ -11,9 +11,11 @@ interface ProductCardPropsType {
     title: string
     desc: string
     category: string
+    categoryId: string
+    type: 'categories' | 'tags'
 }
 
-export const ProductCard = ({image,title, desc, id, category}: ProductCardPropsType) => {
+export const ProductCard = ({image,title, desc, id, category, categoryId, type}: ProductCardPropsType) => {
 
     const htmlText = <div dangerouslySetInnerHTML={{ __html: desc }}/>
     return (
@@ -34,7 +36,7 @@ export const ProductCard = ({image,title, desc, id, category}: ProductCardPropsT
                 <div className={styles.description}>{htmlText}</div>
             </div>
             <div className={styles.bottomBlock}>
-                <Link href={`${category}/${id}`} className={styles.button}>
+                <Link href={`/catalogSearch/${id}?type=${type}&category=${category}&categoryId=${categoryId}`} className={styles.button}>
                     <ButtonComponent apperance={'primary'} type={'button'} size={'small'}><Htag tag={'link'}>Подробнее</Htag></ButtonComponent>
                 </Link>
 

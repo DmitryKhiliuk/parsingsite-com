@@ -10,7 +10,7 @@ import Link from "next/link";
 
 
 async function getCategories() {
-    const url = `${HOST}/products/categories?per_page=100`;
+    const url = `${HOST}/products/categories?hide_empty=true&per_page=100`;
 
     const requestData = {
         url,

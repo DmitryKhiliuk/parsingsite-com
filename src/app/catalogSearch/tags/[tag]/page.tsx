@@ -5,7 +5,7 @@ import {CATALOG, HOST, MAIN} from "@/const/routes";
 import styles from "@/app/catalogSearch/categories/[category]/products.module.sass";
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
-import {ProductCard} from "@/app/catalog/_productCard";
+import {ProductCard} from "@/app/catalogSearch/_productCard";
 import {ButtonComponent} from "@/components/button";
 
 interface TagsPropsType {
@@ -86,6 +86,9 @@ const Tags = async ({ params, searchParams }: { params: {tag: string}, searchPar
                                             image={el.images[0]!.src}
                                             title={el.name}
                                             desc={el.short_description}
+                                            category={tagsForTitle.name}
+                                            categoryId={params.tag}
+                                            type={'tags'}
                         />
                     }
 

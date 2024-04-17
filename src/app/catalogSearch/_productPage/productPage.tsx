@@ -1,9 +1,26 @@
 import React from 'react';
 import {CATALOG, HOST, MAIN} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
+import {BreadCrumbs} from "@/components/BreadCrumbs";
+import styles from './productPage.module.sass';
+import Image from "next/image";
+import {Htag} from "@/components/Htag";
+import Link from "next/link";
+import {ButtonComponent} from "@/components/button";
+import {MenuItem} from "@/app/catalogProducts/[id]/headerProduct/menuItem";
+import {CatalogForm} from "@/components/catalogForm";
+import {Recomend} from "@/app/catalogProducts/[id]/_recomend";
+import {TabPanel, TabView} from "primereact/tabview";
+import dayjs from "dayjs";
+import cn from "classnames";
+import {Rating} from "primereact/rating";
+import {FeedBackForm} from "@/app/catalogProducts/[id]/reviews/_feedBackForm";
 
 interface ProductPagePropsType {
     id: string
+    type: string
+    category: string
+    categoryId: string
 }
 
 async function getProduct(id) {
@@ -28,20 +45,163 @@ async function getProduct(id) {
     return response.json()
 }
 
-export const ProductPage = async ({id}:ProductPagePropsType) => {
+async function getReviews(id) {
+
+    const url = `${HOST}/products/reviews?product=${id}`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+    return response.json()
+}
+
+export const ProductPage = async ({id, type, category, categoryId}:ProductPagePropsType) => {
 
     const product = await getProduct(id)
+
+    const reviews = await getReviews(id)
+
+    console.log(reviews)
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Каталог', url: CATALOG},
+        {label: category, url: `${CATALOG}/${type}/${categoryId}?per_page=9`},
         {label: product.name, url: ''},
     ]
 
+    const htmlText = <div dangerouslySetInnerHTML={{ __html: product.short_description }}/>
+
+    const htmlDesc = <div dangerouslySetInnerHTML={{ __html: product.description }}/>
+
+    const categories: {name: string, id: string}[] = []
+    product.categories.forEach((el) => categories.push({name: el.name, id: el.id}))
+
+    const tags: {name: string, id: string}[] = []
+    product.tags.forEach((el) => tags.push({name: el.name, id: el.id}))
+
     return (
-        <div>
-            {product.name}
+        <div className={styles.main}>
+            <div className={styles.container}>
+                <div className={styles.topSection}>
+                    <div className={styles.topContent}>
+                        <div className={styles.header}>
+                            <div className={styles.bread}><BreadCrumbs data={crumbs}/></div>
+                            <div className={styles.mainSection}>
+                                <div className={styles.imageBox}>
+                                    <div className={styles.image}>
+                                        <Image
+                                            src={product.images[0]!.src}
+                                            fill={true}
+                                            sizes={''}
+                                            alt="img"
+                                            className={styles.img}
+                                            quality={100}
+                                        />
+                                    </div>
+                                </div>
+                                <div className={styles.content}>
+                                    <div className={styles.text}>
+                                        <div className={styles.title}><Htag tag={'h5'}>{product.name}</Htag></div>
+                                        <div className={styles.shortDesc}>{htmlText}</div>
+                                        <div className={styles.categories}>
+                                            <Htag tag={'breadcrumbs'}>Категории:</Htag>
+                                            {categories.map((el) => {
+                                                return <div key={el.id} className={styles.items}>
+                                                    <Link
+                                                        href={`/catalogProducts?sideCategories=category%3D${el.id}`}><Htag
+                                                        tag={'breadcrumbs'}>{el.name}</Htag></Link>
+                                                </div>
+                                            })}
+                                        </div>
+                                        <div className={styles.categories}>
+                                            <Htag tag={'breadcrumbs'}>Метки:</Htag>
+                                            <span style={{width: '15px'}}></span>
+                                            {tags.map((el) => {
+                                                return <div key={el.id} className={styles.items}>
+                                                    <Link href={`/catalogProducts?sideCategories=tag%3D${el.id}`}><Htag
+                                                        tag={'breadcrumbs'}>{el.name}</Htag></Link>
+                                                </div>
+                                            })}
+                                        </div>
+                                    </div>
+                                    <div className={styles.button}>
+                                        <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
+                                            <Htag tag={'link'}>Скачать пример</Htag>
+                                        </ButtonComponent>
+                                    </div>
+                                </div>
+                            </div>
+                            {/*<div className={styles.menu}>
+                                <MenuItem href={`/catalogProducts/${id}/desc`} name={'Описание'} page={'desc'}/>
+                                <MenuItem href={`/catalogProducts/${id}/reviews`} name={'Отзывы'} page={'reviews'}/>
+                            </div>*/}
+                        </div>
+                        <div className={styles.pages}>
+                            <TabView>
+                                <TabPanel header="Описание">
+                                    <article className={styles.text}>
+                                        {htmlDesc}
+                                    </article>
+                                </TabPanel>
+                                <TabPanel header={`Отзывы(${reviews.length})`}>
+                                    <div className={styles.reviews}>
+                                        {
+                                            reviews.length ?
+                                                <div className={styles.comments}>
+                                                    {reviews.map((el) => {
+                                                        return <div key={el.id} className={styles.item}>
+                                                            <div
+                                                                className={styles.date}>{dayjs(el.date_created).format('DD MMMM YYYY')}</div>
+                                                            <div className={styles.cont}>
+                                                                <div className={styles.name}><Htag
+                                                                    tag={'h7'}>{el.reviewer ? el.reviewer : 'Аноним'}</Htag>
+                                                                </div>
+                                                                <div className={styles.textReview}
+                                                                     dangerouslySetInnerHTML={{__html: el.review}}/>
+                                                            </div>
+                                                            <div
+                                                                className={cn("card flex justify-content-center", styles.rate)}>
+                                                                <Rating value={el.rating} readOnly cancel={false}/>
+                                                            </div>
+                                                        </div>
+                                                    })}
+                                                </div> :
+                                                <div className={styles.emptyText}>
+                                                    На данный момент у нас нет отзывов, но вы можете поделиться своим
+                                                    мнением.<br/>
+                                                    Ваш отзыв важен для нас. Пожалуйста, поделитесь своими
+                                                    впечатлениями, и оставьте отзыв, чтобы помочь нам стать лучше.
+                                                </div>
+                                        }
+                                        <FeedBackForm/>
+                                    </div>
+                                </TabPanel>
+                            </TabView>
+                        </div>
+                    </div>
+                    <div className={styles.post}>
+                        <CatalogForm title={'Отправить заявку'} component={'catalog'}/>
+                    </div>
+                </div>
+                <div className={styles.bottomSection}>
+                    <Recomend id={id}/>
+                </div>
+            </div>
         </div>
+
     );
 };
 

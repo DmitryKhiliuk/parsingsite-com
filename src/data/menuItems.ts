@@ -9,7 +9,7 @@ export const links: LinksType[] = [
     {name: 'Главная', path: MAIN},
     {name: 'Услуги', path: '#'},
     {name: 'Цены', path: PRICE},
-    {name: 'Каталог', path: CATALOG},
+    {name: 'Каталог', path: `${CATALOG}/categories/all?per_page=9`},
     {name: 'О нас', path: ABOUT},
     {name: 'Контакты', path: CONTACTS},
 ]

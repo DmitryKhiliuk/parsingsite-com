@@ -1,6 +1,6 @@
 import type {Metadata} from "next";
 import * as React from "react";
-import styles from './catalog.module.sass'
+import styles from '../catalog.module.sass'
 import {SidePanel} from "@/app/catalog/sidePanel";
 import {OrderParser} from "@/app/_orderParser";
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 
 
-export default function RootLayout({
+export default function CategoriesLayout({
                                        children,
                                    }: Readonly<{
     children: React.ReactNode;

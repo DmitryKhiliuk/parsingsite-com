@@ -87,7 +87,9 @@ const Products = async ({ params, searchParams }: { params: {category: string}, 
                                             image={el.images[0]!.src}
                                             title={el.name}
                                             desc={el.short_description}
-                                            category={params.category}
+                                            category={titleCrumbs}
+                                            categoryId={params.category}
+                                            type={'categories'}
                         />
                     }
 
