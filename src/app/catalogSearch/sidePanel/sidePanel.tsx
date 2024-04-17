@@ -79,7 +79,7 @@ export const SidePanel = async () => {
             <Accordion className={styles.main} multiple activeIndex={[0,1]}>
                 <AccordionTab header={<div className={styles.categoryTitle}><Htag tag={'h7'}>Категории</Htag></div>}>
                     <nav className={styles.categoryList}>
-                        <div><LinkComp name={'Все категории'} href={`${CATALOG}/categories/all`}/></div>
+                        <div className={styles.item}><LinkComp name={'Все категории'} href={`${CATALOG}/categories/all`}/></div>
                         {data.map((el) => {
                             if (el.name === 'Базы компаний' || el.name === 'Маркетплейсы') {
                                 return <Accordion key={el.id}>
