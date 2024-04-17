@@ -16,7 +16,7 @@ export const ProductCard = ({id, image,title, desc}: ProductCardPropsType) => {
 
     const htmlText = <div dangerouslySetInnerHTML={{ __html: desc }}/>
     return (
-        <div className={styles.main}>
+        <div className={styles.main} id={id}>
             <div className={styles.imageBox}>
                 <div className={styles.image}>
                     <Image
