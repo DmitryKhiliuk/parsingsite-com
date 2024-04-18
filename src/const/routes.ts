@@ -10,3 +10,5 @@ export const PARS: string = '/servicesParsing'
 export const MONIT: string = '/servicesMonitoring'
 export const MOBILE: string = '/servicesMobile'
 export const WEB: string = '/servicesWeb'
+
+export const BLOG: string = '/blog'

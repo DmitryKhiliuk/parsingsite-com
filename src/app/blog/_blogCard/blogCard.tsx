@@ -1,0 +1,52 @@
+import React from 'react';
+import styles from './blogCard.module.sass'
+import Image from "next/image";
+import dayjs from "dayjs";
+import 'dayjs/locale/ru'
+import {Htag} from "@/components/Htag";
+import Link from "next/link";
+
+interface BlogCard {
+    date: string;
+    title: string;
+    url: string;
+    description: string;
+}
+
+dayjs.locale('ru')
+
+export const BlogCard = ({date,title,url,description}:BlogCard) => {
+
+    const htmlTitle = <div dangerouslySetInnerHTML={{ __html: title }}/>
+    const htmlDescription = <div dangerouslySetInnerHTML={{ __html: description }}/>
+
+    const cut = (htmlDescription) => {
+        return htmlDescription.length > 83 ? `${htmlDescription.slice(0, 83)}…` : htmlDescription
+    }
+
+    const desc = cut(htmlDescription)
+
+    return (
+        <div className={styles.main}>
+            <div className={styles.content}>
+                <div className={styles.image}>
+                    <Image
+                        src={url}
+                        fill={true}
+                        alt="img"
+                        className={styles.img}
+                        quality={100}
+                    />
+                </div>
+                <div className={styles.rightPanel}>
+                    <div className={styles.date}><Htag tag={'breadcrumbs'}>{dayjs(date).format('DD MMMM YYYY')}</Htag>
+                    </div>
+                    <div className={styles.title}><Htag tag={'h7'}>{htmlTitle}</Htag></div>
+                    <div className={styles.desc}>{desc}</div>
+                    <div className={styles.lastCardButton}><Link href={'#'}><Htag tag={'link'}>Читать далее</Htag></Link></div>
+                </div>
+            </div>
+        </div>
+    );
+};
+

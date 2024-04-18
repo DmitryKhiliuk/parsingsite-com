@@ -7,11 +7,11 @@ import Image from "next/image";
 import {Htag} from "@/components/Htag";
 import Link from "next/link";
 import {ButtonComponent} from "@/components/button";
-import {MenuItem} from "@/app/catalogProducts/[id]/headerProduct/menuItem";
 import {CatalogForm} from "@/components/catalogForm";
 import {Recomend} from "@/app/catalogProducts/[id]/_recomend";
 import {TabPanel, TabView} from "primereact/tabview";
 import dayjs from "dayjs";
+import 'dayjs/locale/ru'
 import cn from "classnames";
 import {Rating} from "primereact/rating";
 import {FeedBackForm} from "@/app/catalogProducts/[id]/reviews/_feedBackForm";
@@ -22,6 +22,7 @@ interface ProductPagePropsType {
     category: string
     categoryId: string
 }
+dayjs.locale('ru')
 
 async function getProduct(id) {
 

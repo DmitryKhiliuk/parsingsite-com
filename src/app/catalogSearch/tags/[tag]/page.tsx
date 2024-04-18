@@ -35,7 +35,11 @@ async function getData(tag:string, count: string) {
         },
         method: "GET"
     })
-    return response.json()
+    const countHead = response.headers.get('X-Wp-Total')
+
+    const json = await response.json()
+
+    return [json, countHead]
 }
 
 async function getTag(tag:string) {
@@ -79,7 +83,7 @@ const Tags = async ({ params, searchParams }: { params: {tag: string}, searchPar
                 <div className={styles.title}><Htag tag={'h1'}>{tagsForTitle.name}</Htag></div>
             </div>
             <div className={styles.cards}>
-                {tagsProduct.map((el) => {
+                {tagsProduct[0].map((el) => {
                     if (el.images[0]) {
                         return <ProductCard key={el.id}
                                             id={el.id}
@@ -94,12 +98,13 @@ const Tags = async ({ params, searchParams }: { params: {tag: string}, searchPar
 
                 })}
             </div>
-            <div className={styles.button}>
+            {tagsProduct[1] > tagsProduct[0].length && <div className={styles.button}>
                 <Link scroll={false} href={{query: {per_page: ((+searchParams.per_page + 9).toString())}}}>
-                    <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}><Htag tag={'link'}>Загрузить
-                        еще</Htag></ButtonComponent>
+                    <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}>
+                        <Htag tag={'link'}>Загрузить еще</Htag>
+                    </ButtonComponent>
                 </Link>
-            </div>
+            </div>}
 
         </div>
     );

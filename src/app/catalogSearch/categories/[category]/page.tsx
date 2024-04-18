@@ -30,7 +30,12 @@ async function getData(category:string, count: string) {
         },
         method: "GET"
     })
-    return response.json()
+
+    const countHead = response.headers.get('X-Wp-Total')
+
+    const json = await response.json()
+
+    return [json, countHead]
 }
 
 async function getCategory(category:string) {
@@ -56,9 +61,6 @@ async function getCategory(category:string) {
     return response.json()
 }
 
-
-
-
 const Products = async ({ params, searchParams }: { params: {category: string}, searchParams: {[key: string]: string} }) => {
 
     const cat = await getData(params.category,  searchParams.per_page)
@@ -80,7 +82,7 @@ const Products = async ({ params, searchParams }: { params: {category: string}, 
                 <div className={styles.title}><Htag tag={'h1'}>{title}</Htag></div>
             </div>
             <div className={styles.cards}>
-                {cat.map((el) => {
+                {cat[0].map((el) => {
                     if (el.images[0]) {
                         return <ProductCard key={el.id}
                                             id={el.id}
@@ -95,11 +97,13 @@ const Products = async ({ params, searchParams }: { params: {category: string}, 
 
                 })}
             </div>
-            <div className={styles.button}>
+            {cat[1] > cat[0].length && <div className={styles.button}>
                 <Link scroll={false} href={{query: {per_page: ((+searchParams.per_page + 9).toString())}}}>
-                    <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}><Htag tag={'link'}>Загрузить еще</Htag></ButtonComponent>
+                    <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}>
+                        <Htag tag={'link'}>Загрузить еще</Htag>
+                    </ButtonComponent>
                 </Link>
-            </div>
+            </div>}
 
         </div>
 
