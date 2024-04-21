@@ -14,7 +14,7 @@ export const ServiceHeadSection = ({element}: ServiceHeadSectionPropsType) => {
     const [scroll, setScroll] = React.useState(0);
 
 
-    console.log(scroll)
+
     const handleScroll = () => {
         setScroll(window.scrollY)
         setWidth(window.innerWidth)

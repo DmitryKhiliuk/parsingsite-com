@@ -7,15 +7,19 @@ import {Htag} from "@/components/Htag";
 import Link from "next/link";
 
 interface BlogCard {
-    date: string;
-    title: string;
-    url: string;
-    description: string;
+    id: string
+    date: string
+    title: string
+    url: string
+    description: string
+    category: string
+    categoryId: string
+    type: 'categories' | 'tags'
 }
 
 dayjs.locale('ru')
 
-export const BlogCard = ({date,title,url,description}:BlogCard) => {
+export const BlogCard = ({id,date,title,url,description, category, categoryId, type}:BlogCard) => {
 
     const htmlTitle = <div dangerouslySetInnerHTML={{ __html: title }}/>
     const htmlDescription = <div dangerouslySetInnerHTML={{ __html: description }}/>
@@ -43,7 +47,7 @@ export const BlogCard = ({date,title,url,description}:BlogCard) => {
                     </div>
                     <div className={styles.title}><Htag tag={'h7'}>{htmlTitle}</Htag></div>
                     <div className={styles.desc}>{desc}</div>
-                    <div className={styles.lastCardButton}><Link href={'#'}><Htag tag={'link'}>Читать далее</Htag></Link></div>
+                    <div className={styles.lastCardButton}><Link href={`/blog/${id}?type=${type}&category=${category}&categoryId=${categoryId}`}><Htag tag={'link'}>Читать далее</Htag></Link></div>
                 </div>
             </div>
         </div>

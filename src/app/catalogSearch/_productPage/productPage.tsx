@@ -74,8 +74,6 @@ export const ProductPage = async ({id, type, category, categoryId}:ProductPagePr
 
     const reviews = await getReviews(id)
 
-    console.log(reviews)
-
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Каталог', url: CATALOG},
@@ -122,7 +120,7 @@ export const ProductPage = async ({id, type, category, categoryId}:ProductPagePr
                                             {categories.map((el) => {
                                                 return <div key={el.id} className={styles.items}>
                                                     <Link
-                                                        href={`/catalogProducts?sideCategories=category%3D${el.id}`}><Htag
+                                                        href={`/catalogSearch/categories/${el.id}?per_page=9`}><Htag
                                                         tag={'breadcrumbs'}>{el.name}</Htag></Link>
                                                 </div>
                                             })}
@@ -132,7 +130,7 @@ export const ProductPage = async ({id, type, category, categoryId}:ProductPagePr
                                             <span style={{width: '15px'}}></span>
                                             {tags.map((el) => {
                                                 return <div key={el.id} className={styles.items}>
-                                                    <Link href={`/catalogProducts?sideCategories=tag%3D${el.id}`}><Htag
+                                                    <Link href={`/catalogSearch/tags/${el.id}?per_page=9`}><Htag
                                                         tag={'breadcrumbs'}>{el.name}</Htag></Link>
                                                 </div>
                                             })}

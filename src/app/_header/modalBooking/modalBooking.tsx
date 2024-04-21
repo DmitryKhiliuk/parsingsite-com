@@ -32,7 +32,7 @@ export const ModalBooking = ({callBack, visible}: ModalBookingPropsType) => {
                     <div className={styles.title}>
                         <Htag tag={'h7'}>Введите свой номер и в течение 15 минут наш менеджер вам перезвонит</Htag>
                     </div>
-                    <ModalForm/>
+                    <ModalForm callBack={() => callBack(false)}/>
                 </div>
             </Sidebar>
         </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import {CATALOG, HOST, MAIN, WP} from "@/const/routes";
+import {BLOG, CATALOG, HOST, MAIN, WP} from "@/const/routes";
 import {ProductCard} from "@/app/catalogSearch/_productCard";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
@@ -68,11 +68,11 @@ const Products = async ({ params, searchParams }: { params: {category: string}, 
 
     const catForTitle = await getCategory(params.category)
     const titleCrumbs = params.category === 'all' ? 'Все категории' : catForTitle.name
-    const title = params.category === 'all' ? 'Каталог' : catForTitle.name
+    const title = params.category === 'all' ? 'Блог' : catForTitle.name
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
-        {label: 'Каталог', url: CATALOG},
+        {label: 'Блог', url: BLOG},
         {label: titleCrumbs, url: ''},
     ]
     return (
@@ -85,10 +85,14 @@ const Products = async ({ params, searchParams }: { params: {category: string}, 
                 {cat[0].map((el) => {
 
                     return <BlogCard key={el.id}
+                                     id={el.id}
                                      date={el.date}
                                      title={el.title.rendered}
                                      description={el.excerpt.rendered}
                                      url={el.yoast_head_json.og_image[0].url}
+                                     category={titleCrumbs}
+                                     categoryId={params.category}
+                                     type={'categories'}
                     />
 
 

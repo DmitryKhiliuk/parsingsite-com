@@ -1,24 +1,12 @@
 import React from 'react';
 import styles from './blog.module.sass'
 import {WP} from "@/const/routes";
+import {permanentRedirect} from "next/navigation";
 
-const getPosts = async () => {
-    const res = await fetch(`${WP}/posts?per_page=100`);
-    if (!res.ok) {
-        throw new Error('Failed to fetch data')
-    }
-
-    return res.json()
-}
 
 const Blog = async () => {
 
-    const posts = await getPosts();
-
-    return (
-        <div>
-        </div>
-    );
+    permanentRedirect(`/blog/categories/all?per_page=9`)
 };
 
 export default Blog;

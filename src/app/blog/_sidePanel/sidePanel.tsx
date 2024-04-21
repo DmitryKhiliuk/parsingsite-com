@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './sidePanel.module.sass'
-import {CATALOG, HOST, WP} from "@/const/routes";
+import {BLOG, CATALOG, HOST, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {companyBase, marketPlaces, menuList} from "@/data/catalogSideSection";
 import {Accordion, AccordionTab} from "primereact/accordion";
@@ -79,11 +79,11 @@ export const SidePanel = async () => {
                 <AccordionTab header={<div className={styles.categoryTitle}><Htag tag={'h7'}>Категории</Htag></div>}>
                     <nav className={styles.categoryList}>
                         <div className={styles.item}><LinkComp name={'Все категории'}
-                                                               href={`${CATALOG}/categories/all`}/></div>
+                                                               href={`${BLOG}/categories/all`}/></div>
                         {categories.map((el) => {
                             return <div key={el.id} style={{display: 'flex', justifyContent: "space-between"}}>
                                 <div className={styles.item}><LinkComp name={el.name}
-                                                                       href={`${CATALOG}/categories/${el.id}`}/></div>
+                                                                       href={`${BLOG}/categories/${el.id}`}/></div>
                                 {el.count}
                             </div>
 
@@ -95,7 +95,7 @@ export const SidePanel = async () => {
                     <nav className={styles.tagsList}>
                         {tags.map((el) => {
                             return <div key={el.id} className={styles.tagsItem}>
-                                <LinkComp name={el.name} href={`${CATALOG}/tags/${el.id}`}/>
+                                <LinkComp name={el.name} href={`${BLOG}/tags/${el.id}`}/>
                             </div>
                         })}
                     </nav>
