@@ -45,7 +45,7 @@ export const Modal = ({callBack,
                     contentStyle={contentStyle}
                     onHide={onHideHandler}
                     closeIcon={closeIcon}
-                    dismissableMask={false} >
+                    dismissableMask={true} >
                 {children}
             </Dialog>
         </>

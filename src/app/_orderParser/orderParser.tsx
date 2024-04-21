@@ -5,6 +5,7 @@ import Image from "next/image";
 import {ButtonComponent} from "@/components/button";
 import Link from "next/link";
 import Phone from '../../../public/icons/phoneIcon.svg'
+import {CONTACTS} from "@/const/routes";
 
 export const OrderParser = () => {
     return (
@@ -46,7 +47,7 @@ export const OrderParser = () => {
                                 <p>Купить парсер сайтов онлайн в интернете можно у нас через форму обратной связи или по телефону:</p>
                             </div>
                             <div className={styles.buttons}>
-                                <div className={styles.button}>
+                                <Link href={'tel:+7(989)190-27-19'} className={styles.button}>
                                     <ButtonComponent apperance={'primary'} size={'large'} type={'button'}>
                                         <div className={styles.buttonBox}>
                                             <Phone className={styles.icon}/>
@@ -55,8 +56,8 @@ export const OrderParser = () => {
                                             </Htag>
                                         </div>
                                     </ButtonComponent>
-                                </div>
-                                <Link href={'#'} className={styles.link}><Htag tag={'link'}>Написать нам</Htag></Link>
+                                </Link>
+                                <Link href={CONTACTS} className={styles.link}><Htag tag={'link'}>Написать нам</Htag></Link>
                             </div>
 
                         </div>

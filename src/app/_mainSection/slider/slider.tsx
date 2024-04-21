@@ -8,6 +8,8 @@ import {SliderItem} from "@/app/_mainSection/slider/sliderItem/sliderItem";
 import Image from "next/image";
 import PageDown from '../../../../public/sliderIcons/pageDown.svg'
 import PageUp from '../../../../public/sliderIcons/pageUp.svg'
+import Link from "next/link";
+import {PRICE} from "@/const/routes";
 
 export const Slider = () => {
 
@@ -204,10 +206,10 @@ export const Slider = () => {
                     {body}
                 </div>
                 <div className={styles.symbols}>
-                    <div className={styles.price}>
-                        <Htag tag={'h7'}>УЗНАТЬ ЦЕНЫ</Htag>
+                    <Link href={PRICE}><div className={styles.price}>
+                       <Htag tag={'h7'}>УЗНАТЬ ЦЕНЫ</Htag>
                         {arrow}
-                    </div>
+                    </div></Link>
                     <div className={styles.pages}>
                         <PageDown className={cn(styles.arrow, (count === 2 || count === 6) && styles.arrowWhite)}
                                   onClick={prevPage}/>

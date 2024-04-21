@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './clientSpeakingCard.module.sass'
+import styles from './ClientSpeakingCard.module.sass'
 import Image from "next/image";
 import {Htag} from "@/components/Htag";
 import cn from "classnames";
@@ -12,10 +12,18 @@ interface CardPropsType {
 
 export const ClientSpeakingCard = ({img, title, desc}: CardPropsType) => {
 
-
+    const hoverIcon = <Image
+        src={'/lupa.svg'}
+        fill={true}
+        objectFit={'contain'}
+        alt="hover"
+        className={styles.bg}
+        quality={100}
+    />
 
     return (
-        <div className={styles.main} >
+        <div className={styles.main}>
+            <div className={cn(styles.hoverIcon, styles.icon)}>{hoverIcon}</div>
             <div className={cn(styles.card, (!title || !desc) && styles.onlyCard)}>
                 <Image
                     src={img}

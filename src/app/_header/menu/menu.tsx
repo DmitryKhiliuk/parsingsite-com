@@ -41,8 +41,7 @@ export const Menu = () => {
 
 
     const onClickHandler = () => {
-        if (!openServices) setOpenServices(true)
-        if (openServices) setOpenServices(false)
+        setOpenServices(!openServices)
     }
 
    /* const items = links.map((link, index) => {

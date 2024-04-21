@@ -9,6 +9,7 @@ import {Footer} from "@/app/_footer";
 import {Background} from "@/components/background";
 const manrope = Manrope({ subsets: ["latin"] });
 import styles from './page.module.sass'
+import {Messenger} from "@/components/messenger";
 
 export const metadata: Metadata = {
   title: "parsingsite.ru",
@@ -27,8 +28,11 @@ export default function RootLayout({
                     <div className={styles.wrapper}>
                         <Background/>
                     </div>
+                    <div className={styles.messenger}>
+                        <Messenger/>
+                    </div>
                     <Header/>
-                    {children}
+                        {children}
                     <Footer/>
                 </PrimeReactProvider>
             </body>

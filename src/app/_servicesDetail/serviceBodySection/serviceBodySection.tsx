@@ -5,11 +5,13 @@ import {dataDetail} from "@/data/dataServiceDetail";
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import Link from "next/link";
+import {ModalWrapper} from "@/components/modalWrapper";
 
 interface ServiceBodySectionPropsType {
     element: number
+    href: string
 }
-export const ServiceBodySection = ({element}: ServiceBodySectionPropsType) => {
+export const ServiceBodySection = ({element, href}: ServiceBodySectionPropsType) => {
 
     return (
         <div className={styles.main}>
@@ -36,8 +38,8 @@ export const ServiceBodySection = ({element}: ServiceBodySectionPropsType) => {
                                 </div>
                             </div>
                             <div className={styles.buttons}>
-                                <ButtonComponent apperance={'primary'} size={'large'} type={'button'}><Htag tag={'link'}>Заказать услугу</Htag></ButtonComponent>
-                                <Link href={'#'} className={styles.link}><Htag tag={'link'}>Узнать подробнее</Htag></Link>
+                                <ModalWrapper/>
+                                <Link href={href} className={styles.link}><Htag tag={'link'}>Узнать подробнее</Htag></Link>
                             </div>
                         </div>
                         <div className={styles.picture}>

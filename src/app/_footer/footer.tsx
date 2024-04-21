@@ -7,7 +7,7 @@ import Link from "next/link";
 import {dropDownLinks, links, linksFooter} from "@/data/menuItems";
 import cn from "classnames";
 import {Accordion, AccordionTab} from "primereact/accordion";
-import {BLOG} from "@/const/routes";
+import {BLOG, CONTACTS} from "@/const/routes";
 
 const contacts = ['info@parsingsite.ru', '+7(989)190-27-19', 'Россия, г. Москва, Ленинский пр-кт д 64/2 - 146']
 
@@ -16,7 +16,7 @@ export const Footer = () => {
         <footer className={styles.main}>
             <div className={styles.container}>
                 <div className={styles.logoBox}>
-                    <Logo size={'large'}/>
+                    <Link href={'/'}><Logo size={'large'}/></Link>
                     <div className={styles.mobile}>
                         <Accordion>
                             <AccordionTab
@@ -76,7 +76,7 @@ export const Footer = () => {
                         })}
                     </ol>
                     <div className={styles.link}>
-                        <Link href={'#'}><Htag tag={'link'}>Написать нам</Htag></Link>
+                        <Link href={CONTACTS}><Htag tag={'link'}>Написать нам</Htag></Link>
                     </div>
                 </div>
             </div>

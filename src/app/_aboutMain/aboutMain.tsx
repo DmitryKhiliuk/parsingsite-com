@@ -3,6 +3,8 @@ import styles from './aboutMian.module.sass'
 import {Htag} from "@/components/Htag";
 import Image from "next/image";
 import {ButtonComponent} from "@/components/button";
+import Link from "next/link";
+import {ABOUT} from "@/const/routes";
 
 export const AboutMain = () => {
     return (
@@ -21,8 +23,6 @@ export const AboutMain = () => {
                         <Image
                             src="/photo/aboutMain.jpg"
                             fill={true}
-                            //width={823}
-                            //height={400}
                             alt="aboutMain"
                             className={styles.img}
                         />
@@ -32,9 +32,9 @@ export const AboutMain = () => {
                             <p>Мы занимаемся парсингом сайтов уже более 5 лет. Выполняем услуги по сбору, структурированию и форматированию информации, мониторингу сайтов-доноров и автоматизацией ручной работы.<br/><br/>
                                 Если вам необходимо спарсить данные с одного или нескольких источников, предоставьте эту задачу профильным программистам. Купите парсинг сайтов на заказ у нас и вы получите качественный сервис за относительно небольшие деньги.</p>
                         </div>
-                        <div className={styles.button}>
+                        <Link href={ABOUT} className={styles.button}>
                             <ButtonComponent type={'button'} size={'large'} apperance={'secondary'}><Htag tag={'link'}>Подробнее о нас</Htag></ButtonComponent>
-                        </div>
+                        </Link>
 
                     </div>
 
