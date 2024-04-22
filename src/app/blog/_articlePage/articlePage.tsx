@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './articlePage.module.sass'
-import {BLOG, CATALOG, HOST, MAIN, WP} from "@/const/routes";
+import {BLOG, MAIN, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import Image from "next/image";
@@ -8,6 +8,7 @@ import dayjs from "dayjs";
 import 'dayjs/locale/ru'
 import {Htag} from "@/components/Htag";
 import Link from "next/link";
+import {PrevArticleComp} from "@/app/blog/_prevArticleComp";
 
 interface ArticlePagePropsType {
     id: string
@@ -100,7 +101,7 @@ export const ArticlePage = async ({id, type, category, categoryId}:ArticlePagePr
     ]
 
     return (
-        <div className={styles.main}>
+        <article className={styles.main}>
             <div className={styles.container}>
                 <div className={styles.crumbs}>
                     <BreadCrumbs data={crumbs}/>
@@ -162,8 +163,9 @@ export const ArticlePage = async ({id, type, category, categoryId}:ArticlePagePr
                 <div className={styles.content}>
                     <div dangerouslySetInnerHTML={{__html: post.content.rendered}} />
                 </div>
+                <div><PrevArticleComp id={id}/></div>
             </div>
-        </div>
+        </article>
     );
 };
 
