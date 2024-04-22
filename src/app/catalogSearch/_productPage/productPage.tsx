@@ -136,11 +136,11 @@ export const ProductPage = async ({id, type, category, categoryId}:ProductPagePr
                                             })}
                                         </div>
                                     </div>
-                                    <div className={styles.button}>
+                                    <Link href={"https://parsingsite.ru/wp-content/uploads/woocommerce_uploads/2024/03/autoeuro-2024-02-21-15-17-01-fgjej1.xlsx"} download={true} className={styles.button}>
                                         <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
                                             <Htag tag={'link'}>Скачать пример</Htag>
                                         </ButtonComponent>
-                                    </div>
+                                    </Link>
                                 </div>
                             </div>
                             {/*<div className={styles.menu}>
