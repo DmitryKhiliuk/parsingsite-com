@@ -4,6 +4,9 @@ import {HowItWorksPhoto} from "@/data/parserService";
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import {ArtCard} from "@/components/artCard";
+import {ModalWrapper} from "@/components/modalWrapper";
+import Link from "next/link";
+import {CATALOG} from "@/const/routes";
 
 export const HowItWorks = () => {
     return (
@@ -11,8 +14,8 @@ export const HowItWorks = () => {
             <div className={styles.topBox}>
                 <div className={styles.title}><Htag tag={'h2'}>Как это работает:</Htag></div>
                 <div className={styles.buttons}>
-                    <ButtonComponent apperance={'primary'} size={'large'} type={'submit'}><Htag tag={'link'}>Оставить заявку</Htag></ButtonComponent>
-                    <ButtonComponent apperance={'secondary'} size={'large'} type={'submit'}><Htag tag={'link'}>Посмотреть примеры</Htag></ButtonComponent>
+                    <ModalWrapper title={'Оставить заявку'}/>
+                    <Link href={`${CATALOG}/categories/all?per_page=9`}><ButtonComponent apperance={'secondary'} size={'large'} type={'submit'}><Htag tag={'link'}>Посмотреть примеры</Htag></ButtonComponent></Link>
                 </div>
             </div>
             <div className={styles.cards}>

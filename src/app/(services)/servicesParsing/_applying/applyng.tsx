@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {parserUsing} from "@/data/parserService";
 import {ApplyingItem} from "@/app/(services)/servicesParsing/_applying/applyingItem";
+import {CONTACTS, PRICE} from "@/const/routes";
 
 const icon = <Image
     src="/icons/warningCircle.svg"
@@ -23,12 +24,12 @@ export const Applying = () => {
                         <Htag tag={'h2'}>Применения парсинга для различных целей</Htag>
                     </div>
                     <div className={styles.buttons}>
-                        <div className={styles.button}>
+                        <Link className={styles.button} href={CONTACTS}>
                             <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}><Htag tag={'link'}>Связаться
                                 с нами</Htag></ButtonComponent>
-                        </div>
+                        </Link>
                         <div className={styles.link}>
-                            <Link href={'#'}><Htag tag={'link'}>Узнать цены</Htag></Link>
+                            <Link href={PRICE}><Htag tag={'link'}>Узнать цены</Htag></Link>
                         </div>
                     </div>
                 </div>

@@ -6,7 +6,11 @@ import {ModalForm} from "@/components/forms/modalForm";
 import {Modal} from "@/components/modal";
 import Image from "next/image";
 
-export const ModalWrapper = () => {
+interface ModalWrapperPropsType {
+    title: string;
+}
+
+export const ModalWrapper = ({title}:ModalWrapperPropsType) => {
 
     const [modal, setModal] = useState(false)
 
@@ -35,7 +39,7 @@ export const ModalWrapper = () => {
                 callBack={onModalHandler}
                 flag={modal}
                 size={'large'}
-                apperance={'primary'}><Htag tag={'link'}>Заказать услугу</Htag></ButtonComponent>
+                apperance={'primary'}><Htag tag={'link'}>{title}</Htag></ButtonComponent>
         </div>
     );
 };

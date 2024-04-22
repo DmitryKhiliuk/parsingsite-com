@@ -3,6 +3,8 @@ import styles from './secondSection.module.sass'
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import Image from "next/image";
+import Link from "next/link";
+import {CATALOG} from "@/const/routes";
 
 export const SecondSection = () => {
     return (
@@ -20,11 +22,11 @@ export const SecondSection = () => {
                             Парсинг — процесс, прикотором специальные программы (парсеры) автоматически собирают и организуютданные с различных сайтов по заданным критериям. Это позволяет быстро получитьнужную информацию без необходимости вручную просматривать множество ресурсов.Например, если вам нужно собрать контакты потенциальных партнеров, парсер можетавтоматически найти и сохранить эти данные в таблицу, значительно сокращаявремя на выполнение этой задачи.
                         </div>
                     </div>
-                    <div className={styles.secondButton}>
+                    <Link href={`${CATALOG}/categories/all?per_page=9`} className={styles.secondButton}>
                         <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
                             <Htag tag={'link'}>Смотреть примеры работ</Htag>
                         </ButtonComponent>
-                    </div>
+                    </Link>
                 </div>
                 <div className={styles.secondImage}>
                     <div className={styles.largeImg}>

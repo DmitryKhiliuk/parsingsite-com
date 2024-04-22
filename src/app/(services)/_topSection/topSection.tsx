@@ -4,6 +4,7 @@ import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import {MAIN} from "@/const/routes";
+import {ModalWrapper} from "@/components/modalWrapper";
 
 interface TopSectionPropsType {
     data: {
@@ -38,9 +39,10 @@ export const TopSection = ({data, image}:TopSectionPropsType) => {
                             </div>
                         </div>
                         <div className={styles.topButton}>
-                            <ButtonComponent apperance={'secondary'} type={'submit'} size={'large'}>
+                            <ModalWrapper title={'Оставить заявку'}/>
+                            {/*<ButtonComponent apperance={'secondary'} type={'submit'} size={'large'}>
                                 <Htag tag={'link'}>Оставить заявку</Htag>
-                            </ButtonComponent>
+                            </ButtonComponent>*/}
                         </div>
                     </div>
                     {image}
