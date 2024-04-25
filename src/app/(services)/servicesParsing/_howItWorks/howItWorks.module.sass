@@ -2,17 +2,26 @@
   max-width: 1440px
   margin: 0 auto
   padding: 140px 0
+  @media (max-width: 1450px)
+    padding: 60px 25px
   .topBox
     display: flex
     justify-content: space-between
     align-items: center
+    @media (max-width: 1280px)
+      flex-direction: column
     .title
     .buttons
       display: flex
       justify-content: space-between
       align-items: center
       gap: 40px
+      @media (max-width: 1280px)
+        margin-top: 40px
   .cards
     display: flex
     justify-content: space-between
     margin-top: 60px
+    @media (max-width: 1280px)
+      display: grid
+      grid-template-columns: 1fr 1fr

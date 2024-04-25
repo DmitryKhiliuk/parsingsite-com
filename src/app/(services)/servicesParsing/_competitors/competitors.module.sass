@@ -5,6 +5,8 @@
     max-width: 1440px
     margin: 0 auto
     padding: 140px 0
+    @media (max-width: 1450px)
+      padding: 60px 25px
     .title
       text-align: center
     .cards
@@ -14,6 +16,10 @@
       grid-template-columns: 1fr 1fr 1fr 1fr
       column-gap: 40px
       row-gap: 60px
+      @media (max-width: 1450px)
+        grid-template-columns: 1fr 1fr 1fr
+      @media (max-width: 1280px)
+        grid-template-columns: 1fr 1fr
       .item
         width: 330px
         display: flex

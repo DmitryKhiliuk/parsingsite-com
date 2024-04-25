@@ -38,7 +38,7 @@ export const ServiceBodySection = ({element, href}: ServiceBodySectionPropsType)
                                 </div>
                             </div>
                             <div className={styles.buttons}>
-                                <ModalWrapper title={'Заказать услугу'}/>
+                                <ModalWrapper title={'Заказать услугу'} apperance={'primary'}/>
                                 <Link href={href} className={styles.link}><Htag tag={'link'}>Узнать подробнее</Htag></Link>
                             </div>
                         </div>

@@ -1,12 +1,18 @@
-import React from 'react';
+import React, {useRef} from 'react';
 import styles from './advantages.module.sass'
 import {Htag} from "@/components/Htag";
 import {parserService} from "@/data/parserService";
 import {InfoCard} from "@/components/infoCard";
 import Image from "next/image";
 import Link from "next/link";
+import {MobileCarousel} from "@/components/mobileCarousel";
+import Slider from "react-slick";
+import PageDown from "../../../../../public/sliderIcons/pageDown.svg";
+import PageUp from "../../../../../public/sliderIcons/pageUp.svg";
 
 export const Advantages = () => {
+
+
     return (
         <section className={styles.advantages}>
             <div className={styles.advantagesTitle}><Htag tag={'h2'}>Преимущества парсинга</Htag></div>
@@ -31,6 +37,9 @@ export const Advantages = () => {
                     <div className={styles.lastCardButton}><Link href={'#'}><Htag tag={'link'}>Написать
                         нам</Htag></Link></div>
                 </div>
+            </div>
+            <div className={styles.slider}>
+                <MobileCarousel data={parserService} type={'infoCard'} />
             </div>
         </section>
     );

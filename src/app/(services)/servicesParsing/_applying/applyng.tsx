@@ -7,6 +7,7 @@ import Image from "next/image";
 import {parserUsing} from "@/data/parserService";
 import {ApplyingItem} from "@/app/(services)/servicesParsing/_applying/applyingItem";
 import {CONTACTS, PRICE} from "@/const/routes";
+import cn from "classnames";
 
 const icon = <Image
     src="/icons/warningCircle.svg"
@@ -47,6 +48,24 @@ export const Applying = () => {
                 {parserUsing.map((el) => {
                     return <ApplyingItem key={el.id} id={el.id} title={el.title} desc={el.desc}/>
                 })}
+            </div>
+            <div className={styles.buttonsMobile}>
+                <Link className={styles.button} href={CONTACTS}>
+                    <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}><Htag tag={'link'}>Связаться
+                        с нами</Htag></ButtonComponent>
+                </Link>
+                <div className={styles.link}>
+                    <Link href={PRICE}><Htag tag={'link'}>Узнать цены</Htag></Link>
+                </div>
+            </div>
+            <div className={styles.extraInfoMobile}>
+                <div className={styles.eiIcon}>{icon}</div>
+                <div className={styles.eiDesc}>
+                    <div className={styles.eiTitle}><Htag tag={'h7'}>Злоупотребление парсингом</Htag></div>
+                    <div className={styles.eiText}>Неправомерное использование парсинга, например, для организации
+                        DDOS-атак, является незаконным. Важно принимать меры защиты от таких атак.
+                    </div>
+                </div>
             </div>
         </section>
     );

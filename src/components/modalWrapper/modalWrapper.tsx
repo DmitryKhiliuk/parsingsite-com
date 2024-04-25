@@ -8,9 +8,10 @@ import Image from "next/image";
 
 interface ModalWrapperPropsType {
     title: string;
+    apperance: "primary" | "secondary" | "ghost"
 }
 
-export const ModalWrapper = ({title}:ModalWrapperPropsType) => {
+export const ModalWrapper = ({title, apperance}:ModalWrapperPropsType) => {
 
     const [modal, setModal] = useState(false)
 
@@ -39,8 +40,7 @@ export const ModalWrapper = ({title}:ModalWrapperPropsType) => {
                 callBack={onModalHandler}
                 flag={modal}
                 size={'large'}
-                apperance={'primary'}><Htag tag={'link'}>{title}</Htag></ButtonComponent>
+                apperance={ apperance}><Htag tag={'link'}>{title}</Htag></ButtonComponent>
         </div>
     );
 };
-

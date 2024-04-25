@@ -6,6 +6,12 @@ import {SectionTwoMobile} from "@/app/(services)/servicesMobile/_sectionTwoMobil
 import {SectionThreeMobile} from "@/app/(services)/servicesMobile/_sectionThreeMobile";
 import {SectionFourMobile} from "@/app/(services)/servicesMobile/_sectionFourMobile";
 import {ExamplesWorksOfMobile} from "@/app/(services)/servicesMobile/_examplesWorksOfMobile";
+import type {Metadata} from "next";
+
+export const metadata: Metadata = {
+    title: "parsingsite.ru",
+    description: "Ищете парсер сайтов для сбора данных или товаров с сайтов конкурентов? Закажите парсинг сайтов в таблицу Ексель, CSV JSON у нас со скидкой!",
+};
 
 const ServicesMobile = () => {
     return (

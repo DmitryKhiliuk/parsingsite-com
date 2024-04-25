@@ -9,6 +9,12 @@ import {SectionFiveMonitoring} from "@/app/(services)/servicesMonitoring/_sectio
 import {SectionSixMonitoring} from "@/app/(services)/servicesMonitoring/_sectionSixMonitoring";
 import {SectionSevenMonitoring} from "@/app/(services)/servicesMonitoring/_sectionSevenMonitoring";
 import {ExamplesWorksOfMonitoring} from "@/app/(services)/servicesMonitoring/_examplesWorksOfMonitoring";
+import type {Metadata} from "next";
+
+export const metadata: Metadata = {
+    title: "parsingsite.ru",
+    description: "Ищете парсер сайтов для сбора данных или товаров с сайтов конкурентов? Закажите парсинг сайтов в таблицу Ексель, CSV JSON у нас со скидкой!",
+};
 
 const ServicesMonitoring = () => {
     return (

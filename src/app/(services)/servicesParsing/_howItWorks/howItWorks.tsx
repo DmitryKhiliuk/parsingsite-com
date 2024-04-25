@@ -14,7 +14,7 @@ export const HowItWorks = () => {
             <div className={styles.topBox}>
                 <div className={styles.title}><Htag tag={'h2'}>Как это работает:</Htag></div>
                 <div className={styles.buttons}>
-                    <ModalWrapper title={'Оставить заявку'}/>
+                    <ModalWrapper title={'Оставить заявку'} apperance={'primary'}/>
                     <Link href={`${CATALOG}/categories/all?per_page=9`}><ButtonComponent apperance={'secondary'} size={'large'} type={'submit'}><Htag tag={'link'}>Посмотреть примеры</Htag></ButtonComponent></Link>
                 </div>
             </div>

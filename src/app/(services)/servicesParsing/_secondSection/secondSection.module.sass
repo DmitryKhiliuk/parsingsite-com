@@ -1,12 +1,20 @@
 .container
   max-width: 1440px
   margin: 0 auto
+  @media (max-width: 1450px)
+    padding: 0 25px
   .secondContent
     display: flex
     justify-content: space-between
     margin: 140px 0
+
+    @media (max-width: 1280px)
+      flex-direction: column
+      align-items: center
+      gap: 40px
+      margin: 80px 0
     .leftContent
-      width: 700px
+      max-width: 700px
       display: flex
       flex-direction: column
       justify-content: space-between
@@ -18,9 +26,14 @@
           margin-top: 40px
       .secondButton
         margin-top: 60px
+        @media (max-width: 1280px)
+          margin: 40px auto 0
     .secondImage
       position: relative
       .largeImg
         width: 700px
         height: 418px
         position: relative
+        @media (max-width: 1280px)
+          width: 325px
+          height: 160px

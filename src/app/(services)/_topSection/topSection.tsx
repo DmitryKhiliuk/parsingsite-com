@@ -5,6 +5,7 @@ import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import {MAIN} from "@/const/routes";
 import {ModalWrapper} from "@/components/modalWrapper";
+import type {Metadata} from "next";
 
 interface TopSectionPropsType {
     data: {
@@ -14,6 +15,11 @@ interface TopSectionPropsType {
     }
     image: ReactElement
 }
+
+export const metadata: Metadata = {
+    title: "parsingsite.ru",
+    description: "Ищете парсер сайтов для сбора данных или товаров с сайтов конкурентов? Закажите парсинг сайтов в таблицу Ексель, CSV JSON у нас со скидкой!",
+};
 
 export const TopSection = ({data, image}:TopSectionPropsType) => {
 
@@ -39,10 +45,13 @@ export const TopSection = ({data, image}:TopSectionPropsType) => {
                             </div>
                         </div>
                         <div className={styles.topButton}>
-                            <ModalWrapper title={'Оставить заявку'}/>
+                            <ModalWrapper title={'Оставить заявку'} apperance={'secondary'}/>
                         </div>
                     </div>
-                    {image}
+                    <div className={styles.image}>
+                        {image}
+                    </div>
+
                 </div>
             </div>
 
