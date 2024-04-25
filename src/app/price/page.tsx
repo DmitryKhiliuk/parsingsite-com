@@ -101,7 +101,7 @@ const Price = () => {
                 })}
                 <div className={styles.lastCard}>
                     <div className={styles.lastCardText}>Вы всегда можете обратиться к нам, для разработки любой программы по парсингу. Parsingsite всегда рад работать над новыми решениями для Вашего бизнеса.</div>
-                    <div className={styles.lastCardButton}><Link href={'#'}><Htag tag={'link'}>Написать нам</Htag></Link></div>
+                    <div className={styles.lastCardButton}><Link href={CONTACTS}><Htag tag={'link'}>Написать нам</Htag></Link></div>
                 </div>
             </div>
             <div className={styles.parserExamples}>

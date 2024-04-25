@@ -6,6 +6,7 @@ import Link from "next/link";
 import {monitoringCardsService} from "@/data/monitoringSevice";
 import {InfoCard} from "@/components/infoCard";
 import Image from "next/image";
+import {CONTACTS, PRICE} from "@/const/routes";
 
 export const SectionFourMonitoring = () => {
     return (
@@ -26,12 +27,12 @@ export const SectionFourMonitoring = () => {
                         } title={el.title} text={el.text} type={'service'}/>
                     })}
                 </div>
-                <div className={styles.buttons}>
+                <Link href={CONTACTS} className={styles.buttons}>
                     <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
                         <Htag tag={'link'}>Связаться с нами</Htag>
                     </ButtonComponent>
-                    <div className={styles.link}><Link href={'#'}><Htag tag={'link'}>Узнать цены</Htag></Link></div>
-                </div>
+                    <div className={styles.link}><Link href={PRICE}><Htag tag={'link'}>Узнать цены</Htag></Link></div>
+                </Link>
             </div>
         </section>
     );

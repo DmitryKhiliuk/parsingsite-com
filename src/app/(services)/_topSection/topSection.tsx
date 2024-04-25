@@ -40,9 +40,6 @@ export const TopSection = ({data, image}:TopSectionPropsType) => {
                         </div>
                         <div className={styles.topButton}>
                             <ModalWrapper title={'Оставить заявку'}/>
-                            {/*<ButtonComponent apperance={'secondary'} type={'submit'} size={'large'}>
-                                <Htag tag={'link'}>Оставить заявку</Htag>
-                            </ButtonComponent>*/}
                         </div>
                     </div>
                     {image}

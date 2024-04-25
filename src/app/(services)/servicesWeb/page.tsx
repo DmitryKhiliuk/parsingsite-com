@@ -12,7 +12,10 @@ const ServicesWeb = () => {
             <TopSection data={webServiceTopSection} image={<TopImageWeb/>}/>
             <SectionTwoWeb/>
             <SectionThreeWeb/>
-            <ExamplesWorksOfWeb/>
+            <div id={'exampleWeb'}>
+                <ExamplesWorksOfWeb/>
+            </div>
+
         </div>
     );
 };

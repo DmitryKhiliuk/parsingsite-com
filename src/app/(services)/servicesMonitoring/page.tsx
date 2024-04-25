@@ -20,7 +20,9 @@ const ServicesMonitoring = () => {
             <SectionFiveMonitoring/>
             <SectionSixMonitoring/>
             <SectionSevenMonitoring/>
-            <ExamplesWorksOfMonitoring/>
+            <div id={'exampleMonitoring'}>
+                <ExamplesWorksOfMonitoring/>
+            </div>
         </div>
     );
 };

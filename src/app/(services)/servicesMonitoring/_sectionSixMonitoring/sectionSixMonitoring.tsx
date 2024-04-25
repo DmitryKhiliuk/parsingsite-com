@@ -4,6 +4,7 @@ import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import {monitoringInfo} from "@/data/monitoringSevice";
 import {ArtCard} from "@/components/artCard";
+import Link from "next/link";
 
 export const SectionSixMonitoring = () => {
     return (
@@ -12,11 +13,11 @@ export const SectionSixMonitoring = () => {
                 <div className={styles.title}><Htag tag={'h2'}>Вклад парсинга цен в продажи</Htag></div>
                 <div className={styles.box}>
                     <div className={styles.text}>Парсинг цен из интернет-магазинов играет ключевую роль <br/> в мониторинге цен, позволяя:</div>
-                    <div className={styles.button}>
+                    <Link href={'/catalogSearch/categories/83?per_page=9'} className={styles.button}>
                         <ButtonComponent apperance={'primary'} size={'large'} type={'button'}>
                             <Htag tag={'link'}>Просмотреть примеры</Htag>
                         </ButtonComponent>
-                    </div>
+                    </Link>
                 </div>
                 <div className={styles.cards}>
                     {monitoringInfo.map((el) => {

@@ -35,7 +35,6 @@ export const PersonalCard = ({url, name, desc}:PersonalCardPropsType) => {
                 <Facebook className={styles.mes}/>
                 <Whatsapp className={styles.mes}/>
                 <Telegram className={styles.mes}/>
-                <Message className={styles.mes}/>
             </div>
         </div>
     );

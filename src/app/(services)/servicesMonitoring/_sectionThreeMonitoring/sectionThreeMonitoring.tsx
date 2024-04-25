@@ -3,6 +3,7 @@ import styles from './sectionThreeMonitoring.module.sass'
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import Image from "next/image";
+import Link from "next/link";
 
 export const SectionThreeMonitoring = () => {
     return (
@@ -13,11 +14,11 @@ export const SectionThreeMonitoring = () => {
                         <div className={styles.title}><Htag tag={'h2'}>Как мониторинг цен влияет на продажи?</Htag></div>
                         <div className={styles.leftBox}>
                             <div className={styles.text}>Примером может служить ситуация, когда перед запуском новой модели смартфонов производитель снижает цены на старые модели. В результате, магазины с наименьшими ценами привлекают больше покупателей. Аналогично, приуменьшении количества предложений на рынке, своевременный мониторинг позволяет оперативно повысить цены, увеличивая прибыль.</div>
-                            <div className={styles.button}>
+                            <Link href={'#exampleMonitoring'} className={styles.button}>
                                 <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
                                     <Htag tag={'link'}>Смотреть примеры работ</Htag>
                                 </ButtonComponent>
-                            </div>
+                            </Link>
                         </div>
                     </div>
                     <div className={styles.image}>

@@ -3,6 +3,7 @@ import styles from './sectionTwoMobile.module.sass'
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import Image from "next/image";
+import Link from "next/link";
 
 export const SectionTwoMobile = () => {
     return (
@@ -13,11 +14,11 @@ export const SectionTwoMobile = () => {
                         <div className={styles.title}><Htag tag={'h2'}>Что такое парсинг мобильных приложений?</Htag></div>
                         <div className={styles.subtitle}><Htag tag={'h7'}>Парсинг мобильных приложений – это процесс извлечения данных из мобильных приложений.</Htag></div>
                         <div className={styles.text}>Это может включать в себя анализ структуры приложения, извлечение иобработку содержащейся в нем информации. Этот процесс может быть использован для различных целей, таких как мониторинг изменений, сбор данных для аналитических исследований, конкурентный анализ, и улучшение пользовательского опыта.</div>
-                        <div className={styles.button}>
+                        <Link href={'#mobileExample'} className={styles.button}>
                             <ButtonComponent apperance={'primary'} type={'button'} size={'large'}>
                                 <Htag tag={'link'}>Смотреть примеры работ</Htag>
                             </ButtonComponent>
-                        </div>
+                        </Link>
                     </div>
                     <div className={styles.image}>
                         <Image

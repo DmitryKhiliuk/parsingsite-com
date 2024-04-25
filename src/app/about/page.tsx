@@ -2,7 +2,7 @@ import React from 'react';
 import {VideoComponent} from "@/app/about/_videoComponent";
 import styles from './about.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
-import {ABOUT, MAIN} from "@/const/routes";
+import {ABOUT, CONTACTS, MAIN} from "@/const/routes";
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import {CarouselComponent} from "@/components/carouselComponent";
@@ -11,6 +11,7 @@ import {Numbers} from "@/app/_numbers";
 import {OrderParser} from "@/app/_orderParser";
 import {ArtCard} from "@/components/artCard";
 import {PersonalCard} from "@/app/about/_personalCard";
+import Link from "next/link";
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},
@@ -31,11 +32,11 @@ const About = () => {
                             <div className={styles.titleDesc}>Наши проекты – это ваш ключ к успеху, их можно посмотреть
                                 в нашем портфолио, которое всегда актуально и полно новинок.
                             </div>
-                            <div className={styles.titleButton}>
+                            <Link href={CONTACTS} className={styles.titleButton}>
                                 <ButtonComponent apperance={'secondary'} type={'submit'} size={'large'}>
                                     <Htag tag={'link'}>Написать нам</Htag>
                                 </ButtonComponent>
-                            </div>
+                            </Link>
                         </div>
                     </div>
                     <div className={styles.video}>
@@ -50,9 +51,11 @@ const About = () => {
             <section className={styles.whyUns}>
                 <div className={styles.whyTitleBox}>
                     <Htag tag={'h2'}>Почему с нами?</Htag>
-                    <ButtonComponent apperance={'primary'} size={'large'} type={'submit'}>
-                        <Htag tag={'link'}>Связаться с нами</Htag>
-                    </ButtonComponent>
+                    <Link href={CONTACTS}>
+                        <ButtonComponent apperance={'primary'} size={'large'} type={'submit'}>
+                            <Htag tag={'link'}>Связаться с нами</Htag>
+                        </ButtonComponent>
+                    </Link>
                 </div>
                 <div className={styles.cards}>
                     {whyUns.map((el) => {

@@ -63,15 +63,13 @@ const Contacts = () => {
                                 <Facebook className={styles.img}/>
                                 <Whatsapp className={styles.img}/>
                                 <Telegram className={styles.img}/>
-                                <Message className={styles.img}/>
-
                             </div>
                         </div>
                     </div>
                     <MapComponent/>
                 </div>
                 <div className={styles.forms}>
-                    <CatalogForm title={'Остались вопросы? Напишите нам'} component={'contacts'}/>
+                    <CatalogForm title={'Остались вопросы? Напишите нам'} component={'contacts'} idTag={'contacts'}/>
                 </div>
             </div>
         </div>

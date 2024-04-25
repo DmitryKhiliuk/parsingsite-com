@@ -14,7 +14,10 @@ const ServicesMobile = () => {
             <SectionTwoMobile/>
             <SectionThreeMobile/>
             <SectionFourMobile/>
-            <ExamplesWorksOfMobile/>
+            <div id={'mobileExample'}>
+                <ExamplesWorksOfMobile/>
+            </div>
+
         </div>
     );
 };

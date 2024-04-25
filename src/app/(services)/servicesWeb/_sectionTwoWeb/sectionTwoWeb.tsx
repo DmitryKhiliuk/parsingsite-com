@@ -3,6 +3,7 @@ import styles from './sectionTwoWeb.module.sass'
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import Image from "next/image";
+import Link from "next/link";
 
 export const SectionTwoWeb = () => {
     return (
@@ -15,11 +16,11 @@ export const SectionTwoWeb = () => {
                         <div className={styles.subtitle}><Htag tag={'h7'}>Web-приложения — это программы, которые используют веб-браузеры в качестве клиентской части и позволяют пользователям выполнять различные задачичерез Интернет.</Htag></div>
                         <div className={styles.text}>Они могут включать всебя все, начиная от простых страниц с информацией и заканчивая сложными бизнес-приложениямии социальными сетями.
                         </div>
-                        <div className={styles.button}>
+                        <Link href={'#exampleWeb'} className={styles.button}>
                             <ButtonComponent apperance={'primary'} type={'button'} size={'large'}>
                                 <Htag tag={'link'}>Смотреть примеры работ</Htag>
                             </ButtonComponent>
-                        </div>
+                        </Link>
                     </div>
                     <div className={styles.image}>
                         <Image
