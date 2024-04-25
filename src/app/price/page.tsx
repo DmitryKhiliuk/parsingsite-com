@@ -49,7 +49,7 @@ const Price = () => {
                         </div>
 
                     </div>
-                    <CatalogForm title={'Отправить заявку'} component={'price'}/>
+                    <CatalogForm title={'Отправить заявку'} component={'price'} idTag={'Цены'}/>
                 </div>
             </div>
             <div className={styles.monitoringDesc}>

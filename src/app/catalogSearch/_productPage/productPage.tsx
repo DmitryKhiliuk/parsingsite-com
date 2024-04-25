@@ -185,14 +185,14 @@ export const ProductPage = async ({id, type, category, categoryId}:ProductPagePr
                                                     впечатлениями, и оставьте отзыв, чтобы помочь нам стать лучше.
                                                 </div>
                                         }
-                                        <FeedBackForm/>
+                                        <FeedBackForm id={id}/>
                                     </div>
                                 </TabPanel>
                             </TabView>
                         </div>
                     </div>
                     <div className={styles.post}>
-                        <CatalogForm title={'Отправить заявку'} component={'catalog'}/>
+                        <CatalogForm title={'Отправить заявку'} component={'catalog'} idTag={product.name}/>
                     </div>
                 </div>
                 <div className={styles.bottomSection}>

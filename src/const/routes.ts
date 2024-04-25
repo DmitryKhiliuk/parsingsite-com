@@ -1,5 +1,8 @@
-export const HOST: string = 'https://parsingsite.ru/wp-json/wc/v3'
-export const WP: string = 'https://parsingsite.ru/wp-json/wp/v2'
+export const URL: string = 'http://89.111.174.218'
+
+export const HOST: string = `${URL}/wp-json/wc/v3`
+export const WP: string = `${URL}/wp-json/wp/v2`
+export const GF: string = `${URL}/wp-json/weboforms/v1`
 
 export const MAIN: string = '/'
 export const PRICE: string = '/price'

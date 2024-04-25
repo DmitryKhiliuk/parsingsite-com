@@ -8,6 +8,7 @@ import {ButtonComponent} from "@/components/button";
 import {Htag} from "@/components/Htag";
 import useSWRMutation from 'swr/mutation'
 import {Toast} from "primereact/toast";
+import {GF} from "@/const/routes";
 
 type Inputs = {
     name: string
@@ -47,7 +48,7 @@ export const ModalForm = ({callBack}:ModalFormPropsType) => {
     }
 
 
-    const { trigger } = useSWRMutation('https://parsingsite.ru/wp-json/weboforms/v1/call', setData)
+    const { trigger } = useSWRMutation(`${GF}/call`, setData)
 
     const {
         register,
@@ -85,7 +86,7 @@ export const ModalForm = ({callBack}:ModalFormPropsType) => {
             <div className={styles.form}>
                 <label htmlFor="phone"><p>Телефон*</p></label>
                 <InputMask id="phone" mask="+7(999) 999-99-99" placeholder={'+7(___) ___-__-__'}
-                           aria-describedby="username-help" {...register("phone", {required: true})}
+                           aria-describedby="username-help" {...register("phone", {required: "Это поле обязательно"})}
                            className={styles.input}/>
             </div>
 
