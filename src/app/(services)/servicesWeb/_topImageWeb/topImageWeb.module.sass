@@ -5,9 +5,12 @@
     height: 379px
     position: relative
     filter: drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.1))
+    @media (max-width: 768px)
+      width: 295px
+      height: 176px
   .smallImg
-    width: 323px
-    height: 192px
+    width: 211px
+    height: 170px
     position: absolute
     bottom: -46px
     left: -64px
@@ -15,5 +18,10 @@
     border: 1px solid white
     border-radius: 5px
     filter: drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.1))
+    @media (max-width: 768px)
+      width: 98px
+      height: 79px
+      bottom: -25px
+      left: -30px
     .imgSmall
-      object-fit: fill
+      object-fit: inherit

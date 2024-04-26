@@ -4,6 +4,8 @@ import {mobileCardsOneService} from "@/data/mobileService";
 import {InfoCard} from "@/components/infoCard";
 import Image from "next/image";
 import {Htag} from "@/components/Htag";
+import {CarouselComponent} from "@/components/carouselComponent";
+import {parserService} from "@/data/parserService";
 
 export const SectionThreeMobile = () => {
     return (
@@ -22,6 +24,9 @@ export const SectionThreeMobile = () => {
                             />
                         } title={el.title} text={el.text} type={'service'}/>
                     })}
+                </div>
+                <div className={styles.slider}>
+                    <CarouselComponent data={mobileCardsOneService} comp={'infoCard'}/>
                 </div>
             </div>
         </section>
