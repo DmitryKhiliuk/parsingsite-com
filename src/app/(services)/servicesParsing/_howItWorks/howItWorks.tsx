@@ -1,12 +1,15 @@
+'use client'
 import React from 'react';
 import styles from './howItWorks.module.sass'
-import {HowItWorksPhoto} from "@/data/parserService";
+import {HowItWorksPhoto, parserService} from "@/data/parserService";
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import {ArtCard} from "@/components/artCard";
 import {ModalWrapper} from "@/components/modalWrapper";
 import Link from "next/link";
 import {CATALOG} from "@/const/routes";
+import {MobileCarousel} from "@/components/mobileCarousel";
+import {CarouselComponent} from "@/components/carouselComponent";
 
 export const HowItWorks = () => {
     return (
@@ -22,6 +25,9 @@ export const HowItWorks = () => {
                 {HowItWorksPhoto.map((el) => {
                     return <ArtCard key={el.id} id={el.id} url={el.url} title={el.title} description={el.description} type={'pars'}/>
                 })}
+            </div>
+            <div className={styles.cardsMobile}>
+                <CarouselComponent data={HowItWorksPhoto} comp={'artCard'} title={'Как это работает:'}/>
             </div>
         </section>
     );

@@ -9,6 +9,7 @@ import {MobileCarousel} from "@/components/mobileCarousel";
 import Slider from "react-slick";
 import PageDown from "../../../../../public/sliderIcons/pageDown.svg";
 import PageUp from "../../../../../public/sliderIcons/pageUp.svg";
+import {CarouselComponent} from "@/components/carouselComponent";
 
 export const Advantages = () => {
 
@@ -39,7 +40,7 @@ export const Advantages = () => {
                 </div>
             </div>
             <div className={styles.slider}>
-                <MobileCarousel data={parserService} type={'infoCard'} />
+                <CarouselComponent data={parserService} comp={'infoCard'} title={'Преимущества парсинга'}/>
             </div>
         </section>
     );

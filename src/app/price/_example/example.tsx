@@ -2,7 +2,9 @@ import React from 'react';
 import styles from './example.module.sass'
 import {HOST} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
-import {ProductCard} from "@/app/catalogProducts/_products/productCard";
+import {ProductCard} from "@/app/catalogSearch/_productCard";
+import {CarouselComponent} from "@/components/carouselComponent";
+import {HowItWorksPhoto} from "@/data/parserService";
 
 async function getProduct() {
 
@@ -31,18 +33,24 @@ export const Example = async () => {
     const product = await getProduct()
 
     return (
-        <div className={styles.main}>
-            {product.filter((el) => el.status === 'publish').map((el, index) => {
+        <>
+            <div className={styles.main}>
+                {product.filter((el) => el.status === 'publish').map((el, index) => {
 
-                return <ProductCard key={el.id}
-                                    id={el.id}
-                                    image={el.images[0]!.src}
-                                    title={el.name}
-                                    desc={el.short_description}
-                />
+                    return <ProductCard key={el.id}
+                                        id={el.id}
+                                        image={el.images[0]!.src}
+                                        title={el.name}
+                                        desc={el.short_description}
+                    />
 
-            })}
-        </div>
+                })}
+            </div>
+            <div className={styles.mobile}>
+                <CarouselComponent data={product} comp={'productCard'}/>
+            </div>
+        </>
+
     );
 };
 

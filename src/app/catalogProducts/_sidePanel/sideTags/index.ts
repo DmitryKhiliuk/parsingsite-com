@@ -1,1 +1,0 @@
-export {SideTags} from './sideTags'

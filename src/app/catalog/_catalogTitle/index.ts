@@ -1,1 +1,0 @@
-export {CatalogTitle} from './catalogTitle'

@@ -8,13 +8,13 @@ import {Htag} from "@/components/Htag";
 import Link from "next/link";
 import {ButtonComponent} from "@/components/button";
 import {CatalogForm} from "@/components/catalogForm";
-import {Recomend} from "@/app/catalogProducts/[id]/_recomend";
+import {Recomend} from "./_recomend";
 import {TabPanel, TabView} from "primereact/tabview";
 import dayjs from "dayjs";
 import 'dayjs/locale/ru'
 import cn from "classnames";
 import {Rating} from "primereact/rating";
-import {FeedBackForm} from "@/app/catalogProducts/[id]/reviews/_feedBackForm";
+import {FeedBackForm} from "./_feedBackForm";
 
 interface ProductPagePropsType {
     id: string

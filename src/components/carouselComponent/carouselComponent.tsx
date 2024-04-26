@@ -15,14 +15,14 @@ import Image from "next/image";
 import {ModalCards} from "@/components/carouselComponent/modalCards";
 import {ClientSpeakingCard} from "@/app/_clientSpeaking/card";
 import {AboutCard} from "../../app/about/_aboutCard";
+import {InfoCard} from "@/components/infoCard";
+import {ArtCard} from "@/components/artCard";
+import {ProductCard} from "@/app/catalogSearch/_productCard";
 
 interface CarouselComponentPropsType {
-    data: {
-        url: string,
-        title: string,
-        description: string}[],
-    title: string,
-    comp: 'client' | 'about'
+    data: any
+    title?: string,
+    comp: 'client' | 'about'| 'infoCard' | 'artCard' | 'productCard'
 }
 
 export const CarouselComponent = ({data, title, comp}: CarouselComponentPropsType) => {
@@ -73,12 +73,12 @@ export const CarouselComponent = ({data, title, comp}: CarouselComponentPropsTyp
 
     return (
         <section >
-            <div className={cn(styles.main)}>
-                <div className={styles.titleBox}>
-                    <div className={styles.title}>
+            <div className={cn(styles.main)} style={comp==='productCard'? {paddingBottom: "40px"} : {marginBottom: 0}}>
+                <div className={styles.titleBox} style={comp==='productCard'? {marginBottom: "20px"} : {marginBottom: "90px"}}>
+                    <div className={styles.title} style={comp==='productCard'? {display: "none"} : {display: 'block'}}>
                         <Htag tag={'h2'}>{title}</Htag>
                     </div>
-                    <div className={styles.buttonsTitle}>
+                    <div className={styles.buttonsTitle} >
                         <PageDown onClick={previous}/>
                         <PageUp onClick={next}/>
                     </div>
@@ -88,8 +88,25 @@ export const CarouselComponent = ({data, title, comp}: CarouselComponentPropsTyp
                 }} >
                     {data.map((el, index) => {
                         return <div key={el.url} onClick={()=>onModalHandler(true, index)}>
-                            {comp === 'client' && <ClientSpeakingCard img={el.url} title={el.title} desc={el.description}/>}
-                            {comp === 'about' && <AboutCard img={el.url} title={el.title} desc={el.description}/>}
+                            {comp === 'client' && <ClientSpeakingCard img={el.url!} title={el.title!} desc={el.description}/>}
+                            {comp === 'about' && <AboutCard img={el.url!} title={el.title!} desc={el.description}/>}
+                            {comp === 'infoCard' && <InfoCard id={el.id!}
+                                                              image={<Image
+                                                                  src={el.src!}
+                                                                  width={40}
+                                                                  height={40}
+                                                                  alt={el.title!}
+                                                              />}
+                                                              title={el.title!}
+                                                              text={el.text!}
+                                                              type={'service'}/>}
+                            {comp === 'artCard' && <ArtCard key={el.id} id={el.id} url={el.url} title={el.title} description={el.description} type={'pars'}/>}
+                            {comp === 'productCard' && <ProductCard
+                                                                    id={el.id}
+                                                                    image={el.images[0]!.src}
+                                                                    title={el.name}
+                                                                    desc={el.short_description}
+                            />}
 
                         </div>
                     })}

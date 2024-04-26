@@ -1,7 +1,7 @@
 import type {Metadata} from "next";
 import * as React from "react";
 import styles from '../catalog.module.sass'
-import {SidePanel} from "@/app/catalog/sidePanel";
+import {SidePanel} from "@/app/catalogSearch/sidePanel";
 import {OrderParser} from "@/app/_orderParser";
 
 export const metadata: Metadata = {

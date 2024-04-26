@@ -3,8 +3,9 @@ import styles from './recomend.module.sass'
 import {HOST} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import Link from "next/link";
-import {ProductCard} from "@/app/catalogProducts/_products/productCard";
+
 import {Htag} from "@/components/Htag";
+import {ProductCard} from "@/app/catalogSearch/_productCard";
 
 interface RecomendPropsType {
     id: string

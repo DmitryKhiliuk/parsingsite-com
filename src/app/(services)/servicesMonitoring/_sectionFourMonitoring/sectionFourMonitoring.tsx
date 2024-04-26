@@ -7,6 +7,8 @@ import {monitoringCardsService} from "@/data/monitoringSevice";
 import {InfoCard} from "@/components/infoCard";
 import Image from "next/image";
 import {CONTACTS, PRICE} from "@/const/routes";
+import {CarouselComponent} from "@/components/carouselComponent";
+import {parserService} from "@/data/parserService";
 
 export const SectionFourMonitoring = () => {
     return (
@@ -27,9 +29,12 @@ export const SectionFourMonitoring = () => {
                         } title={el.title} text={el.text} type={'service'}/>
                     })}
                 </div>
+                <div className={styles.slider}>
+                    <CarouselComponent data={monitoringCardsService} comp={'infoCard'}/>
+                </div>
                 <Link href={CONTACTS} className={styles.buttons}>
                     <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
-                        <Htag tag={'link'}>Связаться с нами</Htag>
+                    <Htag tag={'link'}>Связаться с нами</Htag>
                     </ButtonComponent>
                     <div className={styles.link}><Link href={PRICE}><Htag tag={'link'}>Узнать цены</Htag></Link></div>
                 </Link>

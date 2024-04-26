@@ -1,1 +1,0 @@
-export {HeaderProduct} from './headerProduct'

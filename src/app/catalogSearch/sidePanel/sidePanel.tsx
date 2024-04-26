@@ -5,8 +5,9 @@ import {oauth} from "@/utils/oauth";
 import {companyBase, marketPlaces, menuList} from "@/data/catalogSideSection";
 import {Accordion, AccordionTab} from "primereact/accordion";
 import {Htag} from "@/components/Htag";
-import {LinkComp} from "@/app/catalog/sidePanel/linkComp";
+
 import Link from "next/link";
+import {LinkComp} from "@/app/catalogSearch/sidePanel/linkComp";
 
 
 async function getCategories() {

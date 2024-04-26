@@ -6,6 +6,8 @@ import Image from "next/image";
 import PageDown from "../../../public/sliderIcons/pageDown.svg";
 import PageUp from "../../../public/sliderIcons/pageUp.svg";
 import {InfoCard} from "@/components/infoCard";
+import {ArtCard} from "@/components/artCard";
+import {getInfo} from "next/dist/server/typescript/utils";
 
 interface MobileCarouselPropsType {
     data: any
@@ -33,12 +35,45 @@ export const MobileCarousel = ({data, type}: MobileCarouselPropsType) => {
         autoplaySpeed: 2000,
         centerMode: true,
         cssEase: "linear",
-        className: styles.slider,
+        //className: styles.slider,
         variableWidth: true,
         adaptiveHeight: true
     };
+/*
+    const getArt = () => {
+        data.map((el) => {
+            <ArtCard key={el.id} id={el.id} url={el.url} title={el.title} description={el.description} type={'pars'}/>
+        })
+    }
+    const art = getArt()
 
-    console.log(data)
+    const getInfoCard = () => {
+        data.map((el) => {
+            return <InfoCard key={el.id} id={el.id}
+                             image={<Image
+                                 src={el.src}
+                                 width={40}
+                                 height={40}
+                                 alt={el.title}
+                             />}
+                             title={el.title}
+                             text={el.text}
+                             type={'service'}/>
+        })
+    }
+
+    const infoCard = getInfoCard()
+
+    const getCard = () => {
+        if (type === 'infoCard') {
+            return infoCard
+        }
+        if (type === 'artCard') {
+            return art
+        }
+    }*/
+
+
 
     return (
         <div className={styles.main}>
@@ -61,6 +96,9 @@ export const MobileCarousel = ({data, type}: MobileCarouselPropsType) => {
                                          title={el.title}
                                          text={el.text}
                                          type={'service'}/>
+                    }
+                    if (type === 'artCard') {
+                        return <ArtCard key={el.id} id={el.id} url={el.url} title={el.title} description={el.description} type={'pars'}/>
                     }
                 })}
             </Slider>

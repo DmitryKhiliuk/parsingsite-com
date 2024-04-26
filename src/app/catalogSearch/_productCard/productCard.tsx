@@ -10,9 +10,9 @@ interface ProductCardPropsType {
     image: string
     title: string
     desc: string
-    category: string
-    categoryId: string
-    type: 'categories' | 'tags'
+    category?: string
+    categoryId?: string
+    type?: 'categories' | 'tags'
 }
 
 export const ProductCard = ({image,title, desc, id, category, categoryId, type}: ProductCardPropsType) => {

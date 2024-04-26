@@ -1,1 +1,0 @@
-export {SideCategories} from './sideCategories'
