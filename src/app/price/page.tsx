@@ -10,6 +10,8 @@ import Image from "next/image";
 import {InfoCard} from "@/components/infoCard";
 import Link from "next/link";
 import {Example} from "@/app/price/_example";
+import {CarouselComponent} from "@/components/carouselComponent";
+import {parserService} from "@/data/parserService";
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},
@@ -49,9 +51,12 @@ const Price = () => {
                         </div>
 
                     </div>
-                    <CatalogForm title={'Отправить заявку'} component={'price'} idTag={'Цены'}/>
+                    <div className={styles.catalogForm}>
+                        <CatalogForm title={'Отправить заявку'} component={'price'} idTag={'Цены'}/>
+                    </div>
                 </div>
             </div>
+            <div className={styles.titleMob}><Htag tag={'h3'}>Для чего нужен мониторинг цен конкурентов?</Htag></div>
             <div className={styles.monitoringDesc}>
                 <div className={styles.firstCard}>
                     <Htag tag={'h3'}>Для чего нужен мониторинг цен конкурентов?</Htag>
@@ -73,6 +78,9 @@ const Price = () => {
                                      />}
                     />
                 })}
+            </div>
+            <div className={styles.slider}>
+                <CarouselComponent data={monitoringDesc} comp={'infoCard'} size={'large'}/>
             </div>
             <div className={styles.extraInfo}>
                 <div className={styles.eiIcon}>{icon}</div>
@@ -100,9 +108,15 @@ const Price = () => {
                     />
                 })}
                 <div className={styles.lastCard}>
-                    <div className={styles.lastCardText}>Вы всегда можете обратиться к нам, для разработки любой программы по парсингу. Parsingsite всегда рад работать над новыми решениями для Вашего бизнеса.</div>
-                    <div className={styles.lastCardButton}><Link href={CONTACTS}><Htag tag={'link'}>Написать нам</Htag></Link></div>
+                    <div className={styles.lastCardText}>Вы всегда можете обратиться к нам, для разработки любой
+                        программы по парсингу. Parsingsite всегда рад работать над новыми решениями для Вашего бизнеса.
+                    </div>
+                    <div className={styles.lastCardButton}><Link href={CONTACTS}><Htag tag={'link'}>Написать нам</Htag></Link>
+                    </div>
                 </div>
+            </div>
+            <div className={styles.slider}>
+                <CarouselComponent data={parserDesc} comp={'infoCard'} />
             </div>
             <div className={styles.parserExamples}>
                 <div><Htag tag={'h2'}>Примеры парсера</Htag></div>

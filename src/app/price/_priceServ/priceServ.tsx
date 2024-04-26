@@ -28,8 +28,10 @@ export const PriceServ = ({title, content}: PriceServPropsType) => {
                 return <div key={el.title} className={styles.item}>
                     <div className={styles.subTitle}><Htag tag={'h7'}>{el.title}</Htag></div>
                     <div className={styles.desc}>{el.description}</div>
-                    <div className={styles.price}><Htag tag={'h7'}>{el.price}</Htag></div>
-                    <div className={styles.button}><Link href={'#'}>{button}</Link></div>
+                    <div className={styles.priceBox}>
+                        <div className={styles.price}><Htag tag={'h7'}>{el.price}</Htag></div>
+                        <div className={styles.button}><Link href={'#'}>{button}</Link></div>
+                    </div>
                 </div>
             })}
         </div>

@@ -22,10 +22,11 @@ import {ProductCard} from "@/app/catalogSearch/_productCard";
 interface CarouselComponentPropsType {
     data: any
     title?: string,
-    comp: 'client' | 'about'| 'infoCard' | 'artCard' | 'productCard'
+    comp: 'client' | 'about'| 'infoCard' | 'artCard' | 'productCard',
+    size?: string,
 }
 
-export const CarouselComponent = ({data, title, comp}: CarouselComponentPropsType) => {
+export const CarouselComponent = ({data, title, comp, size}: CarouselComponentPropsType) => {
 
     const [modal, setModal] = useState(false)
     const [modalImg, setModalImg] = useState(-1)
@@ -91,6 +92,7 @@ export const CarouselComponent = ({data, title, comp}: CarouselComponentPropsTyp
                             {comp === 'client' && <ClientSpeakingCard img={el.url!} title={el.title!} desc={el.description}/>}
                             {comp === 'about' && <AboutCard img={el.url!} title={el.title!} desc={el.description}/>}
                             {comp === 'infoCard' && <InfoCard id={el.id!}
+                                                              size={size}
                                                               image={<Image
                                                                   src={el.src!}
                                                                   width={40}
