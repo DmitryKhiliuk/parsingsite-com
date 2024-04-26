@@ -1,34 +1,23 @@
-//.videoButton
-//  width: 147px
-//  height: 147px
-//  display: flex
-//  align-items: center
-//  justify-content: center
-//  border: 2px solid var(--green)
-//  border-radius: 100%
-//  background: rgba(255,255,255, .1)
-//  backdrop-filter: blur(5px)
-//  cursor: pointer
-//
-//
-//  position: absolute
-//  top: 300px
-//  left: 300px
-//  .playIcon
-//    width: 48px
-//    height: 69px
-//    position: relative
 
 .main
-  //overflow: hidden
   position: relative
-
+  .but
+    width: 100%
+    height: 85%
+    position: absolute
+    left: 0
+    right: 0
+    top: 0
+    bottom: 0
+    z-index: 3
   .video
     width: 1440px
     height: 600px
     object-fit: contain
-    //height: 600px
-    //position: relative
+    @media (max-width: 1450px)
+      width: 100%
+      height: 100%
+
 
   &:before
     width: 100px
@@ -40,6 +29,10 @@
     top: -65px
     background: linear-gradient(45deg, #9bde67, #b9df9d)
     z-index: 2
+    @media (max-width: 1450px)
+
+      width: 0
+      height: 0
   &:after
 
     width: 150px
@@ -50,6 +43,9 @@
     left: -60px
     bottom: -40px
     background: #FFF
+    @media (max-width: 1450px)
+      width: 0
+      height: 0
 
 
 

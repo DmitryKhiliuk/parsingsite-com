@@ -12,6 +12,7 @@ import {OrderParser} from "@/app/_orderParser";
 import {ArtCard} from "@/components/artCard";
 import {PersonalCard} from "@/app/about/_personalCard";
 import Link from "next/link";
+import {parserService} from "@/data/parserService";
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},
@@ -34,7 +35,7 @@ const About = () => {
                             </div>
                             <Link href={CONTACTS} className={styles.titleButton}>
                                 <ButtonComponent apperance={'secondary'} type={'submit'} size={'large'}>
-                                    <Htag tag={'link'}>Написать нам</Htag>
+                                    <Htag tag={'link'}>Оставить заявку</Htag>
                                 </ButtonComponent>
                             </Link>
                         </div>
@@ -59,16 +60,23 @@ const About = () => {
                 </div>
                 <div className={styles.cards}>
                     {whyUns.map((el) => {
-                        return <ArtCard key={el.id} id={el.id} title={el.title} url={el.url} description={el.description} type={'about'}/>
+                        return <ArtCard key={el.id} id={el.id} title={el.title} url={el.url}
+                                        description={el.description} type={'about'}/>
                     })}
+                </div>
+                <div className={styles.slider}>
+                    <CarouselComponent data={whyUns} comp={'artCard'}/>
                 </div>
             </section>
             <section className={styles.personal}>
                 <Htag tag={'h2'}>Наша команда</Htag>
                 <div className={styles.personalCards}>
                     {personalData.map((el) => {
-                        return <PersonalCard key={el.id} id={el.id} url={el.url} name={el.name} desc={el.desc}/>
-                    })}
+                            return <PersonalCard key={el.id} id={el.id} url={el.url} name={el.name} desc={el.desc}/>
+                        })}
+                </div>
+                <div className={styles.slider}>
+                    <CarouselComponent data={personalData} comp={'personal'}/>
                 </div>
             </section>
             <OrderParser/>

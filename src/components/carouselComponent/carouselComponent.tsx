@@ -18,11 +18,12 @@ import {AboutCard} from "../../app/about/_aboutCard";
 import {InfoCard} from "@/components/infoCard";
 import {ArtCard} from "@/components/artCard";
 import {ProductCard} from "@/app/catalogSearch/_productCard";
+import {PersonalCard} from "@/app/about/_personalCard";
 
 interface CarouselComponentPropsType {
     data: any
     title?: string,
-    comp: 'client' | 'about'| 'infoCard' | 'artCard' | 'productCard',
+    comp: 'client' | 'about'| 'infoCard' | 'artCard' | 'productCard' | 'personal',
     size?: string,
 }
 
@@ -109,7 +110,7 @@ export const CarouselComponent = ({data, title, comp, size}: CarouselComponentPr
                                                                     title={el.name}
                                                                     desc={el.short_description}
                             />}
-
+                            {comp === 'personal' && <PersonalCard key={el.id} id={el.id} url={el.url} name={el.name} desc={el.desc}/>}
                         </div>
                     })}
                 </Slider>

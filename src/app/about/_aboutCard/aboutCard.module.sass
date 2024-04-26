@@ -6,6 +6,8 @@
   display: flex
   flex-direction: column
   justify-content: space-between
+  @media (max-width: 768px)
+    width: 325px
   .cardText
     height: 233px
     padding: 40px
@@ -15,11 +17,16 @@
     .textBox
       .title
         margin-bottom: 15px
+    .button
+      color: var(--dark_green)
+      cursor: pointer
 
   .cardImage
     width: 453px
     height: 250px
     position: relative
     overflow: hidden
+    @media (max-width: 768px)
+      width: 325px
     .img
       object-fit: cover
