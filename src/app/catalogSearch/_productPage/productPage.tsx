@@ -15,6 +15,7 @@ import 'dayjs/locale/ru'
 import cn from "classnames";
 import {Rating} from "primereact/rating";
 import {FeedBackForm} from "./_feedBackForm";
+import {FormMenu} from "@/app/catalogSearch/_formMenu/formMenu";
 
 interface ProductPagePropsType {
     id: string
@@ -136,11 +137,17 @@ export const ProductPage = async ({id, type, category, categoryId}:ProductPagePr
                                             })}
                                         </div>
                                     </div>
-                                    <Link href={"https://parsingsite.ru/wp-content/uploads/woocommerce_uploads/2024/03/autoeuro-2024-02-21-15-17-01-fgjej1.xlsx"} download={true} className={styles.button}>
-                                        <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
-                                            <Htag tag={'link'}>Скачать пример</Htag>
-                                        </ButtonComponent>
-                                    </Link>
+                                    <div className={styles.buttons}>
+                                        <Link href={"https://parsingsite.ru/wp-content/uploads/woocommerce_uploads/2024/03/autoeuro-2024-02-21-15-17-01-fgjej1.xlsx"} download={true} className={styles.buttonLoad}>
+                                            <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
+                                                <Htag tag={'link'}>Скачать пример</Htag>
+                                            </ButtonComponent>
+                                        </Link>
+                                        <div className={styles.buttonForm}>
+                                            <FormMenu productName={product.name}/>
+                                        </div>
+                                    </div>
+
                                 </div>
                             </div>
                             {/*<div className={styles.menu}>
@@ -162,17 +169,14 @@ export const ProductPage = async ({id, type, category, categoryId}:ProductPagePr
                                                 <div className={styles.comments}>
                                                     {reviews.map((el) => {
                                                         return <div key={el.id} className={styles.item}>
-                                                            <div
-                                                                className={styles.date}>{dayjs(el.date_created).format('DD MMMM YYYY')}</div>
-                                                            <div className={styles.cont}>
-                                                                <div className={styles.name}><Htag
-                                                                    tag={'h7'}>{el.reviewer ? el.reviewer : 'Аноним'}</Htag>
-                                                                </div>
-                                                                <div className={styles.textReview}
-                                                                     dangerouslySetInnerHTML={{__html: el.review}}/>
+                                                            <div className={styles.date}>
+                                                                {dayjs(el.date_created).format('DD MMMM YYYY')}
                                                             </div>
-                                                            <div
-                                                                className={cn("card flex justify-content-center", styles.rate)}>
+                                                            <div className={styles.name}>
+                                                                <Htag tag={'h7'}>{el.reviewer ? el.reviewer : 'Аноним'}</Htag>
+                                                            </div>
+                                                            <div className={styles.review} dangerouslySetInnerHTML={{__html: el.review}}/>
+                                                            <div className={cn("card flex justify-content-center", styles.rate)}>
                                                                 <Rating value={el.rating} readOnly cancel={false}/>
                                                             </div>
                                                         </div>

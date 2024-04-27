@@ -31,14 +31,14 @@ export const FeedBackForm = ({id}: FeedBackForm) => {
 
 
     const showSuccess = () => {
-        toast.current?.show({severity:'success', summary: 'Success', detail:'Спасибо за отзыв!', life: 3000});
+        toast.current?.show({severity: 'success', summary: 'Success', detail: 'Спасибо за отзыв!', life: 3000});
     }
 
     const showError = () => {
-        toast.current?.show({severity:'error', summary: 'Error', detail:'Произошла ошибка', life: 3000});
+        toast.current?.show({severity: 'error', summary: 'Error', detail: 'Произошла ошибка', life: 3000});
     }
 
-    async function setProductMessage(url, { arg }: { arg: any}) {
+    async function setProductMessage(url, {arg}: { arg: any }) {
 
         /*const oauth = new OAuth({
             consumer: {
@@ -75,18 +75,17 @@ export const FeedBackForm = ({id}: FeedBackForm) => {
         })
         if (res.ok) {
             showSuccess()
-        }
-        else showError()
+        } else showError()
         return res
     }
 
-    const { trigger } = useSWRMutation(`${HOST}/products/reviews`, setProductMessage)
+    const {trigger} = useSWRMutation(`${HOST}/products/reviews`, setProductMessage)
 
     const {
         register,
         handleSubmit,
         watch,
-        formState: { errors },
+        formState: {errors},
         control
     } = useForm<Inputs>()
 
@@ -97,7 +96,7 @@ export const FeedBackForm = ({id}: FeedBackForm) => {
                 "review": data.message,
                 "reviewer": data.name,
                 "reviewer_email": data.mail,
-                "rating":   data.rating,
+                "rating": data.rating,
             })
 
         } catch (e) {
@@ -122,7 +121,7 @@ export const FeedBackForm = ({id}: FeedBackForm) => {
                     <div style={{color: 'red'}}>{errors.rating?.message}</div>
                 </div>
                 <div className={styles.inputBox}>
-                <div className={styles.formInput}>
+                    <div className={styles.formInput}>
                         <label htmlFor="name"><Htag tag={'breadcrumbs'}>Имя*</Htag></label>
                         <InputText id="name" aria-describedby="username-help"
                                    placeholder={'Введите имя'}
@@ -131,7 +130,7 @@ export const FeedBackForm = ({id}: FeedBackForm) => {
                         <div style={{color: 'red'}}>{errors.name?.message}</div>
                     </div>
                     <div className={styles.formInput}>
-                    <label htmlFor="mail"><Htag tag={'breadcrumbs'}>Почта*</Htag></label>
+                        <label htmlFor="mail"><Htag tag={'breadcrumbs'}>Почта*</Htag></label>
                         <InputText id="mail" aria-describedby='mail'
                                    placeholder={'info@gmail.com'}
                                    {...register("mail", {
@@ -144,15 +143,17 @@ export const FeedBackForm = ({id}: FeedBackForm) => {
                 </div>
                 <div className={styles.formArea}>
                     <label htmlFor="message"><Htag tag={'breadcrumbs'}>Ваш отзыв</Htag></label>
-                    <InputTextarea  id="message" aria-describedby='message'
-                               placeholder={'Напишите пару слов о данной услуге ...'} {...register("message")}
-                               className={styles.area}/>
+                    <InputTextarea id="message" aria-describedby='message'
+                                   placeholder={'Напишите пару слов о данной услуге ...'} {...register("message")}
+                                   className={styles.area}/>
                 </div>
                 <input type="submit" style={{display: 'none'}}/>
                 <div className={styles.button}>
-                    <ButtonComponent apperance={'primary'} size={'large'} type={'submit'}><Htag tag={'link'}>Написать отзыв</Htag></ButtonComponent>
+                    <ButtonComponent apperance={'primary'} size={'large'} type={'submit'}><Htag tag={'link'}>Написать
+                        отзыв</Htag></ButtonComponent>
                     <div className={styles.text}>
-                        <Htag tag={'breadcrumbs'}>Нажимая кнопку «Написать отзыв», вы даете согласие на обработку персональных данных</Htag>
+                        <Htag tag={'breadcrumbs'}>Нажимая кнопку «Написать отзыв», вы даете согласие на обработку
+                            персональных данных</Htag>
                     </div>
 
                 </div>

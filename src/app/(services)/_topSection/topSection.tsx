@@ -6,6 +6,7 @@ import {ButtonComponent} from "@/components/button";
 import {MAIN} from "@/const/routes";
 import {ModalWrapper} from "@/components/modalWrapper";
 import type {Metadata} from "next";
+import {FormMenu} from "@/app/catalogSearch/_formMenu/formMenu";
 
 interface TopSectionPropsType {
     data: {
@@ -45,7 +46,12 @@ export const TopSection = ({data, image}:TopSectionPropsType) => {
                             </div>
                         </div>
                         <div className={styles.topButton}>
-                            <ModalWrapper title={'Оставить заявку'} apperance={'secondary'}/>
+                            <div className={styles.modalButton}>
+                                <ModalWrapper title={'Оставить заявку'} apperance={'secondary'}/>
+                            </div>
+                            <div className={styles.buttonForm}>
+                                <FormMenu productName={data.title}/>
+                            </div>
                         </div>
                     </div>
                     <div className={styles.image}>

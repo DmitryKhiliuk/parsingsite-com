@@ -2,19 +2,26 @@
   .container
     margin: 0 auto
     max-width: 1440px
+
     .topSection
       display: flex
       justify-content: space-between
       gap: 40px
+      @media (max-width: 1450px)
+        padding: 0 25px
       .topContent
-        width: 1070px
+        max-width: 1070px
         .header
           .bread
             margin: 30px 0 40px
           .mainSection
             display: flex
             justify-content: space-between
-
+            gap: 40px
+            @media (max-width: 1450px)
+              justify-content: flex-start
+            @media (max-width: 1024px)
+              flex-direction: column
             .imageBox
               width: 330px
               overflow: hidden
@@ -28,14 +35,19 @@
                 .img
                   object-fit: cover
             .content
-              width: 700px
+              max-width: 700px
               display: flex
               flex-direction: column
               justify-content: space-between
               .text
                 .title
+
                 .shortDesc
                   margin: 15px 0 10px
+                  @media (max-width: 1450px)
+                    width: 500px
+                  @media (max-width: 1450px)
+                    width: 325px
                 .categories
                   margin-top: 5px
                   display: flex
@@ -45,8 +57,17 @@
                   .items
                     text-decoration: underline
                     color: var(--dark_green)
-              .button
-
+              .buttons
+                display: flex
+                flex-direction: column
+                gap: 10px
+                @media (max-width: 1280px)
+                  margin-top: 20px
+                .buttonLoad
+                .buttonForm
+                  display: none
+                  @media (max-width: 1280px)
+                    display: block
           .menu
             display: flex
             justify-content: flex-start
@@ -57,11 +78,13 @@
           margin-top: 40px
           .text
             padding-top: 30px
-            width: 1070px
+            max-width: 1070px
             aspect-ratio: 1 / 1
             //overflow: hidden
+
             div
-              width: 1070px
+              width: 100% !important
+
             h2
               margin-bottom: 20px
             p
@@ -69,25 +92,46 @@
             img
               object-fit: cover
             video
-              width: 1070px
+              width: 100%
+              height: auto
+            span
+              width: 100%
           .reviews
             margin: 30px 0 60px 0
             .comments
               .item
-                display: flex
-                justify-content: space-between
-                gap: 10px
-                padding: 30px 0
+                //display: flex
+                //justify-content: space-between
+                //gap: 10px
+                //padding: 30px 0
+                //border-bottom: 1px solid var(--border)
+                display: grid
+                grid-template-areas: "date name rate" ". review ."
+                grid-template-columns: 20% 60% 20%
+                margin: 10px 0 10px
                 border-bottom: 1px solid var(--border)
+                @media (max-width: 768px)
+                  grid-template-areas: "name rate" "date ." "review review"
+                  grid-template-columns: 60% 40%
                 .date
-                .cont
-                  width: 50%
-                  .name
-                  .textReview
+                  grid-area: date
+                  @media (max-width: 768px)
                     margin-top: 10px
+                .name
+                  grid-area: name
+                .review
+                  grid-area: review
+                  margin-top: 10px
+                  color: var(--black)
+                  @media (max-width: 768px)
+                    margin-bottom: 10px
                 .rate
+                  grid-area: rate
+                  align-content: flex-end
       .post
         margin-top: 95px
         width: 330px
+        @media (max-width: 1280px)
+          display: none
     .bottomSection
       margin-top: 140px

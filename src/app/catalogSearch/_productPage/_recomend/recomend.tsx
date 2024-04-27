@@ -6,6 +6,7 @@ import Link from "next/link";
 
 import {Htag} from "@/components/Htag";
 import {ProductCard} from "@/app/catalogSearch/_productCard";
+import {CarouselComponent} from "@/components/carouselComponent";
 
 interface RecomendPropsType {
     id: string
@@ -55,17 +56,17 @@ async function getProductCategory(id) {
     return response.json()
 }
 
-export const Recomend = async ({id}:RecomendPropsType) => {
+export const Recomend = async ({id}: RecomendPropsType) => {
 
     const product = await getProduct(id)
 
-    const categories: {name: string, id: string}[] = []
+    const categories: { name: string, id: string }[] = []
     await product.categories.forEach((el) => categories.push({name: el.name, id: el.id}))
 
-    const tags: {name: string, id: string}[] = []
+    const tags: { name: string, id: string }[] = []
     product.tags.forEach((el) => tags.push({name: el.name, id: el.id}))
 
-    let res:any = []
+    let res: any = []
 
     categories.sort().reverse()
 
@@ -74,35 +75,44 @@ export const Recomend = async ({id}:RecomendPropsType) => {
         res.push(productsRec)
     }
 
+    const publishProducts = res.flat().filter((el) => el.status === 'publish')
 
+    const sameProducts = publishProducts.filter((el, index) => index < 4)
+    const recProducts = publishProducts.filter((el, index) => index > 4 && index <= 8)
 
     return (
         <div>
-            <Htag tag={'h2'}>Похожие товары</Htag>
+            <div className={styles.title}><Htag tag={'h2'}>Похожие товары</Htag></div>
             <div className={styles.products}>
-                {res.flat().filter((el) => el.status === 'publish').map((el, index) => {
-                    if (index < 4) {
-                        return <ProductCard key={el.id}
-                                            id={el.id}
-                                            image={el.images[0]!.src}
-                                            title={el.name}
-                                            desc={el.short_description}
-                        />
-                    }
+                {sameProducts.map((el, index) => {
+
+                    return <ProductCard key={el.id}
+                                        id={el.id}
+                                        image={el.images[0]!.src}
+                                        title={el.name}
+                                        desc={el.short_description}
+                    />
+
                 })}
             </div>
-            <Htag tag={'h2'}>Рекомендуем посмотреть</Htag>
+            <div className={styles.mobile}>
+                <CarouselComponent data={sameProducts} comp={'productCard'}/>
+            </div>
+            <div className={styles.title}><Htag tag={'h2'}>Рекомендуем посмотреть</Htag></div>
             <div className={styles.products}>
-                {res.flat().filter((el) => el.status === 'publish').map((el, index) => {
-                    if (index >= 4 && index < 8 ) {
-                        return <ProductCard key={el.id}
-                                            id={el.id}
-                                            image={el.images[0]!.src}
-                                            title={el.name}
-                                            desc={el.short_description}
-                        />
-                    }
+                {recProducts.map((el, index) => {
+
+                    return <ProductCard key={el.id}
+                                        id={el.id}
+                                        image={el.images[0]!.src}
+                                        title={el.name}
+                                        desc={el.short_description}
+                    />
+
                 })}
+            </div>
+            <div className={styles.mobile}>
+                <CarouselComponent data={recProducts} comp={'productCard'}/>
             </div>
         </div>
 
