@@ -1,6 +1,5 @@
 import React from 'react';
-import {BLOG, CATALOG, HOST, MAIN, WP} from "@/const/routes";
-import {ProductCard} from "@/app/catalogSearch/_productCard";
+import {BLOG, MAIN, WP} from "@/const/routes";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
@@ -8,6 +7,7 @@ import {oauth} from "@/utils/oauth";
 import Link from "next/link";
 import {ButtonComponent} from "@/components/button";
 import {BlogCard} from "@/app/blog/_blogCard";
+import {CatalogMenu} from "@/app/catalogSearch/_catalogMenu/catalogMenu";
 
 
 async function getData(category:string, count: string) {
@@ -81,6 +81,7 @@ const Products = async ({ params, searchParams }: { params: {category: string}, 
                 <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                 <div className={styles.title}><Htag tag={'h1'}>{title}</Htag></div>
             </div>
+            <CatalogMenu type={'blog'}/>
             <div className={styles.cards}>
                 {cat[0].map((el) => {
 

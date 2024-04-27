@@ -5,6 +5,12 @@ import Image from "next/image";
 import styles from './catalogMenu.module.sass'
 import {Sidebar} from "primereact/sidebar";
 import {SidePanel} from "@/app/catalogSearch/sidePanel";
+import {SidePanelBlog} from "@/app/blog/_sidePanel";
+
+
+interface CatalogMenuPropsType {
+    type: 'catalog' | 'blog'
+}
 
 const icon = <Image
     src="/icons/sort.svg"
@@ -20,13 +26,19 @@ const close = <Image
     alt="close"
 />
 
-export const CatalogMenu = () => {
+export const CatalogMenu = ({type}:CatalogMenuPropsType) => {
 
     const [visible, setVisible] = useState(false)
 
     const onClickHandler = () => {
         setVisible(!visible)
     }
+
+    const getContent = () => {
+        if (type === 'catalog') {return <SidePanel/>}
+        if (type === 'blog') {return <SidePanelBlog/>}
+    }
+    const content = getContent()
 
     return (
         <>
@@ -39,7 +51,7 @@ export const CatalogMenu = () => {
                          blockScroll={true}
                          style={{width: 1024, paddingLeft: 15, borderWidth: 1, borderColor: 'rgba(36,36,36,.2)'}}>
                     <div className={styles.content}>
-                        <SidePanel/>
+                        {content}
                     </div>
                 </Sidebar>
             </div>

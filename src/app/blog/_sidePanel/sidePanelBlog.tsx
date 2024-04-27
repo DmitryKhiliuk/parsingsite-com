@@ -52,7 +52,7 @@ async function getTags() {
     return response.json()
 }
 
-export const SidePanel = async () => {
+export const SidePanelBlog = async () => {
     const categories = await getCategories()
     const tagsResp = await getTags()
     const tags = tagsResp.filter((el) => el.count !== 0)

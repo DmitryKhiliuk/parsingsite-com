@@ -82,7 +82,7 @@ const Products = async ({ params, searchParams }: { params: {category: string}, 
                 <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                 <div className={styles.title}><Htag tag={'h1'}>{title}</Htag></div>
             </div>
-            <CatalogMenu/>
+            <CatalogMenu type={'catalog'}/>
             <div className={styles.cards}>
                 {cat[0].map((el) => {
                     if (el.images[0]) {

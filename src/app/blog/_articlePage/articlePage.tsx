@@ -163,7 +163,7 @@ export const ArticlePage = async ({id, type, category, categoryId}:ArticlePagePr
                 <div className={styles.content}>
                     <div dangerouslySetInnerHTML={{__html: post.content.rendered}} />
                 </div>
-                <div><PrevArticleComp id={id}/></div>
+                <div className={styles.prev}><PrevArticleComp id={id}/></div>
             </div>
         </article>
     );

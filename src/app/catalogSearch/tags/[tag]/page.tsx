@@ -7,6 +7,7 @@ import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
 import {ProductCard} from "@/app/catalogSearch/_productCard";
 import {ButtonComponent} from "@/components/button";
+import {CatalogMenu} from "@/app/catalogSearch/_catalogMenu/catalogMenu";
 
 interface TagsPropsType {
     params: {
@@ -82,6 +83,7 @@ const Tags = async ({ params, searchParams }: { params: {tag: string}, searchPar
                 <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                 <div className={styles.title}><Htag tag={'h1'}>{tagsForTitle.name}</Htag></div>
             </div>
+            <CatalogMenu type={'catalog'}/>
             <div className={styles.cards}>
                 {tagsProduct[0].map((el) => {
                     if (el.images[0]) {

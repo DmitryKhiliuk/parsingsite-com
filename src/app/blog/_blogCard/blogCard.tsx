@@ -46,7 +46,7 @@ export const BlogCard = ({id,date,title,url,description, category, categoryId, t
                     <div className={styles.date}><Htag tag={'breadcrumbs'}>{dayjs(date).format('DD MMMM YYYY')}</Htag>
                     </div>
                     <div className={styles.title}><Htag tag={'h7'}>{htmlTitle}</Htag></div>
-                    <div className={styles.desc}>{desc}</div>
+                    <div className={styles.desc}>{htmlDescription}</div>
                     <div className={styles.lastCardButton}><Link href={`/blog/${id}?type=${type}&category=${category}&categoryId=${categoryId}`}><Htag tag={'link'}>Читать далее</Htag></Link></div>
                 </div>
             </div>

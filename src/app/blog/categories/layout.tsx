@@ -2,7 +2,7 @@ import type {Metadata} from "next";
 import * as React from "react";
 import styles from '../blog.module.sass'
 import {OrderParser} from "@/app/_orderParser";
-import {SidePanel} from "@/app/blog/_sidePanel";
+import {SidePanelBlog} from "@/app/blog/_sidePanel";
 
 export const metadata: Metadata = {
     title: "Каталог",
@@ -22,7 +22,7 @@ export default function CategoriesLayout({
 
                 <div className={styles.content}>
                     <div className={styles.side}>
-                        <SidePanel/>
+                        <SidePanelBlog/>
                     </div>
                     {children}
                 </div>
