@@ -9,8 +9,8 @@ import {ExamplesWorksOfMobile} from "@/app/(services)/servicesMobile/_examplesWo
 import type {Metadata} from "next";
 
 export const metadata: Metadata = {
-    title: "parsingsite.ru",
-    description: "Ищете парсер сайтов для сбора данных или товаров с сайтов конкурентов? Закажите парсинг сайтов в таблицу Ексель, CSV JSON у нас со скидкой!",
+    title: "Парсинг мобильных приложений",
+    description: "Закажите услугу парсинга мобильных приложений прямо сейчас и получите бесплатную консультацию и индивидуальную Full-time команду!",
 };
 
 const ServicesMobile = () => {

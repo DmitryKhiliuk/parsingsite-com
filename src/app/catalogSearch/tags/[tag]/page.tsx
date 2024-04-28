@@ -8,6 +8,7 @@ import {Htag} from "@/components/Htag";
 import {ProductCard} from "@/app/catalogSearch/_productCard";
 import {ButtonComponent} from "@/components/button";
 import {CatalogMenu} from "@/app/catalogSearch/_catalogMenu/catalogMenu";
+import type {Metadata} from "next";
 
 interface TagsPropsType {
     params: {
@@ -66,6 +67,14 @@ async function getTag(tag:string) {
     return response.json()
 }
 
+export async function generateMetadata({ params, searchParams }: { params: {tag: string}, searchParams: {[key: string]: string} }): Promise<Metadata> {
+    const catForTitle = await getTag(params.tag)
+
+    return {
+        title: catForTitle.yoast_head_json.title,
+        description: catForTitle.yoast_head_json.description
+    }
+}
 
 const Tags = async ({ params, searchParams }: { params: {tag: string}, searchParams: {[key: string]: string} }) => {
 

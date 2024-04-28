@@ -8,6 +8,7 @@ import {oauth} from "@/utils/oauth";
 import Link from "next/link";
 import {ButtonComponent} from "@/components/button";
 import {BlogCard} from "@/app/blog/_blogCard";
+import type {Metadata} from "next";
 
 
 async function getData(tag:string, count: string) {
@@ -58,6 +59,16 @@ async function getCategory(category:string) {
         method: "GET"
     })
     return response.json()
+}
+
+
+export async function generateMetadata({ params, searchParams }: { params: {category: string}, searchParams: {[key: string]: string} }): Promise<Metadata> {
+    const catForTitle = await getCategory(params.category)
+
+    return {
+        title: catForTitle.yoast_head_json.title,
+        description: catForTitle.yoast_head_json.description
+    }
 }
 
 const Products = async ({ params, searchParams }: { params: {tag: string}, searchParams: {[key: string]: string} }) => {

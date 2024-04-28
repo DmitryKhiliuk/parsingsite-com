@@ -1,3 +1,4 @@
+import {ProgressSpinner} from "primereact/progressspinner";
 import {Loader} from "@/components/loader/loader";
 
 export default function Loading() {

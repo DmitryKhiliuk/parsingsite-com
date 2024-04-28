@@ -12,8 +12,8 @@ import {ExamplesWorksOfMonitoring} from "@/app/(services)/servicesMonitoring/_ex
 import type {Metadata} from "next";
 
 export const metadata: Metadata = {
-    title: "parsingsite.ru",
-    description: "Ищете парсер сайтов для сбора данных или товаров с сайтов конкурентов? Закажите парсинг сайтов в таблицу Ексель, CSV JSON у нас со скидкой!",
+    title: "Мониторинг цен",
+    description: "Закажите услугу по разработке программного обеспечения для мониторинга цен прямо сейчас и получите бесплатную консультацию и индивидуальную Full-time команду!\n",
 };
 
 const ServicesMonitoring = () => {

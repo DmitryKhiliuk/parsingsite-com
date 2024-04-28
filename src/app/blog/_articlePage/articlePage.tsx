@@ -9,6 +9,7 @@ import 'dayjs/locale/ru'
 import {Htag} from "@/components/Htag";
 import Link from "next/link";
 import {PrevArticleComp} from "@/app/blog/_prevArticleComp";
+import type {Metadata} from "next";
 
 interface ArticlePagePropsType {
     id: string

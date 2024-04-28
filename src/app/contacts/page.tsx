@@ -10,12 +10,19 @@ import Whatsapp from '../../../public/contactsIcons/logos_whatsapp-icon.svg'
 import Telegram from '../../../public/contactsIcons/logos_telegram-icon.svg'
 import Message from '../../../public/contactsIcons/Component 1.svg'
 import {CatalogForm} from "@/components/catalogForm";
+import type {Metadata} from "next";
 
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},
     {label: 'Контакты', url: CONTACTS},
 ]
+
+
+export const metadata: Metadata = {
+    title: "Контакты",
+    description: "Контакты - . Парсинг сайтов .Заказать парсинг сайтов, товаров. Получение и обновление данных в Excel формате.",
+};
 
 const Contacts = () => {
 

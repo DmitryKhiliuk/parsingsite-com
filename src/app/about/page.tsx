@@ -13,11 +13,18 @@ import {ArtCard} from "@/components/artCard";
 import {PersonalCard} from "@/app/about/_personalCard";
 import Link from "next/link";
 import {parserService} from "@/data/parserService";
+import type {Metadata} from "next";
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},
     {label: 'О нас', url: ABOUT},
 ]
+
+export const metadata: Metadata = {
+    title: "О нас",
+    description: "О нас - . Парсинг сайтов .Заказать парсинг сайтов, товаров. Получение и обновление данных в Excel формате.",
+};
+
 
 
 const About = () => {

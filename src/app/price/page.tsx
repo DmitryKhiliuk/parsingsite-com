@@ -12,6 +12,7 @@ import Link from "next/link";
 import {Example} from "@/app/price/_example";
 import {CarouselComponent} from "@/components/carouselComponent";
 import {parserService} from "@/data/parserService";
+import type {Metadata} from "next";
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},
@@ -24,6 +25,11 @@ const icon = <Image
     height={24}
     alt="icon"
 />
+
+export const metadata: Metadata = {
+    title: "Цены",
+    description: "Хотите узнать стоимость на услугу парсинг сайта? Цены на парсинг любых сайтов в Москве и России начинаются от 500 рублей. Выгодная цена на парсинг!",
+};
 
 const Price = () => {
     return (

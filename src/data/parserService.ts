@@ -1,7 +1,7 @@
 export const parserServiceTopSection = {
     page: 'Парсинг сайтов',
     title: 'Парсинг сайтов',
-    text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
+    text: 'У нас можно заказать услуги парсера сайтов любой сложности. Парсинг помогает быстро собрать, обработать и проанализировать большие объёмы информации на различных сайтах. Дополнительно выполняют анализ и преобразование данных с целью их структурированного представления в Excel, CSV и JSON. Мы можем разработать программу парсер для любых сайтов для сравнения цен конкурентов и других необходимых задач.'
 }
 
 

@@ -8,6 +8,7 @@ import {oauth} from "@/utils/oauth";
 import Link from "next/link";
 import {ButtonComponent} from "@/components/button";
 import {CatalogMenu} from "@/app/catalogSearch/_catalogMenu/catalogMenu";
+import type {Metadata} from "next";
 
 
 async function getData(category:string, count: string) {
@@ -60,6 +61,21 @@ async function getCategory(category:string) {
         method: "GET"
     })
     return response.json()
+}
+
+export async function generateMetadata({ params, searchParams }: { params: {category: string}, searchParams: {[key: string]: string} }): Promise<Metadata> {
+    const catForTitle = await getCategory(params.category)
+
+    if (params.category === 'all') {
+        return {
+            title: 'Каталог | Все категории',
+            description: "Каталог - . Парсинг сайтов .Заказать парсинг сайтов, товаров. Получение и обновление данных в Excel формате."
+        }
+    }
+    return {
+        title: catForTitle.yoast_head_json.title,
+        description: catForTitle.yoast_head_json.description
+    }
 }
 
 const Products = async ({ params, searchParams }: { params: {category: string}, searchParams: {[key: string]: string} }) => {

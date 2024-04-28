@@ -11,9 +11,13 @@ import {ExamplesWorks} from "@/app/(services)/servicesParsing/_examplesWorks";
 import {WhyUs} from "@/app/(services)/servicesParsing/_whyUs";
 import {parserServiceTopSection} from "@/data/parserService";
 import {TopImageParsing} from "@/app/(services)/servicesParsing/_topImageParsing";
+import type {Metadata} from "next";
 
 
-
+export const metadata: Metadata = {
+    title: "Парсинг сайтов",
+    description: "Закажите услугу парсинга сайта прямо сейчас и получите бесплатную консультацию и индивидуальную Full-time команду!",
+};
 
 const servicesParsing = () => {
     return (
