@@ -1,11 +1,12 @@
 'use client'
-import React, {useState} from 'react';
+import React, {Suspense, useState} from 'react';
 import {Htag} from "@/components/Htag";
 import Image from "next/image";
 import styles from './catalogMenu.module.sass'
 import {Sidebar} from "primereact/sidebar";
 import {SidePanel} from "@/app/catalogSearch/sidePanel";
 import {SidePanelBlog} from "@/app/blog/_sidePanel";
+import {Loader} from "@/components/loader/loader";
 
 
 interface CatalogMenuPropsType {
@@ -51,7 +52,16 @@ export const CatalogMenu = ({type}:CatalogMenuPropsType) => {
                          blockScroll={true}
                          style={{width: 1024, paddingLeft: 15, borderWidth: 1, borderColor: 'rgba(36,36,36,.2)'}}>
                     <div className={styles.content}>
-                        {content}
+                        <Suspense fallback={
+                            <div style={{
+                                marginLeft: "100px",
+                                marginTop: "200px",
+                            }}>
+                                <Loader/>
+                            </div>
+                        }>
+                            {content}
+                        </Suspense>
                     </div>
                 </Sidebar>
             </div>

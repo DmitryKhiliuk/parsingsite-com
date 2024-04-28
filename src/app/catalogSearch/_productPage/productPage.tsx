@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {Suspense} from 'react';
 import {CATALOG, HOST, MAIN} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {BreadCrumbs} from "@/components/BreadCrumbs";
@@ -200,7 +200,9 @@ export const ProductPage = async ({id, type, category, categoryId}:ProductPagePr
                     </div>
                 </div>
                 <div className={styles.bottomSection}>
-                    <Recomend id={id}/>
+                    <Suspense>
+                        <Recomend id={id}/>
+                    </Suspense>
                 </div>
             </div>
         </div>
