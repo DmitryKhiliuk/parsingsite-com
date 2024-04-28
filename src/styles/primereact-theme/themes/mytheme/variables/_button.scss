@@ -420,7 +420,7 @@ $speedDialActionHeight: 3rem;
 
 /// Background color of any action button on speed dial 
 /// @group button
-$speedDialActionBg: #495057;
+$speedDialActionBg: var(--black);
 
 /// Background color of any action button on speed dial in hover state
 /// @group button

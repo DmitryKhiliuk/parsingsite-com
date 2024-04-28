@@ -21,6 +21,8 @@
 }
 
 .p-speeddial-action {
+	cursor: none;
+	margin-bottom: 10px;
 	width: $speedDialActionWidth;
 	height: $speedDialActionHeight;
 	background: $speedDialActionBg;
