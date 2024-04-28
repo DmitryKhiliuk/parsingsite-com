@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {Suspense} from 'react';
 import styles from './servicesParsing.module.sass'
 import {TopSection} from "../_topSection";
 import {SecondSection} from "@/app/(services)/servicesParsing/_secondSection";
@@ -12,6 +12,7 @@ import {WhyUs} from "@/app/(services)/servicesParsing/_whyUs";
 import {parserServiceTopSection} from "@/data/parserService";
 import {TopImageParsing} from "@/app/(services)/servicesParsing/_topImageParsing";
 import type {Metadata} from "next";
+import {Loader} from "@/components/loader/loader";
 
 
 export const metadata: Metadata = {
@@ -28,7 +29,9 @@ const servicesParsing = () => {
             <Applying/>
             <Competitors/>
             <HowItWorks/>
-            <ExamplesWorks/>
+            <Suspense fallback={<Loader/>}>
+                <ExamplesWorks/>
+            </Suspense>
             <WhyUs/>
             <OrderParser/>
         </div>

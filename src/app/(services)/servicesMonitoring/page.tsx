@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {Suspense} from 'react';
 import {TopSection} from "../_topSection";
 import {monitoringServiceTopSection} from "@/data/monitoringSevice";
 import {TopImageMonitoring} from "@/app/(services)/servicesMonitoring/_topImageMonitoring";
@@ -10,6 +10,7 @@ import {SectionSixMonitoring} from "@/app/(services)/servicesMonitoring/_section
 import {SectionSevenMonitoring} from "@/app/(services)/servicesMonitoring/_sectionSevenMonitoring";
 import {ExamplesWorksOfMonitoring} from "@/app/(services)/servicesMonitoring/_examplesWorksOfMonitoring";
 import type {Metadata} from "next";
+import {Loader} from "@/components/loader/loader";
 
 export const metadata: Metadata = {
     title: "Мониторинг цен",
@@ -27,7 +28,9 @@ const ServicesMonitoring = () => {
             <SectionSixMonitoring/>
             <SectionSevenMonitoring/>
             <div id={'exampleMonitoring'}>
-                <ExamplesWorksOfMonitoring/>
+                <Suspense fallback={<Loader/>}>
+                    <ExamplesWorksOfMonitoring/>
+                </Suspense>
             </div>
         </div>
     );

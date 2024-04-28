@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {Suspense} from 'react';
 import styles from './price.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {CONTACTS, MAIN, PRICE} from "@/const/routes";
@@ -13,6 +13,7 @@ import {Example} from "@/app/price/_example";
 import {CarouselComponent} from "@/components/carouselComponent";
 import {parserService} from "@/data/parserService";
 import type {Metadata} from "next";
+import {Loader} from "@/components/loader/loader";
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},
@@ -126,7 +127,9 @@ const Price = () => {
             </div>
             <div className={styles.parserExamples}>
                 <div><Htag tag={'h2'}>Примеры парсера</Htag></div>
-                <Example/>
+                <Suspense fallback={<Loader/>}>
+                    <Example id={[2022,1167,268,1821]}/>
+                </Suspense>
             </div>
         </div>
     );

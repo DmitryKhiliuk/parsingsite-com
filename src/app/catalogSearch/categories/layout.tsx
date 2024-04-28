@@ -3,6 +3,8 @@ import * as React from "react";
 import styles from '../catalog.module.sass'
 import {SidePanel} from "@/app/catalogSearch/sidePanel";
 import {OrderParser} from "@/app/_orderParser";
+import {Suspense} from "react";
+import {Loader} from "@/components/loader/loader";
 
 export const metadata: Metadata = {
     title: "Каталог",
@@ -22,10 +24,21 @@ export default function CategoriesLayout({
 
                 <div className={styles.content}>
                     <div className={styles.side}>
-                        <SidePanel/>
+                        <Suspense fallback={
+                            <div style={{
+                                marginLeft: "100px",
+                                marginTop: "200px",
+                            }}>
+                                <Loader/>
+                            </div>
+                        }>
+                            <SidePanel/>
+                        </Suspense>
                     </div>
                     <div className={styles.content}>
-                        {children}
+
+                    {children}
+
                     </div>
                 </div>
             </div>

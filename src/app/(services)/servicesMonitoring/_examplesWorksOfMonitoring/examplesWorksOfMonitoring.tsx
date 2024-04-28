@@ -9,7 +9,7 @@ export const ExamplesWorksOfMonitoring = () => {
     return (
         <div className={styles.main}>
             <div className={styles.title}><Htag tag={'h2'}>Примеры работ с мониторингом цен</Htag></div>
-            <Example/>
+            <Example id={[1674,1473,303,2028]}/>
         </div>
     );
 };

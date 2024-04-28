@@ -9,7 +9,7 @@ export const ExamplesWorksOfMobile = () => {
     return (
         <div className={styles.main}>
             <div className={styles.title}><Htag tag={'h2'}>Примеры работ с парсингом мобильных приложений цен</Htag></div>
-            <Example/>
+            <Example id={[2022,1167,268,1821]}/>
         </div>
     );
 };

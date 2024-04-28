@@ -5,10 +5,15 @@ import {oauth} from "@/utils/oauth";
 import {ProductCard} from "@/app/catalogSearch/_productCard";
 import {CarouselComponent} from "@/components/carouselComponent";
 import {HowItWorksPhoto} from "@/data/parserService";
+import {number} from "prop-types";
 
-async function getProduct() {
+interface ExamplePropsType {
+    id: number | number[]
+}
 
-    const url = `${HOST}/products?per_page=4`
+async function getProduct(id) {
+
+    const url = `${HOST}/products?include=${id}`
 
     const requestData = {
         url,
@@ -28,9 +33,9 @@ async function getProduct() {
     return response.json()
 }
 
-export const Example = async () => {
+export const Example = async ({id}:ExamplePropsType) => {
 
-    const product = await getProduct()
+    const product = await getProduct(id)
 
     return (
         <>
