@@ -6,6 +6,8 @@ import {ProductCard} from "@/app/catalogSearch/_productCard";
 import {CarouselComponent} from "@/components/carouselComponent";
 import {HowItWorksPhoto} from "@/data/parserService";
 import {number} from "prop-types";
+import Error from "@/app/catalogSearch/categories/[category]/error";
+import {Htag} from "@/components/Htag";
 
 interface ExamplePropsType {
     id: number | number[]
@@ -39,21 +41,27 @@ export const Example = async ({id}:ExamplePropsType) => {
 
     return (
         <>
-            <div className={styles.main}>
-                {product.filter((el) => el.status === 'publish').map((el, index) => {
+            { product.length ?
+                <div>
+                    <div className={styles.main}>
+                        {product.filter((el) => el.status === 'publish').map((el, index) => {
 
-                    return <ProductCard key={el.id}
-                                        id={el.id}
-                                        image={el.images[0]!.src}
-                                        title={el.name}
-                                        desc={el.short_description}
-                    />
+                            return <ProductCard key={el.id}
+                                                id={el.id}
+                                                image={el.images[0]!.src}
+                                                title={el.name}
+                                                desc={el.short_description}
+                            />
 
-                })}
-            </div>
-            <div className={styles.mobile}>
-                <CarouselComponent data={product} comp={'productCard'}/>
-            </div>
+                        })}
+                    </div>
+                    <div className={styles.mobile}>
+                        <CarouselComponent data={product} comp={'productCard'}/>
+                    </div>
+                </div> : <Htag tag={'h6'}>Empty</Htag>
+
+
+            }
         </>
 
     );

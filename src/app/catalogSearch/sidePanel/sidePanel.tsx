@@ -57,13 +57,13 @@ async function getTags() {
 export const SidePanel = async () => {
     const categories = await getCategories()
     const tagsResp = await getTags()
-    const tags = tagsResp.filter((el) => el.count !== 0)
+    const tags = tagsResp.length ? tagsResp.filter((el) => el.count !== 0) : []
 
 
     const getList = (list: string[]) => {
         const data:any = []
         list.forEach((el) => {
-            categories.forEach((item:any) => {
+            categories.length && categories.forEach((item:any) => {
                 item.name === el ? data.push(item) : item
             })
         })
@@ -79,7 +79,7 @@ export const SidePanel = async () => {
         <>
             <Accordion className={styles.main} multiple activeIndex={[0,1]}>
                 <AccordionTab header={<div className={styles.categoryTitle}><Htag tag={'h7'}>Категории</Htag></div>}>
-                    <nav className={styles.categoryList}>
+                    {categories.length?<nav className={styles.categoryList}>
                         <div className={styles.item}><LinkComp name={'Все категории'} href={`${CATALOG}/categories/all`}/></div>
                         {data.map((el) => {
                             if (el.name === 'Базы компаний' || el.name === 'Маркетплейсы') {
@@ -105,17 +105,17 @@ export const SidePanel = async () => {
                                 </div>
                             }
                         })}
-                    </nav>
+                    </nav>:<Htag tag={'h6'}>404</Htag>}
                 </AccordionTab>
                 <AccordionTab style={{marginTop: 40}} header={<div className={styles.categoryTitle}><Htag tag={'h7'}>Метки</Htag></div>}>
-                    <nav className={styles.tagsList}>
+                    {categories.length?<nav className={styles.tagsList}>
                         {tags.map((el) => {
                             return <div key={el.id} className={styles.tagsItem}>
                                 <LinkComp name={el.name} href={`${CATALOG}/tags/${el.id}`}/>
                             </div>
                             //return <Link className={styles.tagsItem} key={el.id} href={`${CATALOG}/tags/${el.id}`}>{el.name}</Link>
                         })}
-                    </nav>
+                    </nav>:<Htag tag={'h6'}>404</Htag>}
                 </AccordionTab>
             </Accordion>
 
