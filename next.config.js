@@ -30,7 +30,7 @@ module.exports = {
         remotePatterns: [
             {
                 protocol: 'http',
-                hostname: '89.111.174.218',
+                hostname: 'wordpress',
                 port: '',
                 pathname: '/wp-content/uploads/**',
             },
