@@ -1,4 +1,4 @@
-export const URL: string = 'http://89.111.174.218:8080'
+export const URL: string = 'http://89.111.174.218'
 
 export const HOST: string = `${URL}/wp-json/wc/v3`
 export const WP: string = `${URL}/wp-json/wp/v2`
