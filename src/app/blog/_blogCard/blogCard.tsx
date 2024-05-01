@@ -34,13 +34,14 @@ export const BlogCard = ({id,date,title,url,description, category, categoryId, t
         <div className={styles.main}>
             <div className={styles.content}>
                 <div className={styles.image}>
-                    <Image
+                    {/*<Image
                         src={url}
                         fill={true}
                         alt="img"
                         className={styles.img}
                         quality={100}
-                    />
+                    />*/}
+                    <img className={styles.img} src={url} alt={'blog'}/>
                 </div>
                 <div className={styles.rightPanel}>
                     <div className={styles.date}><Htag tag={'breadcrumbs'}>{dayjs(date).format('DD MMMM YYYY')}</Htag>

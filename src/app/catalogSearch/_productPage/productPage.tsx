@@ -102,14 +102,15 @@ export const ProductPage = async ({id, type, category, categoryId}:ProductPagePr
                             <div className={styles.mainSection}>
                                 <div className={styles.imageBox}>
                                     <div className={styles.image}>
-                                        <Image
+                                        {/*<Image
                                             src={product.images[0]!.src}
                                             fill={true}
                                             sizes={''}
                                             alt="img"
                                             className={styles.img}
                                             quality={100}
-                                        />
+                                        />*/}
+                                        <img src={product.images[0]!.src} alt="img" className={styles.img}/>
                                     </div>
                                 </div>
                                 <div className={styles.content}>

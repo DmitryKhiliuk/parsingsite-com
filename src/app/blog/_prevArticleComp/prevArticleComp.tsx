@@ -82,7 +82,7 @@ export const PrevArticleComp = async ({id}: PrevArticleCompPropsType) => {
 
     return (
         <div className={styles.main}>
-            <Link className={styles.prevBlock} href={`/blog/${otherPosts[0].id}?type=categories&category=Все%20категории&categoryId=all`}>
+            <Link className={styles.prevBlock} href={`/blog/${otherPosts[0].id}?type=categories&category=Все%20категории&categoryId=all`} style={{backgroundImage: `url(${prevPost.yoast_head_json.og_image[0].url})`, backgroundBlendMode: 'multiply'}}>
                 <div className={styles.prevText}>
                     <div className={styles.textBlock}>
                         <IconLeft className={styles.img}/>
@@ -92,14 +92,14 @@ export const PrevArticleComp = async ({id}: PrevArticleCompPropsType) => {
                         <Htag tag={'h6'}>{otherPosts[0].title.toUpperCase()}</Htag>
                     </div>
                 </div>
-                <Image
+                {/*<Image
                     src={prevPost.yoast_head_json.og_image[0].url}
                     layout={'fill'}
                     alt="prev"
                     className={styles.imgPrev}
-                />
+                />*/}
             </Link>
-            <Link className={styles.nextBlock} href={`/blog/${otherPosts[1].id}?type=categories&category=Все%20категории&categoryId=all`}>
+            <Link className={styles.nextBlock} href={`/blog/${otherPosts[1].id}?type=categories&category=Все%20категории&categoryId=all`} style={{backgroundImage: `url(${nextPost.yoast_head_json.og_image[0].url})`, backgroundBlendMode: 'multiply'}}>
                 <div className={styles.nextText}>
                     <div className={styles.textBlock}>
                         <p className={styles.txt}>Следующий пост</p>
@@ -109,12 +109,13 @@ export const PrevArticleComp = async ({id}: PrevArticleCompPropsType) => {
                         <Htag tag={'h6'}>{otherPosts[1].title.toUpperCase()}</Htag>
                     </div>
                 </div>
-                <Image
+                {/*<Image
                     src={nextPost.yoast_head_json.og_image[0].url}
                     layout={'fill'}
                     alt="next"
                     className={styles.imgNext}
-                />
+                />*/}
+                {/*<img src={nextPost.yoast_head_json.og_image[0].url} alt="prv" className={styles.imgNext}/>*/}
             </Link>
             {/* <Link href={`/blog/${otherPosts[0].id}?type=categories&category=Все%20категории&categoryId=all`}>{otherPosts[0].title}</Link>
             <Link href={`/blog/${otherPosts[1].id}?type=categories&category=Все%20категории&categoryId=all`}>{otherPosts[1].title}</Link>*/}
