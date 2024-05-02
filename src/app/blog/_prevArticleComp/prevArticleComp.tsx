@@ -7,6 +7,7 @@ import Image from "next/image";
 import {Htag} from "@/components/Htag";
 import IconLeft from '../../../../public/IconsLeft.svg'
 import IconRight from '../../../../public/IconsRight.svg'
+import {log} from "node:util";
 
 
 interface PrevArticleCompPropsType {
@@ -85,9 +86,11 @@ export const PrevArticleComp = async ({id}: PrevArticleCompPropsType) => {
     const htmlTitlePrev = <div dangerouslySetInnerHTML={{ __html: otherPosts[0].title.toUpperCase() }}/>
     const htmlTitleNext = <div dangerouslySetInnerHTML={{ __html: otherPosts[1].title.toUpperCase() }}/>
 
+    console.log(newUrlPrev)
     return (
         <div className={styles.main}>
             <Link className={styles.prevBlock} href={`/blog/${otherPosts[0].id}?type=categories&category=Все%20категории&categoryId=all`} style={{backgroundImage: `url(${newUrlPrev})`, backgroundBlendMode: 'multiply'}}>
+                <div className={styles.imgPrev}></div>
                 <div className={styles.prevText}>
                     <div className={styles.textBlock}>
                         <IconLeft className={styles.img}/>
@@ -104,7 +107,10 @@ export const PrevArticleComp = async ({id}: PrevArticleCompPropsType) => {
                     className={styles.imgPrev}
                 />*/}
             </Link>
-            <Link className={styles.nextBlock} href={`/blog/${otherPosts[1].id}?type=categories&category=Все%20категории&categoryId=all`} style={{backgroundImage: `url(${newUrlNext})`, backgroundBlendMode: 'multiply'}}>
+            <Link className={styles.nextBlock}
+                  href={`/blog/${otherPosts[1].id}?type=categories&category=Все%20категории&categoryId=all`}
+                  style={{backgroundImage: `url(${newUrlNext})`, backgroundBlendMode: 'multiply'}}>
+                <div className={styles.imgNext}></div>
                 <div className={styles.nextText}>
                     <div className={styles.textBlock}>
                         <p className={styles.txt}>Следующий пост</p>
