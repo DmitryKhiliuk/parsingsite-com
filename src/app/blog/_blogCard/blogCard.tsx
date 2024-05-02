@@ -5,6 +5,7 @@ import dayjs from "dayjs";
 import 'dayjs/locale/ru'
 import {Htag} from "@/components/Htag";
 import Link from "next/link";
+import {OLD_URL, URL} from "@/const/routes";
 
 interface BlogCard {
     id: string
@@ -30,6 +31,8 @@ export const BlogCard = ({id,date,title,url,description, category, categoryId, t
 
     const desc = cut(htmlDescription)
 
+    const newUrl = url.replace(OLD_URL, URL)
+
     return (
         <div className={styles.main}>
             <div className={styles.content}>
@@ -41,7 +44,7 @@ export const BlogCard = ({id,date,title,url,description, category, categoryId, t
                         className={styles.img}
                         quality={100}
                     />*/}
-                    <img className={styles.img} src={url} alt={'blog'}/>
+                    <img className={styles.img} src={newUrl} alt={'blog'}/>
                 </div>
                 <div className={styles.rightPanel}>
                     <div className={styles.date}><Htag tag={'breadcrumbs'}>{dayjs(date).format('DD MMMM YYYY')}</Htag>

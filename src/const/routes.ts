@@ -1,4 +1,5 @@
-export const URL: string = 'https://parsingsite.ru'
+export const URL: string = 'http://wp.parsingsite.ru'
+export const OLD_URL: string = 'https://parsingsite.ru'
 
 export const HOST: string = `${URL}/wp-json/wc/v3`
 export const WP: string = `${URL}/wp-json/wp/v2`

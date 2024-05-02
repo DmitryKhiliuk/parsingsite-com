@@ -1,5 +1,5 @@
 import React, {Suspense} from 'react';
-import {CATALOG, HOST, MAIN} from "@/const/routes";
+import {CATALOG, HOST, MAIN, OLD_URL, URL} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import styles from './productPage.module.sass';
@@ -84,7 +84,11 @@ export const ProductPage = async ({id, type, category, categoryId}:ProductPagePr
 
     const htmlText = <div dangerouslySetInnerHTML={{ __html: product.short_description }}/>
 
-    const htmlDesc = <div dangerouslySetInnerHTML={{ __html: product.description }}/>
+    const regExp = new RegExp(`${OLD_URL}`, 'g')
+    const newDesc = product.description.replace(regExp, URL)
+
+    const htmlDesc = <div dangerouslySetInnerHTML={{ __html: newDesc }}/>
+
 
     const categories: {name: string, id: string}[] = []
     product.categories.forEach((el) => categories.push({name: el.name, id: el.id}))
