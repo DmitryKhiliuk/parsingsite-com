@@ -1,1 +1,0 @@
-export {BackgroundBlock} from './background'

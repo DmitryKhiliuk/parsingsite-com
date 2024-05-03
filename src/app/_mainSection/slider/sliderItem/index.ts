@@ -1,1 +1,0 @@
-export {SliderItem} from './sliderItem'

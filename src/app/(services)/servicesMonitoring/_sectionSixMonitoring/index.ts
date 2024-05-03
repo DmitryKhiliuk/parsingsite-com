@@ -1,1 +1,0 @@
-export {SectionSixMonitoring} from './sectionSixMonitoring'

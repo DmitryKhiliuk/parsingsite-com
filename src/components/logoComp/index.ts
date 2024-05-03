@@ -1,1 +1,0 @@
-export {LogoComp} from './logoComp'

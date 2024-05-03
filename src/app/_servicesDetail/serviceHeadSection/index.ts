@@ -1,1 +1,0 @@
-export {ServiceHeadSection} from './serviceHeadSection'

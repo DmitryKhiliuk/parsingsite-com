@@ -1,1 +1,0 @@
-export {Competitors} from './competitors';

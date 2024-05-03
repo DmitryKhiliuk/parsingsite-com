@@ -1,1 +1,0 @@
-export {ClientSpeakingCard} from './clientSpeakingCard'

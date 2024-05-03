@@ -1,1 +1,0 @@
-export {SectionTwoWeb} from './sectionTwoWeb'

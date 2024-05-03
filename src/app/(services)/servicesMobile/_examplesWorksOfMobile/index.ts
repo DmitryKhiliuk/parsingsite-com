@@ -1,1 +1,0 @@
-export {ExamplesWorksOfMobile} from './examplesWorksOfMobile'

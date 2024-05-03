@@ -1,1 +1,0 @@
-export {SectionsFaq} from './sectionsFAQ'

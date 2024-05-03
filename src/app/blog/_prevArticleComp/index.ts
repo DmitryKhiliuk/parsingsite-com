@@ -1,1 +1,0 @@
-export {PrevArticleComp} from './prevArticleComp'

@@ -1,1 +1,0 @@
-export {SectionThreeMobile} from './sectionThreeMobile'

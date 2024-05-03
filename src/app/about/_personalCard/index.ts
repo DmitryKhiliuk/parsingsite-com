@@ -1,1 +1,0 @@
-export {PersonalCard} from './personalCard'
