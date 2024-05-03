@@ -93,37 +93,40 @@ const Products = async ({ params, searchParams }: { params: {category: string}, 
     ]
 
     return (
-        <div className={styles.main}>
-            <div className={styles.topPanel}>
-                <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
-                <div className={styles.title}><Htag tag={'h1'}>{title}</Htag></div>
-            </div>
-            <CatalogMenu type={'catalog'}/>
-            <div className={styles.cards}>
-                {cat[0].map((el) => {
-                    if (el.images[0]) {
-                        return <ProductCard key={el.id}
-                                            id={el.id}
-                                            image={el.images[0]!.src}
-                                            title={el.name}
-                                            desc={el.short_description}
-                                            category={titleCrumbs}
-                                            categoryId={params.category}
-                                            type={'categories'}
-                        />
-                    }
+        <>
+            {cat.length && catForTitle ? <div className={styles.main}>
+                <div className={styles.topPanel}>
+                    <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
+                    <div className={styles.title}><Htag tag={'h1'}>{title}</Htag></div>
+                </div>
+                <CatalogMenu type={'catalog'}/>
+                <div className={styles.cards}>
+                    {cat[0].map((el) => {
+                        if (el.images[0]) {
+                            return <ProductCard key={el.id}
+                                                id={el.id}
+                                                image={el.images[0]!.src}
+                                                title={el.name}
+                                                desc={el.short_description}
+                                                category={titleCrumbs}
+                                                categoryId={params.category}
+                                                type={'categories'}
+                            />
+                        }
 
-                })}
-            </div>
-            {cat[1] > cat[0].length && <div className={styles.button}>
-                <Link scroll={false} href={{query: {per_page: ((+searchParams.per_page + 9).toString())}}}>
-                    <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}>
-                        <Htag tag={'link'}>Загрузить еще</Htag>
-                    </ButtonComponent>
-                </Link>
-            </div>}
+                    })}
+                </div>
+                {cat[1] > cat[0].length && <div className={styles.button}>
+                    <Link scroll={false} href={{query: {per_page: ((+searchParams.per_page + 9).toString())}}}>
+                        <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}>
+                            <Htag tag={'link'}>Загрузить еще</Htag>
+                        </ButtonComponent>
+                    </Link>
+                </div>}
 
-        </div>
+            </div> : <Htag tag={'h6'}>404</Htag>}
+        </>
+
 
     );
 };

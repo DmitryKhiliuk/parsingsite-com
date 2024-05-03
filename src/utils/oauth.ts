@@ -3,8 +3,8 @@ import crypto from "crypto";
 
 export const oauth = new OAuth({
     consumer: {
-        key: 'ck_2b29dc0675bd7e8580f87c975bf0abc7ed2cf94a',
-        secret: 'cs_eb98bf78ee9ff45dbcf17b140c98dfac06f3dafc',
+        key: 'ck_397004106485b1e81059413bed6669b35875a33b',
+        secret: 'cs_c5639157991325929b543875e1f7b65a1cfe1c34',
     },
     signature_method: 'HMAC-SHA1',
     hash_function(base_string, key) {
