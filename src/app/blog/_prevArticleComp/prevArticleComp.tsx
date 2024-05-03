@@ -1,12 +1,13 @@
 import React from 'react';
 import styles from './prevArticleComp.module.sass'
-import {WP} from "@/const/routes";
+import {OLD_URL, URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import Link from "next/link";
 import Image from "next/image";
 import {Htag} from "@/components/Htag";
 import IconLeft from '../../../../public/IconsLeft.svg'
 import IconRight from '../../../../public/IconsRight.svg'
+import {log} from "node:util";
 
 
 interface PrevArticleCompPropsType {
@@ -80,41 +81,52 @@ export const PrevArticleComp = async ({id}: PrevArticleCompPropsType) => {
     const prevPost = await getPost(otherPosts[0].id)
     const nextPost = await getPost(otherPosts[1].id)
 
+    const newUrlPrev = prevPost.yoast_head_json.og_image[0].url.replace(OLD_URL, URL)
+    const newUrlNext = nextPost.yoast_head_json.og_image[0].url.replace(OLD_URL, URL)
+    const htmlTitlePrev = <div dangerouslySetInnerHTML={{ __html: otherPosts[0].title.toUpperCase() }}/>
+    const htmlTitleNext = <div dangerouslySetInnerHTML={{ __html: otherPosts[1].title.toUpperCase() }}/>
+
+    console.log(newUrlPrev)
     return (
         <div className={styles.main}>
-            <Link className={styles.prevBlock} href={`/blog/${otherPosts[0].id}?type=categories&category=Все%20категории&categoryId=all`}>
+            <Link className={styles.prevBlock} href={`/blog/${otherPosts[0].id}?type=categories&category=Все%20категории&categoryId=all`} style={{backgroundImage: `url(${newUrlPrev})`, backgroundBlendMode: 'multiply'}}>
+                <div className={styles.imgPrev}></div>
                 <div className={styles.prevText}>
                     <div className={styles.textBlock}>
                         <IconLeft className={styles.img}/>
                         <p className={styles.txt}>Предыдущий пост</p>
                     </div>
                     <div className={styles.title}>
-                        <Htag tag={'h6'}>{otherPosts[0].title.toUpperCase()}</Htag>
+                        <Htag tag={'h6'}>{htmlTitlePrev}</Htag>
                     </div>
                 </div>
-                <Image
+                {/*<Image
                     src={prevPost.yoast_head_json.og_image[0].url}
                     layout={'fill'}
                     alt="prev"
                     className={styles.imgPrev}
-                />
+                />*/}
             </Link>
-            <Link className={styles.nextBlock} href={`/blog/${otherPosts[1].id}?type=categories&category=Все%20категории&categoryId=all`}>
+            <Link className={styles.nextBlock}
+                  href={`/blog/${otherPosts[1].id}?type=categories&category=Все%20категории&categoryId=all`}
+                  style={{backgroundImage: `url(${newUrlNext})`, backgroundBlendMode: 'multiply'}}>
+                <div className={styles.imgNext}></div>
                 <div className={styles.nextText}>
                     <div className={styles.textBlock}>
                         <p className={styles.txt}>Следующий пост</p>
                         <IconRight className={styles.img}/>
                     </div>
                     <div className={styles.title}>
-                        <Htag tag={'h6'}>{otherPosts[1].title.toUpperCase()}</Htag>
+                        <Htag tag={'h6'}>{htmlTitleNext}</Htag>
                     </div>
                 </div>
-                <Image
+                {/*<Image
                     src={nextPost.yoast_head_json.og_image[0].url}
                     layout={'fill'}
                     alt="next"
                     className={styles.imgNext}
-                />
+                />*/}
+                {/*<img src={nextPost.yoast_head_json.og_image[0].url} alt="prv" className={styles.imgNext}/>*/}
             </Link>
             {/* <Link href={`/blog/${otherPosts[0].id}?type=categories&category=Все%20категории&categoryId=all`}>{otherPosts[0].title}</Link>
             <Link href={`/blog/${otherPosts[1].id}?type=categories&category=Все%20категории&categoryId=all`}>{otherPosts[1].title}</Link>*/}

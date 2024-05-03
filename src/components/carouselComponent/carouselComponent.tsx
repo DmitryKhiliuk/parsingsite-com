@@ -89,7 +89,7 @@ export const CarouselComponent = ({data, title, comp, size}: CarouselComponentPr
                     sliderRef = slider
                 }} >
                     {data.map((el, index) => {
-                        return <div key={el.url} onClick={()=>onModalHandler(true, index)}>
+                        return <div key={el.id} onClick={()=>onModalHandler(true, index)}>
                             {comp === 'client' && <ClientSpeakingCard img={el.url!} title={el.title!} desc={el.description}/>}
                             {comp === 'about' && <AboutCard img={el.url!} title={el.title!} desc={el.description}/>}
                             {comp === 'infoCard' && <InfoCard id={el.id!}

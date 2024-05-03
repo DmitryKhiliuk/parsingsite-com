@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './articlePage.module.sass'
-import {BLOG, MAIN, WP} from "@/const/routes";
+import {BLOG, MAIN, OLD_URL, URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import Image from "next/image";
@@ -101,6 +101,16 @@ export const ArticlePage = async ({id, type, category, categoryId}:ArticlePagePr
         {label: post.yoast_head_json.og_title, url: ''},
     ]
 
+
+
+    const getContent = () => {
+        const regExp = new RegExp(`${OLD_URL}`, 'g')
+        return post.content.rendered.replace(regExp, URL)
+    }
+
+    const content = getContent()
+
+
     return (
         <article className={styles.main}>
             <div className={styles.container}>
@@ -162,7 +172,7 @@ export const ArticlePage = async ({id, type, category, categoryId}:ArticlePagePr
                     />
                 </div>*/}
                 <div className={styles.content}>
-                    <div dangerouslySetInnerHTML={{__html: post.content.rendered}} />
+                    <div dangerouslySetInnerHTML={{__html: content}} />
                 </div>
                 <div className={styles.prev}><PrevArticleComp id={id}/></div>
             </div>
