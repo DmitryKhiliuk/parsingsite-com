@@ -1,0 +1,38 @@
+@import "src/styles/mixins.sass"
+.main
+
+  .item
+    background-color: var(--white)
+    position: sticky
+    @media (max-width: 1024px)
+      position: static
+  .one
+    height: 926px
+    top: 142px  //112 + 62
+    z-index: 2
+    @media (max-width: 1024px)
+      height: auto
+  .two
+    height: 834px
+    top: 234px
+    margin-top: -120px
+    z-index: 3
+    @media (max-width: 1024px)
+      margin-top: 70px
+      height: auto
+  .three
+    height: 742px
+    top: 326px
+    margin-top: -50px
+    z-index: 4
+    @media (max-width: 1024px)
+      height: auto
+      margin-top: 70px
+  .four
+    height: 650px
+    top: 418px
+    margin-top: -60px
+    z-index: 5
+    @media (max-width: 1024px)
+      height: auto
+      margin-top: 70px

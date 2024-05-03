@@ -1,0 +1,132 @@
+import React from 'react';
+import {BLOG, MAIN, WP} from "@/const/routes";
+import styles from './products.module.sass'
+import {BreadCrumbs} from "@/components/BreadCrumbs";
+import {Htag} from "@/components/Htag";
+import {oauth} from "@/utils/oauth";
+import Link from "next/link";
+import {ButtonComponent} from "@/components/button";
+import {BlogCard} from "@/app/blog/_blogCard";
+import {CatalogMenu} from "@/app/catalogSearch/_catalogMenu/catalogMenu";
+import type {Metadata, ResolvingMetadata} from "next";
+
+
+async function getData(category:string, count: string) {
+
+    const urlCat = `${WP}/posts?categories=${category}&per_page=${count}&status=publish`
+    const emptyUrl = `${WP}/posts?per_page=${count}&status=publish`
+    const url = category === 'all' ? emptyUrl : urlCat
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+
+    const countHead = response.headers.get('X-Wp-Total')
+
+    const json = await response.json()
+
+    return [json, countHead]
+}
+
+async function getCategory(category:string) {
+
+    const url = `${WP}/categories/${category}`
+
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+    return response.json()
+}
+
+export async function generateMetadata({ params, searchParams }: { params: {category: string}, searchParams: {[key: string]: string} }): Promise<Metadata> {
+    const catForTitle = await getCategory(params.category)
+
+    if (params.category === 'all') {
+        return {
+            title: 'Блог | Все категории',
+            description: "Блог - . Парсинг сайтов .Заказать парсинг сайтов, товаров. Получение и обновление данных в Excel формате."
+        }
+    }
+    return {
+        title: catForTitle.yoast_head_json.title,
+        description: catForTitle.yoast_head_json.description
+    }
+}
+
+
+const Products = async ({ params, searchParams }: { params: {category: string}, searchParams: {[key: string]: string} }) => {
+
+    const cat = await getData(params.category,  searchParams.per_page)
+
+    const catForTitle = await getCategory(params.category)
+    const titleCrumbs = params.category === 'all' ? 'Все категории' : catForTitle.name
+    const title = params.category === 'all' ? 'Блог' : catForTitle.name
+
+    const crumbs: CrumbsType[] = [
+        {label: 'Главная', url: MAIN},
+        {label: 'Блог', url: BLOG},
+        {label: titleCrumbs, url: ''},
+    ]
+    return (
+        <div className={styles.main}>
+            <div className={styles.topPanel}>
+                <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
+                <div className={styles.title}><Htag tag={'h1'}>{title}</Htag></div>
+            </div>
+            <CatalogMenu type={'blog'}/>
+            <div className={styles.cards}>
+                {cat[0].map((el) => {
+
+                    return <BlogCard key={el.id}
+                                     id={el.id}
+                                     date={el.date}
+                                     title={el.title.rendered}
+                                     description={el.excerpt.rendered}
+                                     url={el.yoast_head_json.og_image[0].url}
+                                     category={titleCrumbs}
+                                     categoryId={params.category}
+                                     type={'categories'}
+                    />
+
+
+                })}
+            </div>
+            {cat[1] > cat[0].length && <div className={styles.button}>
+                <Link scroll={false} href={{query: {per_page: ((+searchParams.per_page + 9).toString())}}}>
+                    <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}>
+                        <Htag tag={'link'}>Загрузить еще</Htag>
+                    </ButtonComponent>
+                </Link>
+            </div>}
+
+        </div>
+
+    );
+};
+
+export default Products;

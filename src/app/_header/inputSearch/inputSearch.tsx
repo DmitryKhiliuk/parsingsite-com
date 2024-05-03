@@ -1,0 +1,91 @@
+import React from 'react';
+import {InputText} from "primereact/inputtext";
+import 'primeicons/primeicons.css';
+import styles from './input.Search.module.sass'
+import Image from "next/image";
+import useSWR, {Fetcher} from 'swr'
+import {ABOUT, BLOG, CATALOG, CONTACTS, HOST, MAIN, PRICE, WP} from "@/const/routes";
+import Link from "next/link";
+import {Htag} from "@/components/Htag";
+
+interface InputSearchPropsType {
+    onClose: () => void
+}
+
+const fetcher: Fetcher<any[], string> = (...args) => fetch(...args).then((res) => res.json())
+
+export const InputSearch = ({onClose}: InputSearchPropsType) => {
+
+    const [request, setRequest] = React.useState<string | null>(null);
+
+    const { data, error, isLoading } = useSWR(`${WP}/search?search=${request}&per_page=100`, fetcher)
+
+
+    const close = <Image
+        src="/icons/close.svg"
+        width={24}
+        height={24}
+        alt="close"
+    />
+
+    const search = <Image
+        src="/icons/searchInput.svg"
+        width={24}
+        height={24}
+        alt="searchInput"
+    />
+
+    const onCloseHandler = () => {
+        onClose()
+    }
+
+    const onChangeHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setRequest(e.currentTarget.value)
+    }
+
+    let links: {name: string, href: string}[] = []
+
+    const getLinks = () => {
+        data&&data.forEach((el) => {
+            if (el.subtype === 'product') {
+                links.push({name: el.title, href: `/catalogSearch/${el.id}?type=categories&category=Все%20категории&categoryId=all`})
+            }
+            if (el.subtype === 'post') {
+                links.push({name: el.title, href: `/blog/${el.id}?type=categories&category=Все%20категории&categoryId=all`})
+            }
+            if (el.subtype === 'page') {
+                if (el.id === 1343) links.push({name: el.title, href: PRICE})
+                if (el.id === 216) links.push({name: el.title, href: BLOG})
+                if (el.id === 204) links.push({name: el.title, href: CATALOG})
+                if (el.id === 119) links.push({name: el.title, href: CONTACTS})
+                if (el.id === 118) links.push({name: el.title, href: ABOUT})
+                else links.push({name: el.name, href: MAIN})
+            }
+        })
+        return links
+    }
+
+    getLinks()
+
+
+
+    return (
+        <div className={styles.main}>
+
+            <div>
+                {search}
+            </div>
+            <InputText placeholder="Введите ваш запрос и нажмите Enter" className={styles.input}
+                       onChange={onChangeHandler}/>
+            <div onClick={onClose} style={{cursor: "pointer"}}>
+                {close}
+            </div>
+            {data && <ol className={styles.searchLinks} style={{display: data.length ? 'block' : 'none'}}>
+                {links.map((el) => {
+                    return <li className={styles.item} key={el.href} ><Link onClick={onCloseHandler} href={el.href}><Htag tag={'link'}>{el.name}</Htag></Link></li>
+                })}
+            </ol>}
+        </div>
+    );
+};
+

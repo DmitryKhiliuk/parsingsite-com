@@ -1,0 +1,57 @@
+.container
+  max-width: 1440px
+  margin: 0 auto
+  @media (max-width: 1450px)
+    padding: 0 25px
+  .crumbs
+    margin: 30px 0 40px
+  .content
+    display: flex
+    justify-content: space-between
+    margin: 30px 0 73px
+    gap: 40px
+    @media (max-width: 1280px)
+      flex-direction: column
+    .contacts
+      max-width: 823px
+      .title
+        max-width: 700px
+      .contactTable
+        display: grid
+        justify-content: start
+        grid-template-columns: 1fr 1fr
+        gap: 40px
+        width: 700px
+        margin: 50px 0 95px
+        @media (max-width: 768px)
+          grid-template-columns: 1fr
+          align-content: center
+          width: 100%
+        .item
+          width: 330px
+          align-items: center
+          .itemTitle
+          .itemText
+            margin-top: 10px
+          .messages
+            display: flex
+            justify-content: space-between
+            align-items: center
+            width: 250px
+            height: 34px
+            margin-top: 10px
+            .img
+              fill: var(--black)
+              cursor: pointer
+              transition: fill 0.2s ease-in-out
+              &:hover
+                fill: var(--green)
+    .forms
+      width: 577px
+      height: 751px
+      @media (max-width: 768px)
+        width: 100%
+
+
+
+

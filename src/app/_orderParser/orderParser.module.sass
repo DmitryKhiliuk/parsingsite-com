@@ -1,0 +1,78 @@
+.main
+  background: var(--gradient)
+  padding: 140px 0
+  @media (max-width: 1024px)
+    padding: 30px 10px
+  .container
+    max-width: 1440px
+    margin: 0 auto
+    .mainBlock
+      width: 100%
+      background-color: var(--white)
+      padding: 60px 83px
+      @media (max-width: 1024px)
+        padding: 30px 15px
+      .title
+        margin-bottom: 40px
+      .content
+        display: flex
+        justify-content: space-between
+        align-items: flex-end
+
+        .description
+          .text
+            width: 617px
+            @media (max-width: 1024px)
+              width: 100%
+            span
+              color: var(--green)
+            .list
+              margin-top: 20px
+              margin-bottom: 15px
+              .item
+                display: flex
+                align-items: center
+                gap: 15px
+                margin-bottom: 15px
+                .point
+                  background-color: var(--black)
+                  width: 10px
+                  height: 10px
+                  border-radius: 100%
+            .attentionBlock
+              display: flex
+              gap: 10px
+              margin: 30px 0
+          .buttons
+            margin-top: 30px
+            display: flex
+            justify-content: flex-start
+            align-items: center
+            gap: 40px
+            @media (max-width: 1024px)
+              flex-direction: column
+            .button
+              .buttonBox
+                display: flex
+                gap: 10px
+                .icon
+                  stroke: var(--black)
+                  transition: stroke .5s
+              &:hover .icon
+                color: var(--white)
+                stroke: var(--white)
+            .link
+              position: relative
+              &:after
+                content: ''
+                position: absolute
+                width: 100%
+                height: 1px
+                background-color: var(--green)
+        .picture
+          width: 534px
+          height: 356px
+          position: relative
+          @media (max-width: 1024px)
+            display: none
+          .img

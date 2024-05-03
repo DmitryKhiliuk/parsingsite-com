@@ -1,0 +1,54 @@
+.header
+  width: 700px
+  height: 90px
+  display: flex
+  justify-content: space-between
+  align-items: center
+  border-bottom: 1px solid var(--border)
+  @media (max-width: 1280px)
+    width: 100%
+  .titleBox
+    display: flex
+    justify-content: flex-start
+    align-items: center
+    gap: 15px
+  .icon
+  .iconCollapse
+    transform: rotate(0deg)
+    background: var(--green)
+    overflow: hidden
+    border-radius: 100%
+    animation: collaps .5s forwards
+  .active
+    transform: rotate(90deg)
+    background: #FFFFFF
+    overflow: hidden
+    border-radius: 100%
+    animation: extend .5s forwards
+.list
+  .item
+    padding: 20px 0
+    border-bottom: 1px solid var(--border)
+    .subtitle
+    .text
+      margin-top: 10px
+.headerActive
+  border-bottom: 1px solid #60DC00
+
+
+@keyframes collaps
+  0%
+    transform: rotate(0deg)
+    background: #FFFFFF
+
+  100%
+    transform: rotate(90deg)
+    background: var(--green)
+
+@keyframes extend
+  0%
+    transform: rotate(90deg)
+    background: var(--green)
+  100%
+    transform: rotate(0deg)
+    background: #FFFFFF

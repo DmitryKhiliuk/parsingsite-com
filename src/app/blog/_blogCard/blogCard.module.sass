@@ -1,0 +1,42 @@
+.main
+  padding-bottom: 40px
+  .content
+    display: flex
+    justify-content: flex-start
+    gap: 40px
+    @media (max-width: 768px)
+      flex-direction: column
+    .image
+      width: 330px
+      height: 200px
+      position: relative
+      .img
+        object-fit: cover
+    .rightPanel
+      max-width: 700px !important
+      .date
+        color: var(--grey)
+      .title
+        margin-top: 10px
+      .desc
+        text-align: justify
+        display: -webkit-box
+        -webkit-line-clamp: 3
+        -webkit-box-orient: vertical
+        overflow: hidden
+        height: 64px
+        max-width: 700px !important
+        color: var(--grey)
+        margin-top: 10px
+      .lastCardButton
+        position: relative
+        display: inline-block
+        margin-top: 20px
+        &:after
+          content: ''
+          height: 2px
+          width: 100%
+          background-color: var(--green)
+          position: absolute
+          bottom: 0
+          left: 0

@@ -1,0 +1,99 @@
+.main
+  .topSection
+    width: 100%
+    height: 684px
+    background: var(--gradient)
+    .container
+      max-width: 1440px
+      margin: 0 auto
+      position: relative
+      @media (max-width: 1450px)
+        padding: 0 25px
+      .crumbs
+        padding: 30px 0 40px
+        @media (max-width: 1280px)
+          padding: 20px 0
+      .titleBox
+        width: 100%
+        margin-top: 20px
+        display: flex
+        justify-content: space-between
+        @media (max-width: 1280px)
+          flex-direction: column
+          margin-top: 10px
+        .title
+          max-width: 700px
+        .mainDescBox
+          max-width: 485px
+          display: flex
+          flex-direction: column
+          justify-content: flex-end
+          align-items: flex-start
+          gap: 40px
+          @media (max-width: 1280px)
+            gap: 0
+          .titleDesc
+            @media (max-width: 1280px)
+              margin-top: 20px
+          .titleButton
+            @media (max-width: 1280px)
+              margin: 60px
+      .video
+        position: absolute
+        top: 380px
+        @media (max-width: 1280px)
+          top: 550px
+          left: 0
+          padding: 0 25px
+  .secondSection
+    background: var(--white)
+    margin: 440px 0 140px
+    @media (max-width: 1280px)
+      margin: 140px 0 80px
+  .whyUns
+    max-width: 1440px
+    margin: 140px auto
+    @media (max-width: 1280px)
+      margin: 80px auto
+    .whyTitleBox
+      display: flex
+      justify-content: space-between
+      align-items: center
+      @media (max-width: 1280px)
+        flex-direction: column
+        gap: 20px
+    .cards
+      display: flex
+      justify-content: space-between
+      align-items: center
+      margin-top: 60px
+      @media (max-width: 768px)
+        display: none
+    .slider
+      display: none
+      @media (max-width: 768px)
+        display: block
+  .personal
+    max-width: 1440px
+    margin: 0 auto 140px
+    text-align: center
+    .personalCards
+      display: grid
+      grid-template-columns: 1fr 1fr 1fr
+      column-gap: 40px
+      row-gap: 60px
+      margin-top: 60px
+      justify-items: center
+      @media (max-width: 1280px)
+        grid-template-columns: 1fr 1fr
+      @media (max-width: 1000px)
+        grid-template-columns: 1fr
+      @media (max-width: 768px)
+        display: none
+    .slider
+      display: none
+      @media (max-width: 768px)
+        display: block
+
+
+

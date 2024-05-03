@@ -1,0 +1,34 @@
+@import "src/styles/mixins.sass"
+.main
+  position: relative
+  left: 170px
+  background-color: rgba(255,255,255)
+  @include flex_sb
+  padding: 0 16px
+  border-bottom: 1px solid var(--grey)
+  width: 100%
+  @media (max-width: 1350px)
+    left: 100px
+  .searchLinks
+    width: 400px
+    max-height: 800px
+    overflow: auto
+    padding: 20px
+    position: absolute
+    left: 0
+    top: 70px
+    //z-index: 10
+    background-color: var(--white)
+    filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.2))
+    .item
+      margin-bottom: 10px
+      &:hover
+        color: var(--dark_green)
+
+  .input
+    width: 94%
+    height: 52px
+    padding: 8px 16px
+    border: none
+    color: rgb(36,36,36)
+

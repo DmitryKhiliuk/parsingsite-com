@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+:root {
+    --green: #60DC00;
+    --dark_green: #279400;
+    --black: #242424;
+    --grey: #5A7480;
+    --white: #FFFFFF;
+    --bg_grey: #E0E0E0;
+    --bg_form: #F4F4F6;
+    --border: rgba(36,36,36,.2);
+    --gradient: linear-gradient(180deg, #60DC00, #E0E0E0);
+    --gradientGreen: linear-gradient(180deg, var(--green), var(--black));
+    --heightHeaderTop: 34px;
+    --heightHeaderMain: 112px;
+
+}
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+ul,
+ol {
+    padding: 0;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+h7,
+p,
+ul,
+ol,
+li,
+figure,
+figcaption,
+blockquote,
+dl,
+img,
+dd {
+    margin: 0;
+}
+
+html,
+body {
+    min-height: 100vh;
+    color: var(--black);
+    scroll-behavior: smooth;
+    text-rendering: optimizeSpeed;
+    line-height: 140%;
+    font-size: 16px;
+    font-weight: 400;
+}
+@media screen and (max-width: 1024px) {
+    body {
+        font-size: 14px;
+    }
+}
+ul,
+ol {
+    list-style-type: none;
+}
+
+a:not([className]) {
+    text-decoration-skip-ink: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+.p-dialog-mask {
+   /* background: rgba(0,0,0,.8) !important;*/
+}
+
+

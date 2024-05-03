@@ -1,0 +1,26 @@
+.wrapper
+  position: sticky
+  top: 0
+  z-index: 100
+  animation: index 5s linear forwards
+  @media (max-width: 1280px)
+    //display: none
+.dial
+  display: none
+  @media (max-width: 768px)
+    display: block
+    position: fixed
+    z-index: 10
+    right: 80px
+    top: 75vh
+.messenger
+  //display: compact
+  position: fixed
+  z-index: 10
+  right: 0
+  top: calc(50vh - 100px)
+  @media (max-width: 768px)
+    display: none
+@keyframes index
+  to
+    z-index: -100
