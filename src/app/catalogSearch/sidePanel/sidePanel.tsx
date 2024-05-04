@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './sidePanel.module.sass'
-import {CATALOG, HOST} from "@/const/routes";
+import {CATALOG, HOST, URL} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {companyBase, marketPlaces, menuList} from "@/data/catalogSideSection";
 import {Accordion, AccordionTab} from "primereact/accordion";
@@ -8,14 +8,16 @@ import {Htag} from "@/components/Htag";
 
 import Link from "next/link";
 import {LinkComp} from "@/app/catalogSearch/sidePanel/linkComp";
+import {data} from "yandex-maps";
 
 
 async function getCategories() {
-    const url = `${HOST}/products/categories?hide_empty=true&per_page=100`;
+    //const url = `${HOST}/products/categories?hide_empty=true&per_page=100`;
+    const url = `${URL}/graphql`;
 
     const requestData = {
         url,
-        method: 'GET',
+        method: 'POST',
     };
 
     const headers = oauth.toHeader(oauth.authorize(requestData));
@@ -24,20 +26,34 @@ async function getCategories() {
 
         headers: {
             Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
+            "Content-Type": "application/json"
 
         },
-        method: "GET"
+        method: "POST",
+        body: JSON.stringify({
+            query: `query ProductsCategories {
+                productCategories(where: {hideEmpty: true}, first: 100) {
+                    nodes {
+                        databaseId
+                        name
+                        count
+                    }
+                }
+            }`
+        }),
     })
-    return response.json()
+    const res = await response.json();
+
+    return res.data.productCategories.nodes;
 }
 
 async function getTags() {
-    const url = `${HOST}/products/tags?per_page=100`;
+    //const url = `${HOST}/products/tags?per_page=100`;
+    const url = `${URL}/graphql`;
 
     const requestData = {
         url,
-        method: 'GET',
+        method: 'POST',
     };
 
     const headers = oauth.toHeader(oauth.authorize(requestData));
@@ -46,12 +62,25 @@ async function getTags() {
 
         headers: {
             Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
+            "Content-Type": "application/json"
 
         },
-        method: "GET"
+        method: "POST",
+        body: JSON.stringify({
+            query: `query TagsCategories {
+                  productTags(first: 100, where: {hideEmpty: true}) {
+                    nodes {
+                      name
+                      databaseId
+                      count
+                    }
+                  }
+                }`
+        }),
     })
-    return response.json()
+    const res = await response.json();
+
+    return res.data.productTags.nodes;
 }
 
 export const SidePanel = async () => {
@@ -83,15 +112,15 @@ export const SidePanel = async () => {
                         <div className={styles.item}><LinkComp name={'Все категории'} href={`${CATALOG}/categories/all`}/></div>
                         {data.map((el) => {
                             if (el.name === 'Базы компаний' || el.name === 'Маркетплейсы') {
-                                return <Accordion key={el.id}>
+                                return <Accordion key={el.databaseId}>
                                     <AccordionTab header={<div  style={{display: 'flex', justifyContent: "space-between"}}>
-                                        <div className={styles.item}><LinkComp name={el.name} href={`${CATALOG}/categories/${el.id}`}/></div>
+                                        <div className={styles.item}><LinkComp name={el.name} href={`${CATALOG}/categories/${el.databaseId}`}/></div>
                                         <div className={styles.item} style={{marginRight: 20}}>{el.count}</div>
                                     </div>}>
                                         <ol className={styles.subMenu}>
                                         {(el.name === 'Базы компаний' ? dataCompanyBase : dataMarketPlaces).map((item) => {
-                                                return <li  key={item.id} style={{display: 'flex', justifyContent: "space-between"}}>
-                                                    <div className={styles.subItem}><LinkComp name={item.name} href={`${CATALOG}/categories/${item.id}`}/></div>
+                                                return <li  key={item.databaseId} style={{display: 'flex', justifyContent: "space-between"}}>
+                                                    <div className={styles.subItem}><LinkComp name={item.name} href={`${CATALOG}/categories/${item.databaseId}`}/></div>
                                                     {item.count}
                                                 </li>
                                             })}
@@ -99,8 +128,8 @@ export const SidePanel = async () => {
                                     </AccordionTab>
                                 </Accordion>
                             } else {
-                                return <div key={el.id} style={{display: 'flex', justifyContent: "space-between"}}>
-                                    <div className={styles.item}><LinkComp name={el.name} href={`${CATALOG}/categories/${el.id}`}/></div>
+                                return <div key={el.databaseId} style={{display: 'flex', justifyContent: "space-between"}}>
+                                    <div className={styles.item}><LinkComp name={el.name} href={`${CATALOG}/categories/${el.databaseId}`}/></div>
                                     {el.count}
                                 </div>
                             }
@@ -110,8 +139,8 @@ export const SidePanel = async () => {
                 <AccordionTab style={{marginTop: 40}} header={<div className={styles.categoryTitle}><Htag tag={'h7'}>Метки</Htag></div>}>
                     {categories.length?<nav className={styles.tagsList}>
                         {tags.map((el) => {
-                            return <div key={el.id} className={styles.tagsItem}>
-                                <LinkComp name={el.name} href={`${CATALOG}/tags/${el.id}`}/>
+                            return <div key={el.databaseId} className={styles.tagsItem}>
+                                <LinkComp name={el.name} href={`${CATALOG}/tags/${el.databaseId}`}/>
                             </div>
                             //return <Link className={styles.tagsItem} key={el.id} href={`${CATALOG}/tags/${el.id}`}>{el.name}</Link>
                         })}
