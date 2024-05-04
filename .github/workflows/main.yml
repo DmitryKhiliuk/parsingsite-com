@@ -18,13 +18,18 @@ jobs:
       - name: Build
         run: npm run build
       - name: Deploy
-        run: |
-          sshpass -p KxkkJ4PXjitE3nHs ssh -o StrictHostKeyChecking=no root@$89.111.174.218 << EOF
+        uses: appleboy/ssh-action@master
+        with:
+          host: 89.111.174.218
+          username: root
+          key: KxkkJ4PXjitE3nHs
+          script: |
             cd /root/parsingsite
-            git pull origin main
+            git fetch origin main
+            git reset -- hard FETCH_HEAD
+            git clean -df
             npm install
             npm run build
             pm2 restart front
-          EOF
 
       
