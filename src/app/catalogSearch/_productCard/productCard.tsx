@@ -22,14 +22,13 @@ export const ProductCard = ({image,title, desc, id, category, categoryId, type}:
         <div className={styles.main}>
             <div className={styles.imageBox}>
                 <div className={styles.image}>
-                    {/*<Image
+                    <Image
                         src={image}
                         fill={true}
                         alt="img"
                         className={styles.img}
                         quality={100}
-                    />*/}
-                    <img src={image} alt="img" className={styles.img}/>
+                    />
                 </div>
             </div>
             <div className={styles.text}>
