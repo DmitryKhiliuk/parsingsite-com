@@ -1,0 +1,30 @@
+name: frontend automatic update
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout code
+        uses: actions/checkout@v2
+      - name: Install dependencies
+        run: npm install
+      - name: Build
+        run: npm run build
+      - name: Deploy
+        run: |
+          sshpass -p KxkkJ4PXjitE3nHs ssh -o StrictHostKeyChecking=no root@$89.111.174.218 << EOF
+            cd /root/parsingsite
+            git pull origin main
+            npm install
+            npm run build
+            pm2 restart front
+          EOF
+
+      
