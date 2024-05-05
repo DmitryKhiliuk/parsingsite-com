@@ -51,8 +51,7 @@ const Contacts = () => {
                         <div className={styles.item}>
                             <div className={styles.itemTitle}><Htag tag={'h7'}>АДРЕС</Htag></div>
                             <div className={styles.itemText}>Россия, г. Москва, Ленинский пр-кт д 64/2 - 146</div>
-                            <div className={styles.itemText}>Республика Беларусь, г. Брест, ул Янки
-                                Купалы д 136</div>
+                            <div className={styles.itemText}>Республика Беларусь, г. Брест, ул.Пионерская д.52 оф. 826</div>
                         </div>
                         <div className={styles.item}>
                             <div className={styles.itemTitle}><Htag tag={'h7'}>ТЕЛЕФОН</Htag></div>
