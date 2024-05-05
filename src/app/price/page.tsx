@@ -11,7 +11,6 @@ import {InfoCard} from "@/components/infoCard";
 import Link from "next/link";
 import {Example} from "@/app/price/_example";
 import {CarouselComponent} from "@/components/carouselComponent";
-import {parserService} from "@/data/parserService";
 import type {Metadata} from "next";
 import {Loader} from "@/components/loader/loader";
 
@@ -115,7 +114,7 @@ const Price = () => {
                     />
                 })}
                 <div className={styles.lastCard}>
-                    <div className={styles.lastCardText}>Вы всегда можете обратиться к нам, для разработки любой
+                    <div className={styles.lastCardText}>Вы всегда можете обратиться к нам для разработки любой
                         программы по парсингу. Parsingsite всегда рад работать над новыми решениями для Вашего бизнеса.
                     </div>
                     <div className={styles.lastCardButton}><Link href={CONTACTS}><Htag tag={'link'}>Написать нам</Htag></Link>
@@ -126,7 +125,7 @@ const Price = () => {
                 <CarouselComponent data={parserDesc} comp={'infoCard'} />
             </div>
             <div className={styles.parserExamples}>
-                <div><Htag tag={'h2'}>Примеры парсера</Htag></div>
+                <div><Htag tag={'h2'}>Примеры парсеров</Htag></div>
                 <Suspense fallback={<Loader/>}>
                     <Example id={[2022,1167,268,1821]}/>
                 </Suspense>

@@ -13,8 +13,8 @@ export const SectionTwoWeb = () => {
                     <div className={styles.leftContent}>
                         <div className={styles.title}><Htag tag={'h2'}>Что такое Web-приложения?</Htag>
                         </div>
-                        <div className={styles.subtitle}><Htag tag={'h7'}>Web-приложения — это программы, которые используют веб-браузеры в качестве клиентской части и позволяют пользователям выполнять различные задачичерез Интернет.</Htag></div>
-                        <div className={styles.text}>Они могут включать всебя все, начиная от простых страниц с информацией и заканчивая сложными бизнес-приложениямии социальными сетями.
+                        <div className={styles.subtitle}><Htag tag={'h7'}>Web-приложения — это программы, которые используют веб-браузеры в качестве клиентской части, и позволяют пользователям выполнять различные задачи через Интернет.</Htag></div>
+                        <div className={styles.text}>Они могут включать в себя все, начиная от простых страниц с информацией, и заканчивая сложными бизнес-приложениями и социальными сетями.
                         </div>
                         <Link href={'#exampleWeb'} className={styles.button}>
                             <ButtonComponent apperance={'primary'} type={'button'} size={'large'}>

@@ -30,12 +30,12 @@ export const PersonalCard = ({url, name, desc}:PersonalCardPropsType) => {
             </div>
             <div className={styles.name}><Htag tag={'h6'}>{name}</Htag></div>
             <div className={styles.desc}>{desc}</div>
-            <div className={styles.messageBox}>
+            {/*<div className={styles.messageBox}>
                 <Instagram className={styles.mes}/>
                 <Facebook className={styles.mes}/>
                 <Whatsapp className={styles.mes}/>
                 <Telegram className={styles.mes}/>
-            </div>
+            </div>*/}
         </div>
     );
 };
