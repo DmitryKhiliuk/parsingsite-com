@@ -19,7 +19,9 @@ jobs:
           password: KxkkJ4PXjitE3nHs
           script: |
             cd /root/parsingsite
-            git pull
+            git fetch -p origin
+            git merge origin/main
             npm install
             npm run build
             pm2 restart front
+            pm2 list
