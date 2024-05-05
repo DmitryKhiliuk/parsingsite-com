@@ -19,9 +19,7 @@ jobs:
           password: KxkkJ4PXjitE3nHs
           script: |
             cd /root/parsingsite
-            git fetch origin main
-            git reset -- hard FETCH_HEAD
-            git clean -df
+            git pull
             npm install
             npm run build
             pm2 restart front
