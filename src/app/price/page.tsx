@@ -54,7 +54,7 @@ const Price = () => {
                             <div className={styles.infoDesc}>Парсинг цена, складывается: из часа работы программиста и
                                 проект-менеджера
                             </div>
-                            <div className={styles.infoPrice}><Htag tag={'h7'}>Час работы 2600₽</Htag></div>
+                            <div className={styles.infoPrice}><Htag tag={'h7'}>Час работы 2500₽</Htag></div>
                         </div>
 
                     </div>
