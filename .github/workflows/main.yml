@@ -1,4 +1,4 @@
-name: frontend automatic update
+name: frontend automatic build test
 
 on:
   pull_request:
@@ -17,19 +17,3 @@ jobs:
         run: npm install
       - name: Build
         run: npm run build
-      - name: Deploy
-        uses: appleboy/ssh-action@master
-        with:
-          host: 89.111.174.218
-          username: root
-          password: KxkkJ4PXjitE3nHs
-          script: |
-            cd /root/parsingsite
-            git fetch origin main
-            git reset -- hard FETCH_HEAD
-            git clean -df
-            npm install
-            npm run build
-            pm2 restart front
-
-      
