@@ -1,5 +1,5 @@
 import React from 'react';
-import {CATALOG, HOST, MAIN} from "@/const/routes";
+import {CATALOG, HOST, MAIN, URL} from "@/const/routes";
 import {ProductCard} from "@/app/catalogSearch/_productCard";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
@@ -11,15 +11,50 @@ import {CatalogMenu} from "@/app/catalogSearch/_catalogMenu/catalogMenu";
 import type {Metadata} from "next";
 
 
-async function getData(category:string, count: string) {
+async function getData(category: string, count: string) {
 
-    const urlCat = `${HOST}/products?category=${category}&per_page=${count}&status=publish`
-    const emptyUrl = `${HOST}/products?per_page=${count}&status=publish`
-    const url = category === 'all' ? emptyUrl : urlCat
+    /* const urlCat = `${HOST}/products?category=${category}&per_page=${count}&status=publish`
+     const emptyUrl = `${HOST}/products?per_page=${count}&status=publish`
+     const url = category === 'all' ? emptyUrl : urlCat*/
 
+    const url = `${URL}/graphql`
+
+    const categoriesIdQuery = `query Products {
+          products(first: ${count}, where: {categoryId: ${category}, status: "publish"}) {
+            nodes {
+              name
+              databaseId
+              shortDescription(format: RENDERED)
+              image {
+                 sourceUrl
+              }
+            }
+            pageInfo {
+                hasNextPage
+                endCursor
+            }
+          }
+        }`
+    const categoriesAllQuery = `query Products {
+          products(first: ${count}, where: {status: "publish"}) {
+            nodes {
+              name
+              databaseId
+              shortDescription(format: RENDERED)
+              image {
+                 sourceUrl
+              }
+            }
+            pageInfo {
+                hasNextPage
+                endCursor
+            }
+          }
+        }`
+    const query = category === 'all' ? categoriesAllQuery : categoriesIdQuery
     const requestData = {
         url,
-        method: 'GET',
+        method: 'POST',
     };
 
     const headers = oauth.toHeader(oauth.authorize(requestData));
@@ -27,20 +62,24 @@ async function getData(category:string, count: string) {
     const response = await fetch(url, {
         headers: {
             Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
-
+            "Content-Type": "application/json",
         },
-        method: "GET"
+        method: "POST",
+        body: JSON.stringify({
+            query
+        }),
     })
 
     const countHead = response.headers.get('X-Wp-Total')
 
-    const json = await response.json()
+    const res = await response.json();
 
-    return [json, countHead]
+    const hasNextPage = res.data.products.pageInfo.hasNextPage
+
+    return [res.data.products.nodes, hasNextPage];
 }
 
-async function getCategory(category:string) {
+async function getCategory(category: string) {
 
     const url = `${HOST}/products/categories/${category}`
 
@@ -63,7 +102,10 @@ async function getCategory(category:string) {
     return response.json()
 }
 
-export async function generateMetadata({ params, searchParams }: { params: {category: string}, searchParams: {[key: string]: string} }): Promise<Metadata> {
+export async function generateMetadata({params, searchParams}: {
+    params: { category: string },
+    searchParams: { [key: string]: string }
+}): Promise<Metadata> {
     const catForTitle = await getCategory(params.category)
 
     if (params.category === 'all') {
@@ -78,9 +120,12 @@ export async function generateMetadata({ params, searchParams }: { params: {cate
     }
 }
 
-const Products = async ({ params, searchParams }: { params: {category: string}, searchParams: {[key: string]: string} }) => {
+const Products = async ({params, searchParams}: {
+    params: { category: string },
+    searchParams: { [key: string]: string }
+}) => {
 
-    const cat = await getData(params.category,  searchParams.per_page)
+    const cat = await getData(params.category, searchParams.per_page)
 
     const catForTitle = await getCategory(params.category)
     const titleCrumbs = params.category === 'all' ? 'Все категории' : catForTitle.name
@@ -91,7 +136,7 @@ const Products = async ({ params, searchParams }: { params: {category: string}, 
         {label: 'Каталог', url: CATALOG},
         {label: titleCrumbs, url: ''},
     ]
-
+    console.log(cat[1])
     return (
         <>
             {cat.length && catForTitle ? <div className={styles.main}>
@@ -102,12 +147,12 @@ const Products = async ({ params, searchParams }: { params: {category: string}, 
                 <CatalogMenu type={'catalog'}/>
                 <div className={styles.cards}>
                     {cat[0].map((el) => {
-                        if (el.images[0]) {
-                            return <ProductCard key={el.id}
-                                                id={el.id}
-                                                image={el.images[0]!.src}
+                        if (el.image.sourceUrl) {
+                            return <ProductCard key={el.databaseId}
+                                                id={el.databaseId}
+                                                image={el.image.sourceUrl}
                                                 title={el.name}
-                                                desc={el.short_description}
+                                                desc={el.shortDescription}
                                                 category={titleCrumbs}
                                                 categoryId={params.category}
                                                 type={'categories'}
@@ -116,7 +161,7 @@ const Products = async ({ params, searchParams }: { params: {category: string}, 
 
                     })}
                 </div>
-                {cat[1] > cat[0].length && <div className={styles.button}>
+                {cat[1]  && <div className={styles.button}>
                     <Link scroll={false} href={{query: {per_page: ((+searchParams.per_page + 9).toString())}}}>
                         <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}>
                             <Htag tag={'link'}>Загрузить еще</Htag>
@@ -132,3 +177,4 @@ const Products = async ({ params, searchParams }: { params: {category: string}, 
 };
 
 export default Products;
+
