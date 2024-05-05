@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './sidePanel.module.sass'
-import {BLOG, CATALOG, HOST, WP} from "@/const/routes";
+import {BLOG, CATALOG, HOST, URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {companyBase, marketPlaces, menuList} from "@/data/catalogSideSection";
 import {Accordion, AccordionTab} from "primereact/accordion";
@@ -9,11 +9,12 @@ import {LinkComp} from "@/app/catalogSearch/sidePanel/linkComp";
 
 
 async function getCategories() {
-    const url = `${WP}/categories?hide_empty=true&per_page=100`;
+    //const url = `${WP}/categories?hide_empty=true&per_page=100`;
+    const url = `${URL}/graphql`;
 
     const requestData = {
         url,
-        method: 'GET',
+        method: 'POST',
     };
 
     const headers = oauth.toHeader(oauth.authorize(requestData));
@@ -22,20 +23,34 @@ async function getCategories() {
 
         headers: {
             Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
+            "Content-Type": "application/json"
 
         },
-        method: "GET"
+        method: "POST",
+        body: JSON.stringify({
+            query: `query PostsCategories {
+                categories(where: {hideEmpty: true}, first: 100) {
+                    nodes {
+                        databaseId
+                        name
+                        count
+                    }
+                }
+            }`
+        }),
     })
-    return response.json()
+    const res = await response.json();
+
+    return res.data.categories.nodes;
 }
 
 async function getTags() {
-    const url = `${WP}/tags?hide_empty=true&per_page=100`;
+    //const url = `${WP}/tags?hide_empty=true&per_page=100`;
+    const url = `${URL}/graphql`;
 
     const requestData = {
         url,
-        method: 'GET',
+        method: 'POST',
     };
 
     const headers = oauth.toHeader(oauth.authorize(requestData));
@@ -44,12 +59,25 @@ async function getTags() {
 
         headers: {
             Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
+            "Content-Type": "application/json"
 
         },
-        method: "GET"
+        method: "POST",
+        body: JSON.stringify({
+            query: `query PostsTags {
+                  tags(first: 100, where: {hideEmpty: true}) {
+                    nodes {
+                      name
+                      databaseId
+                      count
+                    }
+                  }
+                }`
+        }),
     })
-    return response.json()
+    const res = await response.json();
+
+    return res.data.tags.nodes;
 }
 
 export const SidePanelBlog = async () => {
@@ -81,9 +109,9 @@ export const SidePanelBlog = async () => {
                         <div className={styles.item}><LinkComp name={'Все категории'}
                                                                href={`${BLOG}/categories/all`}/></div>
                         {categories.map((el) => {
-                            return <div key={el.id} style={{display: 'flex', justifyContent: "space-between"}}>
+                            return <div key={el.databaseId} style={{display: 'flex', justifyContent: "space-between"}}>
                                 <div className={styles.item}><LinkComp name={el.name}
-                                                                       href={`${BLOG}/categories/${el.id}`}/></div>
+                                                                       href={`${BLOG}/categories/${el.databaseId}`}/></div>
                                 {el.count}
                             </div>
 
@@ -94,8 +122,8 @@ export const SidePanelBlog = async () => {
                               header={<div className={styles.categoryTitle}><Htag tag={'h7'}>Метки</Htag></div>}>
                     <nav className={styles.tagsList}>
                         {tags.map((el) => {
-                            return <div key={el.id} className={styles.tagsItem}>
-                                <LinkComp name={el.name} href={`${BLOG}/tags/${el.id}`}/>
+                            return <div key={el.databaseId} className={styles.tagsItem}>
+                                <LinkComp name={el.name} href={`${BLOG}/tags/${el.databaseId}`}/>
                             </div>
                         })}
                     </nav>

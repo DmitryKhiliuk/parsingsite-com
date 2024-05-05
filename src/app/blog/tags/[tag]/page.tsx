@@ -1,5 +1,5 @@
 import React from 'react';
-import {BLOG, CATALOG, HOST, MAIN, WP} from "@/const/routes";
+import {BLOG, CATALOG, HOST, MAIN, URL, WP} from "@/const/routes";
 import {ProductCard} from "@/app/catalogSearch/_productCard";
 import styles from '../../categories/[category]/products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
@@ -38,27 +38,45 @@ async function getData(tag:string, count: string) {
     return [json, countHead]
 }
 
-async function getCategory(category:string) {
-
-    const url = `${WP}/tags/${category}`
-
+async function getCategory(tag:string) {
+    console.log(tag)
+    //const url = `${WP}/tags/${category}`
+    const url = `${URL}/graphql`
 
     const requestData = {
         url,
-        method: 'GET',
+        method: 'POST',
     };
 
+
     const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const query = `query BlogTagTitle {
+      tags(where: {include: "${tag}"}) {
+        nodes {
+          seo {
+            metaDesc
+            title
+          }
+          name
+        }
+      }
+    }`
 
     const response = await fetch(url, {
         headers: {
             Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
+            "Content-Type": "application/json"
 
         },
-        method: "GET"
+        method: "POST",
+        body: JSON.stringify({
+            query
+        }),
     })
-    return response.json()
+    const res = await response.json();
+
+    return res.data.tags.nodes[0];
 }
 
 
@@ -66,8 +84,8 @@ export async function generateMetadata({ params, searchParams }: { params: {cate
     const catForTitle = await getCategory(params.category)
 
     return {
-        title: catForTitle.yoast_head_json.title,
-        description: catForTitle.yoast_head_json.description
+        title: catForTitle.seo.title,
+        description: catForTitle.seo.metaDesc
     }
 }
 
@@ -77,7 +95,6 @@ const Products = async ({ params, searchParams }: { params: {tag: string}, searc
 
     const tagForTitle = await getCategory(params.tag)
 
-    console.log(tagForTitle)
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},

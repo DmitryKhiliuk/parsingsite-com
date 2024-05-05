@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from "next/link";
 import {oauth} from "@/utils/oauth";
-import {CATALOG, HOST, MAIN} from "@/const/routes";
+import {CATALOG, MAIN, URL} from "@/const/routes";
 import styles from "@/app/catalogSearch/categories/[category]/products.module.sass";
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
@@ -10,69 +10,102 @@ import {ButtonComponent} from "@/components/button";
 import {CatalogMenu} from "@/app/catalogSearch/_catalogMenu/catalogMenu";
 import type {Metadata} from "next";
 
-interface TagsPropsType {
-    params: {
-        tag: string
-    }
-
-}
 
 async function getData(tag:string, count: string) {
 
-    const url = `${HOST}/products?tag=${tag}&per_page=${count}&status=publish`
-
+    //const url = `${HOST}/products?tag=${tag}&per_page=${count}&status=publish`
+    const url = `${URL}/graphql`
 
     const requestData = {
         url,
-        method: 'GET',
+        method: 'POST',
     };
+
+    const query = `query ProductsForTags {
+          products(first: ${count}, where: {tagId: ${tag}, status: "publish"}) {
+            nodes {
+              name
+              databaseId
+              shortDescription(format: RENDERED)
+              image {
+                 sourceUrl
+              }
+            }
+            pageInfo {
+                hasNextPage
+                endCursor
+            }
+          }
+        }`
 
     const headers = oauth.toHeader(oauth.authorize(requestData));
 
     const response = await fetch(url, {
         headers: {
             Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
+            "Content-Type": "application/json"
 
         },
-        method: "GET"
+        method: "POST",
+        body: JSON.stringify({
+            query
+        }),
     })
-    const countHead = response.headers.get('X-Wp-Total')
 
-    const json = await response.json()
 
-    return [json, countHead]
+    const res = await response.json();
+    console.log(res)
+    const hasNextPage = res.data.products.pageInfo.hasNextPage
+
+    return [res.data.products.nodes, hasNextPage];
 }
 
 async function getTag(tag:string) {
 
-    const url = `${HOST}/products/tags/${tag}`
+    const url = `${URL}/graphql`
 
 
     const requestData = {
         url,
-        method: 'GET',
+        method: 'POST',
     };
 
     const headers = oauth.toHeader(oauth.authorize(requestData));
 
+    const query = `query ProductsTitleForTags {
+        productTags(where: {include: ${tag}}) {
+            nodes {
+                seo {
+                    title
+                    metaDesc
+                }
+                name
+            }
+        }
+    }`
+
     const response = await fetch(url, {
         headers: {
             Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
+            "Content-Type": "application/json"
 
         },
-        method: "GET"
+        method: "POST",
+        body: JSON.stringify({
+            query
+        }),
     })
-    return response.json()
+    const res = await response.json();
+
+    return res.data.productTags.nodes[0];
 }
 
 export async function generateMetadata({ params, searchParams }: { params: {tag: string}, searchParams: {[key: string]: string} }): Promise<Metadata> {
     const catForTitle = await getTag(params.tag)
 
     return {
-        title: catForTitle.yoast_head_json.title,
-        description: catForTitle.yoast_head_json.description
+        title: catForTitle.seo.title,
+        description: catForTitle.seo.metaDesc
     }
 }
 
@@ -95,12 +128,12 @@ const Tags = async ({ params, searchParams }: { params: {tag: string}, searchPar
             <CatalogMenu type={'catalog'}/>
             <div className={styles.cards}>
                 {tagsProduct[0].map((el) => {
-                    if (el.images[0]) {
-                        return <ProductCard key={el.id}
-                                            id={el.id}
-                                            image={el.images[0]!.src}
+                    if (el.image.sourceUrl) {
+                        return <ProductCard key={el.databaseId}
+                                            id={el.databaseId}
+                                            image={el.image.sourceUrl}
                                             title={el.name}
-                                            desc={el.short_description}
+                                            desc={el.shortDescription}
                                             category={tagsForTitle.name}
                                             categoryId={params.tag}
                                             type={'tags'}

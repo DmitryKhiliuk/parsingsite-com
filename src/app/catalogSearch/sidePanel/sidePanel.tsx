@@ -1,14 +1,11 @@
 import React from 'react';
 import styles from './sidePanel.module.sass'
-import {CATALOG, HOST, URL} from "@/const/routes";
+import {CATALOG, URL} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {companyBase, marketPlaces, menuList} from "@/data/catalogSideSection";
 import {Accordion, AccordionTab} from "primereact/accordion";
 import {Htag} from "@/components/Htag";
-
-import Link from "next/link";
 import {LinkComp} from "@/app/catalogSearch/sidePanel/linkComp";
-import {data} from "yandex-maps";
 
 
 async function getCategories() {
@@ -67,7 +64,7 @@ async function getTags() {
         },
         method: "POST",
         body: JSON.stringify({
-            query: `query TagsCategories {
+            query: `query ProductsTags {
                   productTags(first: 100, where: {hideEmpty: true}) {
                     nodes {
                       name

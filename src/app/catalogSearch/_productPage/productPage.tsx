@@ -92,6 +92,9 @@ export const ProductPage = async ({id, type, category, categoryId}:ProductPagePr
     const tags: {name: string, id: string}[] = []
     product.tags.forEach((el) => tags.push({name: el.name, id: el.id}))
 
+    const related = product.related_ids.slice(0,4)
+    const upsell = product.upsell_ids.slice(0,4)
+
     return (
         <div className={styles.main}>
             <div className={styles.container}>
@@ -138,7 +141,7 @@ export const ProductPage = async ({id, type, category, categoryId}:ProductPagePr
                                         </div>
                                     </div>
                                     <div className={styles.buttons}>
-                                        <Link href={"https://parsingsite.ru/wp-content/uploads/woocommerce_uploads/2024/03/autoeuro-2024-02-21-15-17-01-fgjej1.xlsx"} download={true} className={styles.buttonLoad}>
+                                        <Link href={"https://wp.parsingsite.ru/wp-content/uploads/woocommerce_uploads/2024/03/autoeuro-2024-02-21-15-17-01-fgjej1.xlsx"} download={true} className={styles.buttonLoad}>
                                             <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
                                                 <Htag tag={'link'}>Скачать пример</Htag>
                                             </ButtonComponent>
@@ -201,7 +204,7 @@ export const ProductPage = async ({id, type, category, categoryId}:ProductPagePr
                 </div>
                 <div className={styles.bottomSection}>
                     <Suspense>
-                        <Recomend id={id}/>
+                        <Recomend id={id} related={related} unsell={upsell} />
                     </Suspense>
                 </div>
             </div>
