@@ -8,7 +8,7 @@ import {Example} from "@/app/price/_example";
 export const ExamplesWorksOfMobile = () => {
     return (
         <div className={styles.main}>
-            <div className={styles.title}><Htag tag={'h2'}>Примеры работ с парсингом мобильных приложений цен</Htag></div>
+            <div className={styles.title}><Htag tag={'h2'}>Примеры работ с парсингом мобильных приложений.</Htag></div>
             <Example id={[2022,1167,268,1821]}/>
         </div>
     );

@@ -63,18 +63,18 @@ export const CatalogForm = ({title, component, idTag}:CatalogFormPropsType) => {
         try {
             if (component === 'catalog' || component === 'price') {
                 const result = await trigger({ "form_id": 3, "form_data": {
-                        "6": {
+                        "1": {
                             "field_name": "\u0418\u043c\u044f",
                             "field_value": `${data.name}`,
                             "field_type": "text" },
-                        "10": {
+                        "3": {
                             "field_name": "\u0422\u0435\u043b\u0435\u0444\u043e\u043d",
                             "field_value": `${data.phone}`,
                             "field_type": "text" },
-                        "11": { "field_name": "\u041f\u043e\u0447\u0442\u0430",
+                        "4": { "field_name": "\u041f\u043e\u0447\u0442\u0430",
                             "field_value": `${data.mail}`,
                             "field_type": "text" },
-                        "12": {
+                        "5": {
                             "field_name": "\u0411\u0435\u0437 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044f",
                             "field_value": `${idTag}`,
                             "field_type": "text" } } })

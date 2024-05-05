@@ -13,7 +13,6 @@ interface InfoCardPropsType {
 }
 
 export const InfoCard = ({id, image, title, text, type, size}: InfoCardPropsType) => {
-    console.log(size)
     return (
         <div className={cn(styles.main, size === 'large' && styles.large)}>
             <div className={styles.header}>
