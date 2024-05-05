@@ -1,5 +1,5 @@
 import React from 'react';
-import {CATALOG, HOST, MAIN, URL} from "@/const/routes";
+import {CATALOG, MAIN, URL} from "@/const/routes";
 import {ProductCard} from "@/app/catalogSearch/_productCard";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
@@ -35,7 +35,7 @@ async function getData(category: string, count: string) {
             }
           }
         }`
-    const categoriesAllQuery = `query Products {
+    const categoriesAllQuery = `query ProductsForCategories {
           products(first: ${count}, where: {status: "publish"}) {
             nodes {
               name
@@ -70,8 +70,6 @@ async function getData(category: string, count: string) {
         }),
     })
 
-    const countHead = response.headers.get('X-Wp-Total')
-
     const res = await response.json();
 
     const hasNextPage = res.data.products.pageInfo.hasNextPage
@@ -81,25 +79,46 @@ async function getData(category: string, count: string) {
 
 async function getCategory(category: string) {
 
-    const url = `${HOST}/products/categories/${category}`
+    const url = `${URL}/graphql`
 
 
     const requestData = {
         url,
-        method: 'GET',
+        method: 'POST',
     };
 
     const headers = oauth.toHeader(oauth.authorize(requestData));
 
+    const id = category === 'all' ? '60' : category
+
+    const query = `query ProductsTitleForCategories {
+        productCategories(where: {include: ${id}}) {
+            nodes {
+                seo {
+                    title
+                    metaDesc
+                }
+                name
+            }
+        }
+    }`
+
     const response = await fetch(url, {
         headers: {
             Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
+            "Content-Type": "application/json"
 
         },
-        method: "GET"
+        method: "POST",
+        body: JSON.stringify({
+            query
+        }),
+
     })
-    return response.json()
+
+    const res = await response.json();
+
+    return res.data.productCategories.nodes[0];
 }
 
 export async function generateMetadata({params, searchParams}: {
@@ -115,8 +134,8 @@ export async function generateMetadata({params, searchParams}: {
         }
     }
     return {
-        title: catForTitle.yoast_head_json.title,
-        description: catForTitle.yoast_head_json.description
+        title: catForTitle.seo.title,
+        description: catForTitle.seo.metaDesc
     }
 }
 
@@ -130,13 +149,13 @@ const Products = async ({params, searchParams}: {
     const catForTitle = await getCategory(params.category)
     const titleCrumbs = params.category === 'all' ? 'Все категории' : catForTitle.name
     const title = params.category === 'all' ? 'Каталог' : catForTitle.name
-
+    console.log('title', catForTitle.name)
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Каталог', url: CATALOG},
         {label: titleCrumbs, url: ''},
     ]
-    console.log(cat[1])
+
     return (
         <>
             {cat.length && catForTitle ? <div className={styles.main}>

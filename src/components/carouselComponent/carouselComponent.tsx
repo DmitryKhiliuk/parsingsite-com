@@ -106,7 +106,7 @@ export const CarouselComponent = ({data, title, comp, size}: CarouselComponentPr
                             {comp === 'artCard' && <ArtCard key={el.id} id={el.id} url={el.url} title={el.title} description={el.description} type={'pars'}/>}
                             {comp === 'productCard' && <ProductCard
                                                                     id={el.id}
-                                                                    image={el.images[0]!.src}
+                                                                    image={el.images[0]&&el.images[0]!.src}
                                                                     title={el.name}
                                                                     desc={el.short_description}
                             />}
