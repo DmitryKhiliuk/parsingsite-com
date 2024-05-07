@@ -77,7 +77,7 @@ export const ProductPage = async ({id, type, category, categoryId}:ProductPagePr
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
-        {label: 'Каталог', url: CATALOG},
+        {label: 'Каталог', url: `${CATALOG}/${type}/all?per_page=9`},
         {label: category, url: `${CATALOG}/${type}/${categoryId}?per_page=9`},
         {label: product.name, url: ''},
     ]
