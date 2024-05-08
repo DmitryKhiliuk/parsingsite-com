@@ -13,9 +13,8 @@ export const Logo = ({size}: LogoType) => {
             <Image
                 src="/logo.svg"
                 fill={true}
-                //width={size=='large'?82:50}
-                //height={size=='large'?82:50}
                 alt="logo"
+                priority={true}
             />
         </div>
     );

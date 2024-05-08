@@ -41,6 +41,7 @@ async function getData(category: string, count: string) {
               name
               databaseId
               shortDescription(format: RENDERED)
+              slug
               image {
                  sourceUrl
               }
@@ -171,6 +172,7 @@ const Products = async ({params, searchParams}: {
                                                 id={el.databaseId}
                                                 image={el.image.sourceUrl}
                                                 title={el.name}
+                                                slug={el.slug}
                                                 desc={el.shortDescription}
                                                 category={titleCrumbs}
                                                 categoryId={params.category}

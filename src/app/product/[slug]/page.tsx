@@ -112,7 +112,7 @@ const Page = async ({params}:{params: {slug: string}}) => {
                                                 sizes={''}
                                                 alt="img"
                                                 className={styles.img}
-                                                quality={100}
+                                                priority={true}
                                             />
                                         </div>
                                     </div>
@@ -209,7 +209,7 @@ const Page = async ({params}:{params: {slug: string}}) => {
                         </div>
                     </div>
                     <div className={styles.bottomSection}>
-                        <Suspense>
+                        <Suspense fallback={null}>
                             <Recomend id={product.id} related={related} unsell={upsell}/>
                         </Suspense>
                     </div>

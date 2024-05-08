@@ -19,24 +19,18 @@ export const Slider = () => {
     const imgSlide1 = <Image
         src="/sliderIcons/slide1.svg"
         layout={'fill'}
-        //width={632}
-        //height={398}
         alt="slide1"
         className={styles.imgSlide}
     />
     const imgSlide24 = <Image
         src="/sliderIcons/slide2_4.svg"
         layout={'fill'}
-        //width={632}
-        //height={398}
         alt="slide2_4"
         className={styles.imgSlide}
     />
     const imgSlide3 = <Image
         src="/sliderIcons/slide3.svg"
         layout={'fill'}
-        //width={632}
-        //height={398}
         alt="slide3"
         className={styles.imgSlide}
     />

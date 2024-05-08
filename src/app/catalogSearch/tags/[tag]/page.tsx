@@ -27,6 +27,7 @@ async function getData(tag:string, count: string) {
               name
               databaseId
               shortDescription(format: RENDERED)
+              slug
               image {
                  sourceUrl
               }
@@ -133,6 +134,7 @@ const Tags = async ({ params, searchParams }: { params: {tag: string}, searchPar
                                             id={el.databaseId}
                                             image={el.image.sourceUrl}
                                             title={el.name}
+                                            slug={el.slug}
                                             desc={el.shortDescription}
                                             category={tagsForTitle.name}
                                             categoryId={params.tag}

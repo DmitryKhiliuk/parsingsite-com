@@ -4,9 +4,6 @@ import {HOST} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {ProductCard} from "@/app/catalogSearch/_productCard";
 import {CarouselComponent} from "@/components/carouselComponent";
-import {HowItWorksPhoto} from "@/data/parserService";
-import {number} from "prop-types";
-import Error from "@/app/catalogSearch/categories/[category]/error";
 import {Htag} from "@/components/Htag";
 
 interface ExamplePropsType {
@@ -50,6 +47,7 @@ export const Example = async ({id}:ExamplePropsType) => {
                                                 id={el.id}
                                                 image={el.images[0]!.src}
                                                 title={el.name}
+                                                slug={el.slug}
                                                 desc={el.short_description}
                             />
 

@@ -51,6 +51,7 @@ export const Recomend = async ({id, related, unsell}: RecomendPropsType) => {
                                         id={el.id}
                                         image={el.images[0]&&el.images[0]!.src}
                                         title={el.name}
+                                        slug={el.slug}
                                         desc={el.short_description}
                     />
 
@@ -67,6 +68,7 @@ export const Recomend = async ({id, related, unsell}: RecomendPropsType) => {
                                         id={el.id}
                                         image={el.images[0]&&el.images[0]!.src}
                                         title={el.name}
+                                        slug={el.slug}
                                         desc={el.short_description}
                     />
 

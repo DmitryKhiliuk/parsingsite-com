@@ -1,7 +1,7 @@
 import React, {Suspense} from 'react';
 import styles from './price.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
-import {CONTACTS, MAIN, PRICE} from "@/const/routes";
+import {CONTACTS, MAIN, PRICE, URL} from "@/const/routes";
 import {Htag} from "@/components/Htag";
 import {PriceServ} from "@/app/price/_priceServ";
 import {Monitoring, monitoringDesc, parserDesc, Parsing, WEBPrice} from "@/data/price";
@@ -13,6 +13,7 @@ import {Example} from "@/app/price/_example";
 import {CarouselComponent} from "@/components/carouselComponent";
 import type {Metadata} from "next";
 import {Loader} from "@/components/loader/loader";
+import {oauth} from "@/utils/oauth";
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},
@@ -26,10 +27,56 @@ const icon = <Image
     alt="icon"
 />
 
-export const metadata: Metadata = {
-    title: "Цены",
-    description: "Хотите узнать стоимость на услугу парсинг сайта? Цены на парсинг любых сайтов в Москве и России начинаются от 500 рублей. Выгодная цена на парсинг!",
-};
+async function getPricePage() {
+
+    const url = `${URL}/graphql`
+
+
+    const requestData = {
+        url,
+        method: 'POST',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+
+    const query = `query PricePage {
+                      pages (where: {id: 1343}) {
+                        nodes {
+                          seo {
+                            metaDesc
+                            title
+                          }
+                        }
+                      }
+                    }`
+
+    const response = await fetch(url, {
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/json"
+
+        },
+        method: "POST",
+        body: JSON.stringify({
+            query
+        }),
+
+    })
+
+    const res = await response.json();
+
+    return res.data.pages.nodes[0];
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+    const price = await getPricePage()
+
+    return {
+        title: price.seo.title,
+        description: price.seo.metaDesc
+    }
+}
 
 const Price = () => {
     return (

@@ -15,7 +15,7 @@ import NextTopLoader from "nextjs-toploader";
 const manrope = Manrope({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "parsingsite.ru",
+  title: "Парсер сайтов, товаров, данных в Excel CSV JSON",
   description: "Ищете парсер сайтов для сбора данных или товаров с сайтов конкурентов? Закажите парсинг сайтов в таблицу Ексель, CSV JSON у нас со скидкой!",
 };
 
@@ -25,17 +25,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
 
-    const value = {
-
-    }
-
     return (
         <html lang="ru">
             <body className={manrope.className}>
-            <PrimeReactProvider value={value}>
-                <div className={styles.wrapper}>
+            <PrimeReactProvider >
+                {/*<div className={styles.wrapper}>
                     <Background/>
-                </div>
+                </div>*/}
                 <div className={styles.messenger}>
                     <Messenger/>
                 </div>
