@@ -15,6 +15,7 @@ import {Rating} from "primereact/rating";
 import {FeedBackForm} from "@/app/catalogSearch/_productPage/_feedBackForm";
 import {CatalogForm} from "@/components/catalogForm";
 import {Recomend} from "@/app/catalogSearch/_productPage/_recomend";
+import type {Metadata} from "next";
 
 async function getProduct(slug: string) {
 
@@ -58,6 +59,15 @@ async function getReviews(id) {
         method: "GET"
     })
     return response.json()
+}
+
+export async function generateMetadata({params}:{params: {slug: string}}): Promise<Metadata> {
+    const products = await getProduct(params.slug)
+    const product = products[0]
+    return {
+        title: product.yoast_head_json.title,
+        description: product.yoast_head_json.description
+    }
 }
 
 const Page = async ({params}:{params: {slug: string}}) => {
