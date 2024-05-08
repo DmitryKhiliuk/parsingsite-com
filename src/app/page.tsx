@@ -10,7 +10,7 @@ import type {Metadata} from "next";
 
 
 export const metadata: Metadata = {
-    title: "parsingsite.ru",
+    title: "Парсер сайтов, товаров, данных в Excel CSV JSON",
     description: "Ищете парсер сайтов для сбора данных или товаров с сайтов конкурентов? Закажите парсинг сайтов в таблицу Ексель, CSV JSON у нас со скидкой!",
 };
 

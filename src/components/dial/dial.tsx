@@ -13,6 +13,7 @@ const iconShow = <Image
         height={24}
         alt={'show'}
         className={styles.img}
+        priority={true}
     />
 
 const iconClose = <Image
@@ -21,6 +22,7 @@ const iconClose = <Image
     height={24}
     alt={'close'}
     className={styles.img}
+    priority={true}
 />
 
 export const Dial = () => {
@@ -37,6 +39,7 @@ export const Dial = () => {
                     height={24}
                     alt={el.name}
                     className={styles.img}
+                    priority={true}
                 />,
                 command: () => {
                     window.location.href = el.href

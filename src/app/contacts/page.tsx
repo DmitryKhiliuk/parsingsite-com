@@ -20,7 +20,7 @@ const crumbs: CrumbsType[] = [
 
 
 export const metadata: Metadata = {
-    title: "Контакты",
+    title: "Контакты - Парсинг сайтов",
     description: "Контакты - . Парсинг сайтов .Заказать парсинг сайтов, товаров. Получение и обновление данных в Excel формате.",
 };
 
