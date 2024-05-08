@@ -47,6 +47,7 @@ export const Example = async ({id}:ExamplePropsType) => {
                                                 id={el.id}
                                                 image={el.images[0]!.src}
                                                 title={el.name}
+                                                slug={el.slug}
                                                 desc={el.short_description}
                             />
 
