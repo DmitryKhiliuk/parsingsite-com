@@ -25,6 +25,7 @@ async function getData(category: string, count: string) {
               name
               databaseId
               shortDescription(format: RENDERED)
+              slug
               image {
                  sourceUrl
               }
@@ -146,7 +147,6 @@ const Products = async ({params, searchParams}: {
 }) => {
 
     const cat = await getData(params.category, searchParams.per_page)
-
     const catForTitle = await getCategory(params.category)
     const titleCrumbs = params.category === 'all' ? 'Все категории' : catForTitle.name
     const title = params.category === 'all' ? 'Каталог' : catForTitle.name
