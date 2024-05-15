@@ -13,7 +13,7 @@ interface ExamplePropsType {
 async function getProduct(id) {
 
 
-    const url = `${HOST}/products?include=${id}?status=publish`
+    const url = `${HOST}/products?include=${id}`
 
 
     const requestData = {
