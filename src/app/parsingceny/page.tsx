@@ -3,17 +3,19 @@ import styles from './price.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {CONTACTS, MAIN, PRICE, URL} from "@/const/routes";
 import {Htag} from "@/components/Htag";
-import {PriceServ} from "@/app/price/_priceServ";
+
 import {Monitoring, monitoringDesc, parserDesc, Parsing, WEBPrice} from "@/data/price";
 import {CatalogForm} from "@/components/catalogForm";
 import Image from "next/image";
 import {InfoCard} from "@/components/infoCard";
 import Link from "next/link";
-import {Example} from "@/app/price/_example";
+
 import {CarouselComponent} from "@/components/carouselComponent";
 import type {Metadata} from "next";
 import {Loader} from "@/components/loader/loader";
 import {oauth} from "@/utils/oauth";
+import {PriceServ} from "@/app/parsingceny/_priceServ";
+import {Example} from "@/app/parsingceny/_example";
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},

@@ -2,9 +2,8 @@ import React from 'react';
 import styles from './sectionSevenMonitoring.module.sass'
 import {Htag} from "@/components/Htag";
 import Image from "next/image";
-import {
-    AccordionForMonitoring
-} from "@/app/(services)/servicesMonitoring/_sectionSevenMonitoring/_accordionForMonitoring";
+import {AccordionForMonitoring} from "@/app/(services)/monitoring-cen/_sectionSevenMonitoring/_accordionForMonitoring";
+
 
 export const SectionSevenMonitoring = () => {
     return (

@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from  './examplesWorksOfMonitoring.module.sass'
 import {Htag} from "@/components/Htag";
-import {Example} from "@/app/price/_example";
+import {Example} from "@/app/parsingceny/_example";
 
 
 
