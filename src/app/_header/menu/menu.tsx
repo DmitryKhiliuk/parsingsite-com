@@ -44,22 +44,6 @@ export const Menu = () => {
         setOpenServices(!openServices)
     }
 
-   /* const items = links.map((link, index) => {
-        if (link.name === 'Услуги') {
-            return <li key={index} className={styles.item}>
-                <span className={styles.itemDrop} onClick={onClickHandler}>
-                    <Link className={cn(styles.link, openServices === true && styles.active)} href={link.path}><Htag tag={'link'}>Услуги</Htag></Link>
-                    <Drop stroke={openServices?'#279400': '#242424'} style={{cursor: 'pointer'}}/>
-                </span>
-                <span>{separate}</span>
-            </li>
-        }
-        if (index === links.length-1) {
-            return <li key={index} className={styles.item} onClick={() => setOpenServices(null)}><Link className={cn(styles.link, pathname === link.path && !openServices && styles.active)} href={link.path}><Htag tag={'link'}>{link.name}</Htag></Link></li>
-        }
-        return <li key={index} className={styles.item} onClick={() => setOpenServices(null)}><Link className={cn(styles.link,  pathname === link.path && !openServices && styles.active)} href={link.path}><Htag tag={'link'}>{link.name}</Htag></Link><span>{separate}</span></li>
-    })*/
-
     const dropDownItems = dropDownLinks.map((el) => {
         return <li key={el.name} onClick={() => setOpenServices(false)} className={styles.dropItem}><Link className={cn(styles.dropLink,( pathname === el.path && openServices) && styles.dropActive)} href={el.path}><Htag tag={'link'}>{el.name}</Htag></Link></li>
     })
