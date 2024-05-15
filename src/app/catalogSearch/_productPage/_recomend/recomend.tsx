@@ -18,6 +18,7 @@ async function getProduct(id) {
 
     const url = `${HOST}/products?include=${id}&per_page=4&status=publish`
 
+
     const requestData = {
         url,
         method: 'GET',
