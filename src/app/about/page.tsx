@@ -2,7 +2,7 @@ import React from 'react';
 import {VideoComponent} from "@/app/about/_videoComponent";
 import styles from './about.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
-import {ABOUT, CONTACTS, MAIN} from "@/const/routes";
+import {ABOUT, CONTACTS, MAIN, WP} from "@/const/routes";
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import {CarouselComponent} from "@/components/carouselComponent";
@@ -14,6 +14,7 @@ import {PersonalCard} from "@/app/about/_personalCard";
 import Link from "next/link";
 import {parserService} from "@/data/parserService";
 import type {Metadata} from "next";
+import {oauth} from "@/utils/oauth";
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},
@@ -25,20 +26,48 @@ export const metadata: Metadata = {
     description: "О нас - . Парсинг сайтов .Заказать парсинг сайтов, товаров. Получение и обновление данных в Excel формате.",
 };
 
+async function getDataPage() {
+
+    const url = `${WP}/about?acf_format=standard`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+
+    return response.json()
+}
 
 
-const About = () => {
+
+
+const About = async () => {
+
+    const dataPage = await getDataPage()
+    const data = dataPage[0].acf
+
+
     return (
         <div className={styles.main}>
             <section className={styles.topSection}>
                 <div className={styles.container}>
                     <div className={styles.crumbs}><BreadCrumbs data={crumbs}/></div>
                     <div className={styles.titleBox}>
-                        <div className={styles.title}><Htag tag={'h1'}>Мы - те, кто знает, как извлечь максимум из
-                            данных.</Htag></div>
+                        <div className={styles.title}><Htag tag={'h1'}>{data.title}</Htag></div>
                         <div className={styles.mainDescBox}>
-                            <div className={styles.titleDesc}>Наши проекты – это ваш ключ к успеху, их можно посмотреть
-                                в нашем портфолио, которое всегда актуально и полно новинок.
+                            <div className={styles.titleDesc}>
+                                {data.description}
                             </div>
                             <Link href={CONTACTS} className={styles.titleButton}>
                                 <ButtonComponent apperance={'secondary'} type={'submit'} size={'large'}>
@@ -53,7 +82,7 @@ const About = () => {
                 </div>
             </section>
             <section className={styles.secondSection}>
-                <CarouselComponent data={aboutCard} title={'Мы предоставляем'} comp={'about'}/>
+                <CarouselComponent data={Object.values(data.block_1.cards)} title={data.block_1.sub_title} comp={'about'}/>
             </section>
             <Numbers version={'black'}/>
             <section className={styles.whyUns}>
@@ -66,24 +95,24 @@ const About = () => {
                     </Link>
                 </div>
                 <div className={styles.cards}>
-                    {whyUns.map((el) => {
+                    {Object.values(data.block_2.cards).map((el:any) => {
                         return <ArtCard key={el.id} id={el.id} title={el.title} url={el.url}
                                         description={el.description} type={'about'}/>
                     })}
                 </div>
                 <div className={styles.slider}>
-                    <CarouselComponent data={whyUns} comp={'artCard'}/>
+                    <CarouselComponent data={Object.values(data.block_2.cards)} comp={'artCard'}/>
                 </div>
             </section>
             <section className={styles.personal}>
-                <Htag tag={'h2'}>Наша команда</Htag>
+                <Htag tag={'h2'}>{data.block_3.sub_title}</Htag>
                 <div className={styles.personalCards}>
-                    {personalData.map((el) => {
+                    {Object.values(data.block_3.personal).map((el:any) => {
                             return <PersonalCard key={el.id} id={el.id} url={el.url} name={el.name} desc={el.desc}/>
                         })}
                 </div>
                 <div className={styles.slider}>
-                    <CarouselComponent data={personalData} comp={'personal'}/>
+                    <CarouselComponent data={Object.values(data.block_3.personal)} comp={'personal'}/>
                 </div>
             </section>
             <OrderParser/>
