@@ -6,13 +6,11 @@ import {ABOUT, CONTACTS, MAIN, WP} from "@/const/routes";
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import {CarouselComponent} from "@/components/carouselComponent";
-import {aboutCard, personalData, whyUns} from "@/data/dataAbout";
 import {Numbers} from "@/app/_numbers";
 import {OrderParser} from "@/app/_orderParser";
 import {ArtCard} from "@/components/artCard";
 import {PersonalCard} from "@/app/about/_personalCard";
 import Link from "next/link";
-import {parserService} from "@/data/parserService";
 import type {Metadata} from "next";
 import {oauth} from "@/utils/oauth";
 
@@ -38,6 +36,7 @@ async function getDataPage() {
     const headers = oauth.toHeader(oauth.authorize(requestData));
 
     const response = await fetch(url, {
+        cache: 'no-cache',
         headers: {
             Authorization: headers['Authorization'],
             "Content-Type": "application/x-www-form-urlencoded"
@@ -56,7 +55,6 @@ const About = async () => {
 
     const dataPage = await getDataPage()
     const data = dataPage[0].acf
-
 
     return (
         <div className={styles.main}>

@@ -41,6 +41,7 @@ async function getDataPage() {
     const headers = oauth.toHeader(oauth.authorize(requestData));
 
     const response = await fetch(url, {
+        cache: 'no-cache',
         headers: {
             Authorization: headers['Authorization'],
             "Content-Type": "application/x-www-form-urlencoded"
@@ -77,6 +78,7 @@ async function getPricePage() {
                     }`
 
     const response = await fetch(url, {
+        cache: 'no-cache',
         headers: {
             Authorization: headers['Authorization'],
             "Content-Type": "application/json"
@@ -106,14 +108,13 @@ export async function generateMetadata(): Promise<Metadata> {
 const Price = async () => {
 
     const dataPage = await getDataPage()
-    const data = dataPage[0].acf
+    const data = await dataPage[0].acf
 
 
     const offers = Object.values(data.block_1)
     const dataOffers: any = offers.map((offer: any) => {
         return {title: offer.title, data: Object.values(offer.services)}
     })
-    console.log(data)
 
     return (
         <div className={styles.container}>
