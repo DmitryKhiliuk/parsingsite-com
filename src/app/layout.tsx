@@ -11,6 +11,8 @@ import styles from './page.module.sass'
 import {Messenger} from "@/components/messenger";
 import {Dial} from "@/components/dial";
 import NextTopLoader from "nextjs-toploader";
+import {Metrika} from "@/utils/metrika";
+import {Suspense} from "react";
 
 const manrope = Manrope({ subsets: ["latin"] });
 
@@ -29,6 +31,9 @@ export default function RootLayout({
         <html lang="ru">
             <body className={manrope.className}>
             <PrimeReactProvider >
+                <Suspense>
+                    <Metrika />
+                </Suspense>
                 {/*<div className={styles.wrapper}>
                     <Background/>
                 </div>*/}
