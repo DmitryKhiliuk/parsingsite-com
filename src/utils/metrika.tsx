@@ -7,6 +7,7 @@ export const Metrika = () => {
     const pathName = usePathname();
     const searchParams = useSearchParams();
     useEffect(() => {
+        // @ts-ignore
         ym(97306418, "hit", window.location.href);
     }, [pathName, searchParams]);
     return (
@@ -19,10 +20,11 @@ export const Metrika = () => {
            (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
         
            ym(97306418, "init", {
-        clickmap:true,
-        trackLinks:true,
-        accurateTrackBounce:true,
-        webvisor:true
+                        defer: true,
+                        clickmap:true,
+                        trackLinks:true,
+                        accurateTrackBounce:true,
+                        webvisor:true
    });
       `}
         </Script>
