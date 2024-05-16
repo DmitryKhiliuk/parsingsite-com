@@ -1,12 +1,13 @@
 'use client'
-import React from 'react';
+import React, {useEffect} from 'react';
 import Script from "next/script";
+import {usePathname, useSearchParams} from "next/navigation";
 
 export const Metrika = () => {
     const pathName = usePathname();
     const searchParams = useSearchParams();
     useEffect(() => {
-        ym(XXXXXXXX, "hit", window.location.href);
+        ym(97306418, "hit", window.location.href);
     }, [pathName, searchParams]);
     return (
         <Script id="yandex-metrika">
