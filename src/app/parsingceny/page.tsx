@@ -1,7 +1,7 @@
 import React, {Suspense} from 'react';
 import styles from './price.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
-import {CONTACTS, MAIN, PRICE, URL} from "@/const/routes";
+import {CONTACTS, HOST, MAIN, PRICE, URL, WP} from "@/const/routes";
 import {Htag} from "@/components/Htag";
 
 import {Monitoring, monitoringDesc, parserDesc, Parsing, WEBPrice} from "@/data/price";
@@ -28,6 +28,29 @@ const icon = <Image
     height={24}
     alt="icon"
 />
+
+async function getDataPage() {
+
+    const url = `${WP}/price-page`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+
+    return response.json()
+}
 
 async function getPricePage() {
 
@@ -80,7 +103,18 @@ export async function generateMetadata(): Promise<Metadata> {
     }
 }
 
-const Price = () => {
+const Price = async () => {
+
+    const dataPage = await getDataPage()
+    const data = dataPage[0].acf
+
+
+    const offers = Object.values(data.block_1)
+    const dataOffers: any = offers.map((offer: any) => {
+        return {title: offer.title, data: Object.values(offer.services)}
+    })
+    console.log(data)
+
     return (
         <div className={styles.container}>
             <div className={styles.crumbs}>
@@ -91,9 +125,14 @@ const Price = () => {
             </div>
             <div className={styles.topBlock}>
                 <div className={styles.priceServices}>
-                    <PriceServ title={'Парсинг'} content={Parsing}/>
+                    {/*<PriceServ title={'Парсинг'} content={Parsing}/>
                     <PriceServ title={'Мониторинг'} content={Monitoring}/>
-                    <PriceServ title={'Парсинг WEB-приложения'} content={WEBPrice}/>
+                    <PriceServ title={'Парсинг WEB-приложения'} content={WEBPrice}/>*/}
+                    {
+                        dataOffers.map((el, index) => {
+                            return <PriceServ key={index} title={el.title} content={el.data}/>
+                        })
+                    }
                 </div>
                 <div className={styles.form}>
                     <div className={styles.info}>
@@ -102,7 +141,7 @@ const Price = () => {
                             <div className={styles.infoDesc}>Парсинг цена, складывается: из часа работы программиста и
                                 проект-менеджера
                             </div>
-                            <div className={styles.infoPrice}><Htag tag={'h7'}>Час работы 2500₽</Htag></div>
+                            <div className={styles.infoPrice}><Htag tag={'h7'}>{`Час работы ${data.price_work}₽`}</Htag></div>
                         </div>
 
                     </div>
@@ -111,22 +150,22 @@ const Price = () => {
                     </div>
                 </div>
             </div>
-            <div className={styles.titleMob}><Htag tag={'h3'}>Для чего нужен мониторинг цен конкурентов?</Htag></div>
+            <div className={styles.titleMob}><Htag tag={'h3'}>{data.block_2.title}</Htag></div>
             <div className={styles.monitoringDesc}>
                 <div className={styles.firstCard}>
-                    <Htag tag={'h3'}>Для чего нужен мониторинг цен конкурентов?</Htag>
-                    <div className={styles.firstText}>Цена на парсинг (сбор данных) может зависеть от нескольких
-                        факторов, которые мы рассмотрим в этой статье.
+                    <Htag tag={'h3'}>{data.block_2.title}</Htag>
+                    <div className={styles.firstText}>
+                        {data.block_2.description}
                     </div>
                 </div>
-                {monitoringDesc.map((el) => {
+                {Object.values(data.block_2.content).map((el:any) => {
                     return <InfoCard key={el.id}
                                      id={el.id}
                                      title={el.title}
                                      text={el.text}
                                      type={'price'}
                                      image={<Image
-                                         src={el.src}
+                                         src={`/priceIcons/monitoring/${el.id}.svg`}
                                          width={40}
                                          height={40}
                                          alt={el.title}
@@ -139,23 +178,20 @@ const Price = () => {
             </div>
             <div className={styles.extraInfo}>
                 <div className={styles.eiIcon}>{icon}</div>
-                <div className={styles.eiText}>В заключение, стоимость парсинга зависит от множества факторов. Стоимость
-                    будет выше, если источник данных сложный, необходимо использование специализированных программ,
-                    объём данных большой, данные должны быть обработаны или имеют высокий уровень конфиденциальности.
-                    Однако, стоимость парсинга данных всегда должна быть обоснована и пропорциональна сложности и объёму
-                    данных.
+                <div className={styles.eiText}>
+                    {data.price_desc}
                 </div>
             </div>
             <div className={styles.titleParsingDesc}><Htag tag={'h3'}>Преимущество парсера на заказ</Htag></div>
             <div className={styles.parserDesc}>
-                {parserDesc.map((el) => {
+                {Object.values(data.block_2.content).map((el:any) => {
                     return <InfoCard key={el.id}
                                      id={el.id}
                                      title={el.title}
                                      text={el.text}
                                      type={'price'}
                                      image={<Image
-                                         src={el.src}
+                                         src={`/priceIcons/parser/${el.id}.svg`}
                                          width={40}
                                          height={40}
                                          alt={el.title}
