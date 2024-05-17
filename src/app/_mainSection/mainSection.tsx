@@ -3,8 +3,13 @@ import styles from './mainSection.module.sass'
 import {Htag} from "@/components/Htag";
 import {Slider} from "@/app/_mainSection/slider";
 
-export const MainSection = () => {
+interface MainSectionPropsType {
+   data: any;
+}
 
+export const MainSection = ({data}: MainSectionPropsType) => {
+
+    console.log(data)
     const text: string[] = [
         'Собирайте данные с маркетплейсов',
         'Сделайте цены привлекательней, чем у конкурентов',
@@ -21,7 +26,7 @@ export const MainSection = () => {
                     </div>
 
                     <ol className={styles.list}>
-                        {text.map((el) => {
+                        {Object.values(data.desc).map((el:any) => {
                             return <li key={el} className={styles.item}>
                                 <div className={styles.point}></div>
                                 <p>{el}</p>
@@ -30,7 +35,7 @@ export const MainSection = () => {
                     </ol>
                 </header>
                 <div className={styles.slider}>
-                    <Slider/>
+                    <Slider data={data.slider}/>
                 </div>
             </div>
         </section>

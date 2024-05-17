@@ -11,7 +11,7 @@ import PageUp from '../../../../public/sliderIcons/pageUp.svg'
 import Link from "next/link";
 import {PRICE} from "@/const/routes";
 
-export const Slider = () => {
+export const Slider = ({data}: any) => {
 
     const [count, setCount] = useState(0)
     const [but, setBut] = useState(false)
@@ -139,25 +139,25 @@ export const Slider = () => {
 
     const setBody = () => {
         if (count === 0) {
-            return <SliderItem count={count} slide={0}/>
+            return <SliderItem count={count} slide={0} data={data.item_1}/>
         }
         if (count === 1) {
             return <div></div>
         }
         if (count === 2) {
-            return <SliderItem count={count} slide={1}/>
+            return <SliderItem count={count} slide={1} data={data.item_2}/>
         }
         if (count === 3) {
             return <div></div>
         }
         if (count === 4) {
-            return <SliderItem count={count} slide={2}/>
+            return <SliderItem count={count} slide={2} data={data.item_3}/>
         }
         if (count === 5) {
             return <div></div>
         }
         if (count === 6) {
-            return <SliderItem count={count} slide={3}/>
+            return <SliderItem count={count} slide={3} data={data.item_4}/>
         }
         if (count === 7) {
             return <div></div>
