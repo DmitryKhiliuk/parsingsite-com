@@ -7,18 +7,46 @@ import {OrderParser} from "@/app/_orderParser";
 import {ClientSpeaking} from "@/app/_clientSpeaking";
 import {SectionsFaq} from "@/app/_sectionsFAQ";
 import type {Metadata} from "next";
+import {WP} from "@/const/routes";
+import {oauth} from "@/utils/oauth";
 
+async function getDataPage() {
+
+    const url = `${WP}/main?acf_format=standard`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        cache: 'no-cache',
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+
+    return response.json()
+}
 
 export const metadata: Metadata = {
     title: "Парсер сайтов, товаров, данных в Excel CSV JSON",
     description: "Ищете парсер сайтов для сбора данных или товаров с сайтов конкурентов? Закажите парсинг сайтов в таблицу Ексель, CSV JSON у нас со скидкой!",
 };
 
-export default function Home() {
+export default async function Home() {
+
+    const dataPage = await getDataPage()
+    const data = await dataPage[0].acf
+
     return (
         <main>
-
-            <MainSection/>
+            <MainSection data={data.block_1} />
             <OurServices/>
             <ServicesDetail/>
             <AboutMain/>

@@ -8,7 +8,7 @@ export const Metrika = () => {
     const searchParams = useSearchParams();
     useEffect(() => {
         // @ts-ignore
-        ym(97306418, "hit", window.location.href);
+        ym(89691904, "hit", window.location.href);
     }, [pathName, searchParams]);
     return (
         <Script id="yandex-metrika">
@@ -19,12 +19,12 @@ export const Metrika = () => {
            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
            (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
         
-           ym(97306418, "init", {
-                        defer: true,
-                        clickmap:true,
-                        trackLinks:true,
-                        accurateTrackBounce:true,
-                        webvisor:true
+           ym(89691904, "init", {
+                clickmap:true,
+                trackLinks:true,
+                accurateTrackBounce:true,
+                webvisor:true,
+                ecommerce:"dataLayer"
    });
       `}
         </Script>
