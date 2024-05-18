@@ -55,7 +55,7 @@ async function getData(tag:string, count: string) {
 
 
     const res = await response.json();
-    console.log(res)
+
     const hasNextPage = res.data.products.pageInfo.hasNextPage
 
     return [res.data.products.nodes, hasNextPage];

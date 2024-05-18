@@ -11,8 +11,8 @@ export const OurServices = () => {
     const services = [
     {name: PARSING_NAME.toUpperCase(), number: '01', img: 'service1.png', href: PARS},
     {name: MONITORING_NAME.toUpperCase(), number: '02', img: 'service2.png', href: MONIT},
-    {name: WEB_NAME.toUpperCase(), number: '03', img: 'service3.png', href: MOBILE},
-    {name: MOBILE_NAME.toUpperCase(), number: '04', img: 'service4.png', href: WEB}
+    {name: WEB_NAME.toUpperCase(), number: '03', img: 'service3.png', href: WEB},
+    {name: MOBILE_NAME.toUpperCase(), number: '04', img: 'service4.png', href: MOBILE}
 ]
 
     return (
