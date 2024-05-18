@@ -14,7 +14,7 @@ export const LinkComp = ({href, name}:LinkCompPropsType) => {
     const pathname = usePathname()
     return (
         <div className={pathname===href ? styles.link : ''}>
-            <Link href={{pathname: href, query: {per_page: '9'}}}>{name}</Link>
+            <Link href={{pathname: href}}>{name}</Link>
         </div>
     );
 };

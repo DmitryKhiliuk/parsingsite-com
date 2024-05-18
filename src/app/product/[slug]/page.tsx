@@ -17,6 +17,8 @@ import {CatalogForm} from "@/components/catalogForm";
 
 import type {Metadata} from "next";
 import {FormMenu} from "@/components/formMenu/formMenu";
+import {Recomend} from "@/app/product/_recomend";
+import {FeedBackForm} from "@/app/product/_feedBackForm";
 
 async function getProduct(slug: string) {
 
