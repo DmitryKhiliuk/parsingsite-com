@@ -1,1 +1,0 @@
-export {Recomend} from './recomend'

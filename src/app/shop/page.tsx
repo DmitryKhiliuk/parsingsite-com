@@ -5,10 +5,10 @@ import {oauth} from "@/utils/oauth";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
-import {CatalogMenu} from "@/app/catalogSearch/_catalogMenu/catalogMenu";
-import {ProductCard} from "@/app/catalogSearch/_productCard";
 import Link from "next/link";
 import {ButtonComponent} from "@/components/button";
+import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
+import {ProductCard} from "@/components/productCard";
 
 async function getData(count: string) {
 

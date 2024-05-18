@@ -7,15 +7,16 @@ import Image from "next/image";
 import {Htag} from "@/components/Htag";
 import Link from "next/link";
 import {ButtonComponent} from "@/components/button";
-import {FormMenu} from "@/app/catalogSearch/_formMenu/formMenu";
+
 import {TabPanel, TabView} from "primereact/tabview";
 import dayjs from "dayjs";
 import cn from "classnames";
 import {Rating} from "primereact/rating";
-import {FeedBackForm} from "@/app/catalogSearch/_productPage/_feedBackForm";
+
 import {CatalogForm} from "@/components/catalogForm";
-import {Recomend} from "@/app/catalogSearch/_productPage/_recomend";
+
 import type {Metadata} from "next";
+import {FormMenu} from "@/components/formMenu/formMenu";
 
 async function getProduct(slug: string) {
 

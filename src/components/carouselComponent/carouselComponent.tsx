@@ -17,7 +17,7 @@ import {ClientSpeakingCard} from "@/app/_clientSpeaking/card";
 import {AboutCard} from "../../app/about/_aboutCard";
 import {InfoCard} from "@/components/infoCard";
 import {ArtCard} from "@/components/artCard";
-import {ProductCard} from "@/app/catalogSearch/_productCard";
+import {ProductCard} from "@/components/productCard";
 import {PersonalCard} from "@/app/about/_personalCard";
 
 interface CarouselComponentPropsType {

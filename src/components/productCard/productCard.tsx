@@ -4,8 +4,6 @@ import Image from "next/image";
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import Link from "next/link";
-import {URL} from "@/const/routes";
-import {oauth} from "@/utils/oauth";
 
 interface ProductCardPropsType {
     id: string

@@ -1,14 +1,14 @@
 import React from 'react';
 import {CATALOG, MAIN, URL} from "@/const/routes";
-import {ProductCard} from "@/app/catalogSearch/_productCard";
+import {ProductCard} from "@/components/productCard";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
 import {oauth} from "@/utils/oauth";
 import Link from "next/link";
 import {ButtonComponent} from "@/components/button";
-import {CatalogMenu} from "@/app/catalogSearch/_catalogMenu/catalogMenu";
 import type {Metadata} from "next";
+import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 
 
 async function getData(slug: string, count: string) {

@@ -2,9 +2,10 @@ import React from 'react';
 import styles from './example.module.sass'
 import {HOST} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
-import {ProductCard} from "@/app/catalogSearch/_productCard";
+
 import {CarouselComponent} from "@/components/carouselComponent";
 import {Htag} from "@/components/Htag";
+import {ProductCard} from "@/components/productCard";
 
 interface ExamplePropsType {
     id: number | number[]
