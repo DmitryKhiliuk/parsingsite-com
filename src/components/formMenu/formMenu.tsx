@@ -4,7 +4,6 @@ import {Htag} from "@/components/Htag";
 import Image from "next/image";
 import styles from './formMenu.module.sass'
 import {Sidebar} from "primereact/sidebar";
-import {SidePanel} from "@/app/catalogSearch/sidePanel";
 import {ButtonComponent} from "@/components/button";
 import {CatalogForm} from "@/components/catalogForm";
 
