@@ -7,7 +7,7 @@ import {ItemFaq} from "@/app/_sectionsFAQ/itemFAQ";
 import {Htag} from "@/components/Htag";
 
 
-export const SectionsFaq = () => {
+export const SectionsFaq = ({data}:any) => {
 
     const [active, setActive] = useState<number|number[]|null>(null)
 
@@ -25,11 +25,11 @@ export const SectionsFaq = () => {
     return (
         <section className={styles.main}>
             <div className={styles.container}>
-                <div className={styles.title}><Htag tag={'h2'}>Часто задаваемые вопросы</Htag></div>
-                <p className={styles.subText}>Парсинг сайтов всегда вызывает сомнения, относительно его законности в России (и в других странах). Мы довольно долго занимаемся этим бизнесом и подготовили ответы на ваши наиболее, (как нам кажется) часто задаваемые вопросы:</p>
+                <div className={styles.title}><Htag tag={'h2'}>{data.title}</Htag></div>
+                <p className={styles.subText}>{data.description}</p>
                 <div className={styles.content}>
                     <Accordion activeIndex={active} collapseIcon=" "  expandIcon=" " onTabClose={onTabClose} onTabOpen={onTabOpen} onTabChange={onChange} className={styles.accordion}>
-                        {questions.map((el, index) => {
+                        {Object.values(data.items).map((el:any, index) => {
                             if (index<=2)
                             return <AccordionTab key={el.id} header={<div className={styles.header}>
                                 <div className={styles.titleBox}><span className={styles.number}>{el.id}</span>{el.title}</div>
@@ -42,7 +42,7 @@ export const SectionsFaq = () => {
                         })}
                     </Accordion>
                     <Accordion activeIndex={active} collapseIcon=" " expandIcon=" " onTabClose={onTabClose} onTabOpen={onTabOpen} onTabChange={onChange} className={styles.accordion}>
-                        {questions.map((el, index) => {
+                        {Object.values(data.items).map((el:any, index) => {
                             if (index>2)
                                 return (
                                     <AccordionTab  key={el.id} header={<div className={styles.header}><div className={styles.titleBox}><span className={styles.number}>{el.id}</span>{el.title}</div><ItemFaq active={active === index}/></div>}>

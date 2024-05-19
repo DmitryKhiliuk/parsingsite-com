@@ -7,7 +7,9 @@ export const GF: string = `${URL}/wp-json/weboforms/v1`
 
 export const MAIN: string = '/'
 export const PRICE: string = '/parsingceny'
-export const CATALOG: string = '/catalogSearch'
+export const CATALOG: string = '/shop'
+export const CATEGORY: string = '/product-category'
+export const TAG: string = '/product-tag'
 export const ABOUT: string = '/about'
 export const CONTACTS: string = '/contacts'
 export const PARS: string = '/servicesParsing'

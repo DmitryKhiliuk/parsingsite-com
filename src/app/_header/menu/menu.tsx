@@ -9,7 +9,7 @@ import {usePathname} from 'next/navigation'
 import cn from "classnames";
 import Drop from '../../../../public/icons/dropBlackIcon.svg'
 import {dropDownLinks, links} from "@/data/menuItems";
-import {ABOUT, CATALOG, CONTACTS, MAIN, MOBILE, MONIT, PARS, PRICE, WEB} from "@/const/routes";
+import {ABOUT, CATALOG, CATEGORY, CONTACTS, MAIN, MOBILE, MONIT, PARS, PRICE, TAG, WEB} from "@/const/routes";
 import {useClickOutside} from "primereact/hooks";
 
 
@@ -85,8 +85,8 @@ export const Menu = () => {
                     <span>{separate}</span>
                 </li>
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
-                    <Link className={cn(styles.link, pathname.includes(CATALOG) && !openServices && styles.active)}
-                          href={`${CATALOG}/categories/all?per_page=9`}>
+                    <Link className={cn(styles.link, (pathname.includes(CATALOG) || pathname.includes(CATEGORY) || pathname.includes(TAG)) && !openServices && styles.active)}
+                          href={CATALOG}>
                         <Htag tag={'link'}>{'Каталог'}</Htag>
                     </Link>
                     <span>{separate}</span>

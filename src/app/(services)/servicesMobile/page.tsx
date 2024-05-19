@@ -8,6 +8,32 @@ import {SectionFourMobile} from "@/app/(services)/servicesMobile/_sectionFourMob
 import {ExamplesWorksOfMobile} from "@/app/(services)/servicesMobile/_examplesWorksOfMobile";
 import type {Metadata} from "next";
 import {Loader} from "@/components/loader/loader";
+import {WP} from "@/const/routes";
+import {oauth} from "@/utils/oauth";
+
+async function getDataPage() {
+
+    const url = `${WP}/mobile?acf_format=standard`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        cache: 'no-cache',
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+
+    return response.json()
+}
 
 export const metadata: Metadata = {
     title: "Парсинг мобильных приложений",
@@ -15,6 +41,10 @@ export const metadata: Metadata = {
 };
 
 const ServicesMobile = async () => {
+
+    const dataPage = await getDataPage()
+    const data = await dataPage[0].acf
+
     return (
         <div>
             <TopSection data={mobileServiceTopSection} image={<TopImageMobile/>}/>
@@ -23,7 +53,7 @@ const ServicesMobile = async () => {
             <SectionFourMobile/>
             <div id={'mobileExample'}>
                <Suspense fallback={<Loader/>}>
-                   <ExamplesWorksOfMobile/>
+                   <ExamplesWorksOfMobile data={Object.values(data.examples)}/>
                </Suspense>
             </div>
 

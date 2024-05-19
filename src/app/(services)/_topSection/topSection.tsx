@@ -6,7 +6,8 @@ import {ButtonComponent} from "@/components/button";
 import {MAIN} from "@/const/routes";
 import {ModalWrapper} from "@/components/modalWrapper";
 import type {Metadata} from "next";
-import {FormMenu} from "@/app/catalogSearch/_formMenu/formMenu";
+import {FormMenu} from "@/components/formMenu/formMenu";
+
 
 interface TopSectionPropsType {
     data: {

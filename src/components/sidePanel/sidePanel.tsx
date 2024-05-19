@@ -1,11 +1,12 @@
 import React from 'react';
 import styles from './sidePanel.module.sass'
-import {CATALOG, URL} from "@/const/routes";
+import {CATALOG, CATEGORY, TAG, URL} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {companyBase, marketPlaces, menuList} from "@/data/catalogSideSection";
 import {Accordion, AccordionTab} from "primereact/accordion";
 import {Htag} from "@/components/Htag";
-import {LinkComp} from "@/app/catalogSearch/sidePanel/linkComp";
+import {LinkComp} from "@/components/sidePanel/linkComp";
+
 
 
 async function getCategories() {
@@ -34,6 +35,7 @@ async function getCategories() {
                         databaseId
                         name
                         count
+                        slug
                     }
                 }
             }`
@@ -70,6 +72,7 @@ async function getTags() {
                       name
                       databaseId
                       count
+                      slug
                     }
                   }
                 }`
@@ -106,18 +109,18 @@ export const SidePanel = async () => {
             <Accordion className={styles.main} multiple activeIndex={[0,1]}>
                 <AccordionTab header={<div className={styles.categoryTitle}><Htag tag={'h7'}>Категории</Htag></div>}>
                     {categories.length?<nav className={styles.categoryList}>
-                        <div className={styles.item}><LinkComp name={'Все категории'} href={`${CATALOG}/categories/all`}/></div>
+                        <div className={styles.item}><LinkComp name={'Все категории'} href={CATALOG}/></div>
                         {data.map((el) => {
                             if (el.name === 'Базы компаний' || el.name === 'Маркетплейсы') {
                                 return <Accordion key={el.databaseId}>
                                     <AccordionTab header={<div  style={{display: 'flex', justifyContent: "space-between"}}>
-                                        <div className={styles.item}><LinkComp name={el.name} href={`${CATALOG}/categories/${el.databaseId}`}/></div>
-                                        <div className={styles.item} style={{marginRight: 20}}>{el.count}</div>
+                                        <div className={styles.item}><LinkComp name={el.name} href={`${CATEGORY}/${el.slug}`}/></div>
+                                        {/*<div className={styles.item} style={{marginRight: 20}}>{el.count}</div>*/}
                                     </div>}>
                                         <ol className={styles.subMenu}>
                                         {(el.name === 'Базы компаний' ? dataCompanyBase : dataMarketPlaces).map((item) => {
                                                 return <li  key={item.databaseId} style={{display: 'flex', justifyContent: "space-between"}}>
-                                                    <div className={styles.subItem}><LinkComp name={item.name} href={`${CATALOG}/categories/${item.databaseId}`}/></div>
+                                                    <div className={styles.subItem}><LinkComp name={item.name} href={`${CATEGORY}/${item.slug}`}/></div>
                                                     {item.count}
                                                 </li>
                                             })}
@@ -126,7 +129,7 @@ export const SidePanel = async () => {
                                 </Accordion>
                             } else {
                                 return <div key={el.databaseId} style={{display: 'flex', justifyContent: "space-between"}}>
-                                    <div className={styles.item}><LinkComp name={el.name} href={`${CATALOG}/categories/${el.databaseId}`}/></div>
+                                    <div className={styles.item}><LinkComp name={el.name} href={`${CATEGORY}/${el.slug}`}/></div>
                                     {el.count}
                                 </div>
                             }
@@ -137,7 +140,7 @@ export const SidePanel = async () => {
                     {categories.length?<nav className={styles.tagsList}>
                         {tags.map((el) => {
                             return <div key={el.databaseId} className={styles.tagsItem}>
-                                <LinkComp name={el.name} href={`${CATALOG}/tags/${el.databaseId}`}/>
+                                <LinkComp name={el.name} href={`${TAG}/${el.databaseId}`}/>
                             </div>
                             //return <Link className={styles.tagsItem} key={el.id} href={`${CATALOG}/tags/${el.id}`}>{el.name}</Link>
                         })}

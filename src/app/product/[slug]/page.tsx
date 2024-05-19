@@ -1,21 +1,24 @@
 import React, {Suspense} from 'react';
 import {CATALOG, HOST, MAIN} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
-import styles from "@/app/catalogSearch/_productPage/productPage.module.sass";
+import styles from './productPage.module.sass';
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import Image from "next/image";
 import {Htag} from "@/components/Htag";
 import Link from "next/link";
 import {ButtonComponent} from "@/components/button";
-import {FormMenu} from "@/app/catalogSearch/_formMenu/formMenu";
+
 import {TabPanel, TabView} from "primereact/tabview";
 import dayjs from "dayjs";
 import cn from "classnames";
 import {Rating} from "primereact/rating";
-import {FeedBackForm} from "@/app/catalogSearch/_productPage/_feedBackForm";
+
 import {CatalogForm} from "@/components/catalogForm";
-import {Recomend} from "@/app/catalogSearch/_productPage/_recomend";
+
 import type {Metadata} from "next";
+import {FormMenu} from "@/components/formMenu/formMenu";
+import {Recomend} from "@/app/product/_recomend";
+import {FeedBackForm} from "@/app/product/_feedBackForm";
 
 async function getProduct(slug: string) {
 
@@ -78,7 +81,7 @@ const Page = async ({params}:{params: {slug: string}}) => {
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
-        {label: 'Каталог', url: `${CATALOG}/categories/all?per_page=9`},
+        {label: 'Каталог', url: CATALOG},
         {label: product.name, url: ''},
     ]
 

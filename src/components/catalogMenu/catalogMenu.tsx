@@ -4,9 +4,9 @@ import {Htag} from "@/components/Htag";
 import Image from "next/image";
 import styles from './catalogMenu.module.sass'
 import {Sidebar} from "primereact/sidebar";
-import {SidePanel} from "@/app/catalogSearch/sidePanel";
 import {SidePanelBlog} from "@/app/blog/_sidePanel";
 import {Loader} from "@/components/loader/loader";
+import {SidePanel} from "@/components/sidePanel";
 
 
 interface CatalogMenuPropsType {

@@ -8,14 +8,43 @@ import {ExamplesWorksOfWeb} from "@/app/(services)/servicesWeb/_examplesWorksOfW
 import type {Metadata} from "next";
 import {Loader} from "@/components/loader/loader";
 import {ExamplesWorks} from "@/app/(services)/servicesParsing/_examplesWorks";
+import {WP} from "@/const/routes";
+import {oauth} from "@/utils/oauth";
 
+async function getDataPage() {
+
+    const url = `${WP}/web?acf_format=standard`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        cache: 'no-cache',
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+
+    return response.json()
+}
 
 export const metadata: Metadata = {
     title: "Веб приложения",
     description: "Закажите услугу по разработке web-приложения прямо сейчас и получите бесплатную консультацию и индивидуальную Full-time команду!\n",
 };
 
-const ServicesWeb = () => {
+const ServicesWeb = async () => {
+
+    const dataPage = await getDataPage()
+    const data = await dataPage[0].acf
+
     return (
         <div>
             <TopSection data={webServiceTopSection} image={<TopImageWeb/>}/>
@@ -23,7 +52,7 @@ const ServicesWeb = () => {
             <SectionThreeWeb/>
             <div id={'exampleWeb'}>
                 <Suspense fallback={<Loader/>}>
-                    <ExamplesWorksOfWeb/>
+                    <ExamplesWorksOfWeb data={Object.values(data.examples)}/>
                 </Suspense>
             </div>
 

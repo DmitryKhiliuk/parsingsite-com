@@ -48,12 +48,12 @@ export default async function Home() {
         <main>
             <MainSection data={data.block_1} />
             <OurServices/>
-            <ServicesDetail/>
-            <AboutMain/>
-            <Numbers version={'white'}/>
+            <ServicesDetail data={data.block_3}/>
+            <AboutMain data={data.block_4}/>
+            <Numbers version={'white'} data={data.stata}/>
             <OrderParser/>
-            <ClientSpeaking/>
-            <SectionsFaq/>
+            <ClientSpeaking data={data.clients_speaking}/>
+            <SectionsFaq data={data.faq}/>
         </main>
     );
 }

@@ -1,10 +1,8 @@
 import type {Metadata} from "next";
 import * as React from "react";
-import styles from '../catalog.module.sass'
-import {SidePanel} from "@/app/catalogSearch/sidePanel";
+import styles from './catalog.module.sass'
 import {OrderParser} from "@/app/_orderParser";
-import {Suspense} from "react";
-import {Loader} from "@/components/loader/loader";
+import {SidePanel} from "@/components/sidePanel";
 
 export const metadata: Metadata = {
     title: "Каталог",
@@ -13,7 +11,7 @@ export const metadata: Metadata = {
 
 
 
-export default function CategoriesLayout({
+export default function TagsLayout({
                                        children,
                                    }: Readonly<{
     children: React.ReactNode;
@@ -24,22 +22,9 @@ export default function CategoriesLayout({
 
                 <div className={styles.content}>
                     <div className={styles.side}>
-                        <Suspense fallback={
-                            <div style={{
-                                marginLeft: "100px",
-                                marginTop: "200px",
-                            }}>
-                                <Loader/>
-                            </div>
-                        }>
-                            <SidePanel/>
-                        </Suspense>
+                        <SidePanel/>
                     </div>
-                    <div className={styles.content}>
-
                     {children}
-
-                    </div>
                 </div>
             </div>
             <OrderParser/>

@@ -5,11 +5,11 @@ import {Example} from "@/app/parsingceny/_example";
 
 
 
-export const ExamplesWorksOfMonitoring = () => {
+export const ExamplesWorksOfMonitoring = ({data}: any) => {
     return (
         <div className={styles.main}>
             <div className={styles.title}><Htag tag={'h2'}>Примеры работ с мониторингом цен</Htag></div>
-            <Example id={[1674,1473,303,2028]}/>
+            <Example id={data}/>
         </div>
     );
 };

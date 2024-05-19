@@ -2,11 +2,11 @@ import React from 'react';
 import styles from './recomend.module.sass'
 import {HOST} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
-import Link from "next/link";
 
 import {Htag} from "@/components/Htag";
-import {ProductCard} from "@/app/catalogSearch/_productCard";
+
 import {CarouselComponent} from "@/components/carouselComponent";
+import {ProductCard} from "@/components/productCard";
 
 interface RecomendPropsType {
     id: string

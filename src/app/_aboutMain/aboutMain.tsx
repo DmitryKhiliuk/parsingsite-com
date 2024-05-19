@@ -6,7 +6,7 @@ import {ButtonComponent} from "@/components/button";
 import Link from "next/link";
 import {ABOUT} from "@/const/routes";
 
-export const AboutMain = () => {
+export const AboutMain = ({data}: any) => {
     return (
         <section className={styles.about}>
             <div className={styles.container}>
@@ -15,7 +15,7 @@ export const AboutMain = () => {
                         <p>О НАС</p>
                     </div>
                     <div className={styles.title}>
-                        <Htag tag={'h3'}>Парсим сайты любой сложности!</Htag>
+                        <Htag tag={'h3'}>{data.title}</Htag>
                     </div>
                 </div>
                 <div className={styles.content}>
@@ -29,8 +29,8 @@ export const AboutMain = () => {
                     </div>
                     <div className={styles.description}>
                         <div className={styles.text}>
-                            <p>Мы занимаемся парсингом сайтов уже более пяти лет. Выполняем услуги по сбору, структурированию и форматированию информации, мониторингу сайтов-доноров и автоматизацией ручной работы.<br/><br/>
-                                Если вам необходимо спарсить данные с одного или нескольких источников, предоставьте эту задачу профильным программистам. Купите парсинг сайтов на заказ у нас и вы получите качественный сервис за относительно небольшие деньги.</p>
+                            {/*<p>{data.text_1}<br/><br/>{data.text_1}</p>*/}
+                            <div dangerouslySetInnerHTML={{ __html: data.text }}/>
                         </div>
                         <Link href={ABOUT} className={styles.button}>
                             <ButtonComponent type={'button'} size={'large'} apperance={'secondary'}><Htag tag={'link'}>Подробнее о нас</Htag></ButtonComponent>
