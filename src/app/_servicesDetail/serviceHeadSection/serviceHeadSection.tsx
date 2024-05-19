@@ -6,9 +6,10 @@ import {dataDetail} from "@/data/dataServiceDetail";
 
 interface ServiceHeadSectionPropsType {
     element: number
+    name: string
 }
 
-export const ServiceHeadSection = ({element}: ServiceHeadSectionPropsType) => {
+export const ServiceHeadSection = ({element, name}: ServiceHeadSectionPropsType) => {
 
     const [width, setWidth] = React.useState(0);
     const [scroll, setScroll] = React.useState(0);
@@ -58,7 +59,7 @@ export const ServiceHeadSection = ({element}: ServiceHeadSectionPropsType) => {
                         <div className={styles.numb}>
                             <Htag tag={'h5'}>{`0${element+1}`}</Htag>
                         </div>
-                        <Htag tag={'h6'}>{dataDetail[element].name.toUpperCase()}</Htag>
+                        <Htag tag={'h6'}>{name.toUpperCase()}</Htag>
                     </div>
                     <div className={styles.label}>
                         <span></span>

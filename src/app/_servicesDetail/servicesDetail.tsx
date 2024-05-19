@@ -5,25 +5,25 @@ import {ServiceBodySection} from "@/app/_servicesDetail/serviceBodySection";
 import cn from "classnames";
 import {MOBILE, MONIT, PARS, WEB} from "@/const/routes";
 
-export const ServicesDetail = () => {
+export const ServicesDetail = ({data}:any) => {
     return (
         <section className={styles.main}>
             <article className={cn(styles.item, styles.one)}>
-                <ServiceHeadSection element={0}/>
-                <ServiceBodySection element={0} href={PARS}/>
+                <ServiceHeadSection element={0} name={data.serv_1.name}/>
+                <ServiceBodySection element={0} href={PARS} data={data.serv_1}/>
             </article>
             <article className={cn(styles.item, styles.two)}>
-                <ServiceHeadSection element={1}/>
-                <ServiceBodySection element={1} href={MONIT}/>
+                <ServiceHeadSection element={1} name={data.serv_2.name}/>
+                <ServiceBodySection element={1} href={MONIT} data={data.serv_2}/>
                 <div id={'block1'}></div>
             </article>
             <article className={cn(styles.item, styles.three)}>
-                <ServiceHeadSection element={2}/>
-                <ServiceBodySection element={2} href={MOBILE}/>
+                <ServiceHeadSection element={2} name={data.serv_3.name}/>
+                <ServiceBodySection element={2} href={MOBILE} data={data.serv_3}/>
             </article>
             <article className={cn(styles.item, styles.four)}>
-                <ServiceHeadSection element={3}/>
-                <ServiceBodySection element={3} href={WEB}/>
+                <ServiceHeadSection element={3} name={data.serv_4.name}/>
+                <ServiceBodySection element={3} href={WEB} data={data.serv_4}/>
             </article>
         </section>
     );

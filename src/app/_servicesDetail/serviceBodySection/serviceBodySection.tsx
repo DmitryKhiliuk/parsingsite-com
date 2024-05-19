@@ -10,8 +10,9 @@ import {ModalWrapper} from "@/components/modalWrapper";
 interface ServiceBodySectionPropsType {
     element: number
     href: string
+    data: any
 }
-export const ServiceBodySection = ({element, href}: ServiceBodySectionPropsType) => {
+export const ServiceBodySection = ({element, href, data}: ServiceBodySectionPropsType) => {
 
     return (
         <div className={styles.main}>
@@ -21,10 +22,10 @@ export const ServiceBodySection = ({element, href}: ServiceBodySectionPropsType)
                         <div className={styles.info}>
                             <div className={styles.text}>
                                 <div className={styles.descripton}>
-                                    {dataDetail[element].description}
+                                    {data.description}
                                 </div>
                                 <div className={styles.list}>
-                                    {dataDetail[element].list.map((item) => {
+                                    {Object.values(data.list).map((item: any) => {
                                         return <div key={item.title} className={styles.item}>
                                             <div className={styles.titleBox}>
                                                 <div className={styles.point}></div>
@@ -44,7 +45,7 @@ export const ServiceBodySection = ({element, href}: ServiceBodySectionPropsType)
                         </div>
                         <div className={styles.picture}>
                             <Image
-                                src={dataDetail[element].url}
+                                src={data.url}
                                 className={styles.img}
                                 fill={true}
                                 alt="colImg"

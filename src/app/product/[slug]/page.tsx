@@ -1,7 +1,7 @@
 import React, {Suspense} from 'react';
 import {CATALOG, HOST, MAIN} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
-import styles from "@/app/catalogSearch/_productPage/productPage.module.sass";
+import styles from './productPage.module.sass';
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import Image from "next/image";
 import {Htag} from "@/components/Htag";

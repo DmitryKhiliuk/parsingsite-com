@@ -7,8 +7,8 @@ import {oauth} from "@/utils/oauth";
 import Link from "next/link";
 import {ButtonComponent} from "@/components/button";
 import {BlogCard} from "@/app/blog/_blogCard";
-import {CatalogMenu} from "@/app/catalogSearch/_catalogMenu/catalogMenu";
 import type {Metadata, ResolvingMetadata} from "next";
+import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 
 
 async function getData(category:string, count: string) {

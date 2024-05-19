@@ -82,7 +82,7 @@ const About = async () => {
             <section className={styles.secondSection}>
                 <CarouselComponent data={Object.values(data.block_1.cards)} title={data.block_1.sub_title} comp={'about'}/>
             </section>
-            <Numbers version={'black'}/>
+            <Numbers version={'black'} data={data.stata}/>
             <section className={styles.whyUns}>
                 <div className={styles.whyTitleBox}>
                     <Htag tag={'h2'}>Почему с нами?</Htag>
