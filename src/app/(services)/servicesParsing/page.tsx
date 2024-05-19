@@ -13,14 +13,44 @@ import {parserServiceTopSection} from "@/data/parserService";
 import {TopImageParsing} from "@/app/(services)/servicesParsing/_topImageParsing";
 import type {Metadata} from "next";
 import {Loader} from "@/components/loader/loader";
+import {WP} from "@/const/routes";
+import {oauth} from "@/utils/oauth";
 
+
+async function getDataPage() {
+
+    const url = `${WP}/parsing_sites?acf_format=standard`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        cache: 'no-cache',
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+
+    return response.json()
+}
 
 export const metadata: Metadata = {
     title: "Парсинг сайтов",
     description: "Закажите услугу парсинга сайта прямо сейчас и получите бесплатную консультацию и индивидуальную Full-time команду!",
 };
 
-const servicesParsing = () => {
+const servicesParsing = async () => {
+
+    const dataPage = await getDataPage()
+    const data = await dataPage[0].acf
+
     return (
         <div className={styles.main}>
             <TopSection data={parserServiceTopSection} image={<TopImageParsing/>}/>
@@ -30,7 +60,7 @@ const servicesParsing = () => {
             <Competitors/>
             <HowItWorks/>
             <Suspense fallback={<Loader/>}>
-                <ExamplesWorks/>
+                <ExamplesWorks data={Object.values(data.examples)} />
             </Suspense>
             <WhyUs/>
             <OrderParser/>

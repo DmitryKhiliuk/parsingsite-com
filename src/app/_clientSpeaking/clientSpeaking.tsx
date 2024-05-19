@@ -5,11 +5,11 @@ import {CarouselComponent} from "@/components/carouselComponent";
 import {clientCard} from "@/data/clientSpeak";
 
 
-export const ClientSpeaking = () => {
+export const ClientSpeaking = ({data}:any) => {
 
     return (
         <section className={styles.main}>
-            <CarouselComponent data={clientCard} title={'Что наши клиенты говорят о нас'} comp={'client'}/>
+            <CarouselComponent data={Object.values(data.clients)} title={data.title} comp={'client'}/>
         </section>
     );
 };

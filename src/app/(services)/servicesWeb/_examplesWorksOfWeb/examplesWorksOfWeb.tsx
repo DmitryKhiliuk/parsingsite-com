@@ -6,11 +6,11 @@ import {Example} from "@/app/parsingceny/_example";
 
 
 
-export const ExamplesWorksOfWeb = () => {
+export const ExamplesWorksOfWeb = ({data}: any) => {
     return (
         <div className={styles.main}>
             <div className={styles.title}><Htag tag={'h2'}>Примеры работ с WEB-приложениями</Htag></div>
-            <Example id={[2022,1167,268,1821]}/>
+            <Example id={data}/>
         </div>
     );
 };

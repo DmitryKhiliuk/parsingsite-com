@@ -6,11 +6,11 @@ import {Example} from "@/app/parsingceny/_example";
 
 
 
-export const ExamplesWorksOfMobile = () => {
+export const ExamplesWorksOfMobile = ({data}: any) => {
     return (
         <div className={styles.main}>
             <div className={styles.title}><Htag tag={'h2'}>Примеры работ с парсингом мобильных приложений.</Htag></div>
-            <Example id={[2022,1167,268,1821]}/>
+            <Example id={data}/>
         </div>
     );
 };

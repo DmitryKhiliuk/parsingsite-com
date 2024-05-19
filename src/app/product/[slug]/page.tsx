@@ -81,7 +81,7 @@ const Page = async ({params}:{params: {slug: string}}) => {
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
-        {label: 'Каталог', url: `${CATALOG}/categories/all?per_page=9`},
+        {label: 'Каталог', url: CATALOG},
         {label: product.name, url: ''},
     ]
 

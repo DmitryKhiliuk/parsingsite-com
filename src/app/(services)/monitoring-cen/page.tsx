@@ -12,13 +12,43 @@ import {SectionFiveMonitoring} from "@/app/(services)/monitoring-cen/_sectionFiv
 import {SectionSixMonitoring} from "@/app/(services)/monitoring-cen/_sectionSixMonitoring";
 import {SectionSevenMonitoring} from "@/app/(services)/monitoring-cen/_sectionSevenMonitoring";
 import {ExamplesWorksOfMonitoring} from "@/app/(services)/monitoring-cen/_examplesWorksOfMonitoring";
+import {WP} from "@/const/routes";
+import {oauth} from "@/utils/oauth";
+
+async function getDataPage() {
+
+    const url = `${WP}/monitoring?acf_format=standard`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        cache: 'no-cache',
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+
+    return response.json()
+}
 
 export const metadata: Metadata = {
     title: "Мониторинг цен",
     description: "Закажите услугу по разработке программного обеспечения для мониторинга цен прямо сейчас и получите бесплатную консультацию и индивидуальную Full-time команду!\n",
 };
 
-const ServicesMonitoring = () => {
+const ServicesMonitoring = async () => {
+
+    const dataPage = await getDataPage()
+    const data = await dataPage[0].acf
+
     return (
         <div>
             <TopSection data={monitoringServiceTopSection} image={<TopImageMonitoring/>}/>
@@ -30,7 +60,7 @@ const ServicesMonitoring = () => {
             <SectionSevenMonitoring/>
             <div id={'exampleMonitoring'}>
                 <Suspense fallback={<Loader/>}>
-                    <ExamplesWorksOfMonitoring/>
+                    <ExamplesWorksOfMonitoring data={Object.values(data.examples)}/>
                 </Suspense>
             </div>
         </div>
