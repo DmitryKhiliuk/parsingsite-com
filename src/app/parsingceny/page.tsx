@@ -115,7 +115,6 @@ const Price = async () => {
     const dataOffers: any = offers.map((offer: any) => {
         return {title: offer.title, data: Object.values(offer.services)}
     })
-
     return (
         <div className={styles.container}>
             <div className={styles.crumbs}>
