@@ -31,7 +31,7 @@ export const PriceServ = ({title, content}: PriceServPropsType) => {
                     <div className={styles.desc}>{el.description}</div>
                     <div className={styles.priceBox}>
                         <div className={styles.price}><Htag tag={'h7'}>{el.cost}</Htag></div>
-                        <div className={styles.button}><Link href={'#'}>{button}</Link></div>
+                        <div className={styles.button}><Link href={`${el.href}`}>{button}</Link></div>
                     </div>
                 </div>
             })}

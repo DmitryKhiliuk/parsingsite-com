@@ -22,7 +22,7 @@ export const ProductCard = ({image,title, desc, id, category, categoryId, type, 
 
     const htmlText = <div dangerouslySetInnerHTML={{ __html: desc }}/>
     return (
-        <div className={styles.main}>
+        <Link href={`/product/${slug}`} className={styles.main}>
             <div className={styles.imageBox}>
                 <div className={styles.image}>
                     <Image
@@ -47,7 +47,7 @@ export const ProductCard = ({image,title, desc, id, category, categoryId, type, 
                 </Link>
 
             </div>
-        </div>
+        </Link>
     );
 };
 

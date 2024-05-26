@@ -19,7 +19,7 @@ export const InputSearch = ({onClose}: InputSearchPropsType) => {
     const [request, setRequest] = React.useState<string | null>(null);
 
     const { data, error, isLoading } = useSWR(`${WP}/search?search=${request}&per_page=100`, fetcher)
-
+    console.log(data)
 
     const close = <Image
         src="/icons/close.svg"
@@ -48,7 +48,7 @@ export const InputSearch = ({onClose}: InputSearchPropsType) => {
     const getLinks = () => {
         data&&data.forEach((el) => {
             if (el.subtype === 'product') {
-                links.push({name: el.title, href: `/catalogSearch/${el.id}?type=categories&category=Все%20категории&categoryId=all`})
+                links.push({name: el.title, href: el.url.replace('wp.', '')})
             }
             if (el.subtype === 'post') {
                 links.push({name: el.title, href: `/blog/${el.id}?type=categories&category=Все%20категории&categoryId=all`})
