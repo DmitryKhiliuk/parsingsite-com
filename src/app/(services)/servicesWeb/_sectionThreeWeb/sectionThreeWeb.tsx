@@ -8,15 +8,17 @@ import {webCardsService} from "@/data/webService";
 import {CarouselComponent} from "@/components/carouselComponent";
 import {parserService} from "@/data/parserService";
 
-export const SectionThreeWeb = () => {
+interface SectionThreeWebPropsType {
+    data: any
+}
+
+export const SectionThreeWeb = ({data}:SectionThreeWebPropsType) => {
+    console.log(Object.values(data.content))
     return (
         <section className={styles.main}>
             <div className={styles.container}>
-                <div className={styles.title}><Htag tag={'h2'}>Наши преимущества</Htag></div>
-                <div className={styles.desc}>Web-приложения стали основой современного интернета, позволяя бизнесам и
-                    организациям предоставлять пользователям богатый и интерактивный опыт без необходимости установки
-                    дополнительного программного обеспечения.
-                </div>
+                <div className={styles.title}><Htag tag={'h2'}>{data.title}</Htag></div>
+                <div className={styles.desc}>{data.description}</div>
                 <div className={styles.cards}>
                     {webCardsService.map((el, index) => {
                         return <InfoCard key={el.id} id={el.id} image={

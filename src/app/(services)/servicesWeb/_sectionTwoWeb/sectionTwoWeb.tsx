@@ -5,17 +5,23 @@ import {ButtonComponent} from "@/components/button";
 import Image from "next/image";
 import Link from "next/link";
 
-export const SectionTwoWeb = () => {
+interface SectionTwoWebPropsType {
+    data: {
+        title: string,
+        subtitle: string
+        text: string
+    }
+}
+
+export const SectionTwoWeb = ({data}: SectionTwoWebPropsType) => {
     return (
         <section className={styles.main}>
             <div className={styles.container}>
                 <div className={styles.content}>
                     <div className={styles.leftContent}>
-                        <div className={styles.title}><Htag tag={'h2'}>Что такое Web-приложения?</Htag>
-                        </div>
-                        <div className={styles.subtitle}><Htag tag={'h7'}>Web-приложения — это программы, которые используют веб-браузеры в качестве клиентской части, и позволяют пользователям выполнять различные задачи через Интернет.</Htag></div>
-                        <div className={styles.text}>Они могут включать в себя все, начиная от простых страниц с информацией, и заканчивая сложными бизнес-приложениями и социальными сетями.
-                        </div>
+                        <div className={styles.title}><Htag tag={'h2'}>{data.title}</Htag></div>
+                        <div className={styles.subtitle}><Htag tag={'h7'}>{data.subtitle}</Htag></div>
+                        <div className={styles.text}>{data.text}</div>
                         <Link href={'#exampleWeb'} className={styles.button}>
                             <ButtonComponent apperance={'primary'} type={'button'} size={'large'}>
                                 <Htag tag={'link'}>Смотреть примеры работ</Htag>

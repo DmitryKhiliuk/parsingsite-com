@@ -42,10 +42,7 @@ export const ProductCard = ({image,title, desc, id, category, categoryId, type, 
                {/* <Link href={`/catalogSearch/${id}?type=${type}&category=${category}&categoryId=${categoryId}`} className={styles.button}>
                     <ButtonComponent apperance={'primary'} type={'button'} size={'small'}><Htag tag={'link'}>Подробнее</Htag></ButtonComponent>
                 </Link>*/}
-                <Link href={`/product/${slug}`} className={styles.button}>
-                    <ButtonComponent apperance={'primary'} type={'button'} size={'small'}><Htag tag={'link'}>Подробнее</Htag></ButtonComponent>
-                </Link>
-
+                <ButtonComponent apperance={'primary'} type={'button'} size={'small'}><Htag tag={'link'}>Подробнее</Htag></ButtonComponent>
             </div>
         </Link>
     );
