@@ -48,8 +48,8 @@ const ServicesWeb = async () => {
     return (
         <div>
             <TopSection data={webServiceTopSection} image={<TopImageWeb/>}/>
-            <SectionTwoWeb/>
-            <SectionThreeWeb/>
+            <SectionTwoWeb data={data.block_2}/>
+            <SectionThreeWeb data={data.block_3}/>
             <div id={'exampleWeb'}>
                 <Suspense fallback={<Loader/>}>
                     <ExamplesWorksOfWeb data={Object.values(data.examples)}/>

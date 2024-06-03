@@ -145,12 +145,16 @@ const Page = async ({params}:{params: {slug: string}}) => {
                                             </div>
                                         </div>
                                         <div className={styles.buttons}>
-                                            <Link href={product.downloads[0].file} download={true}
-                                                  className={styles.buttonLoad}>
-                                                <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
-                                                    <Htag tag={'link'}>Скачать пример</Htag>
-                                                </ButtonComponent>
-                                            </Link>
+                                            {
+                                                product.downloads.length &&
+                                                <Link href={product.downloads[0].file} download={true}
+                                                      className={styles.buttonLoad}>
+                                                    <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
+                                                        <Htag tag={'link'}>Скачать пример</Htag>
+                                                    </ButtonComponent>
+                                                </Link>
+                                            }
+
                                             <div className={styles.buttonForm}>
                                                 <FormMenu productName={product.name}/>
                                             </div>
