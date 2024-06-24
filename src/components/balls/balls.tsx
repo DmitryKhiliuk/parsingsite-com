@@ -1,8 +1,142 @@
-export const Balls = () => {
-    return (
-        <div>
+'use client'
+import React, { useEffect, useRef } from 'react';
+import { Bodies, Body, Composite, Engine, Mouse, MouseConstraint, Render, Runner, World } from 'matter-js';
 
-        </div>
-    );
+
+export const Balls: React.FC = () => {
+    const scene = useRef<HTMLDivElement>(null);
+    const engine = useRef<Engine | null>(null);
+    const render = useRef<Render | null>(null);
+
+
+    useEffect(() => {
+        const updateCanvasSize = () => {
+            if (render.current) {
+                const canvas = render.current.canvas;
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+
+
+                // Update boundaries based on new canvas dimensions
+                const { width, height } = canvas;
+
+
+                // Remove existing boundaries before adjusting
+                Composite.remove(engine.current!.world, engine.current!.world.bodies.filter(body => body.label === 'boundary'));
+
+
+                // Calculate boundaries dynamically based on window size
+                const boundaryThickness = Math.min(width, height) * 0.02; // 2% of smaller dimension
+                const halfBoundaryThickness = boundaryThickness / 2;
+                const boundaries = [
+                    Bodies.rectangle(width / 2, -halfBoundaryThickness, width + boundaryThickness, boundaryThickness, { isStatic: true, label: 'boundary' }),
+                    Bodies.rectangle(width / 2, height + halfBoundaryThickness, width + boundaryThickness, boundaryThickness, { isStatic: true, label: 'boundary' }),
+                    Bodies.rectangle(width + halfBoundaryThickness, height / 2, boundaryThickness, height + boundaryThickness, { isStatic: true, label: 'boundary' }),
+                    Bodies.rectangle(-halfBoundaryThickness, height / 2, boundaryThickness, height + boundaryThickness, { isStatic: true, label: 'boundary' }),
+                ];
+
+
+                Composite.add(engine.current!.world, boundaries);
+            }
+        };
+
+
+        // create engine
+        engine.current = Engine.create();
+        const world = engine.current.world;
+
+
+        // set gravity to zero
+        engine.current.world.gravity.y = 0;
+
+
+        // create renderer
+        render.current = Render.create({
+            element: scene.current!,
+            engine: engine.current,
+            options: {
+                width: window.innerWidth,
+                height: window.innerHeight,
+                showAngleIndicator: true,
+                showCollisions: true,
+                showVelocity: true,
+            },
+        });
+
+
+        Render.run(render.current);
+
+
+        // create runner
+        const runner = Runner.create();
+        Runner.run(runner, engine.current);
+
+
+        // add bodies
+        const rest = 0.9;
+        const space = window.innerWidth / 5;
+
+
+        const circles = [
+            Bodies.circle(100 + space * 0, 150, 25, { restitution: rest }),
+            Bodies.circle(100 + space * 1, 150, 25, { restitution: rest }),
+            Bodies.circle(100 + space * 2, 150, 25, { restitution: rest }),
+            Bodies.circle(100 + space * 3, 150, 25, { restitution: rest }),
+            Bodies.circle(100 + space * 4, 150, 25, { restitution: rest }),
+        ];
+
+
+        // Set initial velocities for each circle to simulate direction and speed
+        Body.setVelocity(circles[0], { x: 2, y: -3 });
+        Body.setVelocity(circles[1], { x: -2, y: 3 });
+        Body.setVelocity(circles[2], { x: 3, y: 2 });
+        Body.setVelocity(circles[3], { x: -3, y: -2 });
+        Body.setVelocity(circles[4], { x: 0, y: 5 });
+
+
+        Composite.add(world, [
+            ...circles,
+            // walls
+            Bodies.rectangle(window.innerWidth / 2, 0, window.innerWidth, 1, { isStatic: true, label: 'boundary' }),
+            Bodies.rectangle(window.innerWidth / 2, window.innerHeight, window.innerWidth, 1, { isStatic: true, label: 'boundary' }),
+            Bodies.rectangle(window.innerWidth, window.innerHeight / 2, 1, window.innerHeight, { isStatic: true, label: 'boundary' }),
+            Bodies.rectangle(0, window.innerHeight / 2, 1, window.innerHeight, { isStatic: true, label: 'boundary' }),
+        ]);
+
+
+        // add mouse control
+        const mouse = Mouse.create(render.current.canvas);
+        const mouseConstraint = MouseConstraint.create(engine.current, {
+            mouse: mouse,
+            constraint: {
+                stiffness: 0.2,
+                render: {
+                    visible: false,
+                },
+            },
+        });
+
+
+        World.add(world, mouseConstraint);
+
+
+        // Update canvas size and boundaries on window resize
+        window.addEventListener('resize', updateCanvasSize);
+
+
+        // Cleanup function
+        return () => {
+            window.removeEventListener('resize', updateCanvasSize);
+            Render.stop(render.current!);
+            Runner.stop(runner);
+            Engine.clear(engine.current!);
+            World.clear(world, false);
+            render.current!.canvas.remove();
+            render.current!.textures = {};
+        };
+    }, []);
+
+
+    return <div ref={scene} style={{ width: '100vw', height: '100vh' }} />;
 };
 

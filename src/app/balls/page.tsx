@@ -1,3 +1,4 @@
+'use client'
 import {Balls} from "@/components/balls";
 
 
