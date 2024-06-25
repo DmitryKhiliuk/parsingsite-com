@@ -8,11 +8,7 @@ export const Balls2: React.FC = () => {
     const render = useRef<Render | null>(null);
     const cursorBall = useRef<any>(null); // Ref для шара, привязанного к курсору
 
-
-
     useEffect(() => {
-
-
         const updateCanvasSize = () => {
             if (render.current) {
                 const canvas = render.current.canvas;
@@ -53,11 +49,13 @@ export const Balls2: React.FC = () => {
             options: {
                 width: window.innerWidth,
                 height: window.innerHeight,
-                showAngleIndicator: true,
-                showCollisions: true,
-                showVelocity: true,
+                showAngleIndicator: false,
+                showCollisions: false,
+                showVelocity: false,
+                wireframes: false,
             },
         });
+
         if (render.current.canvas) {
             render.current.canvas.classList.add('canvas-bg')
         }
@@ -72,13 +70,6 @@ export const Balls2: React.FC = () => {
         const rest = 0.9;
         const space = window.innerWidth / 5;
 
-        render.current.options = {
-            ...render.current.options,
-            wireframes: false, // Turn off wireframes to see filled circles
-            showCollisions: false,
-            showVelocity: false,
-            showAngleIndicator: false // Show collisions for debugging
-        };
         const circles = [
             Bodies.circle(100 + space * 0, 150, 50, { restitution: rest, label: 'Circle Body' }),
             Bodies.circle(100 + space * 1, 150, 50, { restitution: rest, label: 'Circle Body' }),
@@ -89,16 +80,14 @@ export const Balls2: React.FC = () => {
 
         // Before render function in the useEffect
         Events.on(render.current, 'beforeRender', () => {
-            const bodies = engine.current&&Composite.allBodies(engine.current.world);
+            const bodies = engine.current && Composite.allBodies(engine.current.world);
 
             // Set custom render properties for each ball
-            bodies?.forEach((body, index) => {
+            bodies?.forEach((body) => {
                 if (body.label === 'Circle Body') {
                     body.render.fillStyle = 'rgba(96,220,0,0.4)';
                     body.render.strokeStyle = 'rgba(96,220,0,0.4)';
                     body.render.lineWidth = 0;
-                    body.render.visible = (index === 0 || index === 1 || index === 2 || index === 3 || index === 4 )
-                    //body.render.sprite.texture  = 'public/logo.svg';
                 }
             });
         });
@@ -121,18 +110,14 @@ export const Balls2: React.FC = () => {
         ]);
 
         // Create a new circle that will follow the mouse cursor
-        cursorBall.current = Bodies.circle(0, 0, 100, {
+        cursorBall.current = Bodies.circle(0, 0, 25, {
             restitution: rest,
             render: {
-                visible: false, // Make the cursorBall invisible
+                visible: false, // Set the cursorBall color
+
             },
         });
         World.add(world, cursorBall.current);
-
-        // Update cursorBall position based on mouse move
-        Events.on(render.current, 'beforeRender', () => {
-            Body.setPosition(cursorBall.current, mouse.position);
-        });
 
         // add mouse control
         const mouse = Mouse.create(render.current.canvas);
@@ -146,6 +131,17 @@ export const Balls2: React.FC = () => {
             },
         });
         World.add(world, mouseConstraint);
+
+        // Update cursorBall position based on mouse move with velocity
+        Events.on(render.current, 'beforeRender', () => {
+            const mousePos = mouse.position;
+            const cursorPos = cursorBall.current.position;
+            const velocity = {
+                x: mousePos.x - cursorPos.x,
+                y: mousePos.y - cursorPos.y,
+            };
+            Body.setVelocity(cursorBall.current, velocity);
+        });
 
         // Update canvas size and boundaries on window resize
         window.addEventListener('resize', updateCanvasSize);
@@ -162,5 +158,5 @@ export const Balls2: React.FC = () => {
         };
     }, []);
 
-    return <div ref={scene} style={{ width: '100vw', height: '100vh' }} />;
+    return <div id={'balls'} ref={scene} style={{ width: '100vw', height: '100vh' }} />;
 };
