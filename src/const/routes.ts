@@ -18,3 +18,6 @@ export const MOBILE: string = '/servicesMobile'
 export const WEB: string = '/servicesWeb'
 
 export const BLOG: string = '/blog'
+
+
+export const BALLS: string = '/balls'
