@@ -89,4 +89,16 @@ select {
    /* background: rgba(0,0,0,.8) !important;*/
 }
 
+.canvas-bg {
+    background-color: rgba(255, 255, 255, 0) !important;
+    z-index: -1000 !important;
+
+}
+
+.ball {
+    background: blue !important;
+    border: 2px solid white !important;
+    border-radius: 200px !important;
+}
+
 

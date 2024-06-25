@@ -1,13 +1,13 @@
 'use client'
 import React, { useEffect, useRef } from 'react';
-import { Bodies, Body, Composite, Engine, Mouse, MouseConstraint, Render, Runner, World } from 'matter-js';
+import {Bodies, Body, Composite, Engine, Events, Mouse, MouseConstraint, Render, Runner, World} from 'matter-js';
+
 
 
 export const Balls: React.FC = () => {
     const scene = useRef<HTMLDivElement>(null);
     const engine = useRef<Engine | null>(null);
     const render = useRef<Render | null>(null);
-
 
     useEffect(() => {
         const updateCanvasSize = () => {
@@ -18,8 +18,7 @@ export const Balls: React.FC = () => {
 
 
                 // Update boundaries based on new canvas dimensions
-                const { width, height } = canvas;
-
+                let { width, height } = canvas;
 
                 // Remove existing boundaries before adjusting
                 Composite.remove(engine.current!.world, engine.current!.world.bodies.filter(body => body.label === 'boundary'));
@@ -29,7 +28,7 @@ export const Balls: React.FC = () => {
                 const boundaryThickness = Math.min(width, height) * 0.02; // 2% of smaller dimension
                 const halfBoundaryThickness = boundaryThickness / 2;
                 const boundaries = [
-                    Bodies.rectangle(width / 2, -halfBoundaryThickness, width + boundaryThickness, boundaryThickness, { isStatic: true, label: 'boundary' }),
+                    Bodies.rectangle(width / 2, -halfBoundaryThickness, width + boundaryThickness, boundaryThickness, { isStatic: true, label: 'boundary', },),
                     Bodies.rectangle(width / 2, height + halfBoundaryThickness, width + boundaryThickness, boundaryThickness, { isStatic: true, label: 'boundary' }),
                     Bodies.rectangle(width + halfBoundaryThickness, height / 2, boundaryThickness, height + boundaryThickness, { isStatic: true, label: 'boundary' }),
                     Bodies.rectangle(-halfBoundaryThickness, height / 2, boundaryThickness, height + boundaryThickness, { isStatic: true, label: 'boundary' }),
@@ -39,7 +38,6 @@ export const Balls: React.FC = () => {
                 Composite.add(engine.current!.world, boundaries);
             }
         };
-
 
         // create engine
         engine.current = Engine.create();
@@ -62,7 +60,9 @@ export const Balls: React.FC = () => {
                 showVelocity: true,
             },
         });
-
+        if (render.current.canvas) {
+            render.current.canvas.classList.add('canvas-bg')
+        }
 
         Render.run(render.current);
 
@@ -76,14 +76,37 @@ export const Balls: React.FC = () => {
         const rest = 0.9;
         const space = window.innerWidth / 5;
 
-
+        render.current.options = {
+            ...render.current.options,
+            wireframes: false, // Turn off wireframes to see filled circles
+            showCollisions: false,
+            showVelocity: false,
+            showAngleIndicator: false// Show collisions for debugging
+        };
         const circles = [
-            Bodies.circle(100 + space * 0, 150, 25, { restitution: rest }),
-            Bodies.circle(100 + space * 1, 150, 25, { restitution: rest }),
-            Bodies.circle(100 + space * 2, 150, 25, { restitution: rest }),
-            Bodies.circle(100 + space * 3, 150, 25, { restitution: rest }),
-            Bodies.circle(100 + space * 4, 150, 25, { restitution: rest }),
+            Bodies.circle(100 + space * 0, 150, 50, { restitution: rest }),
+            Bodies.circle(100 + space * 1, 150, 50, { restitution: rest }),
+            Bodies.circle(100 + space * 2, 150, 50, { restitution: rest }),
+            Bodies.circle(100 + space * 3, 150, 50, { restitution: rest }),
+            Bodies.circle(100 + space * 4, 150, 50, { restitution: rest }),
         ];
+
+
+// Before render function in the useEffect
+        Events.on(render.current, 'beforeRender', () => {
+            const bodies = engine.current&&Composite.allBodies(engine.current.world);
+
+            // Set custom render properties for each ball
+            bodies?.forEach(body => {
+                if (body.label === 'Circle Body') {
+                    body.render.fillStyle = 'rgba(96,220,0,0.4)';
+                    body.render.strokeStyle = 'rgba(96,220,0,0.4)';
+                    body.render.lineWidth = 0;
+                    body.render.visible = true
+                    //body.render.sprite.texture  = 'public/logo.svg';
+                }
+            });
+        });
 
 
         // Set initial velocities for each circle to simulate direction and speed
@@ -136,7 +159,8 @@ export const Balls: React.FC = () => {
         };
     }, []);
 
+    return <div ref={scene} style={{ width: '100vw', height: '100vh'}} >
 
-    return <div ref={scene} style={{ width: '100vw', height: '100vh' }} />;
+    </div>;
 };
 

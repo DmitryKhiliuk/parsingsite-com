@@ -1,11 +1,13 @@
 'use client'
-import {Balls} from "@/components/balls";
+import {Balls2} from "@/components/balls";
 
 
 const Page = () => {
     return (
-        <div>
-            <Balls/>
+        <div style={{position: 'relative'}}>
+            <div style={{position: 'absolute'}}>
+                <Balls2/>
+            </div>
         </div>
     );
 };
