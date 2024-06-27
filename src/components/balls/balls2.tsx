@@ -25,10 +25,10 @@ export const Balls2: React.FC = () => {
                 const boundaryThickness = Math.min(width, height) * 0.02; // 2% of smaller dimension
                 const halfBoundaryThickness = boundaryThickness / 2;
                 const boundaries = [
-                    Bodies.rectangle(width / 2, -halfBoundaryThickness, width + boundaryThickness, boundaryThickness, { isStatic: true, label: 'boundary' }),
-                    Bodies.rectangle(width / 2, height + halfBoundaryThickness, width + boundaryThickness, boundaryThickness, { isStatic: true, label: 'boundary' }),
-                    Bodies.rectangle(width + halfBoundaryThickness, height / 2, boundaryThickness, height + boundaryThickness, { isStatic: true, label: 'boundary' }),
-                    Bodies.rectangle(-halfBoundaryThickness, height / 2, boundaryThickness, height + boundaryThickness, { isStatic: true, label: 'boundary' }),
+                    Bodies.rectangle(width / 2, -halfBoundaryThickness, width + boundaryThickness, boundaryThickness, { isStatic: true, label: 'boundary', render: { visible: false } }),
+                    Bodies.rectangle(width / 2, height + halfBoundaryThickness, width + boundaryThickness, boundaryThickness, { isStatic: true, label: 'boundary', render: { visible: false } }),
+                    Bodies.rectangle(width + halfBoundaryThickness, height / 2, boundaryThickness, height + boundaryThickness, { isStatic: true, label: 'boundary', render: { strokeStyle: 'rgba(255, 255, 255, 0)' } }),
+                    Bodies.rectangle(-halfBoundaryThickness, height / 2, boundaryThickness, height + boundaryThickness, { isStatic: true, label: 'boundary', render: { strokeStyle: 'rgba(255, 255, 255, 0)' } }),
                 ];
 
                 Composite.add(engine.current!.world, boundaries);
@@ -88,11 +88,11 @@ export const Balls2: React.FC = () => {
             // Set custom render properties for each ball
             bodies?.forEach((body) => {
                 if (body.label === 'Circle Body') {
-                    //body.render.fillStyle = 'rgba(96,220,0,0.4)';
-                    body.render.fillStyle = 'rgba(0,0,0,0.1)';
-                    body.render.strokeWidth = '1px'
-                    body.render.strokeStyle = 'rgb(0,0,0)';
-                    body.render.lineWidth = 0;
+                    body.render.fillStyle = 'rgba(96,220,0,0.6)';
+                    //body.render.fillStyle = 'rgba(0,0,0,0.1)';
+                    body.render.strokeWidth = 10
+                    body.render.strokeStyle = 'rgba(96,220,0,1)';
+                    body.render.lineWidth = 1;
                 }
             });
         });
@@ -111,10 +111,10 @@ export const Balls2: React.FC = () => {
         Composite.add(world, [
             ...circles,
             // walls
-            Bodies.rectangle(window.innerWidth / 2, 0, window.innerWidth, 1, { isStatic: true, label: 'boundary', render:  {borderColor: 'rgba(255, 255, 255, 0)'}}),
-            Bodies.rectangle(window.innerWidth / 2, window.innerHeight, window.innerWidth, 1, { isStatic: true, label: 'boundary', render:  {borderColor: 'rgba(255, 255, 255, 0)'} }),
-            Bodies.rectangle(window.innerWidth, window.innerHeight / 2, 1, window.innerHeight, { isStatic: true, label: 'boundary' }),
-            Bodies.rectangle(0, window.innerHeight / 2, 1, window.innerHeight, { isStatic: true, label: 'boundary' }),
+            Bodies.rectangle(window.innerWidth / 2, 0, window.innerWidth, 1, { isStatic: true, label: 'boundary', render:  {visible: false}}),
+            Bodies.rectangle(window.innerWidth / 2, window.innerHeight, window.innerWidth, 1, { isStatic: true, label: 'boundary', render:  {visible: false} }),
+            Bodies.rectangle(window.innerWidth, window.innerHeight / 2, 1, window.innerHeight, { isStatic: true, label: 'boundary', render:  {visible: false} }),
+            Bodies.rectangle(0, window.innerHeight / 2, 1, window.innerHeight, { isStatic: true, label: 'boundary', render:  {visible: false} }),
         ]);
 
         // Create a new circle that will follow the mouse cursor

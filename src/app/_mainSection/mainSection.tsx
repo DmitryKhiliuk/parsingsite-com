@@ -4,6 +4,9 @@ import styles from './mainSection.module.sass'
 import {Htag} from "@/components/Htag";
 import {Slider} from "@/app/_mainSection/slider";
 import {Balls2} from "@/components/balls";
+import gsap from "gsap";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+
 
 interface MainSectionPropsType {
    data: any;
@@ -11,15 +14,18 @@ interface MainSectionPropsType {
 
 export const MainSection = ({data}: MainSectionPropsType) => {
 
-    const scrollRef = useRef(null)
+    gsap.registerPlugin(ScrollToPlugin)
 
     const handleScroll = (event) => {
         console.log(event.deltaY)
-        if (event.deltaY > 0) {
-            window.scrollTo( 0, window.innerHeight )
+        if (event.deltaY === 1) {
+
+            gsap.to(window, {duration: 0.1, scrollTo: '#ourServices'})
+
         }
         if (event.deltaY < 0) {
-            window.scrollTo( 0, 0 )
+            console.log(event.deltaY)
+            gsap.to(window, {duration: 0, scrollTo: 0})
         }
 
     }
