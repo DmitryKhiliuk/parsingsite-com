@@ -6,7 +6,9 @@ const Page = () => {
     return (
         <div style={{position: 'relative'}}>
             <div style={{position: 'absolute'}}>
+
                 <Balls2/>
+
             </div>
         </div>
     );
