@@ -16,7 +16,7 @@ export const OurServices = () => {
 ]
 
     return (
-        <section className={styles.main}>
+        <section className={styles.main} id={'ourServices'}>
             <div className={styles.container}>
                 <header className={styles.header}>
                     <Htag tag={'h2'}>Наши услуги</Htag>

@@ -25,10 +25,10 @@ export const Balls2: React.FC = () => {
                 const boundaryThickness = Math.min(width, height) * 0.02; // 2% of smaller dimension
                 const halfBoundaryThickness = boundaryThickness / 2;
                 const boundaries = [
-                    Bodies.rectangle(width / 2, -halfBoundaryThickness, width + boundaryThickness, boundaryThickness, { isStatic: true, label: 'boundary' }),
-                    Bodies.rectangle(width / 2, height + halfBoundaryThickness, width + boundaryThickness, boundaryThickness, { isStatic: true, label: 'boundary' }),
-                    Bodies.rectangle(width + halfBoundaryThickness, height / 2, boundaryThickness, height + boundaryThickness, { isStatic: true, label: 'boundary' }),
-                    Bodies.rectangle(-halfBoundaryThickness, height / 2, boundaryThickness, height + boundaryThickness, { isStatic: true, label: 'boundary' }),
+                    Bodies.rectangle(width / 2, -halfBoundaryThickness, width + boundaryThickness, boundaryThickness, { isStatic: true, label: 'boundary', render: { visible: false } }),
+                    Bodies.rectangle(width / 2, height + halfBoundaryThickness, width + boundaryThickness, boundaryThickness, { isStatic: true, label: 'boundary', render: { visible: false } }),
+                    Bodies.rectangle(width + halfBoundaryThickness, height / 2, boundaryThickness, height + boundaryThickness, { isStatic: true, label: 'boundary', render: { strokeStyle: 'rgba(255, 255, 255, 0)' } }),
+                    Bodies.rectangle(-halfBoundaryThickness, height / 2, boundaryThickness, height + boundaryThickness, { isStatic: true, label: 'boundary', render: { strokeStyle: 'rgba(255, 255, 255, 0)' } }),
                 ];
 
                 Composite.add(engine.current!.world, boundaries);
@@ -72,9 +72,12 @@ export const Balls2: React.FC = () => {
 
         const circles = [
             Bodies.circle(100 + space * 0, 150, 50, { restitution: rest, label: 'Circle Body' }),
-            Bodies.circle(100 + space * 1, 150, 50, { restitution: rest, label: 'Circle Body' }),
+            Bodies.circle(100 + space * 1, 150, 100, { restitution: rest, label: 'Circle Body' }),
             Bodies.circle(100 + space * 2, 150, 50, { restitution: rest, label: 'Circle Body' }),
-            Bodies.circle(100 + space * 3, 150, 50, { restitution: rest, label: 'Circle Body' }),
+            Bodies.circle(100 + space * 3, 150, 100, { restitution: rest, label: 'Circle Body' }),
+            Bodies.circle(100 + space * 4, 150, 50, { restitution: rest, label: 'Circle Body' }),
+            Bodies.circle(100 + space * 2, 150, 50, { restitution: rest, label: 'Circle Body' }),
+            Bodies.circle(100 + space * 3, 150, 100, { restitution: rest, label: 'Circle Body' }),
             Bodies.circle(100 + space * 4, 150, 50, { restitution: rest, label: 'Circle Body' }),
         ];
 
@@ -85,9 +88,12 @@ export const Balls2: React.FC = () => {
             // Set custom render properties for each ball
             bodies?.forEach((body) => {
                 if (body.label === 'Circle Body') {
-                    body.render.fillStyle = 'rgba(96,220,0,0.4)';
-                    body.render.strokeStyle = 'rgba(96,220,0,0.4)';
-                    body.render.lineWidth = 0;
+                    //body.render.fillStyle = 'rgba(96,220,0,0.6)';
+                    body.render.fillStyle = 'rgba(0,0,0,0.1)';
+                    body.render.strokeWidth = 10
+                    //body.render.strokeStyle = 'rgba(96,220,0,1)';
+                    //body.render.strokeStyle = 'rgba(0,0,0,1)';
+                    body.render.lineWidth = 1;
                 }
             });
         });
@@ -98,19 +104,22 @@ export const Balls2: React.FC = () => {
         Body.setVelocity(circles[2], { x: 3, y: 2 });
         Body.setVelocity(circles[3], { x: -3, y: -2 });
         Body.setVelocity(circles[4], { x: 0, y: 5 });
+        Body.setVelocity(circles[5], { x: -4, y: -10 });
+        Body.setVelocity(circles[5], { x: -4, y: -10 });
+        Body.setVelocity(circles[5], { x: -3, y: -10 });
 
         // Add circles and boundaries to the world
         Composite.add(world, [
             ...circles,
             // walls
-            Bodies.rectangle(window.innerWidth / 2, 0, window.innerWidth, 1, { isStatic: true, label: 'boundary' }),
-            Bodies.rectangle(window.innerWidth / 2, window.innerHeight, window.innerWidth, 1, { isStatic: true, label: 'boundary' }),
-            Bodies.rectangle(window.innerWidth, window.innerHeight / 2, 1, window.innerHeight, { isStatic: true, label: 'boundary' }),
-            Bodies.rectangle(0, window.innerHeight / 2, 1, window.innerHeight, { isStatic: true, label: 'boundary' }),
+            Bodies.rectangle(window.innerWidth / 2, 0, window.innerWidth, 1, { isStatic: true, label: 'boundary', render:  {visible: false}}),
+            Bodies.rectangle(window.innerWidth / 2, window.innerHeight, window.innerWidth, 1, { isStatic: true, label: 'boundary', render:  {visible: false} }),
+            Bodies.rectangle(window.innerWidth, window.innerHeight / 2, 1, window.innerHeight, { isStatic: true, label: 'boundary', render:  {visible: false} }),
+            Bodies.rectangle(0, window.innerHeight / 2, 1, window.innerHeight, { isStatic: true, label: 'boundary', render:  {visible: false} }),
         ]);
 
         // Create a new circle that will follow the mouse cursor
-        cursorBall.current = Bodies.circle(0, 0, 25, {
+        cursorBall.current = Bodies.circle(0, 0, 30, {
             restitution: rest,
             render: {
                 visible: false, // Set the cursorBall color
@@ -158,5 +167,5 @@ export const Balls2: React.FC = () => {
         };
     }, []);
 
-    return <div id={'balls'} ref={scene} style={{ width: '100vw', height: '100vh' }} />;
+    return <div id={'balls'} ref={scene} style={{ width: '100vw', height: '100vh', position: 'absolute' }} />;
 };

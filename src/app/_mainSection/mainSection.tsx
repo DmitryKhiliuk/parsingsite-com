@@ -1,7 +1,12 @@
-import React from 'react';
+'use client'
+import React, {useRef} from 'react';
 import styles from './mainSection.module.sass'
 import {Htag} from "@/components/Htag";
 import {Slider} from "@/app/_mainSection/slider";
+import {Balls2} from "@/components/balls";
+import gsap from "gsap";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+
 
 interface MainSectionPropsType {
    data: any;
@@ -9,16 +14,28 @@ interface MainSectionPropsType {
 
 export const MainSection = ({data}: MainSectionPropsType) => {
 
-    console.log(data)
-    const text: string[] = [
-        'Собирайте данные с маркетплейсов',
-        'Сделайте цены привлекательней, чем у конкурентов',
-        'Увеличьте количество своих поставщиков',
-        'Улучшите свой ассортимент'
-    ]
+    gsap.registerPlugin(ScrollToPlugin)
+
+    const handleScroll = (event) => {
+        console.log(event.deltaY)
+        if (event.deltaY > 0) {
+
+            gsap.to(window, {duration: 0.1, scrollTo: '#ourServices'})
+
+        }
+        if (event.deltaY < 0) {
+            console.log(event.deltaY)
+            gsap.to(window, {duration: 0, scrollTo: 0})
+        }
+
+    }
+
 
     return (
         <section className={styles.main}>
+            <div onWheel={handleScroll}>
+                <Balls2/>
+            </div>
             <div className={styles.container}>
                 <header className={styles.header}>
                     <div className={styles.title}>
