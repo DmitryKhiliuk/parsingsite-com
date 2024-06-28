@@ -18,7 +18,7 @@ export const MainSection = ({data}: MainSectionPropsType) => {
 
     const handleScroll = (event) => {
         console.log(event.deltaY)
-        if (event.deltaY === 1) {
+        if (event.deltaY > 0) {
 
             gsap.to(window, {duration: 0.1, scrollTo: '#ourServices'})
 

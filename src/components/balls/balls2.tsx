@@ -88,10 +88,11 @@ export const Balls2: React.FC = () => {
             // Set custom render properties for each ball
             bodies?.forEach((body) => {
                 if (body.label === 'Circle Body') {
-                    body.render.fillStyle = 'rgba(96,220,0,0.6)';
-                    //body.render.fillStyle = 'rgba(0,0,0,0.1)';
+                    //body.render.fillStyle = 'rgba(96,220,0,0.6)';
+                    body.render.fillStyle = 'rgba(0,0,0,0.1)';
                     body.render.strokeWidth = 10
-                    body.render.strokeStyle = 'rgba(96,220,0,1)';
+                    //body.render.strokeStyle = 'rgba(96,220,0,1)';
+                    //body.render.strokeStyle = 'rgba(0,0,0,1)';
                     body.render.lineWidth = 1;
                 }
             });
