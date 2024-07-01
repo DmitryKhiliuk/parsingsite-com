@@ -16,7 +16,7 @@ jobs:
         with:
           host: 89.111.174.218
           username: root
-          password: KxkkJ4PXjitE3nHs
+          password: dBvE46Tm1zHTzikB
           script: |
             cd /root/parsingsite
             git fetch -p origin
