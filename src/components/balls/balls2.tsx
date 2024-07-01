@@ -110,6 +110,7 @@ export const Balls2: React.FC = () => {
 
 
 
+
         // Add circles and boundaries to the world
         Composite.add(world, [
             ...circles,
