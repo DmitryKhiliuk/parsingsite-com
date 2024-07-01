@@ -130,6 +130,7 @@ export const Balls2: React.FC = () => {
         });
         World.add(world, cursorBall.current);
 
+
         // add mouse control
         const mouse = Mouse.create(render.current.canvas);
         const mouseConstraint = MouseConstraint.create(engine.current, {
