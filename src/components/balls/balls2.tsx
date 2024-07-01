@@ -109,6 +109,7 @@ export const Balls2: React.FC = () => {
         Body.setVelocity(circles[5], { x: -3, y: -10 });
 
 
+
         // Add circles and boundaries to the world
         Composite.add(world, [
             ...circles,
