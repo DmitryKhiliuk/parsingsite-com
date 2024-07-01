@@ -50,10 +50,10 @@ const servicesParsing = async () => {
 
     const dataPage = await getDataPage()
     const data = await dataPage[0].acf
-
+    console.log(data)
     return (
         <div className={styles.main}>
-            <TopSection data={parserServiceTopSection} image={<TopImageParsing/>}/>
+            <TopSection data={data.main_block} image={<TopImageParsing data={data.main_block}/>}/>
             <SecondSection/>
             <Advantages/>
             <Applying/>

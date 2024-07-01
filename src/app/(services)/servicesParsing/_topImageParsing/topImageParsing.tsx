@@ -1,13 +1,23 @@
-import React from 'react';
+import React, {ReactElement} from 'react';
 import styles from './topImageParsing.module.sass'
 import Image from "next/image";
 
-export const TopImageParsing = () => {
+interface TopImageParsingPropsType {
+    data: {
+        page: string
+        title: string
+        text: string
+        image: string
+        small_image: string
+    }
+}
+
+export const TopImageParsing = ({data}: TopImageParsingPropsType) => {
     return (
         <div className={styles.topImage}>
             <div className={styles.largeImg}>
                 <Image
-                    src={'/services/parsing/topLargeImg.jpeg'}
+                    src={data.image}
                     fill={true}
                     alt="about"
                     className={styles.imgLarge}
@@ -16,7 +26,7 @@ export const TopImageParsing = () => {
             </div>
             <div className={styles.smallImg}>
                 <Image
-                    src={'/services/parsing/topSmallImg.svg'}
+                    src={data.small_image}
                     fill={true}
                     alt="about"
                     className={styles.imgSmall}
