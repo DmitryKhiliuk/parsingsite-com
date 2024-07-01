@@ -30,7 +30,6 @@ export const MainSection = ({data}: MainSectionPropsType) => {
 
     }
 
-
     return (
         <section className={styles.main}>
             <div onWheel={handleScroll}>
@@ -41,7 +40,6 @@ export const MainSection = ({data}: MainSectionPropsType) => {
                     <div className={styles.title}>
                         <Htag tag={'h1title'}>Парсинг сайтов<br/> и мониторинг цен</Htag>
                     </div>
-
                     <ol className={styles.list}>
                         {Object.values(data.desc).map((el:any) => {
                             return <li key={el} className={styles.item}>

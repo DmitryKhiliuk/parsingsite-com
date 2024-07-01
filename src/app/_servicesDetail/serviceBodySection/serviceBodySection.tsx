@@ -48,7 +48,7 @@ export const ServiceBodySection = ({element, href, data}: ServiceBodySectionProp
                                 src={data.url}
                                 className={styles.img}
                                 fill={true}
-                                alt="colImg"
+                                alt={`{img${element}`}
                                 quality={100}
                             />
                         </div>

@@ -10,26 +10,35 @@ import PageDown from '../../../../public/sliderIcons/pageDown.svg'
 import PageUp from '../../../../public/sliderIcons/pageUp.svg'
 import Link from "next/link";
 import {PRICE} from "@/const/routes";
+import {any} from "prop-types";
 
-export const Slider = ({data}: any) => {
+interface SliderPropsType {
+    data: any
+}
+
+export const Slider = ({data}: SliderPropsType) => {
 
     const [count, setCount] = useState(0)
     const [but, setBut] = useState(false)
 
+    const url1 =( Object.values(data)[0] as { [keyof: string]: any }).image
+    const url24 =( Object.values(data)[1] as { [keyof: string]: any }).image
+    const url3 =( Object.values(data)[2] as { [keyof: string]: any }).image
+
     const imgSlide1 = <Image
-        src="/sliderIcons/slide1.svg"
+        src={url1}
         layout={'fill'}
         alt="slide1"
         className={styles.imgSlide}
     />
     const imgSlide24 = <Image
-        src="/sliderIcons/slide2_4.svg"
+        src={url24}
         layout={'fill'}
         alt="slide2_4"
         className={styles.imgSlide}
     />
     const imgSlide3 = <Image
-        src="/sliderIcons/slide3.svg"
+        src={url3}
         layout={'fill'}
         alt="slide3"
         className={styles.imgSlide}

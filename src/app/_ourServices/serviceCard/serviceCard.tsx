@@ -17,10 +17,10 @@ export const ServiceCard = ({name, number, img}:ServiceCardPropsType) => {
                 <Htag tag={'h5'}>{number}</Htag>
             </div>
             <Image
-                src={`/png/${img}`}
+                src={img}
                 layout={'fill'}
                 objectFit={'cover'}
-                alt="srvice1"
+                alt={`${img}`}
                 className={styles.img}
             />
             <div className={styles.name}>
