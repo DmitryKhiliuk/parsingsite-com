@@ -11,17 +11,20 @@ import PageDown from "../../../../../public/sliderIcons/pageDown.svg";
 import PageUp from "../../../../../public/sliderIcons/pageUp.svg";
 import {CarouselComponent} from "@/components/carouselComponent";
 
-export const Advantages = () => {
-
+interface AdvantagesInterface {
+    data: any
+}
+export const Advantages = ({data}: AdvantagesInterface) => {
+    console.log(Object.values(data.items))
 
     return (
         <section className={styles.advantages}>
-            <div className={styles.advantagesTitle}><Htag tag={'h2'}>Преимущества парсинга</Htag></div>
+            <div className={styles.advantagesTitle}><Htag tag={'h2'}>{data.title}</Htag></div>
             <div className={styles.cards}>
-                {parserService.map((el) => {
+                {Object.values(data.items).map((el: any, index) => {
                     return <InfoCard key={el.id} id={el.id}
                                      image={<Image
-                                         src={el.src}
+                                         src={parserService[index].src}
                                          width={40}
                                          height={40}
                                          alt={el.title}
