@@ -20,7 +20,7 @@ export const SectionThreeWeb = ({data}:SectionThreeWebPropsType) => {
                 <div className={styles.title}><Htag tag={'h2'}>{data.title}</Htag></div>
                 <div className={styles.desc}>{data.description}</div>
                 <div className={styles.cards}>
-                    {webCardsService.map((el, index) => {
+                    {Object.values(data.content).map((el: any, index) => {
                         return <InfoCard key={el.id} id={el.id} image={
                             <Image
                                 src={el.src}
@@ -33,7 +33,7 @@ export const SectionThreeWeb = ({data}:SectionThreeWebPropsType) => {
                     })}
                 </div>
                 <div className={styles.slider}>
-                    <CarouselComponent data={webCardsService} comp={'infoCard'}/>
+                    <CarouselComponent data={Object.values(data.content)} comp={'infoCard'}/>
                 </div>
             </div>
         </section>

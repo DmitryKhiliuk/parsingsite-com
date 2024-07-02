@@ -9,6 +9,10 @@ import {ApplyingItem} from "@/app/(services)/servicesParsing/_applying/applyingI
 import {CONTACTS, PRICE} from "@/const/routes";
 import cn from "classnames";
 
+interface ApplyingInterface {
+    data: any
+}
+
 const icon = <Image
     src="/icons/warningCircle.svg"
     width={24}
@@ -16,13 +20,13 @@ const icon = <Image
     alt="icon"
 />
 
-export const Applying = () => {
+export const Applying = ({data}:ApplyingInterface) => {
     return (
         <section className={styles.main}>
             <div className={styles.leftBlock}>
                 <div className={styles.subBlock}>
                     <div className={styles.title}>
-                        <Htag tag={'h2'}>Применения парсинга для различных целей</Htag>
+                        <Htag tag={'h2'}>{data.title}</Htag>
                     </div>
                     <div className={styles.buttons}>
                         <Link className={styles.button} href={CONTACTS}>
@@ -45,7 +49,7 @@ export const Applying = () => {
                 </div>
             </div>
             <div className={styles.rightBlock}>
-                {parserUsing.map((el) => {
+                {Object.values(data.items).map((el: any) => {
                     return <ApplyingItem key={el.id} id={el.id} title={el.title} desc={el.desc}/>
                 })}
             </div>

@@ -2,12 +2,22 @@ import React from 'react';
 import styles from './topImageWeb.module.sass'
 import Image from "next/image";
 
-export const TopImageWeb = () => {
+interface TopImageWebInterface {
+    data: {
+        page: string
+        title: string
+        text: string
+        image: string
+        small_image: string
+    }
+}
+
+export const TopImageWeb = ({data}:TopImageWebInterface) => {
     return (
         <div className={styles.topImage}>
             <div className={styles.largeImg}>
                 <Image
-                    src={'/services/web/topImageWeb.svg'}
+                    src={data.image}
                     fill={true}
                     alt="web"
                     className={styles.imgLarge}
@@ -16,7 +26,7 @@ export const TopImageWeb = () => {
             </div>
             <div className={styles.smallImg}>
                 <Image
-                    src={'/services/web/smallImageWeb.jpeg'}
+                    src={data.small_image}
                     fill={true}
                     alt="web"
                     className={styles.imgSmall}

@@ -27,7 +27,7 @@ export const TopSection = ({data, image}:TopSectionPropsType) => {
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
-        {label: data.page, url: ''},
+        {label: data.title, url: ''},
     ]
 
     return (

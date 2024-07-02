@@ -4,16 +4,19 @@ import {Htag} from "@/components/Htag";
 import {competitorsSection} from "@/data/parserService";
 import Image from "next/image";
 
+interface CompetitorsInterface {
+    data: any
+}
 
-export const Competitors = () => {
+export const Competitors = ({data}: CompetitorsInterface) => {
     return (
         <section className={styles.main}>
             <div className={styles.container}>
                 <div className={styles.title}>
-                    <Htag tag={'h2'}>Что могут узнать конкуренты с <br/> помощью парсинга?</Htag>
+                    <Htag tag={'h2'}>{data.title}</Htag>
                 </div>
                 <div className={styles.cards}>
-                    {competitorsSection.map((el) => {
+                    {Object.values(data.items).map((el: any) => {
                         return <div key={el.id} className={styles.item}>
                             <div className={styles.image}>{
                                 <Image
