@@ -10,6 +10,7 @@ interface SectionTwoWebPropsType {
         title: string,
         subtitle: string
         text: string
+        image: string
     }
 }
 
@@ -30,7 +31,7 @@ export const SectionTwoWeb = ({data}: SectionTwoWebPropsType) => {
                     </div>
                     <div className={styles.image}>
                         <Image
-                            src={'/services/web/smallImageWeb.jpeg'}
+                            src={data.image}
                             fill={true}
                             alt="mobile"
                             className={styles.imgLarge}

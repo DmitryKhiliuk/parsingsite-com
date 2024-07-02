@@ -5,15 +5,18 @@ import {ButtonComponent} from "@/components/button";
 import Image from "next/image";
 import Link from "next/link";
 
-export const SectionTwoMobile = () => {
+interface SecondSectionInterface {
+    data: any
+}
+export const SectionTwoMobile = ({data}: SecondSectionInterface) => {
     return (
         <section className={styles.main}>
             <div className={styles.container}>
                 <div className={styles.content}>
                     <div className={styles.leftContent}>
-                        <div className={styles.title}><Htag tag={'h2'}>Что такое парсинг мобильных приложений?</Htag></div>
-                        <div className={styles.subtitle}><Htag tag={'h7'}>Парсинг мобильных приложений – это процесс извлечения данных из мобильных приложений.</Htag></div>
-                        <div className={styles.text}>Это может включать в себя анализ структуры приложения, извлечение иобработку содержащейся в нем информации. Этот процесс может быть использован для различных целей, таких как мониторинг изменений, сбор данных для аналитических исследований, конкурентный анализ, и улучшение пользовательского опыта.</div>
+                        <div className={styles.title}><Htag tag={'h2'}>{data.title}</Htag></div>
+                        <div className={styles.subtitle}><Htag tag={'h7'}>{data.subtitle}</Htag></div>
+                        <div className={styles.text}>{data.text}</div>
                         <Link href={'#mobileExample'} className={styles.button}>
                             <ButtonComponent apperance={'primary'} type={'button'} size={'large'}>
                                 <Htag tag={'link'}>Смотреть примеры работ</Htag>
@@ -22,7 +25,7 @@ export const SectionTwoMobile = () => {
                     </div>
                     <div className={styles.image}>
                         <Image
-                            src={'/services/parsing/secondImg.jpeg'}
+                            src={data.image}
                             fill={true}
                             alt="mobile"
                             className={styles.imgLarge}

@@ -47,7 +47,7 @@ const ServicesWeb = async () => {
 
     return (
         <div>
-            <TopSection data={webServiceTopSection} image={<TopImageWeb/>}/>
+            <TopSection data={data.main_block} image={<TopImageWeb data={data.main_block}/>}/>
             <SectionTwoWeb data={data.block_2}/>
             <SectionThreeWeb data={data.block_3}/>
             <div id={'exampleWeb'}>

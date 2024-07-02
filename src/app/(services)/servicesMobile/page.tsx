@@ -47,10 +47,10 @@ const ServicesMobile = async () => {
 
     return (
         <div>
-            <TopSection data={mobileServiceTopSection} image={<TopImageMobile/>}/>
-            <SectionTwoMobile/>
-            <SectionThreeMobile/>
-            <SectionFourMobile/>
+            <TopSection data={data.main_block} image={<TopImageMobile data={data.main_block}/>}/>
+            <SectionTwoMobile data={data.block_2} />
+            <SectionThreeMobile data={data.block_3}/>
+            <SectionFourMobile data={data.block_4}/>
             <div id={'mobileExample'}>
                <Suspense fallback={<Loader/>}>
                    <ExamplesWorksOfMobile data={Object.values(data.examples)}/>
