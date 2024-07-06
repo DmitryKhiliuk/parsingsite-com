@@ -33,7 +33,7 @@ export const MainSection = ({data}: MainSectionPropsType) => {
     return (
         <section className={styles.main}>
             <div onWheel={handleScroll} className={styles.balls}>
-                <Balls2/>
+                <Balls2 colorBall={'rgba(0,0,0,0.1)'}/>
             </div>
             <div className={styles.container}>
                 <header className={styles.header}>

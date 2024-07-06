@@ -17,7 +17,7 @@ export default function TagsLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <div className={styles.main}>
+        <div className={styles.main} id={'shop'}>
             <div className={styles.container}>
 
                 <div className={styles.content}>
@@ -27,7 +27,7 @@ export default function TagsLayout({
                     {children}
                 </div>
             </div>
-            <OrderParser/>
+            <OrderParser topID={'#shop'}/>
         </div>
     );
 }

@@ -51,9 +51,9 @@ export default async function Home() {
             <ServicesDetail data={data.block_3}/>
             <AboutMain data={data.block_4}/>
             <Numbers version={'white'} data={data.stata}/>
-            <OrderParser/>
             <ClientSpeaking data={data.clients_speaking}/>
             <SectionsFaq data={data.faq}/>
+            <OrderParser topID={'#FAQ'}/>
         </main>
     );
 }

@@ -8,7 +8,7 @@ import {MOBILE, MONIT, PARS, WEB} from "@/const/routes";
 export const ServicesDetail = ({data}:any) => {
     return (
         <section className={styles.main}>
-            <article className={cn(styles.item, styles.one)}>
+            <article className={cn(styles.item, styles.one)} id={'el_3'}>
                 <ServiceHeadSection element={0} name={data.serv_1.name}/>
                 <ServiceBodySection element={0} href={PARS} data={data.serv_1}/>
             </article>

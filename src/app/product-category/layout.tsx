@@ -21,7 +21,7 @@ export default function CategoriesLayout({
 }>) {
     return (
         <div className={styles.main}>
-            <div className={styles.container}>
+            <div className={styles.container} id={'cat'}>
 
                 <div className={styles.content}>
                     <div className={styles.side}>
@@ -43,7 +43,7 @@ export default function CategoriesLayout({
                     </div>
                 </div>
             </div>
-            <OrderParser/>
+            <OrderParser topID={'#cat'}/>
         </div>
     );
 }

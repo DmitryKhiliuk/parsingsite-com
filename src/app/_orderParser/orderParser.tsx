@@ -1,4 +1,5 @@
-import React from 'react';
+'use client'
+import React, {useEffect, useRef, useState} from 'react';
 import styles from './orderParser.module.sass'
 import {Htag} from "@/components/Htag";
 import Image from "next/image";
@@ -6,10 +7,59 @@ import {ButtonComponent} from "@/components/button";
 import Link from "next/link";
 import Phone from '../../../public/icons/phoneIcon.svg'
 import {CONTACTS} from "@/const/routes";
+import {Balls2} from "@/components/balls";
+import gsap from "gsap";
+import {ScrollToPlugin} from "gsap/ScrollToPlugin";
 
-export const OrderParser = () => {
+interface OrderParserPropsType {
+    topID?: string
+}
+
+export const OrderParser = ({topID}:OrderParserPropsType) => {
+
+    const elementRef = useRef<HTMLDivElement>(null);
+    const [position, setPosition] = useState(0);
+    gsap.registerPlugin(ScrollToPlugin)
+
+    useEffect(() => {
+        const onScroll = () => {
+            if (elementRef.current) {
+                const rect = elementRef.current.getBoundingClientRect();
+                setPosition(rect.top);
+            }
+        };
+
+        window.addEventListener('scroll', onScroll);
+
+        onScroll();
+
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+        };
+    }, []);
+
+    const handleScroll = (event) => {
+        console.log(event.deltaY)
+        if (event.deltaY > 0 && position > 0) {
+            gsap.to(window, {duration: 0.1, scrollTo: '#orderParser'})
+        }
+        if (event.deltaY > 0 && position <= 10) {
+            gsap.to(window, {duration: 0.1, scrollTo: '#footer'})
+        }
+        if (event.deltaY < 0 && position < -1) {
+            gsap.to(window, {duration: 0.1, scrollTo: '#orderParser'})
+        }
+        if (event.deltaY < 0  && position >= -1) {
+            gsap.to(window, {duration: 0, scrollTo: topID})
+        }
+
+    }
+
     return (
-        <section className={styles.main}>
+        <section  className={styles.main} id={'orderParser'} ref={elementRef}>
+            <div  className={styles.balls} onWheel={handleScroll}>
+                <Balls2 colorBall={'rgba(0,0,0,0.1)'}/>
+            </div>
             <div className={styles.container}>
                 <div className={styles.mainBlock}>
                     <div className={styles.title}>
@@ -33,7 +83,9 @@ export const OrderParser = () => {
                                         <p>Парсер данных и информации с сайта любой сложности</p>
                                     </div>
                                 </div>
-                                <p>Дополнительно выполняем анализ и преобразование данных, с целью их структурированного представления в Excel, CSV и JSON. Мы можем разработать программу парсер для любых сайтов <span>для сравнения цен конкурентов</span>.</p>
+                                <p>Дополнительно выполняем анализ и преобразование данных, с целью их структурированного
+                                    представления в Excel, CSV и JSON. Мы можем разработать программу парсер для любых
+                                    сайтов <span>для сравнения цен конкурентов</span>.</p>
                                 <div className={styles.attentionBlock}>
                                     <Image
                                         src={'/icons/dangerTriangle.svg'}
@@ -44,7 +96,8 @@ export const OrderParser = () => {
                                     />
                                     <p>У нас самые выгодные цены на парсеры сайтов в Москве и всей России</p>
                                 </div>
-                                <p>Купить у нас парсер сайтов онлайн в интернете можно через форму обратной связи или по телефону:</p>
+                                <p>Купить у нас парсер сайтов онлайн в интернете можно через форму обратной связи или по
+                                    телефону:</p>
                             </div>
                             <div className={styles.buttons}>
                                 <Link href={'tel:+7(989)190-27-19'} className={styles.button}>
@@ -57,7 +110,8 @@ export const OrderParser = () => {
                                         </div>
                                     </ButtonComponent>
                                 </Link>
-                                <Link href={CONTACTS} className={styles.link}><Htag tag={'link'}>Написать нам</Htag></Link>
+                                <Link href={CONTACTS} className={styles.link}><Htag tag={'link'}>Написать
+                                    нам</Htag></Link>
                             </div>
 
                         </div>
