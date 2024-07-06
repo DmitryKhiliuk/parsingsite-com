@@ -5,6 +5,7 @@ import Image from "next/image";
 import {ButtonComponent} from "@/components/button";
 import Link from "next/link";
 import {ABOUT} from "@/const/routes";
+import {Balls2} from "@/components/balls";
 
 export const AboutMain = ({data}: any) => {
     return (

@@ -58,7 +58,7 @@ const servicesParsing = async () => {
             <Advantages data={data.block_3}/>
             <Applying data={data.block_4}/>
             <Competitors data={data.block_5}/>
-            <HowItWorks/>
+            <HowItWorks data={data.block_6}/>
             <Suspense fallback={<Loader/>}>
                 <ExamplesWorks data={Object.values(data.examples)} />
             </Suspense>

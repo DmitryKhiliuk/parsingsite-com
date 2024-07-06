@@ -11,23 +11,27 @@ import {CATALOG} from "@/const/routes";
 import {MobileCarousel} from "@/components/mobileCarousel";
 import {CarouselComponent} from "@/components/carouselComponent";
 
-export const HowItWorks = () => {
+interface HowItWorksInterface {
+    data: any
+}
+
+export const HowItWorks = ({data}:HowItWorksInterface) => {
     return (
         <section className={styles.container}>
             <div className={styles.topBox}>
-                <div className={styles.title}><Htag tag={'h2'}>Как это работает:</Htag></div>
+                <div className={styles.title}><Htag tag={'h2'}>{data.title}:</Htag></div>
                 <div className={styles.buttons}>
                     <ModalWrapper title={'Оставить заявку'} apperance={'primary'}/>
                     <Link href={`${CATALOG}/categories/all?per_page=9`}><ButtonComponent apperance={'secondary'} size={'large'} type={'submit'}><Htag tag={'link'}>Посмотреть примеры</Htag></ButtonComponent></Link>
                 </div>
             </div>
             <div className={styles.cards}>
-                {HowItWorksPhoto.map((el) => {
-                    return <ArtCard key={el.id} id={el.id} url={el.url} title={el.title} description={el.description} type={'pars'}/>
+                {Object.values(data.items).map((el: any) => {
+                    return <ArtCard key={el.id} id={el.id} url={el.src} title={el.title} description={el.text} type={'pars'}/>
                 })}
             </div>
             <div className={styles.cardsMobile}>
-                <CarouselComponent data={HowItWorksPhoto} comp={'artCard'} title={'Как это работает:'}/>
+                <CarouselComponent data={Object.values(data.items)} comp={'artCard'} title={'Как это работает:'}/>
             </div>
         </section>
     );

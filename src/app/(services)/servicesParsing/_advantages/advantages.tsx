@@ -43,7 +43,7 @@ export const Advantages = ({data}: AdvantagesInterface) => {
                 </div>
             </div>
             <div className={styles.slider}>
-                <CarouselComponent data={parserService} comp={'infoCard'} title={'Преимущества парсинга'}/>
+                <CarouselComponent data={Object.values(data.items)} comp={'infoCard'} title={'Преимущества парсинга'}/>
             </div>
         </section>
     );

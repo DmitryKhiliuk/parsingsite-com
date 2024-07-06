@@ -50,7 +50,7 @@ export const Applying = ({data}:ApplyingInterface) => {
             </div>
             <div className={styles.rightBlock}>
                 {Object.values(data.items).map((el: any) => {
-                    return <ApplyingItem key={el.id} id={el.id} title={el.title} desc={el.desc}/>
+                    return <ApplyingItem key={el.id} id={el.id} title={el.title} desc={el.text}/>
                 })}
             </div>
             <div className={styles.buttonsMobile}>
