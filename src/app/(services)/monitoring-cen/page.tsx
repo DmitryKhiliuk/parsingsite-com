@@ -52,7 +52,7 @@ const ServicesMonitoring = async () => {
 
     return (
         <div>
-            <TopSection data={data.main_block} image={<TopImageMonitoring data={data.main_block}/>}/>
+            <TopSection data={monitoringServiceTopSection} image={<TopImageMonitoring data={monitoringServiceTopSection}/>}/>
             <SectionTwoMonitoring/>
             <SectionThreeMonitoring/>
             <SectionFourMonitoring/>
