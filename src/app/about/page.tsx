@@ -113,7 +113,7 @@ const About = async () => {
                     <CarouselComponent data={Object.values(data.block_3.personal)} comp={'personal'}/>
                 </div>
             </section>
-            <OrderParser topID={'#personal'} />
+            <OrderParser topID={'#personal'} visible={true}/>
         </div>
     );
 };

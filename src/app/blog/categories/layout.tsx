@@ -26,7 +26,7 @@ export default function CategoriesLayout({
                     {children}
                 </div>
             </div>
-            <OrderParser topID={'#catalog'}/>
+            <OrderParser topID={'#catalog'} visible={false}/>
         </div>
     );
 }

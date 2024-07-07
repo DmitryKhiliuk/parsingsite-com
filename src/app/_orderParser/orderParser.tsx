@@ -10,12 +10,14 @@ import {CONTACTS} from "@/const/routes";
 import {Balls2} from "@/components/balls";
 import gsap from "gsap";
 import {ScrollToPlugin} from "gsap/ScrollToPlugin";
+import cn from "classnames";
 
 interface OrderParserPropsType {
     topID?: string
+    visible: boolean
 }
 
-export const OrderParser = ({topID}:OrderParserPropsType) => {
+export const OrderParser = ({topID,visible}:OrderParserPropsType) => {
 
     const elementRef = useRef<HTMLDivElement>(null);
     const [position, setPosition] = useState(0);
@@ -57,7 +59,7 @@ export const OrderParser = ({topID}:OrderParserPropsType) => {
 
     return (
         <section  className={styles.main} id={'orderParser'} ref={elementRef}>
-            <div  className={styles.balls} onWheel={handleScroll}>
+            <div  className={cn(styles.balls, !visible && styles.visBalls)} onWheel={handleScroll}>
                 <Balls2 colorBall={'rgba(0,0,0,0.1)'}/>
             </div>
             <div className={styles.container}>

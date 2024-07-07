@@ -43,7 +43,7 @@ export default function CategoriesLayout({
                     </div>
                 </div>
             </div>
-            <OrderParser topID={'#cat'}/>
+            <OrderParser topID={'#cat'} visible={false}/>
         </div>
     );
 }

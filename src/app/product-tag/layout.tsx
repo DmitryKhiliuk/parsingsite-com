@@ -28,7 +28,7 @@ export default function TagsLayout({
                     {children}
                 </div>
             </div>
-            <OrderParser/>
+            <OrderParser visible={false}/>
         </div>
     );
 }

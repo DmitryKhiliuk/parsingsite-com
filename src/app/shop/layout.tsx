@@ -27,7 +27,7 @@ export default function TagsLayout({
                     {children}
                 </div>
             </div>
-            <OrderParser topID={'#shop'}/>
+            <OrderParser topID={'#shop'} visible={false}/>
         </div>
     );
 }
