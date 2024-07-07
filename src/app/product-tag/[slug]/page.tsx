@@ -20,6 +20,7 @@ async function getData(slug: string, count: string) {
         method: 'POST',
     };
 
+
     const query = `query ProductsForTags {
           products(first: ${count?count:9}, where: {tagId: ${slug}, status: "publish"}) {
             nodes {
