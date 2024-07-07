@@ -17,14 +17,14 @@ export const MainSection = ({data}: MainSectionPropsType) => {
     gsap.registerPlugin(ScrollToPlugin)
 
     const handleScroll = (event) => {
-        console.log(event.deltaY)
+
         if (event.deltaY > 0) {
 
             gsap.to(window, {duration: 0.1, scrollTo: '#ourServices'})
 
         }
         if (event.deltaY < 0) {
-            console.log(event.deltaY)
+
             gsap.to(window, {duration: 0, scrollTo: 0})
         }
 

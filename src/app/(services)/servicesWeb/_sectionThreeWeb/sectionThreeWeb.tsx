@@ -13,7 +13,6 @@ interface SectionThreeWebPropsType {
 }
 
 export const SectionThreeWeb = ({data}:SectionThreeWebPropsType) => {
-    console.log(Object.values(data.content))
     return (
         <section className={styles.main}>
             <div className={styles.container}>

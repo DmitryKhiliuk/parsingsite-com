@@ -52,7 +52,7 @@ async function getData(slug: string, count: string) {
     })
 
     const res = await response.json();
-    console.log('slug', res)
+
     const hasNextPage = res.data.products.pageInfo.hasNextPage
 
 

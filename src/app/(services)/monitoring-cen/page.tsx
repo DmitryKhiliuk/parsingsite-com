@@ -49,7 +49,6 @@ const ServicesMonitoring = async () => {
     const dataPage = await getDataPage()
     const data = await dataPage[0].acf
 
-    console.log(data)
 
     return (
         <div>

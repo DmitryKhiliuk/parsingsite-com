@@ -37,9 +37,8 @@ export const AboutMain = ({data}: any) => {
         };
     }, []);
 
-    console.log(position)
     const handleScroll = (event) => {
-        console.log(event.deltaY)
+
         if (event.deltaY > 0 && position > 0) {
             gsap.to(window, {duration: 0.1, scrollTo: '#aboutMain'})
         }
