@@ -59,9 +59,9 @@ export const OrderParser = ({topID,visible}:OrderParserPropsType) => {
 
     return (
         <section  className={styles.main} id={'orderParser'} ref={elementRef}>
-            <div  className={cn(styles.balls, !visible && styles.visBalls)} onWheel={handleScroll}>
+            {/*<div  className={cn(styles.balls, !visible && styles.visBalls)} onWheel={handleScroll}>
                 <Balls2 colorBall={'rgba(0,0,0,0.1)'}/>
-            </div>
+            </div>*/}
             <div className={styles.container}>
                 <div className={styles.mainBlock}>
                     <div className={styles.title}>
