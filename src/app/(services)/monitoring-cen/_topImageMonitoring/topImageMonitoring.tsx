@@ -7,9 +7,9 @@ interface TopImageMonitoringPropsType {
         page: string
         title: string
         text: string
-        //image: string
-        //small_image: string
-        //small_image_2: string
+        image: string
+        small_image: string
+        small_image_2: string
     }
 }
 
@@ -19,7 +19,7 @@ export const TopImageMonitoring = ({data}: TopImageMonitoringPropsType) => {
         <div className={styles.topImage}>
             <div className={styles.largeImg}>
                 <Image
-                    src={'/services/monitoring/topImageMonitoring.svg'}
+                    src={data.image}
                     fill={true}
                     alt="about"
                     className={styles.imgLarge}
@@ -28,7 +28,7 @@ export const TopImageMonitoring = ({data}: TopImageMonitoringPropsType) => {
             </div>
             <div className={styles.smallImg1}>
                 <Image
-                    src={'/services/parsing/topSmallImg.svg'}
+                    src={data.small_image}
                     fill={true}
                     alt="about"
                     className={styles.imgSmall}
@@ -37,7 +37,7 @@ export const TopImageMonitoring = ({data}: TopImageMonitoringPropsType) => {
             </div>
             <div className={styles.smallImg2}>
                 <Image
-                    src={'/services/monitoring/DoubleGraph.svg'}
+                    src={data.small_image_2}
                     fill={true}
                     alt="about"
                     className={styles.imgSmall}
