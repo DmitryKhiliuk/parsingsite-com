@@ -18,8 +18,7 @@ export default function CategoriesLayout({
 }>) {
     return (
         <div className={styles.main}>
-            <div className={styles.container}>
-
+            <div className={styles.container} id={'catalog'}>
                 <div className={styles.content}>
                     <div className={styles.side}>
                         <SidePanelBlog/>
@@ -27,7 +26,7 @@ export default function CategoriesLayout({
                     {children}
                 </div>
             </div>
-            <OrderParser/>
+            <OrderParser topID={'#catalog'} visible={false}/>
         </div>
     );
 }

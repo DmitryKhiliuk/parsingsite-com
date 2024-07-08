@@ -62,7 +62,6 @@ export const FeedBackForm = ({id}: FeedBackForm) => {
 
         const headers = oauth.toHeader(oauth.authorize(requestData));
 
-        console.log(headers)
 
         const res = await fetch(url, {
             headers: {

@@ -39,7 +39,7 @@ async function getData(tag:string, count: string) {
 }
 
 async function getCategory(tag:string) {
-    console.log(tag)
+
     //const url = `${WP}/tags/${category}`
     const url = `${URL}/graphql`
 

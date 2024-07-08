@@ -102,7 +102,7 @@ const About = async () => {
                     <CarouselComponent data={Object.values(data.block_2.cards)} comp={'artCard'}/>
                 </div>
             </section>
-            <section className={styles.personal}>
+            <section className={styles.personal} id={'personal'}>
                 <Htag tag={'h2'}>{data.block_3.sub_title}</Htag>
                 <div className={styles.personalCards}>
                     {Object.values(data.block_3.personal).map((el:any) => {
@@ -113,7 +113,7 @@ const About = async () => {
                     <CarouselComponent data={Object.values(data.block_3.personal)} comp={'personal'}/>
                 </div>
             </section>
-            <OrderParser/>
+            <OrderParser topID={'#personal'} visible={true}/>
         </div>
     );
 };

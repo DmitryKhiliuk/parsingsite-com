@@ -15,7 +15,6 @@ interface AdvantagesInterface {
     data: any
 }
 export const Advantages = ({data}: AdvantagesInterface) => {
-    console.log(Object.values(data.items))
 
     return (
         <section className={styles.advantages}>

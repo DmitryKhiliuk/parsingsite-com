@@ -27,7 +27,7 @@ export const HowItWorks = ({data}:HowItWorksInterface) => {
             </div>
             <div className={styles.cards}>
                 {Object.values(data.items).map((el: any) => {
-                    return <ArtCard key={el.id} id={el.id} url={el.src} title={el.title} description={el.text} type={'pars'}/>
+                    return <ArtCard key={el.id} id={el.id} url={el.url} title={el.title} description={el.description} type={'pars'}/>
                 })}
             </div>
             <div className={styles.cardsMobile}>

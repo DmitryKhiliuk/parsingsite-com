@@ -19,7 +19,6 @@ export const InputSearch = ({onClose}: InputSearchPropsType) => {
     const [request, setRequest] = React.useState<string | null>(null);
 
     const { data, error, isLoading } = useSWR(`${WP}/search?search=${request}&per_page=100`, fetcher)
-    console.log(data)
 
     const close = <Image
         src="/icons/close.svg"

@@ -27,7 +27,7 @@ export default function CategoriesLayout({
                     {children}
                 </div>
             </div>
-            <OrderParser/>
+            <OrderParser visible={false}/>
         </div>
     );
 }

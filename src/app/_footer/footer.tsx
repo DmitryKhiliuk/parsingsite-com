@@ -13,7 +13,7 @@ const contacts = ['info@parsingsite.ru', '+7(989)190-27-19', 'Россия, г. 
 
 export const Footer = () => {
     return (
-        <footer className={styles.main}>
+        <footer className={styles.main} id={'footer'}>
             <div className={styles.container}>
                 <div className={styles.logoBox}>
                     <Link href={'/'}><Logo size={'large'}/></Link>

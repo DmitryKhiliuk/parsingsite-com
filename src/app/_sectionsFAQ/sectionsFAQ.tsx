@@ -23,7 +23,7 @@ export const SectionsFaq = ({data}:any) => {
     const onChange = (e: AccordionTabChangeEvent) => {}
 
     return (
-        <section className={styles.main}>
+        <section className={styles.main} id={'FAQ'}>
             <div className={styles.container}>
                 <div className={styles.title}><Htag tag={'h2'}>{data.title}</Htag></div>
                 <p className={styles.subText}>{data.description}</p>

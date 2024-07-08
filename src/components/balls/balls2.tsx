@@ -1,8 +1,14 @@
 'use client'
 import React, { useEffect, useRef } from 'react';
 import { Bodies, Body, Composite, Engine, Events, Mouse, MouseConstraint, Render, Runner, World } from 'matter-js';
+import {JSX} from "react/jsx-runtime";
+import IntrinsicAttributes = JSX.IntrinsicAttributes;
 
-export const Balls2: React.FC = () => {
+interface BallsProps {
+    colorBall: any
+}
+
+export const Balls2 = ({colorBall}:BallsProps) => {
     const scene = useRef<HTMLDivElement>(null);
     const engine = useRef<Engine | null>(null);
     const render = useRef<Render | null>(null);
@@ -47,7 +53,7 @@ export const Balls2: React.FC = () => {
             element: scene.current!,
             engine: engine.current,
             options: {
-                width: window.innerWidth,
+                width: window.innerWidth-22,
                 height: window.innerHeight,
                 showAngleIndicator: false,
                 showCollisions: false,
@@ -89,7 +95,7 @@ export const Balls2: React.FC = () => {
             bodies?.forEach((body) => {
                 if (body.label === 'Circle Body') {
                     //body.render.fillStyle = 'rgba(96,220,0,0.6)';
-                    body.render.fillStyle = 'rgba(0,0,0,0.1)';
+                    body.render.fillStyle = colorBall;
                     body.render.strokeWidth = 10
                     //body.render.strokeStyle = 'rgba(96,220,0,1)';
                     //body.render.strokeStyle = 'rgba(0,0,0,1)';
@@ -171,5 +177,5 @@ export const Balls2: React.FC = () => {
         };
     }, []);
 
-    return <div id={'balls'} ref={scene} style={{ width: '100vw', height: '100vh', position: 'absolute' }} />;
+    return <div id={'balls'} ref={scene} style={{  height: '100vh', position: 'absolute' }} />;
 };

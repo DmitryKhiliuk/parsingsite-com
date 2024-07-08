@@ -63,7 +63,7 @@ const servicesParsing = async () => {
                 <ExamplesWorks data={Object.values(data.examples)} />
             </Suspense>
             <WhyUs/>
-            <OrderParser/>
+            <OrderParser topID={'#examples-works'} visible={true}/>
         </div>
     );
 };
