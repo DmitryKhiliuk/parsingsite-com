@@ -1,9 +1,11 @@
 import styles from './private.module.sass'
 import {getCookie} from "cookies-next";
-import { cookies } from 'next/headers';
-import {CONTACTS, MAIN, WP} from "@/const/routes";
-import {oauth} from "@/utils/oauth";
-
+import {cookies} from 'next/headers';
+import {PRIVATE, WP} from "@/const/routes";
+import {Card} from "primereact/card";
+import {Htag} from "@/components/Htag";
+import Image from "next/image";
+import React from "react";
 
 
 async function getMe() {
@@ -16,7 +18,6 @@ async function getMe() {
         cache: 'no-store',
         headers: {
             Authorization: `Bearer ${token}`,
-
         },
         method: "GET"
     })
@@ -24,13 +25,40 @@ async function getMe() {
     return response.json()
 }
 
+const menuItems = [
+    {name: 'Профиль', href: PRIVATE},
+    {name: 'Финансы', href: PRIVATE},
+    {name: 'Поддержка', href: PRIVATE},
+]
+
 
 const Private = async () => {
     const dataPage = await getMe()
-    console.log(dataPage)
     return (
         <div className={styles.container}>
-            {dataPage ? dataPage.name : 'empty'}
+            <Card title={<Htag tag={'h4'}>{'Настройки'}</Htag>} className={styles.card}>
+                <ol className={styles.itemList}>
+                    {menuItems.map((el) => {
+                        return <li key={el.name}>
+                            <Htag tag={'h7'}>{el.name}</Htag>
+                        </li>
+                    })}
+                </ol>
+            </Card>
+            <Card className={styles.content}>
+                    <Card className={styles.info}>
+
+                    </Card>
+                    <Card className={styles.photo}>
+                        <Image
+                            src={'/photo/empty_ava.svg'}
+                            fill={true}
+                            alt="about"
+                            className={styles.img}
+                            quality={100}
+                        />
+                    </Card>
+            </Card>
         </div>
     );
 };
