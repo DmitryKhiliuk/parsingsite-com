@@ -1,0 +1,111 @@
+'use client'
+import {Htag} from "@/components/Htag";
+import {InputText} from "primereact/inputtext";
+import {InputMask} from "primereact/inputmask";
+import {InputTextarea} from "primereact/inputtextarea";
+import {ButtonComponent} from "@/components/button";
+import React, {useRef, useState} from "react";
+import useSWRMutation from "swr/mutation";
+import {GF, PRIVATE} from "@/const/routes";
+import {SubmitHandler, useForm} from "react-hook-form";
+import {Toast} from "primereact/toast";
+import {setCookie} from "cookies-next";
+import styles from './auth.module.sass'
+import {Spinner} from "@/components/spinner";
+import {ProgressSpinner} from "primereact/progressspinner";
+import {permanentRedirect, redirect} from "next/navigation";
+import {useRouter} from "next/navigation";
+
+
+type Inputs = {
+    username: string
+    password: string
+}
+
+const Auth = () => {
+
+    const toast = useRef<Toast>(null);
+    const router = useRouter()
+
+    const showSuccess = () => {
+        toast.current?.show({severity:'success', summary: 'Success', detail:'Авторизация прошла успешно', life: 3000});
+    }
+
+    const showError = (message: string) => {
+        const htmlText = <div dangerouslySetInnerHTML={{ __html: message }}/>
+        toast.current?.show({severity:'error', summary: 'Error', detail:htmlText, life: 8000});
+    }
+
+    const [loading, setLoading] = useState(false)
+
+    async function isAuth(url, { arg }: { arg: any}) {
+        setLoading(true)
+        const res = await fetch(url, {
+            method: 'POST',
+            body: JSON.stringify(arg),
+            headers: {
+                //Authorization: `Bearer ${arg}`
+               "Content-Type": "application/json"
+            }
+        })
+        const data = await res.json()
+        if (res.ok) {
+
+            setLoading(false)
+            showSuccess()
+            router.push(PRIVATE)
+        }
+        else {
+            setLoading(false)
+            showError(data.message)
+        }
+        setCookie('pstoken', data.token)
+        return data
+    }
+
+    const { trigger } = useSWRMutation(`http://wp.parsingsite.ru/wp-json/jwt-auth/v1/token`, isAuth)
+
+    const {
+        register,
+        handleSubmit,
+        watch,
+        formState: { errors },
+    } = useForm<Inputs>()
+
+    const onSubmit: SubmitHandler<Inputs> = async (data) => {
+        try {
+            const result = await trigger(data)
+        } catch (e) {
+            console.log(e)
+        }
+    }
+
+    return (
+        <div className={styles.main}>
+            <Toast ref={toast} position="bottom-center"/>
+            <form onSubmit={handleSubmit(onSubmit)} className={styles.forms}>
+                <div className={styles.form}>
+                    <label htmlFor="username"><Htag tag={'breadcrumbs'}>Имя</Htag></label>
+                    <InputText id="username" aria-describedby="username-help"
+                               placeholder={'Введите имя'} {...register("username")}
+                               className={styles.input}/>
+                </div>
+                <div className={styles.form}>
+                    <label htmlFor="password"><Htag tag={'breadcrumbs'}>Пароль</Htag></label>
+                    <InputText id="password" aria-describedby="username-help"
+                               placeholder={'Введите пароль'} {...register("password")}
+                               className={styles.input}/>
+                </div>
+
+                <input type="submit" style={{display: 'none'}}/>
+                <div className={styles.button}>
+                    {loading ? <div ><ProgressSpinner style={{width: '50px', height: '50px'}}  strokeWidth="8"  fill="var(--surface-ground)" animationDuration=".5s" /></div> :
+                    <ButtonComponent apperance={'secondary'} size={'small'} type={'submit'}><Htag tag={'link'}>Войти</Htag></ButtonComponent> }
+                </div>
+
+            </form>
+        </div>
+    );
+};
+
+export default Auth

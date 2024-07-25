@@ -12,6 +12,7 @@
     --gradientGreen: linear-gradient(180deg, var(--green), var(--black));
     --heightHeaderTop: 34px;
     --heightHeaderMain: 112px;
+    --heightFooter: 450px;
 
 }
 *,

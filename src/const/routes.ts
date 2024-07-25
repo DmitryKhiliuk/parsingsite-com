@@ -18,6 +18,8 @@ export const MOBILE: string = '/servicesMobile'
 export const WEB: string = '/servicesWeb'
 
 export const BLOG: string = '/blog'
+export const PRIVATE: string = '/private'
+export const AUTH: string = '/auth'
 
 
 export const BALLS: string = '/balls'
