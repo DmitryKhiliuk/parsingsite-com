@@ -34,6 +34,9 @@ const menuItems = [
 
 const Private = async () => {
     const dataPage = await getMe()
+    // @ts-ignore
+    const img: string = Object.values(dataPage.mpp_avatar)[4]
+
     return (
         <div className={styles.container}>
             <Card title={<Htag tag={'h4'}>{'Настройки'}</Htag>} className={styles.card}>
@@ -46,18 +49,21 @@ const Private = async () => {
                 </ol>
             </Card>
             <Card className={styles.content}>
-                    <Card className={styles.info}>
-
-                    </Card>
-                    <Card className={styles.photo}>
-                        <Image
-                            src={'/photo/empty_ava.svg'}
-                            fill={true}
-                            alt="about"
-                            className={styles.img}
-                            quality={100}
-                        />
-                    </Card>
+                    <div className={styles.info} style={{display: 'flex'}}>
+                        <div className={styles.desc}>
+                            <Htag tag={'h4'}>{`${dataPage.first_name} ${dataPage.last_name}`}</Htag>
+                            <Htag tag={'link'}>{dataPage.roles[0]}</Htag>
+                        </div>
+                        <Card className={styles.photo}>
+                            <Image
+                                src={img}
+                                fill={true}
+                                alt="about"
+                                className={styles.img}
+                                quality={100}
+                            />
+                        </Card>
+                    </div>
             </Card>
         </div>
     );

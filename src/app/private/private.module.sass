@@ -26,15 +26,15 @@
   .content
     width: 100%
     margin-top: 20px
-    display: grid
-    grid-template-areas: "info photo"
-    .photo
-      width: 200px
-      height: 200px
-      position: relative
-      grid-area: photo
-
-      .img
-        object-fit: contain
     .info
-      grid-area: info
+      display: flex
+      justify-content: space-between
+      flex-direction: row
+      .desc
+      .photo
+        width: 200px
+        height: 200px
+        position: relative
+        .img
+          object-fit: contain
+
