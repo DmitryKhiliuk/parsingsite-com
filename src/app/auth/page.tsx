@@ -1,19 +1,15 @@
 'use client'
 import {Htag} from "@/components/Htag";
 import {InputText} from "primereact/inputtext";
-import {InputMask} from "primereact/inputmask";
-import {InputTextarea} from "primereact/inputtextarea";
 import {ButtonComponent} from "@/components/button";
 import React, {useRef, useState} from "react";
 import useSWRMutation from "swr/mutation";
-import {GF, PRIVATE} from "@/const/routes";
+import {PRIVATE} from "@/const/routes";
 import {SubmitHandler, useForm} from "react-hook-form";
 import {Toast} from "primereact/toast";
 import {setCookie} from "cookies-next";
 import styles from './auth.module.sass'
-import {Spinner} from "@/components/spinner";
 import {ProgressSpinner} from "primereact/progressspinner";
-import {permanentRedirect, redirect} from "next/navigation";
 import {useRouter} from "next/navigation";
 
 
@@ -49,11 +45,12 @@ const Auth = () => {
             }
         })
         const data = await res.json()
+        console.log(data)
         if (res.ok) {
 
             setLoading(false)
             showSuccess()
-            router.push(PRIVATE)
+            //router.push(PRIVATE)
         }
         else {
             setLoading(false)
@@ -83,27 +80,32 @@ const Auth = () => {
     return (
         <div className={styles.main}>
             <Toast ref={toast} position="bottom-center"/>
-            <form onSubmit={handleSubmit(onSubmit)} className={styles.forms}>
-                <div className={styles.form}>
-                    <label htmlFor="username"><Htag tag={'breadcrumbs'}>Имя</Htag></label>
-                    <InputText id="username" aria-describedby="username-help"
-                               placeholder={'Введите имя'} {...register("username")}
-                               className={styles.input}/>
-                </div>
-                <div className={styles.form}>
-                    <label htmlFor="password"><Htag tag={'breadcrumbs'}>Пароль</Htag></label>
-                    <InputText id="password" aria-describedby="username-help"
-                               placeholder={'Введите пароль'} {...register("password")}
-                               className={styles.input}/>
-                </div>
+            <div className={styles.content}>
+                    <Htag tag={'h6'}>Вход в личный кабинет*</Htag>
+                <form onSubmit={handleSubmit(onSubmit)} className={styles.forms}>
+                    <div className={styles.form}>
+                        <label htmlFor="username"><Htag tag={'breadcrumbs'}>Имя</Htag></label>
+                        <InputText id="username" aria-describedby="username-help"
+                                   placeholder={'Введите имя'} {...register("username")}
+                                   className={styles.input}/>
+                    </div>
+                    <div className={styles.form}>
+                        <label htmlFor="password"><Htag tag={'breadcrumbs'}>Пароль</Htag></label>
+                        <InputText id="password" aria-describedby="password-help" type={'password'}
+                                   placeholder={'Введите пароль'} {...register("password")}
+                                   className={styles.input}/>
+                    </div>
 
-                <input type="submit" style={{display: 'none'}}/>
-                <div className={styles.button}>
-                    {loading ? <div ><ProgressSpinner style={{width: '50px', height: '50px'}}  strokeWidth="8"  fill="var(--surface-ground)" animationDuration=".5s" /></div> :
-                    <ButtonComponent apperance={'secondary'} size={'small'} type={'submit'}><Htag tag={'link'}>Войти</Htag></ButtonComponent> }
-                </div>
-
-            </form>
+                    <input type="submit" style={{display: 'none'}}/>
+                    <div className={styles.button}>
+                        {loading ? <div><ProgressSpinner style={{width: '50px', height: '50px'}} strokeWidth="8"
+                                                         fill="var(--surface-ground)" animationDuration=".5s"/></div> :
+                            <ButtonComponent apperance={'secondary'} size={'small'} type={'submit'}><Htag
+                                tag={'link'}>Войти</Htag></ButtonComponent>}
+                    </div>
+                </form>
+                <Htag tag={'breadcrumbs'}>* Доступно только для наших клиентов</Htag>
+            </div>
         </div>
     );
 };

@@ -56,7 +56,7 @@ const Private = async () => {
                         </div>
                         <Card className={styles.photo}>
                             <Image
-                                src={img}
+                                src={img ? img : '/photo/empty_ava.svg'}
                                 fill={true}
                                 alt="about"
                                 className={styles.img}
