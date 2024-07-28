@@ -1,23 +1,27 @@
 .main
-  max-width: 1440px
-  margin: 0 auto
+  background: var(--gradient)
   height: calc(100vh - var(--heightHeaderTop) - var(--heightHeaderMain) - var(--heightFooter))
   padding: 20vh 10px
   @media (max-height: 1024px)
     height: calc(100vh - var(--heightHeaderTop) - var(--heightHeaderMain))
-  .forms
-    background: var(--bg_form)
+  .content
     max-width: 600px
     margin: 0 auto
-    padding: 20px 30px
-    display: flex
-    flex-direction: column
-    width: 100%
-    gap: 20px
-    .form
-      .input
-        width: 100%
-        margin-top: 10px
-    .button
-      margin: 0 auto
+    .forms
+      background: var(--bg_form)
+      padding: 20px 30px
+      display: flex
+      flex-direction: column
+      width: 100%
+      gap: 20px
+      margin: 20px auto 10px
+      .form
+        .input
+          width: 100%
+          margin-top: 10px
+          height: 52px
+          border: none
+          border-bottom: 1px solid var(--black)
+      .button
+        margin: 0 auto
 
