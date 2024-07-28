@@ -17,12 +17,32 @@
     display: flex
     flex-direction: column
     align-items: center
+    position: relative
     .photo
       width: 200px
       height: 200px
       position: relative
       .img
         object-fit: contain
+    .photoButtons
+      position: absolute
+      background: rgba(255, 255, 255, 0.5)
+      width: 100%
+      text-align: center
+      bottom: 0
+      padding: 10px
+      justify-content: center
+      gap: 20px
+      display: flex
+      opacity: 0
+      transition: opacity .5s
+      .photoButton
+        cursor: pointer
+    &:hover .photoButtons
+      opacity: 1
+
+
+
 .profileData
   .title
     margin-top: 50px

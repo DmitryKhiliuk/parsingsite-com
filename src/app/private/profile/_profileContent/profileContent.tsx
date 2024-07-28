@@ -1,12 +1,15 @@
 'use client'
-import React from 'react';
+import React, {useRef} from 'react';
 import styles from './profileContent.module.sass'
 import {Htag} from "@/components/Htag";
-import {Card} from "primereact/card";
 import Image from "next/image";
 import {Exit} from "@/app/private/profile/_exit";
 import {Edit} from "@/app/private/profile/_edit";
 import dayjs from "dayjs";
+import useSWRMutation from "swr/mutation";
+import {WP} from "@/const/routes";
+import {getCookie} from "cookies-next";
+import {Toast} from "primereact/toast";
 
 interface ProfileContentPropsType {
     data: any;
@@ -18,6 +21,8 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
 
     // @ts-ignore
     const img: string = Object.values(data.mpp_avatar)[4]
+    const toast = useRef<Toast>(null);
+    const changeRef = useRef<HTMLInputElement>(null);
 
     const mainDataProfile = [
         {title: 'Дата регистрации:', value: dayjs(data.registered_date).format('YYYY-MM-DD HH:mm')},
@@ -39,9 +44,65 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
         {title: 'Телефон:', value: wooData.billing.phone},
         {title: 'Email:', value: wooData.billing.email},
     ]
+    const showSuccess = () => {
+        toast.current?.show({severity:'success', summary: 'Success', detail:'Изменения сохранены', life: 3000});
+    }
+
+    const showError = () => {
+        toast.current?.show({severity:'error', summary: 'Error', detail:'Произошла ошибка', life: 3000});
+    }
+    const token = getCookie('pstoken');
+
+
+
+    async function changePhoto(url, { arg }: { arg: any}) {
+        const res = await fetch(url, {
+            method: 'POST',
+            body: arg,
+            headers: {
+                Authorization: `Bearer ${token}`,
+            }
+        })
+        const mediaResponse = await res.json()
+        const response = await fetch(`http://wp.parsingsite.ru/wp-json/mpp/v2/profile-image/change?user_id=${data.id}&media_id=${mediaResponse.id}`, {
+            method: 'POST',
+            body: arg,
+            headers: {
+                Authorization: `Bearer ${token}`,
+            }
+        })
+        if (res.ok) {
+            showSuccess()
+            location.reload()
+        }
+        else showError()
+        return res
+    }
+
+    const { trigger } = useSWRMutation('http://wp.parsingsite.ru/wp-json/wp/v2/media', changePhoto)
+
+    const onChangePhotoHandler = async () => {
+        changeRef.current?.click()
+
+
+    }
+
+    const onChangeHandler = async (event) => {
+
+        try {
+            const data = await event.target.files[0]
+            console.log(data)
+            const formData = new FormData()
+            console.log(formData)
+            formData.append('file', data)
+            console.log(formData)
+            const result = await trigger(formData)
+        } catch (e) {}
+    }
 
     return (
         <div>
+            <Toast ref={toast} position="bottom-center"/>
             <div className={styles.info} style={{display: 'flex'}}>
                 <div className={styles.desc}>
                     <Htag tag={'h4'}>{`${data.first_name} ${data.last_name}`}</Htag>
@@ -55,7 +116,7 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
                 </div>
                 <div className={styles.buttons}>
                     <Exit/>
-                    <Edit/>
+                    <Edit data={data} wooData={wooData}/>
                 </div>
                 <div className={styles.photoBlock}>
                     <div className={styles.photo}>
@@ -68,12 +129,23 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
                         />
 
                     </div>
+                    <div className={styles.photoButtons}>
+                        <div className={styles.photoButton} onClick={onChangePhotoHandler}>
+
+                            <i className="pi pi-user-edit" style={{color: '#279400', fontSize: '2rem'}}></i>
+                        </div>
+                        <div className={styles.photoButton}>
+                            <i className="pi pi-trash" style={{color: '#5A7480', fontSize: '2rem'}}></i>
+                        </div>
+                        <input ref={changeRef} type="file" onChange={onChangeHandler}
+                               /*accept={'.jpg,.png,.gif,.jpeg,.svg'}*/ style={{display: 'none'}} />
+                    </div>
                 </div>
 
             </div>
             <div className={styles.profileData}>
                 <div className={styles.title}>
-                    <Htag tag={'h6'}>Данные пользователя</Htag>
+                <Htag tag={'h6'}>Платежные данные пользователя</Htag>
                 </div>
                 <div className={styles.profileDataList}>
                     {otherDataProfile.map((el) => {

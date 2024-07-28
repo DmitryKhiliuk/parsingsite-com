@@ -1,8 +1,5 @@
 import React from 'react';
 import styles from './profile.module.sass';
-import {Card} from "primereact/card";
-import {Htag} from "@/components/Htag";
-import Image from "next/image";
 import {getCookie} from "cookies-next";
 import {cookies} from "next/headers";
 import {AUTH, HOST, WP} from "@/const/routes";
@@ -13,8 +10,6 @@ async function getMe() {
     const token = getCookie('pstoken', { cookies })
 
     const url = `${WP}/users/me?context=edit`
-
-
 
     const response = await fetch(url, {
         cache: 'no-store',
