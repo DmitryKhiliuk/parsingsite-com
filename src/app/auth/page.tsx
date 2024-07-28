@@ -2,12 +2,12 @@
 import {Htag} from "@/components/Htag";
 import {InputText} from "primereact/inputtext";
 import {ButtonComponent} from "@/components/button";
-import React, {useRef, useState} from "react";
+import React, {useEffect, useRef, useState} from "react";
 import useSWRMutation from "swr/mutation";
-import {PRIVATE} from "@/const/routes";
+import {PRIVATE, PROFILE} from "@/const/routes";
 import {SubmitHandler, useForm} from "react-hook-form";
 import {Toast} from "primereact/toast";
-import {setCookie} from "cookies-next";
+import {getCookie, setCookie} from "cookies-next";
 import styles from './auth.module.sass'
 import {ProgressSpinner} from "primereact/progressspinner";
 import {useRouter} from "next/navigation";
@@ -17,6 +17,8 @@ type Inputs = {
     username: string
     password: string
 }
+
+
 
 const Auth = () => {
 
@@ -31,9 +33,30 @@ const Auth = () => {
         const htmlText = <div dangerouslySetInnerHTML={{ __html: message }}/>
         toast.current?.show({severity:'error', summary: 'Error', detail:htmlText, life: 8000});
     }
-
+    const token = getCookie('pstoken');
     const [loading, setLoading] = useState(false)
+    /*-------------------------------------------------------------------------------------------------------*/
+    async function isValidate(url) {
+        const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json"
+            }
+        })
+        const data = await res.json()
+        if(data.data.status === 200) {
+            router.push(PROFILE)
+        }
+        return data
+    }
+    const triggerHook = useSWRMutation(`http://wp.parsingsite.ru/wp-json/jwt-auth/v1/token/validate`, isValidate)
 
+    useEffect(() => {
+        triggerHook.trigger()
+    },[triggerHook])
+
+    /*-------------------------------------------------------------------------------------------------------*/
     async function isAuth(url, { arg }: { arg: any}) {
         setLoading(true)
         const res = await fetch(url, {
@@ -45,12 +68,11 @@ const Auth = () => {
             }
         })
         const data = await res.json()
-        console.log(data)
         if (res.ok) {
 
             setLoading(false)
             showSuccess()
-            //router.push(PRIVATE)
+            router.push(PRIVATE)
         }
         else {
             setLoading(false)

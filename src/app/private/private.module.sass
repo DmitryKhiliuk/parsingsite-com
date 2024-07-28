@@ -1,39 +1,21 @@
-.container
-  max-width: 1440px
-  margin: 0 auto
-  display: flex
-  gap: 20px
-  justify-content: space-between
-  min-height: calc(100vh - var(--heightHeaderTop) - var(--heightHeaderMain))
-  @media (max-width: 1450px)
-    padding: 0 25px
-  .card
-    width: 350px
-    background-color: #4caf50
-    margin-top: 20px
-    .itemList
-      display: flex
-      flex-direction: column
-      gap: 30px
-      li
-        cursor: pointer
-        padding: 10px
-        border: 1px solid rgba(36,36,36, 0)
-        &:hover
-          color: var(--dark_green)
-          border: 1px solid rgba(36,36,36,.2)
-  .content
+.main
+  background: var(--gradient)
+  .container
+    max-width: 1440px
+    margin: 0 auto
+    display: flex
+    gap: 20px
+    min-height: calc(100vh - var(--heightHeaderTop) - var(--heightHeaderMain))
     width: 100%
-    margin-top: 20px
-    .info
-      display: flex
-      justify-content: space-between
-      flex-direction: row
-      .desc
-      .photo
-        width: 200px
-        height: 200px
-        position: relative
-        .img
-          object-fit: contain
+    padding: 20px 0
+    //align-items: stretch
+    @media (max-width: 1450px)
+      padding: 25px
+    .side
+      width: 300px
+    .cont
+      flex: 1
+      height: 100%
+
+
 

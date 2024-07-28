@@ -22,4 +22,9 @@ export const PRIVATE: string = '/private'
 export const AUTH: string = '/auth'
 
 
+export const PROFILE: string = `${PRIVATE}/profile`
+export const FINANCE: string = `${PRIVATE}/finance`
+export const SUPPORT: string = `${PRIVATE}/support`
+
+
 export const BALLS: string = '/balls'

@@ -1,4 +1,4 @@
-import {ABOUT, BLOG, CATALOG, CONTACTS, MAIN, MOBILE, MONIT, PARS, PRICE, WEB} from "@/const/routes";
+import {ABOUT, BLOG, CATALOG, CONTACTS, MAIN, MOBILE, MONIT, PARS, PRICE, PRIVATE, WEB} from "@/const/routes";
 
 interface LinksType {
     name: string,
@@ -12,6 +12,7 @@ export const links: LinksType[] = [
     {name: 'Каталог', path: CATALOG},
     {name: 'О нас', path: ABOUT},
     {name: 'Контакты', path: CONTACTS},
+    {name: 'Клиентам', path: PRIVATE},
 ]
 
 export const linksFooter: LinksType[] = [

@@ -9,7 +9,21 @@ import {usePathname} from 'next/navigation'
 import cn from "classnames";
 import Drop from '../../../../public/icons/dropBlackIcon.svg'
 import {dropDownLinks, links} from "@/data/menuItems";
-import {ABOUT, CATALOG, CATEGORY, CONTACTS, MAIN, MOBILE, MONIT, PARS, PRICE, TAG, WEB} from "@/const/routes";
+import {
+    ABOUT, AUTH,
+    CATALOG,
+    CATEGORY,
+    CONTACTS, FINANCE,
+    MAIN,
+    MOBILE,
+    MONIT,
+    PARS,
+    PRICE,
+    PRIVATE,
+    PROFILE, SUPPORT,
+    TAG,
+    WEB
+} from "@/const/routes";
 import {useClickOutside} from "primereact/hooks";
 
 
@@ -73,7 +87,9 @@ export const Menu = () => {
                             href={'#'}>
                             <Htag tag={'link'}>Услуги</Htag>
                         </Link>
-                        <Drop stroke={(openServices || (pathname === PARS || pathname === MONIT || pathname === MOBILE || pathname === WEB)) ? '#279400' : '#242424'} style={{cursor: 'pointer'}}/>
+                        <Drop
+                            stroke={(openServices || (pathname === PARS || pathname === MONIT || pathname === MOBILE || pathname === WEB)) ? '#279400' : '#242424'}
+                            style={{cursor: 'pointer'}}/>
                     </span>
                     <span>{separate}</span>
                 </li>
@@ -85,8 +101,9 @@ export const Menu = () => {
                     <span>{separate}</span>
                 </li>
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
-                    <Link className={cn(styles.link, (pathname.includes(CATALOG) || pathname.includes(CATEGORY) || pathname.includes(TAG)) && !openServices && styles.active)}
-                          href={CATALOG}>
+                    <Link
+                        className={cn(styles.link, (pathname.includes(CATALOG) || pathname.includes(CATEGORY) || pathname.includes(TAG)) && !openServices && styles.active)}
+                        href={CATALOG}>
                         <Htag tag={'link'}>{'Каталог'}</Htag>
                     </Link>
                     <span>{separate}</span>
@@ -99,9 +116,16 @@ export const Menu = () => {
                     <span>{separate}</span>
                 </li>
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
-                    <Link className={cn(styles.link, pathname === CONTACTS  && !openServices && styles.active)}
+                    <Link className={cn(styles.link, pathname === CONTACTS && !openServices && styles.active)}
                           href={CONTACTS}>
                         <Htag tag={'link'}>{'Контакты'}</Htag>
+                    </Link>
+                    <span>{separate}</span>
+                </li>
+                <li className={styles.item} onClick={() => setOpenServices(null)}>
+                    <Link className={cn(styles.link, (pathname === AUTH || pathname === PROFILE || pathname === FINANCE || pathname === SUPPORT) && !openServices && styles.active)}
+                          href={PRIVATE}>
+                        <Htag tag={'link'}>{'Клиентам'}</Htag>
                     </Link>
                 </li>
             </ol>
