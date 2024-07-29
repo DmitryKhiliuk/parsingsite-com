@@ -2,9 +2,10 @@ import React from 'react';
 import styles from './profile.module.sass';
 import {getCookie} from "cookies-next";
 import {cookies} from "next/headers";
-import {AUTH, HOST, WP} from "@/const/routes";
+import {AUTH, HOST, PRIVATE, PROFILE, WP} from "@/const/routes";
 import {redirect} from "next/navigation";
 import {ProfileContent} from "@/app/private/profile/_profileContent";
+import {revalidatePath} from "next/cache";
 
 async function getMe() {
     const token = getCookie('pstoken', { cookies })
@@ -16,12 +17,15 @@ async function getMe() {
         headers: {
             Authorization: `Bearer ${token}`,
         },
-        method: "GET"
+        method: "GET",
+
     })
 
     if (!response.ok) {
         redirect(AUTH)
     }
+
+
     const data = await response.json()
 
     const urlWoo = `${HOST}/customers/${data.id}`
@@ -30,18 +34,20 @@ async function getMe() {
         headers: {
             Authorization: `Bearer ${token}`,
         },
-        method: "GET"
+        method: "GET",
+
     })
-
     const wooData = await wooResp.json()
-
+    if (wooResp.ok) {
+        revalidatePath('/', "layout")
+    }
     return [data, wooData]
 }
 
 const Profile = async () => {
 
     const dataPage = await getMe()
-
+    console.log(dataPage)
     return (
         <div className={styles.container}>
             <div className={styles.content}>

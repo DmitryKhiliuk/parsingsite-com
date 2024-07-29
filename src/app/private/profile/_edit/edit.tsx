@@ -14,9 +14,10 @@ import {EditForm} from "@/app/private/profile/_edit/editForm";
 interface EditPropsType {
     data: any;
     wooData: any;
+    type: 'topFormProfile' | 'secondFormProfile'
 }
 
-export const Edit = ({data, wooData}:EditPropsType) => {
+export const Edit = ({data, wooData, type}:EditPropsType) => {
 
     const [modal, setModal] = useState(false)
 
@@ -43,8 +44,8 @@ export const Edit = ({data, wooData}:EditPropsType) => {
                    visible={modal}
                    style={{width: '577px'}}
                    closeIcon={close}
-                   header={'Изменение личных данных'}>
-                <EditForm data={data} wooData={wooData} callBack={onModalHandler}/>
+                   header={type === 'topFormProfile' ? 'Изменение личных данных' : 'Изменение данных пользователя'}>
+                <EditForm data={data} wooData={wooData} callBack={onModalHandler} type={type}/>
             </Modal>
         </>
 
