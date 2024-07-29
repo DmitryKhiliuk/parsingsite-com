@@ -1,5 +1,5 @@
 'use client'
-import React, {useRef} from 'react';
+import React, {useRef, useState} from 'react';
 import styles from './profileContent.module.sass'
 import {Htag} from "@/components/Htag";
 import Image from "next/image";
@@ -10,6 +10,8 @@ import useSWRMutation from "swr/mutation";
 import {WP} from "@/const/routes";
 import {getCookie} from "cookies-next";
 import {Toast} from "primereact/toast";
+import {ButtonComponent} from "@/components/button";
+import {ModalBooking} from "@/app/_header/modalBooking";
 
 interface ProfileContentPropsType {
     data: any;
@@ -23,6 +25,8 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
     const img: string = Object.values(data.mpp_avatar)[4]
     const toast = useRef<Toast>(null);
     const changeRef = useRef<HTMLInputElement>(null);
+
+    const [menu, setMenu] = useState(false)
 
     const mainDataProfile = [
         {title: 'Дата регистрации:', value: dayjs(data.registered_date).format('YYYY-MM-DD HH:mm')},
@@ -96,7 +100,12 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
             const result = await trigger(formData)
         } catch (e) {}
     }
-    console.log(data)
+
+
+    const onMenuHandler = (value: boolean) => {
+        setMenu(value)
+    }
+
     return (
         <div>
             <Toast ref={toast} position="bottom-center"/>
@@ -137,6 +146,14 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
                 <div className={styles.buttons}>
                     <Exit/>
                     <Edit data={data} wooData={wooData} type={'topFormProfile'}/>
+                    <div className={styles.menuButton}>
+                        <ButtonComponent
+                            type={'button'}
+                            callBack={onMenuHandler}
+                            size={'small'}
+                            apperance={'primary'}><Htag tag={'link'}>Меню</Htag>
+                        </ButtonComponent>
+                    </div>
                 </div>
 
 
@@ -162,7 +179,7 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
                 </div>
 
             </div>
-
+            <ModalBooking visible={menu} callBack={onMenuHandler} type={'menu'}/>
         </div>
     );
 };

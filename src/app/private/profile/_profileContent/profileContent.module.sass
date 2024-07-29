@@ -2,17 +2,31 @@
   display: flex
   justify-content: space-between
   width: 100%
+  @media (max-width: 768px)
+    flex-direction: column
   .desc
     display: flex
     width: 50%
     flex-direction: column
     gap: 15px
+    @media (max-width: 768px)
+      width: 100%
+      margin-top: 20px
     .date
       display: flex
       gap: 15px
   .buttons
     display: flex
     gap: 10px
+    @media (max-width: 1280px)
+      flex-direction: column
+    @media (max-width: 768px)
+      flex-direction: row
+      margin-top: 20px
+    .menuButton
+      display: none
+      @media (max-width: 1088px)
+        display: block
   .photoBlock
     display: flex
     flex-direction: column
@@ -22,6 +36,9 @@
       width: 200px
       height: 200px
       position: relative
+      @media (max-width: 768px)
+        width: 100px
+        height: 100px
       .img
         object-fit: contain
     .photoButtons
