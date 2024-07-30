@@ -26,7 +26,7 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
     const toast = useRef<Toast>(null);
     const changeRef = useRef<HTMLInputElement>(null);
 
-    const [menu, setMenu] = useState(false)
+    //const [menu, setMenu] = useState(false)
 
     const mainDataProfile = [
         {title: 'Дата регистрации:', value: dayjs(data.registered_date).format('YYYY-MM-DD HH:mm')},
@@ -102,9 +102,9 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
     }
 
 
-    const onMenuHandler = (value: boolean) => {
+    /*const onMenuHandler = (value: boolean) => {
         setMenu(value)
-    }
+    }*/
 
     return (
         <div>
@@ -146,14 +146,14 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
                 <div className={styles.buttons}>
                     <Exit/>
                     <Edit data={data} wooData={wooData} type={'topFormProfile'}/>
-                    <div className={styles.menuButton}>
+                    {/*<div className={styles.menuButton}>
                         <ButtonComponent
                             type={'button'}
                             callBack={onMenuHandler}
                             size={'small'}
                             apperance={'primary'}><Htag tag={'link'}>Меню</Htag>
                         </ButtonComponent>
-                    </div>
+                    </div>*/}
                 </div>
 
 
@@ -179,7 +179,7 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
                 </div>
 
             </div>
-            <ModalBooking visible={menu} callBack={onMenuHandler} type={'menu'}/>
+            {/*<ModalBooking visible={menu} callBack={onMenuHandler} type={'menu'}/>*/}
         </div>
     );
 };

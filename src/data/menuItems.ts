@@ -1,4 +1,18 @@
-import {ABOUT, BLOG, CATALOG, CONTACTS, MAIN, MOBILE, MONIT, PARS, PRICE, PRIVATE, WEB} from "@/const/routes";
+import {
+    ABOUT,
+    BLOG,
+    CATALOG,
+    CONTACTS,
+    FINANCE,
+    MAIN,
+    MOBILE,
+    MONIT,
+    PARS,
+    PRICE,
+    PRIVATE,
+    PROFILE, SUPPORT,
+    WEB
+} from "@/const/routes";
 
 interface LinksType {
     name: string,
@@ -29,4 +43,10 @@ export const dropDownLinks: LinksType[] = [
     {name: 'Мониторинг цен', path: MONIT},
     {name: 'Парсинг мобильных приложений', path: MOBILE},
     {name: 'WEB-приложения', path: WEB},
+]
+
+export const privateLinks = [
+    {name: 'Профиль', path: PROFILE},
+    {name: 'Финансы', path: FINANCE},
+    {name: 'Поддержка', path: SUPPORT},
 ]
