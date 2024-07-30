@@ -23,6 +23,12 @@
     padding: 10px 20px;
 }
 
+.ghost {
+    background: var(--bg_form);
+    color: var(--white);
+    pointer-events: none;
+}
+
 
 .button .item {
     position: absolute;
