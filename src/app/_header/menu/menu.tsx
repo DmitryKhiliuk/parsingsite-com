@@ -11,7 +11,7 @@ import Drop from '../../../../public/icons/dropBlackIcon.svg'
 import Lock from '../../../../public/icons/lock.svg'
 import {dropDownLinks, links} from "@/data/menuItems";
 import {
-    ABOUT, AUTH,
+    ABOUT, AI, AUTH,
     CATALOG,
     CATEGORY,
     CONTACTS, FINANCE,
@@ -98,12 +98,12 @@ export const Menu = () => {
                 <li className={styles.item}>
                     <span className={styles.itemDrop} onClick={onClickHandler}>
                         <Link
-                            className={cn(styles.link, (openServices || (pathname === PARS || pathname === MONIT || pathname === MOBILE || pathname === WEB)) && styles.active)}
+                            className={cn(styles.link, (openServices || (pathname === PARS || pathname === MONIT || pathname === MOBILE || pathname === WEB || pathname === AI)) && styles.active)}
                             href={'#'}>
                             <Htag tag={'link'}>Услуги</Htag>
                         </Link>
                         <Drop
-                            stroke={(openServices || (pathname === PARS || pathname === MONIT || pathname === MOBILE || pathname === WEB)) ? '#279400' : '#242424'}
+                            stroke={(openServices || (pathname === PARS || pathname === MONIT || pathname === MOBILE || pathname === WEB || pathname === AI)) ? '#279400' : '#242424'}
                             style={{cursor: 'pointer'}}/>
                     </span>
                     <span>{separate}</span>

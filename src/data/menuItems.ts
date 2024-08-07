@@ -1,5 +1,5 @@
 import {
-    ABOUT,
+    ABOUT, AI,
     BLOG,
     CATALOG,
     CONTACTS,
@@ -43,6 +43,7 @@ export const dropDownLinks: LinksType[] = [
     {name: 'Мониторинг цен', path: MONIT},
     {name: 'Парсинг мобильных приложений', path: MOBILE},
     {name: 'WEB-приложения', path: WEB},
+    {name: 'Искусственный интеллект', path: AI},
 ]
 
 export const privateLinks = [

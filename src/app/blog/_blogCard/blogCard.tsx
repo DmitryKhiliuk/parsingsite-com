@@ -40,6 +40,7 @@ export const BlogCard = ({id,date,title,url,description, category, categoryId, t
                         alt="img"
                         className={styles.img}
                         quality={100}
+                        priority={true}
                     />
                 </div>
                 <div className={styles.rightPanel}>
