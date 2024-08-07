@@ -1,6 +1,6 @@
 'use client'
 import * as React from 'react';
-import {useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import styles from './menu.module.sass'
 import Image from "next/image";
 import {Htag} from "@/components/Htag";
@@ -8,9 +8,10 @@ import Link from "next/link";
 import {usePathname} from 'next/navigation'
 import cn from "classnames";
 import Drop from '../../../../public/icons/dropBlackIcon.svg'
+import Lock from '../../../../public/icons/lock.svg'
 import {dropDownLinks, links} from "@/data/menuItems";
 import {
-    ABOUT, AUTH,
+    ABOUT, AI, AUTH,
     CATALOG,
     CATEGORY,
     CONTACTS, FINANCE,
@@ -25,6 +26,7 @@ import {
     WEB
 } from "@/const/routes";
 import {useClickOutside} from "primereact/hooks";
+import {getCookie} from "cookies-next";
 
 
 export const Menu = () => {
@@ -36,6 +38,16 @@ export const Menu = () => {
     const [openServices, setOpenServices] = useState<boolean | null>(null)
 
     useClickOutside(ref, () => setOpenServices(false))
+
+    const token = getCookie('pstoken')
+
+    const [visibleLock, setVisibleLock] = useState(false)
+
+    useEffect(() => {
+        setVisibleLock(!!token)
+    },[token])
+
+
 
 
     const separate = <Image
@@ -61,6 +73,9 @@ export const Menu = () => {
     const dropDownItems = dropDownLinks.map((el) => {
         return <li key={el.name} onClick={() => setOpenServices(false)} className={styles.dropItem}><Link className={cn(styles.dropLink,( pathname === el.path && openServices) && styles.dropActive)} href={el.path}><Htag tag={'link'}>{el.name}</Htag></Link></li>
     })
+
+    const renderLock = token&&<Lock stroke={(pathname === AUTH) ? '#279400' : '#242424'} style={{cursor: 'pointer'}}/>
+
     return (
 
         <div className={styles.menu} ref={ref}>
@@ -83,12 +98,12 @@ export const Menu = () => {
                 <li className={styles.item}>
                     <span className={styles.itemDrop} onClick={onClickHandler}>
                         <Link
-                            className={cn(styles.link, (openServices || (pathname === PARS || pathname === MONIT || pathname === MOBILE || pathname === WEB)) && styles.active)}
+                            className={cn(styles.link, (openServices || (pathname === PARS || pathname === MONIT || pathname === MOBILE || pathname === WEB || pathname === AI)) && styles.active)}
                             href={'#'}>
                             <Htag tag={'link'}>Услуги</Htag>
                         </Link>
                         <Drop
-                            stroke={(openServices || (pathname === PARS || pathname === MONIT || pathname === MOBILE || pathname === WEB)) ? '#279400' : '#242424'}
+                            stroke={(openServices || (pathname === PARS || pathname === MONIT || pathname === MOBILE || pathname === WEB || pathname === AI)) ? '#279400' : '#242424'}
                             style={{cursor: 'pointer'}}/>
                     </span>
                     <span>{separate}</span>
@@ -123,10 +138,15 @@ export const Menu = () => {
                     <span>{separate}</span>
                 </li>
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
-                    <Link className={cn(styles.link, (pathname === AUTH || pathname === PROFILE || pathname === FINANCE || pathname === SUPPORT) && !openServices && styles.active)}
-                          href={PRIVATE}>
-                        <Htag tag={'link'}>{'Клиентам'}</Htag>
-                    </Link>
+                    <span className={styles.itemDrop}>
+                        <Link className={cn(styles.link, (pathname === AUTH || pathname === PROFILE || pathname === FINANCE || pathname === SUPPORT) && !openServices && styles.active)}
+                              href={PRIVATE}>
+                            <Htag tag={'link'}>Клиентам</Htag>
+                        </Link>
+                        <Lock
+                            fill={pathname === AUTH ? '#279400' : '#242424'}
+                            style={{opacity:visibleLock?0:1, cursor: 'pointer', position: 'relative', top: -1}}/>
+                    </span>
                 </li>
             </ol>
         </div>

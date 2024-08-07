@@ -1,5 +1,5 @@
 'use client'
-import React, {useRef} from 'react';
+import React, {useRef, useState} from 'react';
 import styles from './profileContent.module.sass'
 import {Htag} from "@/components/Htag";
 import Image from "next/image";
@@ -10,6 +10,8 @@ import useSWRMutation from "swr/mutation";
 import {WP} from "@/const/routes";
 import {getCookie} from "cookies-next";
 import {Toast} from "primereact/toast";
+import {ButtonComponent} from "@/components/button";
+import {ModalBooking} from "@/app/_header/modalBooking";
 
 interface ProfileContentPropsType {
     data: any;
@@ -24,10 +26,12 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
     const toast = useRef<Toast>(null);
     const changeRef = useRef<HTMLInputElement>(null);
 
+    //const [menu, setMenu] = useState(false)
+
     const mainDataProfile = [
         {title: 'Дата регистрации:', value: dayjs(data.registered_date).format('YYYY-MM-DD HH:mm')},
-        {title: 'Пользователь:', value: data.roles[0]},
-        {title: 'Username:', value: data.username},
+        /*{title: 'Пользователь:', value: data.roles[0]},*/
+        {title: 'Логин:', value: data.username},
         {title: 'Email:', value: data.email},
     ]
 
@@ -91,33 +95,21 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
 
         try {
             const data = await event.target.files[0]
-            console.log(data)
             const formData = new FormData()
-            console.log(formData)
             formData.append('file', data)
-            console.log(formData)
             const result = await trigger(formData)
         } catch (e) {}
     }
+
+
+    /*const onMenuHandler = (value: boolean) => {
+        setMenu(value)
+    }*/
 
     return (
         <div>
             <Toast ref={toast} position="bottom-center"/>
             <div className={styles.info} style={{display: 'flex'}}>
-                <div className={styles.desc}>
-                    <Htag tag={'h4'}>{`${data.first_name} ${data.last_name}`}</Htag>
-
-                    {mainDataProfile.map((el) => {
-                        return <div key={el.title} className={styles.date}>
-                            <Htag tag={'link'}>{el.title}</Htag>
-                            <span>{el.value}</span>
-                        </div>
-                    })}
-                </div>
-                <div className={styles.buttons}>
-                    <Exit/>
-                    <Edit data={data} wooData={wooData}/>
-                </div>
                 <div className={styles.photoBlock}>
                     <div className={styles.photo}>
                         <Image
@@ -134,18 +126,46 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
 
                             <i className="pi pi-user-edit" style={{color: '#279400', fontSize: '2rem'}}></i>
                         </div>
-                        <div className={styles.photoButton}>
+                        {/* <div className={styles.photoButton}>
                             <i className="pi pi-trash" style={{color: '#5A7480', fontSize: '2rem'}}></i>
-                        </div>
+                        </div>*/}
                         <input ref={changeRef} type="file" onChange={onChangeHandler}
-                               /*accept={'.jpg,.png,.gif,.jpeg,.svg'}*/ style={{display: 'none'}} />
+                            /*accept={'.jpg,.png,.gif,.jpeg,.svg'}*/ style={{display: 'none'}} />
                     </div>
                 </div>
+                <div className={styles.desc}>
+                    <Htag tag={'h4'}>{`${data.first_name} ${data.last_name}`}</Htag>
+
+                    {mainDataProfile.map((el) => {
+                        return <div key={el.title} className={styles.date}>
+                            <Htag tag={'link'}>{el.title}</Htag>
+                            <span>{el.value}</span>
+                        </div>
+                    })}
+                </div>
+                <div className={styles.buttons}>
+                    <Exit/>
+                    <Edit data={data} wooData={wooData} type={'topFormProfile'}/>
+                    {/*<div className={styles.menuButton}>
+                        <ButtonComponent
+                            type={'button'}
+                            callBack={onMenuHandler}
+                            size={'small'}
+                            apperance={'primary'}><Htag tag={'link'}>Меню</Htag>
+                        </ButtonComponent>
+                    </div>*/}
+                </div>
+
 
             </div>
             <div className={styles.profileData}>
-                <div className={styles.title}>
-                <Htag tag={'h6'}>Платежные данные пользователя</Htag>
+                <div className={styles.topSection}>
+                    <div className={styles.title}>
+                        <Htag tag={'h6'}>Данные пользователя</Htag>
+                    </div>
+                    <div className={styles.buttons}>
+                        <Edit data={data} wooData={wooData} type={'secondFormProfile'}/>
+                    </div>
                 </div>
                 <div className={styles.profileDataList}>
                     {otherDataProfile.map((el) => {
@@ -159,7 +179,7 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
                 </div>
 
             </div>
-
+            {/*<ModalBooking visible={menu} callBack={onMenuHandler} type={'menu'}/>*/}
         </div>
     );
 };

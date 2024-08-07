@@ -1,0 +1,21 @@
+.forms
+  display: flex
+  justify-content: flex-start
+  flex-wrap: wrap
+  gap: 20px
+  align-items: center
+  width: 100%
+  .form
+    display: flex
+    flex-direction: column
+    margin-bottom: 20px
+    .input
+      height: 52px
+      width: 400px
+      border: none
+      border-bottom: 1px solid var(--border)
+      @media (max-width: 768px)
+        width: 330px
+
+  .button
+    //margin: 20px auto 10px auto

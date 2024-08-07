@@ -10,13 +10,15 @@ import {ModalForm} from "@/components/forms/modalForm";
 import {Modal} from "@/components/modal";
 import Image from "next/image";
 import {EditForm} from "@/app/private/profile/_edit/editForm";
+import {ModalBooking} from "@/app/_header/modalBooking";
 
 interface EditPropsType {
     data: any;
     wooData: any;
+    type: 'topFormProfile' | 'secondFormProfile'
 }
 
-export const Edit = ({data, wooData}:EditPropsType) => {
+export const Edit = ({data, wooData, type}:EditPropsType) => {
 
     const [modal, setModal] = useState(false)
 
@@ -43,9 +45,10 @@ export const Edit = ({data, wooData}:EditPropsType) => {
                    visible={modal}
                    style={{width: '577px'}}
                    closeIcon={close}
-                   header={'Изменение личных данных'}>
-                <EditForm data={data} wooData={wooData} callBack={onModalHandler}/>
+                   header={type === 'topFormProfile' ? 'Изменение личных данных' : 'Изменение данных пользователя'}>
+                <EditForm data={data} wooData={wooData} callBack={onModalHandler} type={type} />
             </Modal>
+            <ModalBooking visible={modal} callBack={onModalHandler} type={'edit'} dataType={type} data={data} wooData={wooData}/>
         </>
 
     );

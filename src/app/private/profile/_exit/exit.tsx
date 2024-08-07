@@ -6,6 +6,7 @@ import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import {PRIVATE} from "@/const/routes";
 import {useRouter} from "next/navigation";
+import {revalidatePath} from "next/cache";
 
 export const Exit = () => {
 
