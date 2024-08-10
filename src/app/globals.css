@@ -102,4 +102,29 @@ select {
     border-radius: 200px !important;
 }
 
+.react-international-phone-input {
+    height: 52px !important;
+    width: 100% !important;
+    margin-top: 8px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid var(--black) !important;
+}
+.react-international-phone-country-selector-button {
+    height: 52px !important;
+    width: 100% !important;
+    margin-top: 8px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid var(--black) !important;
+    padding-left: 8px !important
+}
+.react-international-phone-country-selector-dropdown {
+    z-index: 5 !important;
+}
+
+.react-international-phone-country-selector-button:hover {
+    background: white !important;
+}
+
 

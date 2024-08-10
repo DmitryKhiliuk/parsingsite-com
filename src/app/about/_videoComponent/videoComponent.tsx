@@ -14,7 +14,7 @@ export const VideoComponent = () => {
     return (
         <div className={styles.main} >
             <div className={styles.but} onClick={onClickHandler}></div>
-            <video loop muted className={styles.video} ref={videoRef} controls playsInline
+            <video loop className={styles.video} ref={videoRef} controls playsInline
                    poster={'/_next-video/preview.jpg'} >
                 <source src="/_next-video/video.mp4" type="video/mp4"/>
             </video>

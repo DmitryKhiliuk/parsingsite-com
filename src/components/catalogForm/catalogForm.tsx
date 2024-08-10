@@ -1,16 +1,18 @@
 'use client'
-import React, {useRef} from 'react';
+import React, {useRef, useState} from 'react';
 import styles from './catalogForm.module.sass'
 import {InputText} from "primereact/inputtext";
 import {InputMask} from "primereact/inputmask";
 import {ButtonComponent} from "@/components/button";
 import {Htag} from "@/components/Htag";
-import {SubmitHandler, useForm} from "react-hook-form";
+import {SubmitHandler, useForm, Controller} from "react-hook-form";
 import {InputTextarea} from "primereact/inputtextarea";
 import cn from "classnames";
 import useSWRMutation from "swr/mutation";
 import {GF} from "@/const/routes";
 import {Toast} from "primereact/toast";
+import { PhoneInput } from 'react-international-phone';
+import 'react-international-phone/style.css';
 
 interface CatalogFormPropsType {
     title: string
@@ -57,6 +59,7 @@ export const CatalogForm = ({title, component, idTag}:CatalogFormPropsType) => {
         handleSubmit,
         watch,
         formState: { errors },
+        control
     } = useForm<Inputs>()
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
 
@@ -104,7 +107,6 @@ export const CatalogForm = ({title, component, idTag}:CatalogFormPropsType) => {
         } catch (e) {
         }
     }
-
     return (
         <div className={cn(styles.main, component === 'contacts' && styles.mainCont, component === 'price' && styles.mainPrice)}>
             <div className={cn(styles.title, component === 'contacts' && styles.titleCont)}><Htag tag={'h7'}>{title}</Htag></div>
@@ -118,9 +120,27 @@ export const CatalogForm = ({title, component, idTag}:CatalogFormPropsType) => {
                 </div>
                 <div className={styles.form}>
                     <label htmlFor="phone"><Htag tag={'breadcrumbs'}>Телефон*</Htag></label>
-                    <InputMask id="phone" mask="+7(999) 999-99-99" placeholder={'+7(___) ___-__-__'}
+                   {/* <InputMask id="phone" mask="+7(999) 999-99-99" placeholder={'+7(___) ___-__-__'}
                                aria-describedby="username-help" {...register("phone", {required: "Это поле обязательно"})}
-                               className={styles.input}/>
+                               className={styles.input}/>*/}
+                    <Controller
+                        name="phone"
+                        control={control}
+                        rules={{
+                            required: 'Phone number is required', // Поле обязательно
+                            validate: value => value.length > 10 || 'Phone number is not valid',
+                        }}
+                        render={({ field }) => (
+                            <div>
+                                <PhoneInput
+                                    {...field}
+                                    defaultCountry="ru"
+                                    onChange={field.onChange}
+                                    value={field.value}
+                                />
+                            </div>
+                        )}
+                    />
                 </div>
                 <div className={styles.form}>
                     <label htmlFor="mail"><Htag tag={'breadcrumbs'}>Почта*</Htag></label>

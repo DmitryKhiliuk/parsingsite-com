@@ -1,6 +1,6 @@
 'use client'
 import React, {useRef, useState} from 'react';
-import {SubmitHandler, useForm} from "react-hook-form"
+import {Controller, SubmitHandler, useForm} from "react-hook-form"
 import {InputText} from "primereact/inputtext";
 import styles from './modalForm.module.sass'
 import {InputMask} from "primereact/inputmask";
@@ -9,6 +9,7 @@ import {Htag} from "@/components/Htag";
 import useSWRMutation from 'swr/mutation'
 import {Toast} from "primereact/toast";
 import {GF} from "@/const/routes";
+import {PhoneInput} from "react-international-phone";
 
 type Inputs = {
     name: string
@@ -55,6 +56,7 @@ export const ModalForm = ({callBack}:ModalFormPropsType) => {
         handleSubmit,
         watch,
         formState: { errors },
+        control
     } = useForm<Inputs>()
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
         try {
@@ -85,9 +87,25 @@ export const ModalForm = ({callBack}:ModalFormPropsType) => {
             </div>
             <div className={styles.form}>
                 <label htmlFor="phone"><p>Телефон*</p></label>
-                <InputMask id="phone" mask="+7(999) 999-99-99" placeholder={'+7(___) ___-__-__'}
-                           aria-describedby="username-help" {...register("phone", {required: "Это поле обязательно"})}
-                           className={styles.input}/>
+                <Controller
+                    name="phone"
+                    control={control}
+                    rules={{
+                        required: 'Phone number is required', // Поле обязательно
+                        validate: value => value.length > 10 || 'Phone number is not valid',
+                    }}
+                    render={({ field }) => (
+                        <div>
+                            <PhoneInput
+                                {...field}
+                                defaultCountry="ru"
+                                onChange={field.onChange}
+                                value={field.value}
+                                placeholder="Enter phone number"
+                            />
+                        </div>
+                    )}
+                />
             </div>
 
             {errors.phone && <span>This field is required</span>}
