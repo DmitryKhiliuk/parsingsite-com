@@ -4,7 +4,7 @@ import {InputText} from "primereact/inputtext";
 import {ButtonComponent} from "@/components/button";
 import React, {useEffect, useRef, useState} from "react";
 import useSWRMutation from "swr/mutation";
-import {PRIVATE, PROFILE} from "@/const/routes";
+import {PRIVATE, PROFILE, TOKEN} from "@/const/routes";
 import {SubmitHandler, useForm} from "react-hook-form";
 import {Toast} from "primereact/toast";
 import {getCookie, setCookie} from "cookies-next";
@@ -82,7 +82,7 @@ const Auth = () => {
         return data
     }
 
-    const { trigger } = useSWRMutation(`http://wp.parsingsite.ru/wp-json/jwt-auth/v1/token`, isAuth)
+    const { trigger } = useSWRMutation(TOKEN, isAuth)
 
     const {
         register,
