@@ -50,7 +50,7 @@ const Auth = () => {
         }
         return data
     }
-    const triggerHook = useSWRMutation(`http://wp.parsingsite.ru/wp-json/jwt-auth/v1/token/validate`, isValidate)
+    const triggerHook = useSWRMutation(`${TOKEN}/validate`, isValidate)
 
     useEffect(() => {
         triggerHook.trigger()
