@@ -3,7 +3,7 @@ import styles from './servicesDetail.module.sass'
 import {ServiceHeadSection} from "@/app/_servicesDetail/serviceHeadSection/serviceHeadSection";
 import {ServiceBodySection} from "@/app/_servicesDetail/serviceBodySection";
 import cn from "classnames";
-import {MOBILE, MONIT, PARS, WEB} from "@/const/routes";
+import {AI, MOBILE, MONIT, PARS, WEB} from "@/const/routes";
 
 export const ServicesDetail = ({data}:any) => {
     return (
@@ -24,6 +24,10 @@ export const ServicesDetail = ({data}:any) => {
             <article className={cn(styles.item, styles.four)}>
                 <ServiceHeadSection element={3} name={data.serv_4.name}/>
                 <ServiceBodySection element={3} href={WEB} data={data.serv_4}/>
+            </article>
+            <article className={cn(styles.item, styles.five)}>
+                <ServiceHeadSection element={4} name={data.serv_5.name}/>
+                <ServiceBodySection element={4} href={AI} data={data.serv_5}/>
             </article>
         </section>
     );

@@ -60,9 +60,7 @@ export const AboutMain = ({data}: any) => {
             </div>
             <div className={styles.container}>
                 <div className={styles.titleBox}>
-                    <div className={styles.subTitle}>
-                        <p>О НАС</p>
-                    </div>
+
                     <div className={styles.title}>
                         <Htag tag={'h3'}>{data.title}</Htag>
                     </div>

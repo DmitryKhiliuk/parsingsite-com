@@ -15,7 +15,6 @@ export const ServiceHeadSection = ({element, name}: ServiceHeadSectionPropsType)
     const [scroll, setScroll] = React.useState(0);
 
 
-
     const handleScroll = () => {
         setScroll(window.scrollY)
         setWidth(window.innerWidth)
@@ -35,6 +34,11 @@ export const ServiceHeadSection = ({element, name}: ServiceHeadSectionPropsType)
             if (width <= 1394) window.scrollTo(0, 3340)
             if (width <= 1280) window.scrollTo(0, 3840)
         }
+        if (element === 3 ) {
+            if (width > 1394) window.scrollTo(0, 4400)
+            if (width <= 1394) window.scrollTo(0, 4120)
+            if (width <= 1280) window.scrollTo(0, 4690)
+        }
     }
 
     React.useEffect(() => {
@@ -46,6 +50,7 @@ export const ServiceHeadSection = ({element, name}: ServiceHeadSectionPropsType)
         if(scroll > 2730 && element === 0 ) return  <Htag tag={'h7'}>ПОДРОБНЕЕ</Htag>
         if(scroll > 3400 && element === 1 ) return  <Htag tag={'h7'}>ПОДРОБНЕЕ</Htag>
         if(scroll > 4000 && element === 2 ) return  <Htag tag={'h7'}>ПОДРОБНЕЕ</Htag>
+        if(scroll > 4700 && element === 3 ) return  <Htag tag={'h7'}>ПОДРОБНЕЕ</Htag>
         else return <Htag tag={'h7'}>НАШИ УСЛУГИ</Htag>
     }
 
