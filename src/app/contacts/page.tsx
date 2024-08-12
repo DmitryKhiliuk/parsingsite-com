@@ -8,6 +8,7 @@ import Instagram from '../../../public/contactsIcons/ri_instagram-fill.svg'
 import Facebook from '../../../public/contactsIcons/logos_facebook.svg'
 import Whatsapp from '../../../public/contactsIcons/logos_whatsapp-icon.svg'
 import Telegram from '../../../public/contactsIcons/logos_telegram-icon.svg'
+import Bot from '../../../public/contactsIcons/bot.svg'
 import Message from '../../../public/contactsIcons/Component 1.svg'
 import {CatalogForm} from "@/components/catalogForm";
 import type {Metadata} from "next";
@@ -94,6 +95,7 @@ const Contacts = async () => {
                                 <Link href={data.messengers.instagram} target="_blank"><Instagram className={styles.img}/></Link>
                                 <Link href={data.messengers.facebook} target="_blank"><Facebook className={styles.img}/></Link>
                                 <Link href={data.messengers.whatsapp} target="_blank"><Whatsapp className={styles.img}/></Link>
+                                <Link href={data.messengers.bot} target="_blank"><Bot className={styles.img}/></Link>
                                 <Link href={data.messengers.telegram} target="_blank"><Telegram className={styles.img}/></Link>
                             </div>
                         </div>
