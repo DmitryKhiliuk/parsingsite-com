@@ -28,11 +28,11 @@ export const SecondSection = ({data}:SecondSectionInterface) => {
                         </div>
                         <div className={styles.secondDesc}>{data.text}</div>
                     </div>
-                    <Link href={`${CATALOG}/categories/all?per_page=9`} className={styles.secondButton}>
+                    {/*<Link href={`${CATALOG}/categories/all?per_page=9`} className={styles.secondButton}>
                         <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
                             <Htag tag={'link'}>Смотреть примеры работ</Htag>
                         </ButtonComponent>
-                    </Link>
+                    </Link>*/}
                 </div>
                 <div className={styles.secondImage}>
                     <div className={styles.largeImg}>
