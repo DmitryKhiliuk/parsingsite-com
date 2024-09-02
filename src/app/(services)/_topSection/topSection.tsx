@@ -3,10 +3,12 @@ import styles from './topSection.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
-import {MAIN} from "@/const/routes";
+import {MAIN, PRICE} from "@/const/routes";
 import {ModalWrapper} from "@/components/modalWrapper";
 import type {Metadata} from "next";
 import {FormMenu} from "@/components/formMenu/formMenu";
+import Link from "next/link";
+import Image from "next/image";
 
 
 interface TopSectionPropsType {
@@ -30,6 +32,13 @@ export const TopSection = ({data, image}:TopSectionPropsType) => {
         {label: data.title, url: ''},
     ]
 
+    const arrow = <Image
+        src="/sliderIcons/vector.svg"
+        width={35}
+        height={35}
+        alt="arrow"
+    />
+
     return (
         <section className={styles.topSection}>
             <div className={styles.container}>
@@ -37,28 +46,42 @@ export const TopSection = ({data, image}:TopSectionPropsType) => {
                     <BreadCrumbs data={crumbs}/>
                 </div>
                 <div className={styles.topContent}>
-                    <div className={styles.leftContent}>
-                        <div className={styles.topText}>
-                            <div className={styles.topTitle}>
-                                <Htag tag={'h1'}>{data.title}</Htag>
-                            </div>
-                            <div className={styles.topDesc}>
-                                {data.text}
-                            </div>
-                        </div>
-                        <div className={styles.topButton}>
-                            <div className={styles.modalButton}>
-                                <ModalWrapper title={'Оставить заявку'} apperance={'secondary'}/>
-                            </div>
-                            <div className={styles.buttonForm}>
-                                <FormMenu productName={data.title}/>
-                            </div>
-                        </div>
-                    </div>
-                    <div className={styles.image}>
-                        {image}
-                    </div>
 
+                    <div className={styles.titleBox}>
+                        <div className={styles.topDecor}></div>
+                        <div className={styles.topDecorSm}></div>
+                        <div className={styles.line}></div>
+                        <div className={styles.leftContent}>
+                            <div className={styles.topText}>
+                                <div className={styles.topTitle}>
+                                    <Htag tag={'h1'}>{data.title}</Htag>
+                                </div>
+                                <div className={styles.topDesc}>
+                                    {data.text}
+                                </div>
+                            </div>
+                            <div className={styles.buttons}>
+                                <div className={styles.topButton}>
+                                    <div className={styles.modalButton}>
+                                        <ModalWrapper title={'Оставить заявку'} apperance={'secondary'}/>
+                                    </div>
+                                    <div className={styles.buttonForm}>
+                                        <FormMenu productName={data.title}/>
+                                    </div>
+                                </div>
+                                <Link href={PRICE}>
+                                    <div className={styles.price}>
+                                        <Htag tag={'h7'}>УЗНАТЬ ЦЕНЫ</Htag>
+                                        {arrow}
+                                    </div>
+                                </Link>
+                            </div>
+                        </div>
+                        <div className={styles.image}>
+                            {image}
+                        </div>
+                        <div className={styles.bottomDecor}></div>
+                    </div>
                 </div>
             </div>
 

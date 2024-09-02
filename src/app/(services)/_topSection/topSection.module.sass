@@ -14,39 +14,109 @@
       padding-top: 30px
     .topContent
       display: flex
-      justify-content: space-between
+      justify-content: center
       //margin-top: 15vh
       height: 70vh
       align-items: center
+
       @media (max-width: 1280px)
         flex-direction: column
         gap: 40px
         height: auto
-      .leftContent
-        max-width: 700px
-        display: flex
-        flex-direction: column
-        justify-content: space-between
-        padding-top: 40px
-        .topText
-          .topTitle
-          .topDesc
-            width: 577px
-            margin-top: 20px
-            @media (max-width: 768px)
-              width: 100%
 
-        .topButton
-          margin-top: 60px
-          @media (max-width: 1280px)
-            margin: 60px auto 0
-          .modalButton
-            @media (max-width: 768px)
-              display: none
-          .buttonForm
-            display: none
-            @media (max-width: 768px)
-              display: block
-      .image
+      .titleBox
+        display: flex
+        justify-content: space-between
+        //margin-top: 15vh
+        //height: 50%
+        padding: 40px
+        align-items: center
+        width: 100%
+        background-color: var(--white)
+        position: relative
         @media (max-width: 1280px)
+          flex-direction: column
+          gap: 40px
+        .topDecor
+          position: absolute
+          display: flex
+          justify-content: center
+          align-items: center
+          font-size: 16px
+          color: var(--black)
+          width: 103px
+          height: 103px
+          top: 0
+          background-color: var(--green)
+          left: 44.3%
+          @media (max-width: 1280px)
+            display: none
+        .topDecorSm
+          position: absolute
+          width: 40px
+          height: 40px
+          background-color: var(--green)
+          opacity: .5
+          top: 103px
+          left: calc(50% - 20px)
+          @media (max-width: 1280px)
+            display: none
+        .bottomDecor
+          position: absolute
+          width: 70px
+          height: 70px
+          background-color: var(--green)
+          left: 48.6%
+          bottom: 0
+          @media (max-width: 1280px)
+            display: none
+        .line
+          width: 1px
+          height: 100%
+          background-color: var(--green)
+          position: absolute
+          left: 50%
+          @media (max-width: 1280px)
+            display: none
+        .leftContent
+          max-width: 700px
+          display: flex
+          flex-direction: column
+          justify-content: space-between
+          padding-top: 40px
+          @media (max-width: 768px)
+             padding-top: 0
+          .topText
+            .topTitle
+            .topDesc
+              width: 577px
+              margin-top: 20px
+              @media (max-width: 768px)
+                width: 100%
+          .buttons
+            display: flex
+            align-items: flex-end
+            //justify-content: space-between
+            gap: 40px
+            @media (max-width: 768px)
+             gap: 10px
+            .topButton
+              margin-top: 60px
+              @media (max-width: 1280px)
+                margin: 60px auto 0
+              .modalButton
+                @media (max-width: 768px)
+                  display: none
+              .buttonForm
+                display: none
+                @media (max-width: 768px)
+                  display: block
+            .price
+              display: flex
+              justify-content: flex-start
+              align-items: center
+              gap: 10px
+              width: 182px
+        .image
+          @media (max-width: 1280px)
 
