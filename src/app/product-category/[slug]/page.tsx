@@ -10,6 +10,7 @@ import {ButtonComponent} from "@/components/button";
 import type {Metadata} from "next";
 import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 import cn from "classnames";
+import {log} from "node:util";
 
 
 async function getData(slug: string, count: string) {
@@ -23,6 +24,7 @@ async function getData(slug: string, count: string) {
               databaseId
               shortDescription(format: RENDERED)
               slug
+              menuOrder
               image {
                  sourceUrl
               }
@@ -134,6 +136,8 @@ const Products = async ({params, searchParams}: {
         {label: catForTitle.name, url: ''},
     ]
 
+    console.log(cat)
+
     return (
         <>
             {cat.length && catForTitle ? <div className={styles.main}>
@@ -146,7 +150,7 @@ const Products = async ({params, searchParams}: {
                 </div>
                 <CatalogMenu type={'catalog'}/>
                 <div className={styles.cards}>
-                    {cat[0].map((el) => {
+                    {cat[0].sort((a,b) => a.menuOrder - b.menuOrder).map((el) => {
                         if (el.image.sourceUrl) {
                             return <ProductCard key={el.databaseId}
                                                 id={el.databaseId}
