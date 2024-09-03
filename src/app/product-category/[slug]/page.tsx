@@ -9,6 +9,7 @@ import Link from "next/link";
 import {ButtonComponent} from "@/components/button";
 import type {Metadata} from "next";
 import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
+import cn from "classnames";
 
 
 async function getData(slug: string, count: string) {
@@ -80,7 +81,8 @@ async function getCategory(slug: string) {
                     title
                     metaDesc
                 }
-                name
+                name,
+                description
             }
         }
     }`
@@ -124,6 +126,8 @@ const Products = async ({params, searchParams}: {
 
     const catForTitle = await getCategory(params.slug)
 
+
+
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Каталог', url: CATALOG},
@@ -135,7 +139,10 @@ const Products = async ({params, searchParams}: {
             {cat.length && catForTitle ? <div className={styles.main}>
                 <div className={styles.topPanel}>
                     <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
-                    <div className={styles.title}><Htag tag={'h1'}>{catForTitle.name}</Htag></div>
+                    <div className={styles.titleBox}>
+                        <div className={styles.title}><Htag tag={'h1'}>{catForTitle.name}</Htag></div>
+                        <div className={cn(styles.desc, catForTitle.name.length > 20 && styles.hidden)}>{catForTitle.description}</div>
+                    </div>
                 </div>
                 <CatalogMenu type={'catalog'}/>
                 <div className={styles.cards}>

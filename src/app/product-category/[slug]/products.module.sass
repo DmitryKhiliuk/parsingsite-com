@@ -7,10 +7,27 @@
       position: inherit
     .crumbs
       margin: 30px 0 40px
-    .title
+    .titleBox
       margin-bottom: 94px
+      position: relative
       @media (max-width: 768px)
         margin-bottom: 40px
+      .title
+
+      .desc
+        position: absolute
+        top: 0
+        right: -350px
+        left: 750px
+        @media (max-width: 1450px)
+
+          right: -650px
+        @media (max-width: 1370px)
+
+          right: -400px
+        @media (max-width: 1124px)
+          position: static
+          margin-top: 20px
   .cards
     display: grid
     grid-template-columns: 1fr 1fr 1fr
@@ -21,8 +38,12 @@
     @media (max-width: 768px)
       grid-template-columns: 1fr
       align-content: center
+      margin-bottom: 20px
   .button
     text-align: center
     margin-top: 80px
     @media (max-width: 1450px)
       margin-bottom: 80px
+.hidden
+  display: none
+
