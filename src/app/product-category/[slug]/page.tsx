@@ -10,7 +10,7 @@ import {ButtonComponent} from "@/components/button";
 import type {Metadata} from "next";
 import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 import cn from "classnames";
-import {log} from "node:util";
+
 
 
 async function getData(slug: string, count: string) {
@@ -150,7 +150,7 @@ const Products = async ({params, searchParams}: {
                 </div>
                 <CatalogMenu type={'catalog'}/>
                 <div className={styles.cards}>
-                    {cat[0].sort((a,b) => a.menuOrder - b.menuOrder).map((el) => {
+                    {cat[0].map((el) => {
                         if (el.image.sourceUrl) {
                             return <ProductCard key={el.databaseId}
                                                 id={el.databaseId}
