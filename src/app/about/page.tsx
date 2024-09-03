@@ -106,7 +106,7 @@ const About = async () => {
                 <Htag tag={'h2'}>{data.block_3.sub_title}</Htag>
                 <div className={styles.personalCards}>
                     {Object.values(data.block_3.personal).map((el:any) => {
-                            return <PersonalCard key={el.id} id={el.id} url={el.url} name={el.name} desc={el.desc}/>
+                            return <PersonalCard key={el.id} id={el.id} url={el.url} name={el.name} desc={el.desc} role={el.role} contacts={el.contacts}/>
                         })}
                 </div>
                 <div className={styles.slider}>
