@@ -18,7 +18,7 @@ async function getData(slug: string, count: string) {
     const url = `${URL}/graphql`
 
     const query = `query ProductsForCategories {
-          products(first: ${count?count:9}, where: {category: "${slug}", status: "publish"}) {
+          products( where: {category: "${slug}", status: "publish", orderby: {field: MENU_ORDER, order: ASC}}, first: ${count?count:9},) {
             nodes {
               name
               databaseId
