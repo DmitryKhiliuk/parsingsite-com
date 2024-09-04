@@ -103,7 +103,7 @@ async function getCategory(slug: string) {
     })
 
     const res = await response.json();
-
+    console.log(res.data.productCategories.nodes[0])
     return res.data.productCategories.nodes[0];
 }
 
@@ -141,11 +141,12 @@ const Products = async ({params, searchParams}: {
     return (
         <>
             {cat.length && catForTitle ? <div className={styles.main}>
+                <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                 <div className={styles.topPanel}>
-                    <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                     <div className={styles.titleBox}>
                         <div className={styles.title}><Htag tag={'h1'}>{catForTitle.name}</Htag></div>
-                        <div className={cn(styles.desc, catForTitle.name.length > 20 && styles.hidden)}>{catForTitle.description}</div>
+                        <div
+                            className={styles.desc}>{catForTitle.description}</div>
                     </div>
                 </div>
                 <CatalogMenu type={'catalog'}/>
@@ -165,8 +166,9 @@ const Products = async ({params, searchParams}: {
 
                     })}
                 </div>
-                {cat[1]  && <div className={styles.button}>
-                    <Link scroll={false} href={{query: {per_page: (searchParams.per_page ? (+searchParams.per_page + 9).toString() : 18)}}}>
+                {cat[1] && <div className={styles.button}>
+                    <Link scroll={false}
+                          href={{query: {per_page: (searchParams.per_page ? (+searchParams.per_page + 9).toString() : 18)}}}>
                         <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}>
                             <Htag tag={'link'}>Загрузить еще</Htag>
                         </ButtonComponent>

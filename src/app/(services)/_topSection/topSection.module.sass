@@ -9,7 +9,7 @@
     max-width: 1440px
     margin: 0 auto
     @media (max-width: 1450px)
-      padding: 0 25px
+      //padding: 0 25px
     .crumbs
       padding-top: 30px
     .topContent
@@ -25,6 +25,7 @@
         height: auto
 
       .titleBox
+        margin-top: 20px
         display: flex
         justify-content: space-between
         //margin-top: 15vh
@@ -99,11 +100,13 @@
             //justify-content: space-between
             gap: 40px
             @media (max-width: 768px)
-             gap: 10px
+              flex-direction: column
+              align-items: center
             .topButton
               margin-top: 60px
               @media (max-width: 1280px)
                 margin: 60px auto 0
+
               .modalButton
                 @media (max-width: 768px)
                   display: none
@@ -117,6 +120,7 @@
               align-items: center
               gap: 10px
               width: 182px
+
         .image
           @media (max-width: 1280px)
 

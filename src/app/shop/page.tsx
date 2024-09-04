@@ -2,7 +2,7 @@ import React from 'react';
 import {Metadata} from "next";
 import {MAIN, URL} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
-import styles from './products.module.sass'
+import styles from '../product-category/[slug]/products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
 import Link from "next/link";
@@ -77,36 +77,40 @@ const Page = async ({searchParams}: {
     return (
         <>
             {cat.length ? <div className={styles.main}>
-                <div className={styles.topPanel}>
                     <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
-                    <div className={styles.title}><Htag tag={'h1'}>Каталог</Htag></div>
-                </div>
-                <CatalogMenu type={'catalog'}/>
-                <div className={styles.cards}>
-                    {cat.map((el:any) => {
-                        if (el.image.sourceUrl) {
-                            return <ProductCard key={el.databaseId}
-                                                id={el.databaseId}
-                                                image={el.image.sourceUrl}
-                                                title={el.name}
-                                                slug={el.slug}
-                                                desc={el.shortDescription}
-                                                type={'categories'}
-                            />
-                        }
+                    <div className={styles.topPanel}>
+                        <div className={styles.titleBox}>
+                            <div className={styles.title}><Htag tag={'h1'}>Каталог</Htag></div>
+                        </div>
+                    </div>
+                    <CatalogMenu type={'catalog'}/>
+                    <div className={styles.cards}>
+                        {cat.map((el: any) => {
+                            if (el.image.sourceUrl) {
+                                return <ProductCard key={el.databaseId}
+                                                    id={el.databaseId}
+                                                    image={el.image.sourceUrl}
+                                                    title={el.name}
+                                                    slug={el.slug}
+                                                    desc={el.shortDescription}
+                                                    type={'categories'}
+                                />
+                            }
 
-                    })}
-                </div>
-                {cat[1]  && <div className={styles.button}>
-                    <Link scroll={false} href={{query: {per_page: (searchParams.per_page ? (+searchParams.per_page + 9).toString() : 18)}}}>
-                        <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}>
-                            <Htag tag={'link'}>Загрузить еще</Htag>
-                        </ButtonComponent>
-                    </Link>
-                </div>}
+                        })}
+                    </div>
+                    {cat[1] && <div className={styles.button}>
+                        <Link scroll={false}
+                              href={{query: {per_page: (searchParams.per_page ? (+searchParams.per_page + 9).toString() : 18)}}}>
+                            <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}>
+                                <Htag tag={'link'}>Загрузить еще</Htag>
+                            </ButtonComponent>
+                        </Link>
+                    </div>}
 
-            </div> : <Htag tag={'h6'}>404</Htag>}
-        </>
+                </div>
+                : <Htag tag={'h6'}>404</Htag>}
+            </>
     );
 };
 
