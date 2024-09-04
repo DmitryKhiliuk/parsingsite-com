@@ -4,7 +4,7 @@ import styles from './servicesAutoParts.module.sass'
 
 const ServicesAutoParts = () => {
     return (
-        <div lassName={styles.main}>
+        <div className={styles.main}>
             <SectionMain/>
         </div>
     );

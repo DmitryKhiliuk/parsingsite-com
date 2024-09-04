@@ -20,7 +20,30 @@ export const SectionMain = () => {
                         </div>
                     </div>
                     <div className={styles.desc}>
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci aliquam aut corporis dignissimos eius enim et illo quis. Ad adipisci consectetur consequatur, culpa dolorem eos ipsa iste quod velit voluptatibus?
+                        <div className={styles.desc_title}><Htag tag={'h6'}>Lorem ipsum dolor sit.</Htag></div>
+                        <div className={styles.divider}></div>
+                        <div className={styles.desc_text}>Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                            Adipisci aliquam aut corporis dignissimos eius enim et illo quis. Ad adipisci consectetur
+                            consequatur, culpa dolorem eos ipsa iste quod velit voluptatibus?
+                        </div>
+                        <div className={styles.desc_title}><Htag tag={'h6'}>Lorem ipsum dolor sit.</Htag></div>
+                        <div className={styles.divider}></div>
+                        <div className={styles.desc_text}>Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                            Adipisci aliquam aut corporis dignissimos eius enim et illo quis. Ad adipisci consectetur
+                            consequatur, culpa dolorem eos ipsa iste quod velit voluptatibus?
+                        </div>
+                        <div className={styles.desc_title}><Htag tag={'h6'}>Lorem ipsum dolor sit.</Htag></div>
+                        <div className={styles.divider}></div>
+                        <div className={styles.desc_text}>Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                            Adipisci aliquam aut corporis dignissimos eius enim et illo quis. Ad adipisci consectetur
+                            consequatur, culpa dolorem eos ipsa iste quod velit voluptatibus?
+                        </div>
+                        <div className={styles.desc_title}><Htag tag={'h6'}>Lorem ipsum dolor sit.</Htag></div>
+                        <div className={styles.divider}></div>
+                        <div className={styles.desc_text}>Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                            Adipisci aliquam aut corporis dignissimos eius enim et illo quis. Ad adipisci consectetur
+                            consequatur, culpa dolorem eos ipsa iste quod velit voluptatibus?
+                        </div>
                     </div>
                 </div>
             </div>
