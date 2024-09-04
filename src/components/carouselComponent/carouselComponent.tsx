@@ -111,7 +111,7 @@ export const CarouselComponent = ({data, title, comp, size}: CarouselComponentPr
                                                                     desc={el.short_description}
                                                                     slug={el.slug}
                             />}
-                            {comp === 'personal' && <PersonalCard key={el.id} id={el.id} url={el.url} name={el.name} desc={el.desc}/>}
+                            {comp === 'personal' && <PersonalCard key={el.id} id={el.id} url={el.url} name={el.name} desc={el.desc} role={el.role} contacts={el.contacts}/>}
                         </div>
                     })}
                 </Slider>
