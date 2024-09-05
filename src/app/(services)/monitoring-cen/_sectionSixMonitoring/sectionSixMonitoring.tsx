@@ -16,7 +16,7 @@ export const SectionSixMonitoring = () => {
                     <div className={styles.text}>Парсинг цен из интернет-магазинов играет ключевую роль <br/> в
                         мониторинге цен, позволяя:
                     </div>
-                    <Link href={'/catalogSearch/categories/83?per_page=9'} className={styles.button}>
+                    <Link href={'/shop'} className={styles.button}>
                         <ButtonComponent apperance={'primary'} size={'large'} type={'button'}>
                             <Htag tag={'link'}>Просмотреть примеры</Htag>
                         </ButtonComponent>

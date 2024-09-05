@@ -35,7 +35,7 @@ export const ProductCard = ({image,title, desc, id, category, categoryId, type, 
                 </div>
             </div>
             <div className={styles.text}>
-                <div className={styles.title}><Htag tag={'h7'}>{title}</Htag></div>
+                <div className={styles.title}><Htag tag={'h3cards'}>{title}</Htag></div>
                 <div className={styles.description}>{htmlText}</div>
             </div>
             <div className={styles.bottomBlock}>

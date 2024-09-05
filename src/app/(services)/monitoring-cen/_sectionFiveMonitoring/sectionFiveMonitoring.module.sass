@@ -1,3 +1,4 @@
+@import "src/styles/mixins.sass"
 .main
   padding: 140px 0
   .container
@@ -33,5 +34,8 @@
           width: 100%
         .numb
           color: var(--green)
+          @include text(600, 32px, 130%)
+          @media (max-width: 1024px)
+            @include text(600, 20px, 130%)
         .text
 

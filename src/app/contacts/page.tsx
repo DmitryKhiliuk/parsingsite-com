@@ -69,7 +69,7 @@ const Contacts = async () => {
                     <div className={styles.contactTable}>
                         <div className={styles.item}>
                             <div className={styles.itemTitle}><Htag tag={'h7'}>ПОЧТА</Htag></div>
-                            <div className={styles.itemText}>{data.email}</div>
+                            <Link href={"mailto:info@parsingsite.ru"} className={styles.itemText}>{data.email}</Link>
                         </div>
                         <div className={styles.item}>
                             <div className={styles.itemTitle}><Htag tag={'h7'}>НАЗВАНИЕ</Htag></div>
@@ -82,8 +82,12 @@ const Contacts = async () => {
                         </div>
                         <div className={styles.item}>
                             <div className={styles.itemTitle}><Htag tag={'h7'}>ТЕЛЕФОН</Htag></div>
-                            <div className={styles.itemText}>{data.phone_ru}</div>
-                            <div className={styles.itemText}>{data.phone_by}</div>
+                            <div className={styles.itemText}>
+                                 <Link href={'tel:+7(989) 190-27-19'} >{data.phone_ru}</Link>
+                            </div>
+                            <div className={styles.itemText}>
+                                <Link href={'tel:+375(29) 377-88-53'} >{data.phone_by}</Link>
+                            </div>
                         </div>
                         <div className={styles.item}>
                             <div className={styles.itemTitle}><Htag tag={'h7'}>УНП</Htag></div>

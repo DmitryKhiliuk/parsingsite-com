@@ -1,3 +1,4 @@
+@import "src/styles/mixins.sass"
 .header
   width: 700px
   height: 90px
@@ -12,6 +13,10 @@
     justify-content: flex-start
     align-items: center
     gap: 15px
+    .number
+      @include text(600, 32px, 130%)
+      @media (max-width: 1024px)
+        @include text(600, 20px, 130%)
   .icon
   .iconCollapse
     transform: rotate(0deg)

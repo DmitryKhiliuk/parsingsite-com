@@ -15,7 +15,7 @@ interface ArtCardPropsType {
 export const ArtCard = ({id, url, description, title, type}:ArtCardPropsType) => {
     return (
         <div className={cn(styles.main, type === 'pars' && styles.mainPars)}>
-            <div className={styles.id}><Htag tag={'h6'}>{id}</Htag></div>
+            <p className={styles.id}>{id}</p>
             <div className={styles.url}>
                 <Image
                     src={url}
@@ -25,7 +25,7 @@ export const ArtCard = ({id, url, description, title, type}:ArtCardPropsType) =>
                     quality={100}
                 />
             </div>
-            <div className={styles.title}><Htag tag={'h6'}>{title}</Htag></div>
+            <div className={styles.title}><Htag tag={'h3accord'}>{title}</Htag></div>
             <div className={styles.description}>{type==='monit' ? <Htag tag={'h7'}>{description}</Htag> : description}</div>
         </div>
     );

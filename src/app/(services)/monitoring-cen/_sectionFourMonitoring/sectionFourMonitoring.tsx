@@ -32,12 +32,14 @@ export const SectionFourMonitoring = () => {
                 <div className={styles.slider}>
                     <CarouselComponent data={monitoringCardsService} comp={'infoCard'}/>
                 </div>
-                <Link href={CONTACTS} className={styles.buttons}>
-                    <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
-                    <Htag tag={'link'}>Связаться с нами</Htag>
-                    </ButtonComponent>
-                    <div className={styles.link}><Link href={PRICE}><Htag tag={'link'}>Узнать цены</Htag></Link></div>
-                </Link>
+                <div  className={styles.buttons}>
+                    <Link href={CONTACTS}>
+                        <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
+                            <Htag tag={'link'}>Связаться с нами</Htag>
+                        </ButtonComponent>
+                    </Link>
+                    <Link className={styles.link} href={PRICE}><Htag tag={'link'}>Узнать цены</Htag></Link>
+                </div>
             </div>
         </section>
     );

@@ -16,7 +16,7 @@ export const SectionFiveMonitoring = () => {
                 <ol className={styles.list}>
                     {areaOfMonitoring.map((item) => {
                         return <li key={item.id} className={styles.item}>
-                            <div className={styles.numb}><Htag tag={'h6'}>{item.id}</Htag></div>
+                            <p className={styles.numb}>{item.id}</p>
                             <div className={styles.text}><Htag tag={'h7'}>{item.title}</Htag></div>
                         </li>
                     })}

@@ -1,3 +1,4 @@
+@import "src/styles/mixins.sass"
 .item
   padding: 20px 0
   border-bottom: 1px solid var(--border)
@@ -7,6 +8,9 @@
   gap: 15px
   .numb
     color: var(--green)
+    @include text(600, 32px, 130%)
+    @media (max-width: 1024px)
+      @include text(600, 20px, 130%)
   .desc
     .title
     .text

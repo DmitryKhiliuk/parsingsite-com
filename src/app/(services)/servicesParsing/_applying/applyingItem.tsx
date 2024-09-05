@@ -11,9 +11,9 @@ interface ApplyingItemPropsType {
 export const ApplyingItem = ({id, title, desc}:ApplyingItemPropsType) => {
     return (
         <div className={styles.item}>
-            <div className={styles.numb}><Htag tag={'h6'}>{id}</Htag></div>
+            <p className={styles.numb}>{id}</p>
             <div className={styles.desc}>
-                <div className={styles.title}><Htag tag={'h6'}>{title}</Htag></div>
+                <div className={styles.title}><Htag tag={'h3accord'}>{title}</Htag></div>
                 <div className={styles.text}>{desc}</div>
             </div>
         </div>

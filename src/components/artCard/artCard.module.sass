@@ -1,9 +1,13 @@
+@import "src/styles/mixins.sass"
 .main
   max-width: 453px
   padding-left: 25px
   border-left: 1px solid var(--border)
   .id
     color: var(--green)
+    @include text(600, 32px, 130%)
+    @media (max-width: 1024px)
+      @include text(600, 20px, 130%)
   .url
     width: 222px
     height: 148px

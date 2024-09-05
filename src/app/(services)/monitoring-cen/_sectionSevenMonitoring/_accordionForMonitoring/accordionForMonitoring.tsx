@@ -27,8 +27,8 @@ export const AccordionForMonitoring = () => {
                         [styles.headerActive]: active.includes(index),
                     })}>
                         <div className={styles.titleBox}>
-                            <span className={styles.number}><Htag tag={'h6'}>{el.id}</Htag></span>
-                            <Htag tag={'h6'}>{el.title}</Htag>
+                            <span className={styles.number}>{el.id}</span>
+                            <Htag tag={'h3accord'}>{el.title}</Htag>
                         </div>
                         <Image
                             src="/services/monitoring/iconAcc.svg"

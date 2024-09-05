@@ -28,7 +28,7 @@ export const Competitors = ({data}: CompetitorsInterface) => {
                             }</div>
                             <div className={styles.line}></div>
                             <div className={styles.titleCard}>
-                                <Htag tag={'h7'}>{el.title}</Htag>
+                                <Htag tag={'h3cards'}>{el.title}</Htag>
                             </div>
 
                         </div>

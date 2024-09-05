@@ -17,9 +17,9 @@ export const InfoCard = ({id, image, title, text, type, size}: InfoCardPropsType
         <div className={cn(styles.main, size === 'large' && styles.large)}>
             <div className={styles.header}>
                 <div className={styles.img}>{image}</div>
-                <div className={styles.numb}><Htag tag={'h6'}>{id}</Htag></div>
+                <p className={styles.numb}>{id}</p>
             </div>
-            <div className={styles.title}><Htag tag={'h7'}>{title}</Htag></div>
+            <div className={styles.title}><Htag tag={'h3cards'}>{title}</Htag></div>
             <div className={styles.text}>{text}</div>
         </div>
     );
