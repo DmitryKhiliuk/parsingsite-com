@@ -34,6 +34,18 @@ module.exports = {
                 port: '',
                 pathname: '/wp-content/uploads/**',
             },
+             {
+                protocol: 'https',
+                hostname: 'fusion-universal-assets-production.s3.amazonaws.com',
+                port: '',
+                pathname: '/file-host/**',
+            },
+            {
+                protocol: 'https',
+                hostname: 'avtoit.com',
+                port: '',
+                pathname: '/upload/iblock/**',
+            },
         ],
     },
 
