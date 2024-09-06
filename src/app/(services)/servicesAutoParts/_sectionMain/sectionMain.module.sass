@@ -1,6 +1,8 @@
 .main
   width: 100%
   height:  calc(100vh - var(--heightHeaderTop) - var(--heightHeaderMain))
+  @media (max-width: 1450px)
+    height:  calc(100vh - var(--heightHeaderTop) - 82px)
   .video
     position: absolute
     //filter: grayscale(100%)
@@ -8,6 +10,8 @@
     width: 100%
     height: calc(100vh - var(--heightHeaderTop) - var(--heightHeaderMain))
     object-fit: cover
+    @media (max-width: 1450px)
+      height:  calc(100vh - var(--heightHeaderTop) - 82px)
   .back
     position: absolute
     background: var(--green)
@@ -30,16 +34,25 @@
       justify-content: space-between
       gap: 40px
       align-items: center
+      @media (max-width: 768px)
+        flex-direction: column
       .title
         width: 60%
+        @media (max-width: 768px)
+          width: 100%
+          margin-top: 20px
         .dynamicBlock
           height: 40px
           margin-top: 20px
       .desc
         width: 40%
         //height: calc(100vh - var(--heightHeaderTop) - var(--heightHeaderMain))
+        height: 80vh
         overflow: scroll
+        padding-bottom: 20px
         //margin-top: 200px
+        @media (max-width: 768px)
+          width: 100%
         .desc_title
           margin-top: 20px
         .divider
