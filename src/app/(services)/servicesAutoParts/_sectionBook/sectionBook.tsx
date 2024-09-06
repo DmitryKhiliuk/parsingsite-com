@@ -5,6 +5,7 @@ import HTMLFlipBook from 'react-pageflip';
 import {Htag} from "@/components/Htag";
 import PageDown from "../../../../../public/sliderIcons/pageUp.svg";
 import PageUp from "../../../../../public/sliderIcons/pageDown.svg";
+import {CarouselComponent} from "@/components/carouselComponent";
 
 
 const getPage = (page: number) => {
