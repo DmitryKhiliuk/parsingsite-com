@@ -9,7 +9,7 @@ import {SectionInterBlocks} from "@/app/(services)/servicesAutoParts/_sectionInt
 import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import type {Metadata} from "next";
-import {BubbleMenu} from "@/app/(services)/servicesAutoParts/_bubbleMenu";
+import {SectionBubble} from "@/app/(services)/servicesAutoParts/_sectionBubble";
 
 async function getDataPage() {
 
@@ -50,7 +50,7 @@ const ServicesAutoParts = async () => {
     return (
         <div className={styles.main}>
             <SectionMain data={data.main}/>
-            <BubbleMenu/>
+            <SectionBubble/>
             <SectionBook/>
             <SectionInterBlocks/>
             <SectionCards/>

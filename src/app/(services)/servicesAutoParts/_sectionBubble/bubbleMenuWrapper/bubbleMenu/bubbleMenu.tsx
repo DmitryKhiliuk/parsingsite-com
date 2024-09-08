@@ -1,13 +1,18 @@
 'use client'
 import React, {useEffect, useRef, useState} from 'react';
 import styles from './bubbleMenu.module.scss'
+import cn from "classnames";
 
-export const BubbleMenu: React.FC = () => {
+interface BubbleMenu {
+    item: number
+    callBack: (item: number) => void
+}
+
+export const BubbleMenu = ({item, callBack}: BubbleMenu) => {
     const rootRef = useRef<HTMLElement | null>(null);
     const listRef = useRef<HTMLUListElement | null>(null);
-    const [item, setItem] = useState(0)
 
-    useEffect(() => {
+    /*useEffect(() => {
         const rise = (trigEl: HTMLAnchorElement) => {
             trigEl.blur();
 
@@ -53,14 +58,22 @@ export const BubbleMenu: React.FC = () => {
                 el.removeEventListener('keyup', (e) => handleKeyUp(el as HTMLAnchorElement, e as unknown as KeyboardEvent));
             });
         };
-    }, []);
+    }, []);*/
+
+    useEffect(() => {
+        rootRef.current?.style.setProperty('--rotateTimes', item.toString());
+    }, [item]);
+
+    const handler = (item: number) => {
+        callBack(item)
+    }
 
     return (
         <div className={styles.main}>
             <nav ref={rootRef} className={styles.nav}>
                 <ul ref={listRef} className={styles.ul}>
                     <li className={styles.li}>
-                        <a href="#phone" data-item="0" className={styles.a} autoFocus={true}>
+                        <div className={cn(styles.a, item === 0 && styles.active)} autoFocus={true} onClick={() => handler(0)}>
                             <svg className={styles.svg} version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
                                  width="64px"
                                  height="64px" viewBox="0 0 64 64">
@@ -78,10 +91,10 @@ export const BubbleMenu: React.FC = () => {
                                 <circle fill="#fff" cx="32" cy="54" r="3"/>
                             </svg>
                             <span>Phone</span>
-                        </a>
+                        </div>
                     </li>
                     <li className={styles.li}>
-                        <a href="#music" data-item="1" className={styles.a}>
+                        <div className={cn(styles.a, item === 1 && styles.active)} onClick={() => handler(1)}>
                             <svg className={styles.svg} version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
                                  width="64px"
                                  height="64px" viewBox="0 0 64 64">
@@ -106,10 +119,10 @@ export const BubbleMenu: React.FC = () => {
                                       y1="27.163" x2="57.016" y2="16.362"/>
                             </svg>
                             <span>Music</span>
-                        </a>
+                        </div>
                     </li>
                     <li className={styles.li}>
-                        <a href="#map" data-item="2" className={styles.a}>
+                        <div className={cn(styles.a, item === 2 && styles.active)} onClick={() => handler(2)}>
                             <svg className={styles.svg} version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
                                  width="64px"
                                  height="64px" viewBox="0 0 64 64">
@@ -121,10 +134,10 @@ export const BubbleMenu: React.FC = () => {
                                 />
                             </svg>
                             <span>Map</span>
-                        </a>
+                        </div>
                     </li>
                     <li className={styles.li}>
-                        <a href="#wifi" data-item="3" className={styles.a}>
+                        <div className={cn(styles.a, item === 3 && styles.active)} onClick={() => handler(3)}>
                             <svg className={styles.svg} version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
                                  width="64px"
                                  height="64px" viewBox="0 0 64 64">
@@ -156,10 +169,10 @@ export const BubbleMenu: React.FC = () => {
                                 />
                             </svg>
                             <span>Wi-Fi</span>
-                        </a>
+                        </div>
                     </li>
                     <li className={styles.li}>
-                        <a href="#settings" data-item="4" className={styles.a}>
+                        <div className={cn(styles.a, item === 4 && styles.active)} onClick={() => handler(4)}>
                             <svg className={styles.svg} version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
                                  width="64px"
                                  height="64px" viewBox="0 0 64 64" enable-background="new 0 0 64 64">
@@ -175,10 +188,10 @@ export const BubbleMenu: React.FC = () => {
 					c0-7.374,5.977-13.351,13.351-13.351c7.37,0,13.352,5.977,13.352,13.351C45.58,39.675,39.599,45.654,32.229,45.654z"/>
                             </svg>
                             <span>Settings</span>
-                        </a>
+                        </div>
                     </li>
                     <li className={styles.li}>
-                        <a href="#asd" data-item="5" className={styles.a}>
+                        <div className={cn(styles.a, item === 5 && styles.active)} onClick={() => handler(5)}>
                             <svg className={styles.svg} version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
                                  width="64px"
                                  height="64px" viewBox="0 0 64 64">
@@ -210,9 +223,8 @@ export const BubbleMenu: React.FC = () => {
                                 />
                             </svg>
                             <span>Wi-Fi</span>
-                        </a>
+                        </div>
                     </li>
-
                 </ul>
             </nav>
         </div>
