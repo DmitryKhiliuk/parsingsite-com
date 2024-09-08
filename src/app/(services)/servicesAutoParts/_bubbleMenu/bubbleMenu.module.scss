@@ -1,0 +1,179 @@
+$xAngle: 180deg;
+$items: 6;
+$seperators: 0;
+
+.main {
+	background-color: #002;
+	background-image: radial-gradient(circle at center,#045,#002);
+	color: #fff;
+	font: 1em "Open Sans", sans-serif;
+	height: 100vh;
+	line-height: 1.5;
+	position: relative;
+}
+.nav, .ul, .li {
+	transform-style: preserve-3d;
+}
+.nav, .li {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+}
+.nav, .li .a {
+	border-radius: 50%;
+}
+.nav {
+	width: 18em;
+	height: 18em;
+	transform: translate(-50%,-50%) rotateX($xAngle);
+}
+.ul, .li .a {
+	width: 100%;
+	height: 100%;
+}
+.ul {
+	list-style: none;
+}
+.li {
+	animation: idle 4s ease-in-out infinite;
+	text-align: center;
+	width: 5em;
+	height: 5em;
+	transform: translate(-50%,-50%);
+	.a {
+		box-shadow:
+			0 0 0 0.1em #0cf inset,
+			0 0 1em #0cf inset;
+		color: currentColor;
+		display: inline-block;
+		text-decoration: none;
+		transition:
+			transform 0.4s linear,
+			box-shadow 0.15s linear,
+			margin 0.1s linear,
+			width 0.1s linear,
+			height 0.1s linear;
+		span {
+			transition: color 0.15s linear;
+		}
+		&:before {
+			background-color: #fff;
+			border-radius: 50%;
+			content: "";
+			display: block;
+			opacity: 0.5;
+			position: absolute;
+			top: 0.75em;
+			left: 0.75em;
+			width: 1em;
+			height: 0.5em;
+			transform: rotate(-45deg);
+		}
+		&:focus, &.current {
+			box-shadow:
+				0 0 0 0.1em #ff0 inset,
+				0 0 1em #ff0 inset;
+			outline: 0;
+			span {
+				color: #ff0;
+			}
+		}
+		&:hover {
+			margin: -5% 0 0 -5%;
+			width: 110%;
+			height: 110%;
+			svg {
+				width: 3em;
+				height: 3em;
+			}
+		}
+	}
+}
+@media (prefers-reduced-motion) {
+	.li {
+		animation: none;
+	}
+}
+
+.svg {
+	display: block;
+	margin: 1.25em auto 1.5em auto;
+	transition: width 0.1s linear, height 0.1s linear;
+	width: 2.5em;
+	height: 2.5em;
+}
+
+/* Position bubbles */
+$itemAngle: 360deg / ($items + $seperators);
+@for $i from 1 through $items {
+	.li:nth-of-type(#{$i}) {
+		animation-delay: 0s - ($i - 1)/2;
+		.a {
+			transform:
+				rotate(calc(#{-$itemAngle * ($i - 1)} + var(--rotateTimes) * #{$itemAngle})) translateY(9em)
+				rotate(calc(#{$itemAngle * ($i - 1)} - var(--rotateTimes) * #{$itemAngle})) rotateX(-$xAngle);
+		}
+	}
+}
+
+/* Animations */
+.rise {
+	animation: rise 1s ease-out;
+	.a {
+		animation: fadeOut 1s ease-out;
+		&.pop {
+			animation: pop 1s linear;
+			svg, span {
+				visibility: hidden;
+			}
+		}
+	}
+}
+
+@keyframes rise {
+	from {
+		transform: translateZ(0);
+	}
+	15% {
+		transform: translateZ(-1em);
+	}
+	to {
+		transform: translateZ(35em);
+	}
+}
+@keyframes fadeOut {
+	from, 15% {
+		opacity: 1;
+	}
+	50%, to {
+		opacity: 0;
+	}
+}
+@keyframes pop {
+	from {
+		margin: -5% 0 0 -5%;
+		width: 110%;
+		height: 110%;
+		opacity: 1;
+	}
+	10%, to {
+		margin: -20% 0 0 -20%;
+		width: 140%;
+		height: 140%;
+		opacity: 0;
+	}
+}
+@keyframes idle {
+	from, to {
+		transform: translate(-50%,-48%);
+	}
+	25% {
+		transform: translate(-52%,-50%);
+	}
+	50% {
+		transform: translate(-50%,-52%);
+	}
+	75% {
+		transform: translate(-48%,-50%);
+	}
+}

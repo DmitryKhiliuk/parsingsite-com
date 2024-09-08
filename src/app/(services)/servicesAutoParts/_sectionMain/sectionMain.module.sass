@@ -48,8 +48,11 @@
         width: 40%
         //height: calc(100vh - var(--heightHeaderTop) - var(--heightHeaderMain))
         height: auto
-        overflow: scroll
         padding-bottom: 20px
+        @media (max-height: 865px)
+          height: 100%
+          overflow: scroll
+          scrollbar-width: none
         //margin-top: 200px
         @media (max-width: 768px)
           width: 100%
