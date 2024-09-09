@@ -1,6 +1,6 @@
-$xAngle: 180deg;
+$xAngle: 75deg;
 $items: 6;
-$seperators: 0;
+$seperators: 2;
 
 .main {
 	//background-color: #002;
@@ -41,7 +41,7 @@ $seperators: 0;
 	height: 5em;
 	transform: translate(-50%,-50%);
 	.a {
-		box-shadow: 0 0 0 0.1em var(--grey) inset, 0 0 1em var(--grey) inset;
+		box-shadow: 0 0 0 0.1em var(--green) inset, 0 0 1em var(--green) inset;
 		color: currentColor;
 		display: inline-block;
 		text-decoration: none;
@@ -128,7 +128,7 @@ $itemAngle: 360deg / ($items + $seperators);
 		animation-delay: 0s - ($i - 1)/2;
 		.a {
 			transform:
-				rotate(calc(#{-$itemAngle * ($i - 1)} + var(--rotateTimes) * #{$itemAngle})) translateY(9em)
+				rotate(calc(#{-$itemAngle * ($i - 1)} + var(--rotateTimes) * #{$itemAngle})) translateY(18em)
 				rotate(calc(#{$itemAngle * ($i - 1)} - var(--rotateTimes) * #{$itemAngle})) rotateX(-$xAngle);
 		}
 	}

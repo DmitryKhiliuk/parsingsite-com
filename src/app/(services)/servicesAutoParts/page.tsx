@@ -50,7 +50,7 @@ const ServicesAutoParts = async () => {
     return (
         <div className={styles.main}>
             <SectionMain data={data.main}/>
-            <SectionBubble/>
+            <SectionBubble data={data.bubble}/>
             <SectionBook/>
             <SectionInterBlocks/>
             <SectionCards/>

@@ -12,53 +12,6 @@ export const BubbleMenu = ({item, callBack}: BubbleMenu) => {
     const rootRef = useRef<HTMLElement | null>(null);
     const listRef = useRef<HTMLUListElement | null>(null);
 
-    /*useEffect(() => {
-        const rise = (trigEl: HTMLAnchorElement) => {
-            trigEl.blur();
-
-            if (listRef.current) {
-                listRef.current.classList.add('rise');
-                trigEl.classList.add('pop');
-
-                setTimeout(() => {
-                    trigEl.focus();
-                    listRef.current?.classList.remove('rise');
-                    trigEl.classList.remove('pop');
-                }, 1000);
-            }
-        };
-
-        const handleFocus = (el: HTMLAnchorElement, di: number) => {
-            rootRef.current?.style.setProperty('--rotateTimes', di.toString());
-        };
-
-        const handleDoubleClick = (el: HTMLAnchorElement) => {
-            rise(el);
-        };
-
-        const handleKeyUp = (el: HTMLAnchorElement, e: KeyboardEvent) => {
-            if (e.key === 'Enter') {
-                rise(el);
-            }
-        };
-
-        const anchors = document.querySelectorAll('li a');
-        anchors.forEach((el) => {
-            const di = Number(el.getAttribute('data-item'));
-            el.addEventListener('focus', () => handleFocus(el as HTMLAnchorElement, di));
-            el.addEventListener('dblclick', () => handleDoubleClick(el as HTMLAnchorElement));
-            el.addEventListener('keyup', (e) => handleKeyUp(el as HTMLAnchorElement, e as unknown as KeyboardEvent));
-        });
-
-        return () => {
-            anchors.forEach((el) => {
-                const di = Number(el.getAttribute('data-item'));
-                el.removeEventListener('focus', () => handleFocus(el as HTMLAnchorElement, di));
-                el.removeEventListener('dblclick', () => handleDoubleClick(el as HTMLAnchorElement));
-                el.removeEventListener('keyup', (e) => handleKeyUp(el as HTMLAnchorElement, e as unknown as KeyboardEvent));
-            });
-        };
-    }, []);*/
 
     useEffect(() => {
         rootRef.current?.style.setProperty('--rotateTimes', item.toString());
@@ -100,22 +53,22 @@ export const BubbleMenu = ({item, callBack}: BubbleMenu) => {
                                  height="64px" viewBox="0 0 64 64">
                                 <polyline
                                     fill="none"
-                                    stroke="#fff"
+                                    stroke="#000"
                                     strokeWidth="6"
                                     strokeMiterlimit="10"
                                     points="20,56.698 20,14.813 57,3.995 57,45.881"
                                 />
                                 <path
-                                    fill="#fff"
+                                    fill="#000"
                                     d="M13.5,48.612c5.247,0,9.5,3.443,9.5,7.698c0,4.252-4.253,7.697-9.5,7.697c-5.245,0-9.5-3.445-9.5-7.697
 					C4,52.056,8.255,48.612,13.5,48.612z"
                                 />
                                 <path
-                                    fill="#fff"
+                                    fill="#000"
                                     d="M50.503,38.621c5.245,0,9.497,3.445,9.497,7.698c0,4.252-4.252,7.697-9.497,7.697c-5.251,0-9.503-3.445-9.503-7.697
 					C41,42.066,45.252,38.621,50.503,38.621z"
                                 />
-                                <line fill="none" stroke="#fff" strokeWidth="6" strokeMiterlimit="10" x1="20"
+                                <line fill="none" stroke="#000" strokeWidth="6" strokeMiterlimit="10" x1="20"
                                       y1="27.163" x2="57.016" y2="16.362"/>
                             </svg>
                             <span>Music</span>
@@ -142,27 +95,27 @@ export const BubbleMenu = ({item, callBack}: BubbleMenu) => {
                                  width="64px"
                                  height="64px" viewBox="0 0 64 64">
                                 <path
-                                    fill="#fff"
+                                    fill="#5A7480"
                                     d="M32.008,49.836c1.928,0,3.496,1.559,3.496,3.499c0,1.939-1.567,3.499-3.496,3.499
 						c-1.935,0-3.502-1.56-3.502-3.499C28.506,51.395,30.074,49.836,32.008,49.836z"
                                 />
                                 <path
                                     fill="none"
-                                    stroke="#fff"
+                                    stroke="#5A7480"
                                     strokeWidth="6"
                                     strokeMiterlimit="10"
                                     d="M22.082,44.234L22.082,44.234c5.486-5.79,14.376-5.79,19.857,0l0,0"
                                 />
                                 <path
                                     fill="none"
-                                    stroke="#fff"
+                                    stroke="#5A7480"
                                     strokeWidth="6"
                                     strokeMiterlimit="10"
                                     d="M52.061,33.604c-11.055-11.605-28.993-11.619-40.064-0.031c-0.01,0.011-0.021,0.021-0.031,0.031l0,0"
                                 />
                                 <path
                                     fill="none"
-                                    stroke="#fff"
+                                    stroke="#5A7480"
                                     strokeWidth="6"
                                     strokeMiterlimit="10"
                                     d="M61.819,23.229C45.383,5.831,18.713,5.81,2.25,23.18c-0.014,0.017-0.03,0.032-0.046,0.049l0,0"
