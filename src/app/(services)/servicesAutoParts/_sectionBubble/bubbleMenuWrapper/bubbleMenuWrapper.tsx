@@ -15,24 +15,24 @@ export const BubbleMenuWrapper = ({data}: BubbleMenuWrapperType) => {
         setItem(item)
     }
 
-    /*const data = [
-        {title: 'title1', text: 'У нас можно заказать услуги парсера сайтов любой сложности. Парсинг помогает быстро собрать, обработать и проанализировать большие объёмы информации на различных сайтах. Дополнительно выполняют анализ и преобразование данных с целью их структурированного представления в Excel, CSV и JSON. Мы можем разработать программу парсер для любых сайтов для сравнения цен конкурентов и других необходимых задач.'},
-        {title: 'title2', text: 'fdsfsdffdsfsdffdsfsdffdsfsdffdsfsdffdsfsdffdsfsdffdsfsdffdsfsdf fdsfsdffdsfsdffdsfsdf fdsfsdffdsfsdf vfdsfsdffdsfsdffdsfsdfv'},
-        {title: 'title3', text: 'fdsfsdffdsfsdffdsfsdffdsfsdffdsf fdsfsdffdsfsdffdsfsdf fdsfsdffdsfsdf vfdsfsdffdsfsdffdsfsdfv'},
-        {title: 'title4', text: 'fdsfsdffdsfsdffdsfsdffdsfsdffdsfsdffdsfs dffdsfsdf fdsfsdffdsfsdf vfdsfsdffdsfsdffdsfsdfv'},
-        {title: 'title5', text: 'fdsfsdffdsfsdffdsfsdffdsfsdffdsfsdffdsfsdffdsfsdffdsfsdffdsfsdf fdsfsdffdsfsdffdsfsdf fdsfsdffdsfsdf vfdsfsdffdsfsdffdsfsdfv'},
-        {title: 'title6', text: 'fdsfsdffdsfsdffdsfsdffdsfsdffdsfsdffdsfsdffdsfsdffdsf fdsfsdffdsfsdf fdsfsdffdsfsdf vfdsfsdffdsfsdffdsfsdfv'},
-    ]*/
+    const changedData: any = Object.values(data)
+    console.log('changedata',Object.values(changedData))
+
 
     return (
         <div className={styles.main}>
             <div className={styles.container}>
                 <div className={styles.menu}>
-                    <BubbleMenu item={item} callBack={handler}/>
+                    <BubbleMenu item={item} callBack={handler} data={changedData}/>
                 </div>
                 <div className={styles.content}>
-                    <div className={styles.title}><Htag tag={'h3'}>{data[item].title}</Htag></div>
-                    <div className={styles.text}>{data[item].text}</div>
+                    <div className={styles.title}><Htag tag={'h3'}>{changedData[item].title}</Htag></div>
+                    {Object.values(changedData[item]).map((el, index) => {
+                        if (index > 1) {
+                            return <div key={index} className={styles.text}>{`${el}`}</div>
+                        }
+                    })}
+                    <div className={styles.text}>{changedData[item].text_1}</div>
                 </div>
             </div>
         </div>
