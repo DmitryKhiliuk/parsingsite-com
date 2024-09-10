@@ -77,7 +77,6 @@ export const SectionBook = ({data}: SectionBookType) => {
                     useMouseEvents={true} swipeDistance={30} showPageCorners={false} disableFlipByClick={false}
                 >
                     {dataPages.map((el: any, index) => {
-                        console.log(el.list)
                         return <div key={index} className={styles.page}>
                             <div className={styles.pageTitle}><Htag tag={'h6'}>{el.title}</Htag></div>
                             {Object.values(el.list).map((item: any, index) => {

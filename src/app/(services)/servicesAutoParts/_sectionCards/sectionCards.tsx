@@ -1,18 +1,24 @@
 import React from 'react';
 import styles from './sectionCards.module.sass'
 import {Htag} from "@/components/Htag";
-import {monitoringCardsService} from "@/data/monitoringSevice";
 import {InfoCard} from "@/components/infoCard";
 import Image from "next/image";
 
-export const SectionCards = () => {
+interface SectionCardsType {
+    data: any
+}
+
+export const SectionCards = ({data}: SectionCardsType) => {
+
+    const dataCards = Object.values(data.cards)
+
     return (
         <section className={styles.main}>
             <div className={styles.container}>
-                <div className={styles.title}> <Htag tag={'h2'}>Преимущества мониторинга цен</Htag></div>
-                <div className={styles.subTitle}>Мониторинг цен на товары предоставляет следующие возможности для бизнеса:</div>
+                <div className={styles.title}> <Htag tag={'h2'}>{data.title}</Htag></div>
+                <div className={styles.subTitle}>{data.description}</div>
                 <div className={styles.cards}>
-                    {monitoringCardsService.map((el) => {
+                    {dataCards.map((el: any) => {
                         return <InfoCard key={el.id} id={el.id} image={
                             <Image
                                 src={el.src}

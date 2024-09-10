@@ -52,9 +52,9 @@ const ServicesAutoParts = async () => {
             <SectionMain data={data.main}/>
             <SectionBubble data={data.bubbles}/>
             <SectionBook data={data.book}/>
-            <SectionInterBlocks/>
-            <SectionCards/>
-            <SectionTable/>
+            <SectionInterBlocks data={data.image_blocks}/>
+            <SectionCards data={data.cards}/>
+            <SectionTable data={data.table}/>
             <OrderParser visible={false}/>
         </div>
     );

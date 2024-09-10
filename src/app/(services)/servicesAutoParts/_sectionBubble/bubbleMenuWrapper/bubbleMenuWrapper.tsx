@@ -16,7 +16,6 @@ export const BubbleMenuWrapper = ({data}: BubbleMenuWrapperType) => {
     }
 
     const changedData: any = Object.values(data)
-    console.log('changedata',Object.values(changedData))
 
 
     return (
