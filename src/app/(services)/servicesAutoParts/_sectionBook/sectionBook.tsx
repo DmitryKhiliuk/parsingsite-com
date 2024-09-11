@@ -7,7 +7,6 @@ import PageDown from "../../../../../public/sliderIcons/pageUp.svg";
 import PageUp from "../../../../../public/sliderIcons/pageDown.svg";
 import {CarouselComponent} from "@/components/carouselComponent";
 import {Divider} from "primereact/divider";
-import {log} from "node:util";
 
 interface SectionBookType {
     data: any
@@ -49,7 +48,6 @@ export const SectionBook = ({data}: SectionBookType) => {
 
     const previous = () => {
         if (bookRef.current) {
-            console.log(bookRef)
             bookRef.current.pageFlip().flipPrev();
         }
     }
@@ -60,15 +58,33 @@ export const SectionBook = ({data}: SectionBookType) => {
         }
     }
 
+
+
+    const getWidth = () => {
+        if (window.innerWidth <= 625 && window.innerWidth > 400) {
+            return window.innerWidth - 50
+        }
+        if (window.innerWidth <= 400) {
+            return 375
+        }
+        return 600
+    }
+
+    const width = getWidth()
+
     return (
         <div className={styles.main}>
             <div className={styles.container}>
 
                 <div className={styles.title}><Htag tag={'h2'}>Заголовок второго блока</Htag></div>
+                <div className={styles.buttonsPage}>
+                    <PageUp onClick={previous}/>
+                    <PageDown onClick={next}/>
+                </div>
                 <HTMLFlipBook
                     ref={bookRef}
                     className={styles.book}
-                    width={600}
+                    width={width}
                     height={700}
                     style={{}}
                     autoSize={true} startPage={0} size={'fixed'} minWidth={0} maxWidth={0}
@@ -79,23 +95,28 @@ export const SectionBook = ({data}: SectionBookType) => {
                     {dataPages.map((el: any, index) => {
                         return <div key={index} className={styles.page}>
                             <div className={styles.pageTitle}><Htag tag={'h6'}>{el.title}</Htag></div>
+                            <div className={styles.icon}>
+                                <span className={index % 2 ? 'pi pi-refresh' : 'pi pi-replay'}
+                                      style={{
+                                          position: "absolute",
+                                          top: 10,
+                                          left: index % 2 ? 'initial' : 20,
+                                          right: index % 2 ? 20 : 'initial'
+                                      }}/>
+                            </div>
                             {Object.values(el.list).map((item: any, index) => {
                                 if (Object.values(el.list)[index]) {
                                     return <div key={index} className={styles.subBlock}>
-                                    <div key={index} className={styles.text}>
+                                        <div key={index} className={styles.text}>
                                         {item}
+                                        </div>
+                                        <Divider/>
                                     </div>
-                                    <Divider/>
-                                </div>
                                 }
                             })}
                         </div>
                     })}
-                        </HTMLFlipBook>
-                        <div className={styles.buttonsPage}>
-                    <PageUp onClick={previous}/>
-                    <PageDown onClick={next}/>
-                </div>
+                </HTMLFlipBook>
             </div>
         </div>
 
