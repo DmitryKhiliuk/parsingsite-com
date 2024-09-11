@@ -3,6 +3,7 @@ import styles from './sectionCards.module.sass'
 import {Htag} from "@/components/Htag";
 import {InfoCard} from "@/components/infoCard";
 import Image from "next/image";
+import {CarouselComponent} from "@/components/carouselComponent";
 
 interface SectionCardsType {
     data: any
@@ -30,9 +31,9 @@ export const SectionCards = ({data}: SectionCardsType) => {
                         } title={el.title} text={el.text} type={'service'}/>
                     })}
                 </div>
-                {/*<div className={styles.slider}>
-                    <CarouselComponent data={monitoringCardsService} comp={'infoCard'}/>
-                </div>*/}
+                <div className={styles.slider}>
+                    <CarouselComponent data={dataCards} comp={'infoCard'}/>
+                </div>
             </div>
         </section>
     );
