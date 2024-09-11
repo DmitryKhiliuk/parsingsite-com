@@ -96,13 +96,13 @@ export const SectionBook = ({data}: SectionBookType) => {
                         return <div key={index} className={styles.page}>
                             <div className={styles.pageTitle}><Htag tag={'h6'}>{el.title}</Htag></div>
                             <div className={styles.icon}>
-                                <span className={index % 2 ? 'pi pi-refresh' : 'pi pi-replay'}
+                                {(index !== 0 && index !== dataPages.length - 1) && <span className={index % 2 ? 'pi pi-refresh' : 'pi pi-replay'}
                                       style={{
                                           position: "absolute",
                                           top: 10,
                                           left: index % 2 ? 'initial' : 20,
                                           right: index % 2 ? 20 : 'initial'
-                                      }}/>
+                                      }}/>}
                             </div>
                             {Object.values(el.list).map((item: any, index) => {
                                 if (Object.values(el.list)[index]) {

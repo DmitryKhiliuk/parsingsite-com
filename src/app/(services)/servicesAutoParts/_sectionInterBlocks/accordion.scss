@@ -1,164 +1,176 @@
 $component: '.c-accordion';
 
 :root {
- //font-family: "Poppins", sans-serif;
-   color: #fff;
+  //font-family: "Poppins", sans-serif;
+  color: #fff;
 
 
- --color-primary: #3E66A0;
+  --color-primary: var(--dark_green);
 
 
- --cover-placeholder: var(--color-primary);
+  --cover-placeholder: var(--color-primary);
 }
 
 .main {
- height: 400px;
- max-width: 1440px;
- margin: 0 auto;
- #{$component} {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  height: 100%;
-  display: flex;
-  flex: 1 1 auto;
-  overflow: hidden;
-
-  &__item {
-   --cover: var(--cover-placeholder);
-   background: var(--cover);
-   background-position: center center;
-   background-size: cover;
-   background-color: var(--cover-placeholder);
-   //background-blend-mode: linear-gradient(180deg, rgba(15, 15, 15, 0) 0%, #111111 100%);
-
-   position: relative;
-   flex-grow: 1;
-   height: 100%;
-   width: 100px;
-   min-width: 2.05rem;
-   transition: all .3s ease-in-out;
-
-
-   &:hover, &:focus-within, &:target {
-    _flex-grow: 2;
-    width: 50%;
-    background-color: transparent;
+  background: var(--black);
+  color: var(--white);
+  .container {
+    height: 800px;
+    max-width: 1440px;
+    margin: 0 auto;
+    .text {
+      text-align: center;
+      padding: 80px 0 ;
+      display: flex;
+      flex-direction: column;
+      gap: 20px
+    }
 
     #{$component} {
-     &__title {
-      &--hover-hide {
-       max-height: 0;
-       opacity: 0;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      height: 50%;
+      display: flex;
+      flex: 1 1 auto;
+      overflow: hidden;
+
+      &__item {
+        --cover: var(--cover-placeholder);
+        background: var(--cover);
+        background-position: center center;
+        background-size: cover;
+        background-color: var(--cover-placeholder);
+        //background-blend-mode: linear-gradient(180deg, rgba(15, 15, 15, 0) 0%, #111111 100%);
+
+        position: relative;
+        flex-grow: 1;
+        height: 100%;
+        width: 100px;
+        min-width: 2.05rem;
+        transition: all .3s ease-in-out;
+
+
+        &:hover, &:focus-within, &:target {
+          _flex-grow: 2;
+          width: 50%;
+          background-color: transparent;
+          //background: var(--cover);                // зеленая картинка увеличенная
+
+          #{$component} {
+            &__title {
+              &--hover-hide {
+                max-height: 0;
+                opacity: 0;
+              }
+
+              &--hover-show {
+                opacity: 1;
+              }
+            }
+
+            &__description {
+              opacity: 1;
+            }
+          }
+        }
+
+        &:hover {
+          cursor: pointer;
+        }
       }
 
-      &--hover-show {
-       opacity: 1;
+      &__action {
+        position: absolute;
+        display: flex;
+        justify-content: center;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(15, 15, 15, 0.75);
+        background: linear-gradient(180deg, rgba(15, 15, 15, 0) 0%, #111111 100%);
+        text-decoration: none;
       }
-     }
 
-     &__description {
-      opacity: 1;
-     }
+      &__title {
+        color: white;
+        margin: 0;
+        max-height: 100%;
+        transition: all .3s ease-in-out;
+        overflow: hidden;
+
+        &--hover-show {
+          opacity: 0;
+          width: 100%;
+
+        }
+
+        &--hero {
+          font-size: 4rem;
+          line-height: 100%;
+          font-weight: 700;
+          text-transform: uppercase;
+          margin-left: -145px;
+        }
+      }
+
+      &__aside {
+        padding: 1rem;
+        position: absolute;
+        height: 100%;
+        right: 1rem;
+        bottom: 0;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+
+        &:before {
+          content: '+';
+          color: #fff;
+          margin-bottom: 1rem;
+          font-size: 2rem;
+          display: inline-block;
+        }
+
+        &:after {
+          content: '';
+          flex-grow: 1;
+          width: 1px;
+          display: block;
+          margin-top: 1rem;
+          background-color: rgba(255, 255, 255, .2);
+        }
+      }
+
+      &__content {
+        //padding: 24rem 4.5rem 0rem 8rem;
+        width: 55%;
+        text-align: left;
+        line-height: 4px;
+        font-size: 16px;
+
+        left: -50rem;
+
+      }
+
+      &__description {
+        color: white;
+        font-weight: 500;
+        line-height: 120%;
+        overflow-y: auto;
+        overflow-x: hidden;
+        height: 100%;
+        opacity: 0;
+        transition: all .3s ease-in-out;
+        margin-left: -145px;
+        width: 85%;
+      }
     }
-   }
-
-   &:hover {
-    cursor: pointer;
-   }
   }
-
-  &__action {
-   position: absolute;
-   display: flex;
-   justify-content: center;
-   top: 0;
-   left: 0;
-   width: 100%;
-   height: 100%;
-   background-color: rgba(15, 15, 15, 0.75);
-   background: linear-gradient(180deg, rgba(15, 15, 15, 0) 0%, #111111 100%);
-   text-decoration: none;
-  }
-
-  &__title {
-   color: white;
-   margin: 0;
-   max-height: 100%;
-   transition: all .3s ease-in-out;
-   overflow: hidden;
-
-   &--hover-show {
-    opacity: 0;
-    width: 100%;
-
-   }
-
-   &--hero {
-    font-size: 4rem;
-    line-height: 100%;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-left: -145px;
-   }
-  }
-
-  &__aside {
-   padding: 1rem;
-   position: absolute;
-   height: 100%;
-   right: 1rem;
-   bottom: 0;
-   writing-mode: vertical-rl;
-   transform: rotate(180deg);
-   display: flex;
-   align-items: center;
-   flex-wrap: nowrap;
-   white-space: nowrap;
-
-   &:before {
-    content: '+';
-    color: #fff;
-    margin-bottom: 1rem;
-    font-size: 2rem;
-    display: inline-block;
-   }
-
-   &:after {
-    content: '';
-    flex-grow: 1;
-    width: 1px;
-    display: block;
-    margin-top: 1rem;
-    background-color: rgba(255, 255, 255, .2);
-   }
-  }
-
-  &__content {
-   //padding: 24rem 4.5rem 0rem 8rem;
-   width: 55%;
-   text-align: left;
-   line-height: 4px;
-   font-size: 16px;
-
-   left: -50rem;
-
-  }
-
-  &__description {
-   color: white;
-   font-weight: 500;
-   line-height: 120%;
-   overflow-y: auto;
-   overflow-x: hidden;
-   height: 100%;
-   opacity: 0;
-   transition: all .3s ease-in-out;
-   margin-left: -145px;
-   width: 85%;
-
-  }
- }
 }
 
 
