@@ -2,6 +2,7 @@ import React from 'react';
 import './accordion.scss'
 import Image from "next/image";
 import {Htag} from "@/components/Htag";
+import {CarouselComponent} from "@/components/carouselComponent";
 
 
 interface SectionInterBlocksType {
@@ -50,6 +51,9 @@ export const SectionInterBlocks = ({data}: SectionInterBlocksType) => {
                         </li>
                     })}
                 </ul>
+            </div>
+            <div className={'slider'}>
+                <CarouselComponent data={dataBlocks} comp={'imageCard'}/>
             </div>
         </div>
 

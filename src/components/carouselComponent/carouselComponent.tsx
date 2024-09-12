@@ -19,11 +19,12 @@ import {InfoCard} from "@/components/infoCard";
 import {ArtCard} from "@/components/artCard";
 import {ProductCard} from "@/components/productCard";
 import {PersonalCard} from "@/app/about/_personalCard";
+import {ImageCard} from "@/app/(services)/servicesAutoParts/_sectionInterBlocks/imageCard";
 
 interface CarouselComponentPropsType {
     data: any
     title?: string,
-    comp: 'client' | 'about'| 'infoCard' | 'artCard' | 'productCard' | 'personal',
+    comp: 'client' | 'about'| 'infoCard' | 'artCard' | 'productCard' | 'personal' | 'imageCard',
     size?: string,
 }
 
@@ -72,7 +73,6 @@ export const CarouselComponent = ({data, title, comp, size}: CarouselComponentPr
         variableWidth: true,
         adaptiveHeight: true
     };
-
     return (
         <section >
             <div className={cn(styles.main)} style={comp==='productCard'? {paddingBottom: "40px"} : {marginBottom: 0}}>
@@ -80,9 +80,9 @@ export const CarouselComponent = ({data, title, comp, size}: CarouselComponentPr
                     <div className={styles.title} style={comp==='productCard'? {display: "none"} : {display: 'block'}}>
                         <Htag tag={'h2'}>{title}</Htag>
                     </div>
-                    <div className={styles.buttonsTitle} >
-                        <PageDown onClick={previous}/>
-                        <PageUp onClick={next}/>
+                    <div className={styles.buttonsTitle}>
+                        <PageDown onClick={previous} style={{stroke: comp==='imageCard' ? '#FFF' : '#242424'}}/>
+                        <PageUp onClick={next} style={{stroke: comp==='imageCard' ? '#FFF' : '#242424'}}/>
                     </div>
                 </div>
                 <Slider {...settings} ref={slider => {
@@ -112,6 +112,7 @@ export const CarouselComponent = ({data, title, comp, size}: CarouselComponentPr
                                                                     slug={el.slug}
                             />}
                             {comp === 'personal' && <PersonalCard key={el.id} id={el.id} url={el.url} name={el.name} desc={el.desc} role={el.role} contacts={el.contacts}/>}
+                            {comp === 'imageCard' && <ImageCard key={el.id} url={el.url} title={el.title} desc={el.desc}/>}
                         </div>
                     })}
                 </Slider>
