@@ -20,8 +20,7 @@ export const Numbers = ({version,data}: NumbersPropsType) => {
 
                     <div className={styles.line}></div>
                     <div className={styles.text}><p>{data.item_1.desc}</p></div>
-                    <div className={styles.value}><span><Htag tag={'h2'}>+</Htag></span><Htag
-                        tag={'h2'}>{data.item_1.number}</Htag></div>
+                    <div className={styles.value}><p className={styles.numb}>+</p><p>{data.item_1.number}</p></div>
                     {/*<div style={{width: '100%', height: '100%'}}>
                         <BackgroundBlock/>
                     </div>*/}
@@ -29,20 +28,17 @@ export const Numbers = ({version,data}: NumbersPropsType) => {
                 <div className={styles.item}>
                     <div className={styles.line}></div>
                     <div className={styles.text}><p>{data.item_2.desc}</p></div>
-                    <div className={styles.value}><span><Htag tag={'h2'}>+</Htag></span><Htag
-                        tag={'h2'}>{data.item_2.number}</Htag></div>
+                    <div className={styles.value}><p className={styles.numb}>+</p><p>{data.item_2.number}</p></div>
                 </div>
                 <div className={styles.item}>
                     <div className={styles.line}></div>
                     <div className={styles.text}><p>{data.item_3.desc}</p></div>
-                    <div className={styles.value}><Htag tag={'h2'}>{data.item_3.number}</Htag><span><Htag
-                        tag={'h2'}>%</Htag></span></div>
+                    <div className={styles.value}><p className={styles.numb}>+</p><p>{data.item_3.number}</p></div>
                 </div>
                 <div className={styles.item}>
                     <div className={styles.line}></div>
                     <div className={styles.text}><p>{data.item_4.desc}</p></div>
-                    <div className={styles.value}><span><Htag tag={'h2'}>+</Htag></span><Htag
-                        tag={'h2'}>{data.item_4.number}</Htag></div>
+                    <div className={styles.value}><p className={styles.numb}>+</p><p>{data.item_4.number}</p></div>
                 </div>
 
             </div>

@@ -25,6 +25,7 @@ export const links: LinksType[] = [
     {name: 'Цены', path: PRICE},
     {name: 'Каталог', path: CATALOG},
     {name: 'О нас', path: ABOUT},
+    {name: 'Блог', path: BLOG},
     {name: 'Контакты', path: CONTACTS},
     {name: 'Клиентам', path: PRIVATE},
 ]

@@ -62,7 +62,7 @@ export const ServiceHeadSection = ({element, name}: ServiceHeadSectionPropsType)
                 <header className={styles.header}>
                     <div className={styles.title}>
                         <div className={styles.numb}>
-                            <Htag tag={'h5'}>{`0${element+1}`}</Htag>
+                            <p>{`0${element+1}`}</p>
                         </div>
                         <Htag tag={'h6'}>{name.toUpperCase()}</Htag>
                     </div>

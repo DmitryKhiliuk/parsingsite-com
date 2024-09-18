@@ -11,7 +11,7 @@ import Drop from '../../../../public/icons/dropBlackIcon.svg'
 import Lock from '../../../../public/icons/lock.svg'
 import {dropDownLinks, links} from "@/data/menuItems";
 import {
-    ABOUT, AI, AUTH,
+    ABOUT, AI, AUTH, BLOG,
     CATALOG,
     CATEGORY,
     CONTACTS, FINANCE,
@@ -131,6 +131,13 @@ export const Menu = () => {
                     <span>{separate}</span>
                 </li>
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
+                    <Link className={cn(styles.link, pathname.includes('blog') && !openServices && styles.active)}
+                          href={`${BLOG}/categories/all?per_page=9`}>
+                        <Htag tag={'link'}>{'Блог'}</Htag>
+                    </Link>
+                    <span>{separate}</span>
+                </li>
+                <li className={styles.item} onClick={() => setOpenServices(null)}>
                     <Link className={cn(styles.link, pathname === CONTACTS && !openServices && styles.active)}
                           href={CONTACTS}>
                         <Htag tag={'link'}>{'Контакты'}</Htag>
@@ -139,13 +146,14 @@ export const Menu = () => {
                 </li>
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
                     <span className={styles.itemDrop}>
-                        <Link className={cn(styles.link, (pathname === AUTH || pathname === PROFILE || pathname === FINANCE || pathname === SUPPORT) && !openServices && styles.active)}
-                              href={PRIVATE}>
+                        <Link
+                            className={cn(styles.link, (pathname === AUTH || pathname === PROFILE || pathname === FINANCE || pathname === SUPPORT) && !openServices && styles.active)}
+                            href={PRIVATE}>
                             <Htag tag={'link'}>Клиентам</Htag>
                         </Link>
                         <Lock
                             fill={pathname === AUTH ? '#279400' : '#242424'}
-                            style={{opacity:visibleLock?0:1, cursor: 'pointer', position: 'relative', top: -1}}/>
+                            style={{opacity: visibleLock ? 0 : 1, cursor: 'pointer', position: 'relative', top: -1}}/>
                     </span>
                 </li>
             </ol>
