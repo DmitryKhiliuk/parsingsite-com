@@ -8,7 +8,6 @@ interface SectionMainInterface {
 }
 
 export const SectionMain = ({data}:SectionMainInterface) => {
-    console.log(Object.values(data.List))
     return (
         <section className={styles.main}>
             <video autoPlay muted loop className={styles.video} >
@@ -32,31 +31,6 @@ export const SectionMain = ({data}:SectionMainInterface) => {
                                 <div className={styles.desc_text}>{el.text_1}</div>
                             </div>
                         })}
-{/*
-                        <div className={styles.desc_title}><Htag tag={'h6'}>Lorem ipsum dolor sit.</Htag></div>
-                        <div className={styles.divider}></div>
-                        <div className={styles.desc_text}>Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                            Adipisci aliquam aut corporis dignissimos eius enim et illo quis. Ad adipisci consectetur
-                            consequatur, culpa dolorem eos ipsa iste quod velit voluptatibus?
-                        </div>
-                        <div className={styles.desc_title}><Htag tag={'h6'}>Lorem ipsum dolor sit.</Htag></div>
-                        <div className={styles.divider}></div>
-                        <div className={styles.desc_text}>Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                            Adipisci aliquam aut corporis dignissimos eius enim et illo quis. Ad adipisci consectetur
-                            consequatur, culpa dolorem eos ipsa iste quod velit voluptatibus?
-                        </div>
-                        <div className={styles.desc_title}><Htag tag={'h6'}>Lorem ipsum dolor sit.</Htag></div>
-                        <div className={styles.divider}></div>
-                        <div className={styles.desc_text}>Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                            Adipisci aliquam aut corporis dignissimos eius enim et illo quis. Ad adipisci consectetur
-                            consequatur, culpa dolorem eos ipsa iste quod velit voluptatibus?
-                        </div>
-                        <div className={styles.desc_title}><Htag tag={'h6'}>Lorem ipsum dolor sit.</Htag></div>
-                        <div className={styles.divider}></div>
-                        <div className={styles.desc_text}>Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                            Adipisci aliquam aut corporis dignissimos eius enim et illo quis. Ad adipisci consectetur
-                            consequatur, culpa dolorem eos ipsa iste quod velit voluptatibus?
-                        </div>*/}
                     </div>
                 </div>
             </div>
