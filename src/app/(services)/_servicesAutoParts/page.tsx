@@ -1,15 +1,15 @@
 import React from 'react';
-import {SectionMain} from "@/app/(services)/servicesAutoParts/_sectionMain";
+import {SectionMain} from "@/app/(services)/_servicesAutoParts/_sectionMain";
 import styles from './servicesAutoParts.module.sass'
-import {SectionBook} from "@/app/(services)/servicesAutoParts/_sectionBook";
-import {SectionCards} from "@/app/(services)/servicesAutoParts/_sectionCards";
-import {SectionTable} from "@/app/(services)/servicesAutoParts/_sectionTable";
+import {SectionBook} from "@/app/(services)/_servicesAutoParts/_sectionBook";
+import {SectionCards} from "@/app/(services)/_servicesAutoParts/_sectionCards";
+import {SectionTable} from "@/app/(services)/_servicesAutoParts/_sectionTable";
 import {OrderParser} from "@/app/_orderParser";
-import {SectionInterBlocks} from "@/app/(services)/servicesAutoParts/_sectionInterBlocks";
+import {SectionInterBlocks} from "@/app/(services)/_servicesAutoParts/_sectionInterBlocks";
 import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import type {Metadata} from "next";
-import {SectionBubble} from "@/app/(services)/servicesAutoParts/_sectionBubble";
+import {SectionBubble} from "@/app/(services)/_servicesAutoParts/_sectionBubble";
 
 async function getDataPage() {
 

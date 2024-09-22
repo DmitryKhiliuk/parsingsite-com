@@ -19,7 +19,7 @@ import {InfoCard} from "@/components/infoCard";
 import {ArtCard} from "@/components/artCard";
 import {ProductCard} from "@/components/productCard";
 import {PersonalCard} from "@/app/about/_personalCard";
-import {ImageCard} from "@/app/(services)/servicesAutoParts/_sectionInterBlocks/imageCard";
+import {ImageCard} from "@/app/(services)/_servicesAutoParts/_sectionInterBlocks/imageCard";
 
 interface CarouselComponentPropsType {
     data: any
