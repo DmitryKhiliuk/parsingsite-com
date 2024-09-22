@@ -14,6 +14,8 @@ export const Htag = ({ tag, children}: HtagProps):ReactElement | null => {
            return <h1 className={styles.h2}>{children}</h1>
        case 'h2':
            return <h2 className={styles.h2}>{children}</h2>
+       case 'h2cards':
+           return <h2 className={styles.h5}>{children}</h2>
        case "h3":
            return <h3 className={styles.h3}>{children}</h3>
        case "h3cards":
@@ -22,6 +24,8 @@ export const Htag = ({ tag, children}: HtagProps):ReactElement | null => {
            return <h3 className={styles.h6}>{children}</h3>
        case "h4":
            return <h4 className={styles.h4}>{children}</h4>
+       case "h4accord":
+           return <h4 className={styles.h7}>{children}</h4>
        case "h5":
            return <h5 className={styles.h5}>{children}</h5>
        case "h6":

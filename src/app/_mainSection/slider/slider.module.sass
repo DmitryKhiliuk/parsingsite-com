@@ -1,3 +1,4 @@
+@import "src/styles/mixins.sass"
 .slider
   height: 468px
   width: 100%
@@ -65,6 +66,10 @@
         align-items: center
         gap: 10px
         width: 182px
+        .link
+          @include text(600, 20px, 130%)
+          @media (max-width: 1024px)
+            @include text(600, 16px, 130%)
       .pages
         display: flex
         justify-content: space-between

@@ -1,3 +1,4 @@
+@import "src/styles/mixins.sass"
 .main
 
   //position: relative
@@ -52,6 +53,10 @@
       height: 200px
     .img
   .text
+    .title
+      @include text(600, 32px, 130%)
+      @media (max-width: 1024px)
+        @include text(600, 20px, 130%)
   .onlyCard
     height: 394px
     margin-bottom: 0

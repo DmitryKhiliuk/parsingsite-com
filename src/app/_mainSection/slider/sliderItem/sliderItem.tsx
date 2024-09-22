@@ -17,7 +17,7 @@ export const SliderItem = ({count, slide, data}: SliderItemPropsType) => {
     return (
         <div className={styles.item}>
             <div className={cn(styles.title, 'animate__animated animate__fadeInUp')}>
-                <Htag tag={'h5'}>
+                <Htag tag={'h2cards'}>
                     {data.title}
                 </Htag>
             </div>

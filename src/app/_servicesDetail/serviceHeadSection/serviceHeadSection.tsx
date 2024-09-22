@@ -64,7 +64,7 @@ export const ServiceHeadSection = ({element, name}: ServiceHeadSectionPropsType)
                         <div className={styles.numb}>
                             <p>{`0${element+1}`}</p>
                         </div>
-                        <Htag tag={'h6'}>{name.toUpperCase()}</Htag>
+                        <Htag tag={'h2cards'}>{name.toUpperCase()}</Htag>
                     </div>
                     <div className={styles.label}>
                         <span></span>

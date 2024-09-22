@@ -24,6 +24,7 @@ export const OurServices = ({data} : OurServicesPropsType) => {
             <div className={styles.container}>
                 <header className={styles.header}>
                     <Htag tag={'h2'}>Наши услуги</Htag>
+                    <Htag tag={'h3accord'}>Что мы предлагаем</Htag>
                 </header>
 
                 <nav className={styles.cards}>

@@ -62,7 +62,7 @@ export const AboutMain = ({data}: any) => {
                 <div className={styles.titleBox}>
 
                     <div className={styles.title}>
-                        <Htag tag={'h3'}>{data.title}</Htag>
+                        <Htag tag={'h2'}>{data.title}</Htag>
                     </div>
                 </div>
                 <div className={styles.content}>

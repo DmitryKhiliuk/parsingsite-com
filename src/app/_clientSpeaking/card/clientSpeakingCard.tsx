@@ -36,7 +36,7 @@ export const ClientSpeakingCard = ({img, title, desc}: CardPropsType) => {
 
             </div>
             <div className={styles.text}>
-                <Htag tag={'h6'}>{title}</Htag>
+                <p className={styles.title}>{title}</p>
                 <p>{desc}</p>
             </div>
         </div>

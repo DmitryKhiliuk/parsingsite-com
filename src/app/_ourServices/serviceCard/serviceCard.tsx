@@ -24,7 +24,7 @@ export const ServiceCard = ({name, number, img}:ServiceCardPropsType) => {
                 className={styles.img}
             />
             <div className={styles.name}>
-                <Htag tag={'h6'}>{name}</Htag>
+                <Htag tag={'h3accord'}>{name}</Htag>
             </div>
         </div>
     );

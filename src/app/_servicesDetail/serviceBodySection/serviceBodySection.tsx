@@ -21,6 +21,7 @@ export const ServiceBodySection = ({element, href, data}: ServiceBodySectionProp
                     <div className={styles.content}>
                         <div className={styles.info}>
                             <div className={styles.text}>
+                                <Htag tag={'h3accord'}>{data.subtitle}</Htag>
                                 <div className={styles.descripton}>
                                     {data.description}
                                 </div>
@@ -29,7 +30,7 @@ export const ServiceBodySection = ({element, href, data}: ServiceBodySectionProp
                                         return <div key={item.title} className={styles.item}>
                                             <div className={styles.titleBox}>
                                                 <div className={styles.point}></div>
-                                                <div className={styles.title}><Htag tag={'h7'}>{item.title}</Htag></div>
+                                                <div className={styles.title}><Htag tag={'h4accord'}>{item.title}</Htag></div>
                                             </div>
                                             <div className={styles.body}>
                                                 {item.text}

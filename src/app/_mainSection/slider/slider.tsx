@@ -210,7 +210,7 @@ export const Slider = ({data}: SliderPropsType) => {
                 </div>
                 <div className={styles.symbols}>
                     <Link href={PRICE}><div className={styles.price}>
-                       <Htag tag={'h7'}>УЗНАТЬ ЦЕНЫ</Htag>
+                       <p className={styles.link}>УЗНАТЬ ЦЕНЫ</p>
                         {arrow}
                     </div></Link>
                     <div className={styles.pages}>

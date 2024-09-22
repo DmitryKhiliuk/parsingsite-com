@@ -20,7 +20,7 @@ export const Footer = () => {
                     <div className={styles.mobile}>
                         <Accordion>
                             <AccordionTab
-                                header={<div className={styles.header}><Htag tag={'h6'}>МЕНЮ</Htag></div>}>
+                                header={<div className={styles.header}><Htag tag={'h5'}>МЕНЮ</Htag></div>}>
                                 <ol className={styles.listMob}>
                                     {linksFooter.map((el) => {
                                         return <li key={el.name} className={styles.itemMob}><Link
@@ -29,7 +29,7 @@ export const Footer = () => {
                                 </ol>
                             </AccordionTab>
                             <AccordionTab className={styles.acc}
-                                          header={<div className={styles.header}><Htag tag={'h6'}>УСЛУГИ</Htag></div>}>
+                                          header={<div className={styles.header}><Htag tag={'h5'}>УСЛУГИ</Htag></div>}>
                                 <ol className={styles.listMob}>
                                     {dropDownLinks.map((el) => {
                                         return <li key={el.name} className={styles.itemMob}><Link
@@ -38,7 +38,7 @@ export const Footer = () => {
                                 </ol>
                             </AccordionTab>
                             <AccordionTab className={styles.acc}
-                                header={<div className={styles.header}><Htag tag={'h6'}>КОНТАКТЫ</Htag></div>}>
+                                header={<div className={styles.header}><Htag tag={'h5'}>КОНТАКТЫ</Htag></div>}>
                                 <ol className={styles.listMob}>
                                     {contacts.map((el) => {
                                         return <li key={el} className={styles.itemMob}><Link href={'#'}>{el}</Link></li>
@@ -53,7 +53,7 @@ export const Footer = () => {
                     <p>© parsingsite.ru — Парсинг сайтов и мониторинг цен</p>
                 </div>
                 <div className={cn(styles.box, styles.menuBox)}>
-                <Htag tag={'h6'}>МЕНЮ</Htag>
+                <Htag tag={'h5'}>МЕНЮ</Htag>
                     <ol className={styles.list}>
                         {linksFooter.map((el) => {
                             return <li key={el.name} className={styles.item}><Link href={el.path}>{el.name}</Link></li>
@@ -61,7 +61,7 @@ export const Footer = () => {
                     </ol>
                 </div>
                 <div className={cn(styles.box, styles.servicesBox)}>
-                    <Htag tag={'h6'}>УСЛУГИ</Htag>
+                    <Htag tag={'h5'}>УСЛУГИ</Htag>
                     <ol className={styles.list}>
                         {dropDownLinks.map((el) => {
                             return <li key={el.name} className={styles.item}><Link href={el.path}>{el.name}</Link></li>
@@ -69,7 +69,7 @@ export const Footer = () => {
                     </ol>
                 </div>
                 <div className={cn(styles.box, styles.contactsBox)}>
-                    <Htag tag={'h6'}>КОНТАКТЫ</Htag>
+                    <Htag tag={'h5'}>КОНТАКТЫ</Htag>
                     <ol className={styles.list}>
                         {contacts.map((el) => {
                             return <li key={el} className={styles.item}><Link href={'#'}>{el}</Link></li>
