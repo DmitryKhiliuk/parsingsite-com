@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from './sectionMain.module.sass'
 import {Htag} from "@/components/Htag";
-import {DynamicBlock} from "@/app/(services)/_servicesAutoParts/_sectionMain/dynamicBlock";
+import {DynamicBlock} from "@/app/(services)/servicesAutoParts/_sectionMain/dynamicBlock";
 
 interface SectionMainInterface {
     data: any

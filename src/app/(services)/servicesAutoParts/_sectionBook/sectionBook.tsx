@@ -61,10 +61,10 @@ export const SectionBook = ({data}: SectionBookType) => {
 
 
     const getWidth = () => {
-        if (window.innerWidth <= 625 && window.innerWidth > 400) {
+        if (typeof window !== "undefined" && window.innerWidth <= 625 && window.innerWidth > 400) {
             return window.innerWidth - 50
         }
-        if (window.innerWidth <= 400) {
+        if (typeof window !== "undefined" && window.innerWidth <= 400 && typeof window !== "undefined") {
             return 375
         }
         return 600

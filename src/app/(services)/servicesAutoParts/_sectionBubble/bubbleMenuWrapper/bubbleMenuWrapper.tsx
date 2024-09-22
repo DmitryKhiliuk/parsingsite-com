@@ -1,6 +1,6 @@
 'use client'
 import React, {useState} from 'react';
-import {BubbleMenu} from "@/app/(services)/_servicesAutoParts/_sectionBubble/bubbleMenuWrapper/bubbleMenu";
+import {BubbleMenu} from "@/app/(services)/servicesAutoParts/_sectionBubble/bubbleMenuWrapper/bubbleMenu";
 import styles from './bubbleMenuWrapper.module.sass'
 import {Htag} from "@/components/Htag";
 
