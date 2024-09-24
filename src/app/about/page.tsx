@@ -19,13 +19,6 @@ const crumbs: CrumbsType[] = [
     {label: 'О нас', url: ABOUT},
 ]
 
-export const metadata: Metadata = {
-    title: "О нас - Парсинг сайтов",
-    description: "О нас - . Парсинг сайтов .Заказать парсинг сайтов, товаров. Получение и обновление данных в Excel формате.",
-};
-
-
-
 async function getDataPage() {
 
     const url = `${WP}/about?acf_format=standard`
@@ -48,6 +41,16 @@ async function getDataPage() {
     })
 
     return response.json()
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+    const dataPage = await getDataPage();
+    const seo = dataPage[0].acf.seo;
+    return {
+        title: seo.title,
+        description: seo.description,
+        keywords: seo.keywords,
+    };
 }
 
 

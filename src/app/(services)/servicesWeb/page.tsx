@@ -35,10 +35,15 @@ async function getDataPage() {
     return response.json()
 }
 
-export const metadata: Metadata = {
-    title: "Веб приложения",
-    description: "Закажите услугу по разработке web-приложения прямо сейчас и получите бесплатную консультацию и индивидуальную Full-time команду!\n",
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const dataPage = await getDataPage();
+    const seo = dataPage[0].acf.seo;
+    return {
+        title: seo.title,
+        description: seo.description,
+        keywords: seo.keywords,
+    };
+}
 
 const ServicesWeb = async () => {
 

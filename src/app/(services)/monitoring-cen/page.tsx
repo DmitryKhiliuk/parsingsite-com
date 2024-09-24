@@ -39,10 +39,15 @@ async function getDataPage() {
     return response.json()
 }
 
-export const metadata: Metadata = {
-    title: "Мониторинг цен",
-    description: "Закажите услугу по разработке программного обеспечения для мониторинга цен прямо сейчас и получите бесплатную консультацию и индивидуальную Full-time команду!\n",
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const dataPage = await getDataPage();
+    const seo = dataPage[0].acf.seo;
+    return {
+        title: seo.title,
+        description: seo.description,
+        keywords: seo.keywords,
+    };
+}
 
 const ServicesMonitoring = async () => {
 

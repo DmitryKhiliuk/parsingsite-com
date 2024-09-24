@@ -45,10 +45,15 @@ const crumbs: CrumbsType[] = [
 ]
 
 
-export const metadata: Metadata = {
-    title: "Контакты - Парсинг сайтов",
-    description: "Контакты - . Парсинг сайтов .Заказать парсинг сайтов, товаров. Получение и обновление данных в Excel формате.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const dataPage = await getDataPage();
+    const seo = dataPage[0].acf.seo;
+    return {
+        title: seo.title,
+        description: seo.description,
+        keywords: seo.keywords,
+    };
+}
 
 const Contacts = async () => {
 

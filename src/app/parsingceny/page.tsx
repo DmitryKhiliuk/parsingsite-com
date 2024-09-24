@@ -97,12 +97,13 @@ async function getPricePage() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-    const price = await getPricePage()
-
+    const dataPage = await getDataPage();
+    const seo = dataPage[0].acf.seo;
     return {
-        title: price.seo.title,
-        description: price.seo.metaDesc
-    }
+        title: seo.title,
+        description: seo.description,
+        keywords: seo.keywords,
+    };
 }
 
 const Price = async () => {

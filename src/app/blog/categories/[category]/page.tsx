@@ -63,14 +63,41 @@ async function getCategory(category:string) {
     return response.json()
 }
 
+async function getDataPage() {
+
+    const url = `${WP}/blog`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        cache: 'no-cache',
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+
+    return response.json()
+}
+
+
 export async function generateMetadata({ params, searchParams }: { params: {category: string}, searchParams: {[key: string]: string} }): Promise<Metadata> {
     const catForTitle = await getCategory(params.category)
-
+    const dataPage = await getDataPage();
+    const seo = dataPage[0].acf.seo;
     if (params.category === 'all') {
         return {
-            title: 'Блог | Все категории',
-            description: "Блог - . Парсинг сайтов .Заказать парсинг сайтов, товаров. Получение и обновление данных в Excel формате."
-        }
+            title: seo.title,
+            description: seo.description,
+            keywords: seo.keywords,
+    };
     }
     return {
         title: catForTitle.yoast_head_json.title,

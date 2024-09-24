@@ -41,10 +41,15 @@ async function getDataPage() {
     return response.json()
 }
 
-export const metadata: Metadata = {
-    title: "Парсинг сайтов",
-    description: "Закажите услугу парсинга сайта прямо сейчас и получите бесплатную консультацию и индивидуальную Full-time команду!",
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const dataPage = await getDataPage();
+    const seo = dataPage[0].acf.seo; // Assuming seo is within acf
+    return {
+        title: seo.title,
+        description: seo.description,
+        keywords: seo.keywords,
+    };
+}
 
 const servicesParsing = async () => {
 

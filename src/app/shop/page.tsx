@@ -1,6 +1,6 @@
 import React from 'react';
 import {Metadata} from "next";
-import {MAIN, URL} from "@/const/routes";
+import {MAIN, URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import styles from '../product-category/[slug]/products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
@@ -58,11 +58,38 @@ async function getData(count: string) {
 
     return res.data.products.nodes;
 }
+async function getDataPage() {
 
-export const metadata: Metadata = {
-    title: "Каталог",
-    description: "Каталог - . Парсинг сайтов .Заказать парсинг сайтов, товаров. Получение и обновление данных в Excel формате.",
-};
+    const url = `${WP}/seocat?acf_format=standard`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        cache: 'no-cache',
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+    return response.json()
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+    const dataPage = await getDataPage();
+    const seo = dataPage[0].acf.catalog;
+    return {
+        title: seo.seo.title,
+        description: seo.seo.description,
+        keywords: seo.seo.keywords,
+    };
+}
 const Page = async ({searchParams}: {
     searchParams: { [key: string]: string }
 }) => {
