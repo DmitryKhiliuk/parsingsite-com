@@ -24,6 +24,8 @@ export const metadata: Metadata = {
     description: "О нас - . Парсинг сайтов .Заказать парсинг сайтов, товаров. Получение и обновление данных в Excel формате.",
 };
 
+
+
 async function getDataPage() {
 
     const url = `${WP}/about?acf_format=standard`

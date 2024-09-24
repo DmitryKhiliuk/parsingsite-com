@@ -9,6 +9,7 @@ import {SectionsFaq} from "@/app/_sectionsFAQ";
 import type {Metadata} from "next";
 import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
+import {log} from "node:util";
 
 async function getDataPage() {
 
@@ -34,10 +35,15 @@ async function getDataPage() {
     return response.json()
 }
 
-export const metadata: Metadata = {
-    title: "Парсер сайтов, товаров, данных в Excel CSV JSON",
-    description: "Ищете парсер сайтов для сбора данных или товаров с сайтов конкурентов? Закажите парсинг сайтов в таблицу Ексель, CSV JSON у нас со скидкой!",
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const dataPage = await getDataPage();
+    const seo = dataPage[0].acf.seo; // Assuming seo is within acf
+    return {
+        title: seo.title,
+        description: seo.description,
+        keywords: seo.keywords,
+    };
+}
 
 export default async function Home() {
 
