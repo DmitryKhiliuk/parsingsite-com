@@ -13,7 +13,7 @@ interface SecondSectionInterface {
 export const SecondSection = ({data}:SecondSectionInterface) => {
 
     //const dataSection =( Object.values(data) as { [keyof: string]: any })
-
+    const htmlDesc = <div dangerouslySetInnerHTML={{ __html: data.text}}/>
 
     return (
         <section className={styles.container}>
@@ -26,7 +26,7 @@ export const SecondSection = ({data}:SecondSectionInterface) => {
                         <div className={styles.secondSubTitle}>
                             <Htag tag={'h7'}>{data.subtitle}</Htag>
                         </div>
-                        <div className={styles.secondDesc}>{data.text}</div>
+                        <div className={styles.secondDesc}>{htmlDesc}</div>
                     </div>
                     <Link href={`${CATALOG}`} className={styles.secondButton}>
                         <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>

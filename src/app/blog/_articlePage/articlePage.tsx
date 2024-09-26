@@ -100,7 +100,7 @@ export const ArticlePage = async ({id, type, category, categoryId}:ArticlePagePr
         {label: category, url: `${BLOG}/${type}/${categoryId}?per_page=9`},
         {label: post.yoast_head_json.og_title, url: ''},
     ]
-    console.log(<div dangerouslySetInnerHTML={{__html: post.content.rendered}} />)
+
     return (
         <article className={styles.main}>
             <div className={styles.container}>
