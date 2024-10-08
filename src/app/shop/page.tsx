@@ -116,7 +116,7 @@ const Page = async ({searchParams}: {
                             if (el.image.sourceUrl) {
                                 return <ProductCard key={el.databaseId}
                                                     id={el.databaseId}
-                                                    image={el.image.sourceUrl}
+                                                    image={el.image.sourceUrl ? el.image.sourceUrl : '/product-default.png'}
                                                     title={el.name}
                                                     slug={el.slug}
                                                     desc={el.shortDescription}
