@@ -111,11 +111,11 @@ export const SidePanel = async () => {
                     {categories.length?<nav className={styles.categoryList}>
                         <div className={styles.item}><LinkComp name={'Все категории'} href={CATALOG}/></div>
                         {data.map((el) => {
-                            if (el.name === 'Базы компаний') {
+                            /*if (el.name === 'Базы компаний') {
                                 return <Accordion key={el.databaseId}>
                                     <AccordionTab header={<div  style={{display: 'flex', justifyContent: "space-between"}}>
                                         <div className={styles.item}><LinkComp name={el.name} href={`${CATEGORY}/${el.slug}`}/></div>
-                                        {/*<div className={styles.item} style={{marginRight: 20}}>{el.count}</div>*/}
+                                        {/!*<div className={styles.item} style={{marginRight: 20}}>{el.count}</div>*!/}
                                     </div>}>
                                         <ol className={styles.subMenu}>
                                         {dataCompanyBase.map((item) => {
@@ -127,12 +127,12 @@ export const SidePanel = async () => {
                                         </ol>
                                     </AccordionTab>
                                 </Accordion>
-                            } else {
+                            } else {*/
                                 return <div key={el.databaseId} style={{display: 'flex', justifyContent: "space-between"}}>
                                     <div className={styles.item}><LinkComp name={el.name} href={`${CATEGORY}/${el.slug}`}/></div>
                                     {el.count}
                                 </div>
-                            }
+                           /* }*/
                         })}
                     </nav>:<Htag tag={'h6'}>404</Htag>}
                 </AccordionTab>

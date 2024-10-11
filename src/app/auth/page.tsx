@@ -4,13 +4,14 @@ import {InputText} from "primereact/inputtext";
 import {ButtonComponent} from "@/components/button";
 import React, {useEffect, useRef, useState} from "react";
 import useSWRMutation from "swr/mutation";
-import {PRIVATE, PROFILE, TOKEN} from "@/const/routes";
+import {PRIVATE, PROFILE, REG, REGISTRATION, TOKEN} from "@/const/routes";
 import {SubmitHandler, useForm} from "react-hook-form";
 import {Toast} from "primereact/toast";
 import {getCookie, setCookie} from "cookies-next";
 import styles from './auth.module.sass'
 import {ProgressSpinner} from "primereact/progressspinner";
 import {useRouter} from "next/navigation";
+import Link from "next/link";
 
 
 type Inputs = {
@@ -119,12 +120,21 @@ const Auth = () => {
                     </div>
 
                     <input type="submit" style={{display: 'none'}}/>
-                    <div className={styles.button}>
-                        {loading ? <div><ProgressSpinner style={{width: '50px', height: '50px'}} strokeWidth="8"
-                                                         fill="var(--surface-ground)" animationDuration=".5s"/></div> :
-                            <ButtonComponent apperance={'secondary'} size={'small'} type={'submit'}><Htag
-                                tag={'link'}>Войти</Htag></ButtonComponent>}
-                    </div>
+                    {loading ? <div style={{margin: "0 auto"}}><ProgressSpinner style={{width: '50px', height: '50px'}} strokeWidth="8"
+                                                             fill="var(--surface-ground)" animationDuration=".5s"/>
+                                </div> : <div className={styles.buttons}>
+                        <div className={styles.button}>
+
+                                <ButtonComponent apperance={'secondary'} size={'small'} type={'submit'}><Htag
+                                    tag={'link'}>Войти</Htag></ButtonComponent>
+                        </div>
+                        <div className={styles.regButton}>
+                            <Link href={REGISTRATION}>
+                                <ButtonComponent apperance={'secondary'} size={'small'} type={'button'}><Htag
+                                            tag={'link'}>Зарегистрироваться</Htag></ButtonComponent>
+                            </Link>
+                        </div>
+                    </div>}
                 </form>
                 <Htag tag={'breadcrumbs'}>* Доступно только для наших клиентов</Htag>
             </div>

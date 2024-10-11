@@ -5,6 +5,7 @@ export const HOST: string = `${URL}/wp-json/wc/v3`
 export const WP: string = `${URL}/wp-json/wp/v2`
 export const GF: string = `${URL}/wp-json/weboforms/v1`
 export const TOKEN: string = `${URL}/wp-json/jwt-auth/v1/token`
+export const REG: string = `${URL}/wp-json/api/v1/mo-jwt-register`
 
 export const MAIN: string = '/'
 export const PRICE: string = '/parsingceny'
@@ -22,6 +23,7 @@ export const AI: string = '/servicesAI'
 export const BLOG: string = '/blog'
 export const PRIVATE: string = '/private'
 export const AUTH: string = '/auth'
+export const REGISTRATION: string = '/registration'
 
 
 export const PROFILE: string = `${PRIVATE}/profile`
