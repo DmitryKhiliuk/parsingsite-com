@@ -1,8 +1,8 @@
 import {redirect} from "next/navigation";
-import {PROFILE} from "@/const/routes";
+import {MAINPROF, PROFILE} from "@/const/routes";
 
 const Private = async () => {
-    redirect(PROFILE)
+    redirect(MAINPROF)
 };
 
 export default Private;

@@ -4,7 +4,7 @@ import {InputText} from "primereact/inputtext";
 import {ButtonComponent} from "@/components/button";
 import React, {useEffect, useRef, useState} from "react";
 import useSWRMutation from "swr/mutation";
-import {PRIVATE, PROFILE, REG, REGISTRATION, TOKEN} from "@/const/routes";
+import {MAINPROF, PRIVATE, PROFILE, REG, REGISTRATION, TOKEN} from "@/const/routes";
 import {SubmitHandler, useForm} from "react-hook-form";
 import {Toast} from "primereact/toast";
 import {getCookie, setCookie} from "cookies-next";
@@ -47,7 +47,7 @@ const Auth = () => {
         })
         const data = await res.json()
         if(data.data.status === 200) {
-            router.push(PROFILE)
+            router.push(MAINPROF)
         }
         return data
     }

@@ -3,13 +3,14 @@ import React from 'react';
 import styles from './sideProfileMenu.module.sass';
 import Link from "next/link";
 import cn from "classnames";
-import {FINANCE, PROFILE, SUPPORT} from "@/const/routes";
+import {FINANCE, MAINPROF, PROFILE, SUPPORT} from "@/const/routes";
 import {usePathname} from "next/navigation";
 import {Htag} from "@/components/Htag";
 
 const menuItems = [
-    {name: 'Профиль', href: PROFILE},
+    {name: 'Главная', href: MAINPROF},
     {name: 'Финансы', href: FINANCE},
+    {name: 'Профиль', href: PROFILE},
     {name: 'Поддержка', href: SUPPORT},
 ]
 
