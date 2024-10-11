@@ -19,6 +19,7 @@ export const MONIT: string = '/monitoring-cen'
 export const MOBILE: string = '/servicesMobile'
 export const WEB: string = '/servicesWeb'
 export const AI: string = '/servicesAI'
+export const PARTS: string = '/servicesAutoParts'
 
 export const BLOG: string = '/blog'
 export const PRIVATE: string = '/private'

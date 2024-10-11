@@ -3,7 +3,7 @@ import styles from './ourServices.module.sass'
 import {Htag} from "@/components/Htag";
 import {ServiceCard} from "@/app/_ourServices/serviceCard";
 import Link from "next/link";
-import {AI, MOBILE, MONIT, PARS, WEB} from "@/const/routes";
+import {AI, MOBILE, MONIT, PARS, PARTS, REGISTRATION, WEB} from "@/const/routes";
 
 interface OurServicesPropsType {
     data: any;
@@ -11,7 +11,7 @@ interface OurServicesPropsType {
 
 export const OurServices = ({data} : OurServicesPropsType) => {
 
-    const href = [PARS, MONIT, WEB, MOBILE, AI]
+    const href = [PARS, MONIT, WEB, MOBILE, AI, PARTS]
 
 
     const services: any= []

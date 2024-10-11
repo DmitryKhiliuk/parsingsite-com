@@ -104,7 +104,7 @@ const Auth = () => {
         <div className={styles.main}>
             <Toast ref={toast} position="bottom-center"/>
             <div className={styles.content}>
-                    <Htag tag={'h6'}>Вход в личный кабинет*</Htag>
+                    <Htag tag={'h6'}>Вход в личный кабинет</Htag>
                 <form onSubmit={handleSubmit(onSubmit)} className={styles.forms}>
                     <div className={styles.form}>
                         <label htmlFor="username"><Htag tag={'breadcrumbs'}>Имя</Htag></label>
@@ -136,7 +136,6 @@ const Auth = () => {
                         </div>
                     </div>}
                 </form>
-                <Htag tag={'breadcrumbs'}>* Доступно только для наших клиентов</Htag>
             </div>
         </div>
     );

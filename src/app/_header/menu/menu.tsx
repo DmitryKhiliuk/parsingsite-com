@@ -18,10 +18,10 @@ import {
     MAIN,
     MOBILE,
     MONIT,
-    PARS,
+    PARS, PARTS,
     PRICE,
     PRIVATE,
-    PROFILE, SUPPORT,
+    PROFILE, REGISTRATION, SUPPORT,
     TAG,
     WEB
 } from "@/const/routes";
@@ -98,12 +98,12 @@ export const Menu = () => {
                 <li className={styles.item}>
                     <span className={styles.itemDrop} onClick={onClickHandler}>
                         <Link
-                            className={cn(styles.link, (openServices || (pathname === PARS || pathname === MONIT || pathname === MOBILE || pathname === WEB || pathname === AI)) && styles.active)}
+                            className={cn(styles.link, (openServices || (pathname === PARS || pathname === MONIT || pathname === MOBILE || pathname === WEB || pathname === AI || pathname === PARTS)) && styles.active)}
                             href={'#'}>
                             <Htag tag={'link'}>Услуги</Htag>
                         </Link>
                         <Drop
-                            stroke={(openServices || (pathname === PARS || pathname === MONIT || pathname === MOBILE || pathname === WEB || pathname === AI)) ? '#279400' : '#242424'}
+                            stroke={(openServices || (pathname === PARS || pathname === MONIT || pathname === MOBILE || pathname === WEB || pathname === AI || pathname === PARTS)) ? '#279400' : '#242424'}
                             style={{cursor: 'pointer'}}/>
                     </span>
                     <span>{separate}</span>
@@ -147,12 +147,12 @@ export const Menu = () => {
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
                     <span className={styles.itemDrop}>
                         <Link
-                            className={cn(styles.link, (pathname === AUTH || pathname === PROFILE || pathname === FINANCE || pathname === SUPPORT) && !openServices && styles.active)}
+                            className={cn(styles.link, (pathname === AUTH || pathname === PROFILE || pathname === FINANCE || pathname === SUPPORT || pathname === REGISTRATION) && !openServices && styles.active)}
                             href={PRIVATE}>
                             <Htag tag={'link'}>Клиентам</Htag>
                         </Link>
                         <Lock
-                            fill={pathname === AUTH ? '#279400' : '#242424'}
+                            fill={pathname === AUTH || pathname === REGISTRATION ? '#279400' : '#242424'}
                             style={{opacity: visibleLock ? 0 : 1, cursor: 'pointer', position: 'relative', top: -1}}/>
                     </span>
                 </li>

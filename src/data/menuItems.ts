@@ -7,7 +7,7 @@ import {
     MAIN,
     MOBILE,
     MONIT,
-    PARS,
+    PARS, PARTS,
     PRICE,
     PRIVATE,
     PROFILE, SUPPORT,
@@ -45,6 +45,7 @@ export const dropDownLinks: LinksType[] = [
     {name: 'Парсинг мобильных приложений', path: MOBILE},
     {name: 'WEB-приложения', path: WEB},
     {name: 'Искусственный интеллект', path: AI},
+    {name: 'Проценка автозапчастей', path: PARTS},
 ]
 
 export const privateLinks = [

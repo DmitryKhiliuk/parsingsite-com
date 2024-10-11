@@ -92,13 +92,10 @@ const Auth = () => {
             method: 'POST',
             body: JSON.stringify(arg),
             headers: {
-                //'Authorization': `Bearer ${'qEiBiEitSVqfZzugjYJhobLcUYXDfrPO'}`,
-                //'X-API-Key': 'qEiBiEitSVqfZzugjYJhobLcUYXDfrPO',
                 "Content-Type": "application/x-www-form-urlencoded"
             },
         })
         const data = await res.json()
-        console.log(data)
         if (res.ok) {
             setLoading(false)
             showSuccess()
@@ -109,7 +106,6 @@ const Auth = () => {
             setLoading(false)
             showError(data.error_description)
         }
-        //setCookie('pstoken', data.jwt_token)
         return data
     }
 
@@ -151,7 +147,7 @@ const Auth = () => {
                     </div>
 
                     <input type="submit" style={{display: 'none'}}/>
-                     {loading ? <div><ProgressSpinner style={{width: '50px', height: '50px'}} strokeWidth="8"
+                     {loading ? <div style={{margin: "0 auto"}}><ProgressSpinner style={{width: '50px', height: '50px'}} strokeWidth="8"
                                                              fill="var(--surface-ground)" animationDuration=".5s"/>
                                 </div> : <div className={styles.buttons}>
                         <div className={styles.button}>
