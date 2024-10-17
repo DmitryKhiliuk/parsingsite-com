@@ -6,13 +6,15 @@ import {Slider} from "@/app/_mainSection/slider";
 import {Balls2} from "@/components/balls";
 import gsap from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+import Link from "next/link";
 
 
 interface MainSectionPropsType {
    data: any;
+   place: 'parts' | 'main'
 }
 
-export const MainSection = ({data}: MainSectionPropsType) => {
+export const MainSection = ({data, place}: MainSectionPropsType) => {
 
     gsap.registerPlugin(ScrollToPlugin)
 
@@ -38,14 +40,23 @@ export const MainSection = ({data}: MainSectionPropsType) => {
             <div className={styles.container}>
                 <header className={styles.header}>
                     <div className={styles.title}>
-                        <Htag tag={'h1title'}>Парсинг сайтов<br/> и мониторинг цен</Htag>
+                        <Htag tag={'h1title'}>{data.title}</Htag>
                     </div>
                     <ol className={styles.list}>
                         {Object.values(data.desc).map((el:any) => {
-                            return <li key={el} className={styles.item}>
-                                <div className={styles.point}></div>
-                                <p>{el}</p>
-                            </li>
+                            if (place === 'main') {
+                                return <li key={el} className={styles.item}>
+                                    <div className={styles.point}></div>
+                                    <p>{el}</p>
+                                </li>
+                            }
+                            if (place === 'parts') {
+                                return <li key={el} className={styles.item}>
+                                    <div className={styles.point}></div>
+                                    <Link href={'#'}><p>{el}</p></Link>
+                                </li>
+                            }
+
                         })}
                     </ol>
                 </header>

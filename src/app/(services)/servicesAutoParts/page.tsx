@@ -1,5 +1,4 @@
 import React from 'react';
-import {SectionMain} from "@/app/(services)/servicesAutoParts/_sectionMain";
 import styles from './servicesAutoParts.module.sass'
 import {SectionBook} from "@/app/(services)/servicesAutoParts/_sectionBook";
 import {SectionCards} from "@/app/(services)/servicesAutoParts/_sectionCards";
@@ -10,6 +9,7 @@ import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import type {Metadata} from "next";
 import {SectionBubble} from "@/app/(services)/servicesAutoParts/_sectionBubble";
+import {MainSection} from "@/app/_mainSection";
 
 async function getDataPage() {
 
@@ -52,7 +52,7 @@ const ServicesAutoParts = async () => {
 
     return (
         <div className={styles.main}>
-            <SectionMain data={data.main}/>
+            <MainSection data={data.block_1} place={'parts'}/>
             <SectionBubble data={data.bubbles}/>
             <SectionBook data={data.book}/>
             <SectionInterBlocks data={data.image_blocks}/>

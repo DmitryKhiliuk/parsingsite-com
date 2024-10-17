@@ -52,7 +52,7 @@ export default async function Home() {
 
     return (
         <main>
-            <MainSection data={data.block_1} />
+            <MainSection data={data.block_1} place={'main'}/>
             <OurServices data={data.blok_2}/>
             <ServicesDetail data={data.block_3}/>
             <AboutMain data={data.block_4}/>

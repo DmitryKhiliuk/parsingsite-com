@@ -30,7 +30,7 @@ export const BubbleMenu = ({item, callBack, data}: BubbleMenu) => {
                     <li className={styles.li}>
                         <div className={cn(styles.a, item === 0 && styles.active)} autoFocus={true} onClick={() => handler(0)}>
                             <Image
-                            src={'/bubbleMenuIcon/calculate.svg'}
+                            src={'/bubbleMenuIcon/shopes.svg'}
                             alt={'customer'}
                             className={styles.svg}
                             width={64}
@@ -40,13 +40,13 @@ export const BubbleMenu = ({item, callBack, data}: BubbleMenu) => {
 
                             }}
                         />
-                            <span>Бухгалтер</span>
+                            <span>Магазины</span>
                         </div>
                     </li>
                     <li className={styles.li}>
                         <div className={cn(styles.a, item === 1 && styles.active)} onClick={() => handler(1)}>
                             <Image
-                            src={'/bubbleMenuIcon/buyer.svg'}
+                            src={'/bubbleMenuIcon/diler.svg'}
                             alt={'customer'}
                             className={styles.svg}
                             width={64}
@@ -56,13 +56,13 @@ export const BubbleMenu = ({item, callBack, data}: BubbleMenu) => {
 
                             }}
                         />
-                            <span>Закупщик</span>
+                            <span>Дилеры</span>
                         </div>
                     </li>
                     <li className={styles.li}>
                         <div className={cn(styles.a, item === 2 && styles.active)} onClick={() => handler(2)}>
                             <Image
-                            src={'/bubbleMenuIcon/owner.svg'}
+                            src={'/bubbleMenuIcon/production.svg'}
                             alt={'customer'}
                             className={styles.svg}
                             width={64}
@@ -72,13 +72,13 @@ export const BubbleMenu = ({item, callBack, data}: BubbleMenu) => {
 
                             }}
                         />
-                            <span>Собственник</span>
+                            <span>Производители</span>
                         </div>
                     </li>
                     <li className={styles.li}>
                         <div className={cn(styles.a, item === 3 && styles.active)} onClick={() => handler(3)}>
                              <Image
-                            src={'/bubbleMenuIcon/seller.svg'}
+                            src={'/bubbleMenuIcon/supplier.svg'}
                             alt={'customer'}
                             className={styles.svg}
                             width={64}
@@ -88,13 +88,13 @@ export const BubbleMenu = ({item, callBack, data}: BubbleMenu) => {
 
                             }}
                         />
-                            <span>Продавец</span>
+                            <span>Снабженцы</span>
                         </div>
                     </li>
                     <li className={styles.li}>
                         <div className={cn(styles.a, item === 4 && styles.active)} onClick={() => handler(4)}>
                             <Image
-                            src={'/bubbleMenuIcon/storager.svg'}
+                            src={'/bubbleMenuIcon/provider.svg'}
                             alt={'customer'}
                             className={styles.svg}
                             width={64}
@@ -104,7 +104,7 @@ export const BubbleMenu = ({item, callBack, data}: BubbleMenu) => {
 
                             }}
                         />
-                            <span>Кладовщик</span>
+                            <span>Поставщики</span>
                         </div>
                     </li>
                 </ul>
