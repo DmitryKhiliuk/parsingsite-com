@@ -146,13 +146,13 @@ const Page = async ({params}:{params: {slug: string}}) => {
                                         </div>
                                         <div className={styles.buttons}>
                                             {
-                                                product.downloads.length &&
+                                                product.downloads.length ?
                                                 <Link href={product.downloads[0].file} download={true}
                                                       className={styles.buttonLoad}>
                                                     <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
                                                         <Htag tag={'link'}>Скачать пример</Htag>
                                                     </ButtonComponent>
-                                                </Link>
+                                                </Link> : <div></div>
                                             }
 
                                             <div className={styles.buttonForm}>
