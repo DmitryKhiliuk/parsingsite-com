@@ -103,7 +103,6 @@ export const SidePanel = async () => {
     const dataCompanyBase = getList(companyBase)
     const dataMarketPlaces = getList(marketPlaces)
 
-
     return (
         <>
             <Accordion className={styles.main} multiple activeIndex={[0,1]}>
