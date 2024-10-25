@@ -129,8 +129,8 @@ const Page = async ({params}:{params: {slug: string}}) => {
             // @ts-ignore
         return Object.values(el)[0].brand === product.name
     } )
-
-    const htmlArticle = auto.length ? <div dangerouslySetInnerHTML={{ __html: auto[0]?.auto.article }}/> : <div/>
+    console.log(auto)
+    const htmlArticle = auto?.length ? <div dangerouslySetInnerHTML={{ __html: auto[0]?.auto.article }}/> : <div></div>
 
     return (
         <div>
