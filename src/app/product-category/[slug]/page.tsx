@@ -10,6 +10,7 @@ import {ButtonComponent} from "@/components/button";
 import type {Metadata} from "next";
 import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 import cn from "classnames";
+import Image from "next/image";
 
 
 
@@ -103,7 +104,6 @@ async function getCategory(slug: string) {
     })
 
     const res = await response.json();
-    console.log(res.data.productCategories.nodes[0])
     return res.data.productCategories.nodes[0];
 }
 
@@ -128,16 +128,11 @@ const Products = async ({params, searchParams}: {
 
     const catForTitle = await getCategory(params.slug)
 
-
-
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Каталог', url: CATALOG},
         {label: catForTitle.name, url: ''},
     ]
-
-    console.log(cat)
-
     return (
         <>
             {cat.length && catForTitle ? <div className={styles.main}>
@@ -150,18 +145,28 @@ const Products = async ({params, searchParams}: {
                     </div>
                 </div>
                 <CatalogMenu type={'catalog'}/>
-                <div className={styles.cards}>
+                <div className={cn(params.slug === 'avtokatalog' ? styles.autocards : styles.cards)}>
                     {cat[0].map((el) => {
-                        if (el.image.sourceUrl) {
+                        if (params.slug !== 'avtokatalog') {
                             return <ProductCard key={el.databaseId}
                                                 id={el.databaseId}
-                                                image={el.image.sourceUrl}
+                                                image={el.image.sourceUrl ? el.image.sourceUrl : '/product-default.png'}
                                                 title={el.name}
                                                 slug={el.slug}
                                                 desc={el.shortDescription}
                                                 category={catForTitle.name}
                                                 type={'categories'}
                             />
+                        } else {
+                            return <Link href={`/product/${el.slug}`} key={el.databaseId}><div className={styles.autoCard}>
+                                <Image
+                                    src={el.image.sourceUrl}
+                                    fill={true}
+                                    alt="about"
+                                    className={styles.img}
+                                    quality={100}
+                                />
+                            </div></Link>
                         }
 
                     })}

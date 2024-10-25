@@ -39,6 +39,23 @@
       grid-template-columns: 1fr
       align-content: center
       margin-bottom: 20px
+  .autocards
+    display: grid
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr
+    gap: 40px
+    @media (max-width: 1450px)
+      //gap: 10px
+      grid-template-columns: 1fr 1fr
+    @media (max-width: 768px)
+      grid-template-columns: 1fr
+      align-content: center
+      margin-bottom: 20px
+    .autoCard
+      width: 160px
+      height: 148px
+      position: relative
+      .img
+        object-fit: contain
   .button
     text-align: center
     margin-top: 80px

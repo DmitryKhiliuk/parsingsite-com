@@ -12,14 +12,10 @@ import {ProductCard} from "@/components/productCard";
 
 async function getData(count: string) {
 
-    /* const urlCat = `${HOST}/products?category=${category}&per_page=${count}&status=publish`
-     const emptyUrl = `${HOST}/products?per_page=${count}&status=publish`
-     const url = category === 'all' ? emptyUrl : urlCat*/
-
     const url = `${URL}/graphql`
 
     const query = `query ProductsForCategories {
-          products( where: {status: "publish", orderby: {field: MENU_ORDER, order: ASC}}, first: ${count?count:9},) {
+          products( where: {status: "publish", categoryNotIn: "avtokatalog",orderby: {field: MENU_ORDER, order: ASC}}, first: ${count?count:9},) {
             nodes {
               name
               databaseId

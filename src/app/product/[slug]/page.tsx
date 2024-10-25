@@ -1,5 +1,5 @@
 import React, {Suspense} from 'react';
-import {CATALOG, HOST, MAIN} from "@/const/routes";
+import {CATALOG, HOST, MAIN, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import styles from './productPage.module.sass';
 import {BreadCrumbs} from "@/components/BreadCrumbs";
@@ -19,6 +19,7 @@ import type {Metadata} from "next";
 import {FormMenu} from "@/components/formMenu/formMenu";
 import {Recomend} from "@/app/product/_recomend";
 import {FeedBackForm} from "@/app/product/_feedBackForm";
+import {AutoTable} from "@/components/autoTable";
 
 async function getProduct(slug: string) {
 
@@ -64,6 +65,29 @@ async function getReviews(id) {
     return response.json()
 }
 
+async function getAutoCatalog() {
+    const url = `${WP}/autocatalog?acf_format=standard`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        cache: 'no-cache',
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+
+    return response.json()
+}
+
 export async function generateMetadata({params}:{params: {slug: string}}): Promise<Metadata> {
     const products = await getProduct(params.slug)
     const product = products[0]
@@ -98,6 +122,16 @@ const Page = async ({params}:{params: {slug: string}}) => {
     const related = product.related_ids.slice(0,4)
     const upsell = product.upsell_ids.slice(0,4)
 
+    const autoContent = categories[0]?.name === 'Автокаталог' && await getAutoCatalog()
+
+
+    const auto: any = autoContent[0]?.acf && Object.values(autoContent[0]?.acf).filter((el: any) => {
+            // @ts-ignore
+        return Object.values(el)[0].brand === product.name
+    } )
+
+    const htmlArticle = auto.length ? <div dangerouslySetInnerHTML={{ __html: auto[0]?.auto.article }}/> : <div/>
+
     return (
         <div>
             <div className={styles.main}>
@@ -114,7 +148,8 @@ const Page = async ({params}:{params: {slug: string}}) => {
                                                 fill={true}
                                                 sizes={''}
                                                 alt="img"
-                                                className={styles.img}
+                                                //className={styles.img}
+                                                style={{objectFit: categories[0]?.name !== 'Автокаталог' ? 'cover' : 'contain'}}
                                                 priority={true}
                                             />
                                         </div>
@@ -173,6 +208,17 @@ const Page = async ({params}:{params: {slug: string}}) => {
                                         <article className={styles.text}>
                                             {htmlDesc}
                                         </article>
+                                        {
+                                            categories[0]?.name === 'Автокаталог' &&
+                                            <div className={styles.cards}>
+                                                {auto.length && Object.values(auto[0]?.auto.items).map((el: any, index) => {
+                                                    return <div key={index}><AutoTable data={el}/></div>
+                                                })}
+                                            </div>
+                                        }
+                                        {categories[0]?.name === 'Автокаталог' && <article className={styles.art}>
+                                            {htmlArticle}
+                                        </article>}
                                     </TabPanel>
                                     <TabPanel header={`Отзывы(${reviews.length})`}>
                                         <div className={styles.reviews}>
@@ -215,11 +261,11 @@ const Page = async ({params}:{params: {slug: string}}) => {
                             <CatalogForm title={'Отправить заявку'} component={'catalog'} idTag={product.name}/>
                         </div>
                     </div>
-                    <div className={styles.bottomSection}>
+                    {categories[0].name !== 'Автокаталог' && <div className={styles.bottomSection}>
                         <Suspense fallback={null}>
                             <Recomend id={product.id} related={related} unsell={upsell}/>
                         </Suspense>
-                    </div>
+                    </div>}
                 </div>
             </div>
         </div>

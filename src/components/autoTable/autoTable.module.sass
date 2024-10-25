@@ -1,0 +1,48 @@
+.main
+  width: 100%
+  border: 1px solid var(--bg_grey)
+  //border-radius: 20px
+  display: flex
+  //position: relative
+
+  .title
+    width: 200px
+    //height: 100%
+    background-color: var(--grey)
+    display: flex
+    justify-content: flex-start
+    align-items: center
+    padding: 10px
+    color: white
+    position: relative
+    .euro
+      width: 100%
+      height: 20px
+      position: absolute
+      background-color: var(--green)
+      z-index: 10
+      top: 0
+      color: black
+      font-size: 14px
+      padding: 0 5px
+      display: flex
+      justify-content: space-between
+  .cars
+    height: 100%
+    width: 100%
+    //background-color: black
+    display: flex
+    justify-content: space-between
+    flex-wrap: wrap
+    .carsItems
+      width: 200px
+      display: flex
+      flex-direction: column
+      align-items: center
+      margin-bottom: 10px
+      //height: 200px
+      //background-color: yellow
+      .img
+        object-fit: contain
+
+
