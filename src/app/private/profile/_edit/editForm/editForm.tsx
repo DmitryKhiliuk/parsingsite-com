@@ -126,7 +126,7 @@ export const EditForm = ({data, wooData, callBack, type}:EditFormPropsType) => {
     }
 
     const attributes = setAttributes()
-    console.log(wooData.billing)
+
     const getRenderForms = () => {
         if (type === 'topFormProfile') {
             return formAttributes.map((el) => {

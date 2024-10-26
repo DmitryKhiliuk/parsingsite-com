@@ -47,7 +47,7 @@ async function getMe() {
 const Profile = async () => {
 
     const dataPage = await getMe()
-    console.log(dataPage)
+
     return (
         <div className={styles.container}>
             <div className={styles.content}>

@@ -87,7 +87,7 @@ export const SidePanel = async () => {
     const categories = await getCategories()
     const tagsResp = await getTags()
     const tags = tagsResp.length ? tagsResp.filter((el) => el.count !== 0) : []
-    console.log('categories', categories)
+
     const getList = (list: string[]) => {
         const data:any = []
         list.forEach((el) => {
@@ -98,7 +98,7 @@ export const SidePanel = async () => {
         return data
     }
     const data = categories
-    //console.log('menulist', getList(menuList))
+
     const dataCompanyBase = getList(companyBase)
     const dataMarketPlaces = getList(marketPlaces)
 

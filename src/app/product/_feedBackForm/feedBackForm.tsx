@@ -103,7 +103,7 @@ export const FeedBackForm = ({id}: FeedBackForm) => {
         }
     }
 
-    console.log(errors)
+
     return (
         <div className={styles.main}>
             <div><Htag tag={'h6'}>ПОДЕЛИТЕСЬ МНЕНИЕМ</Htag></div>

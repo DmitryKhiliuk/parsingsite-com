@@ -122,7 +122,7 @@ const Page = async ({params}:{params: {slug: string}}) => {
 
     const related = product.related_ids.slice(0,4)
     const upsell = product.upsell_ids.slice(0,4)
-    console.log(product.upsell_ids)
+
     const autoContent = categories[0]?.name === AUTOCATALOG && await getAutoCatalog()
 
     // @ts-ignore

@@ -28,7 +28,7 @@ async function getDataPage() {
 }
 export async function generateMetadata(): Promise<Metadata> {
     const dataPage = await getDataPage();
-    console.log('dataPage', dataPage)
+
     const seo = dataPage[0].acf.seo;
     return {
         title: seo.title,
