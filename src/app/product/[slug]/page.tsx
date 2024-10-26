@@ -20,6 +20,7 @@ import {FormMenu} from "@/components/formMenu/formMenu";
 import {Recomend} from "@/app/product/_recomend";
 import {FeedBackForm} from "@/app/product/_feedBackForm";
 import {AutoTable} from "@/components/autoTable";
+import {AUTOCATALOG} from "@/const/names";
 
 async function getProduct(slug: string) {
 
@@ -121,16 +122,15 @@ const Page = async ({params}:{params: {slug: string}}) => {
 
     const related = product.related_ids.slice(0,4)
     const upsell = product.upsell_ids.slice(0,4)
+    console.log(product.upsell_ids)
+    const autoContent = categories[0]?.name === AUTOCATALOG && await getAutoCatalog()
 
-    const autoContent = categories[0]?.name === 'Автокаталог' && await getAutoCatalog()
-
-
-    const auto: any = autoContent[0]?.acf && Object.values(autoContent[0]?.acf).filter((el: any) => {
-            // @ts-ignore
-        return Object.values(el)[0].brand === product.name
+    // @ts-ignore
+    const auto: any = autoContent[0]?.acf && Object.values(Object.values(autoContent[0]?.acf)[0]).filter((el: any) => {
+        return el.brand === product.name
     } )
-    console.log(auto)
-    const htmlArticle = auto?.length ? <div dangerouslySetInnerHTML={{ __html: auto[0]?.auto.article }}/> : <div></div>
+
+    const htmlArticle = auto?.length ? <div dangerouslySetInnerHTML={{ __html: auto[0]?.article }}/> : <div></div>
 
     return (
         <div>
@@ -149,7 +149,7 @@ const Page = async ({params}:{params: {slug: string}}) => {
                                                 sizes={''}
                                                 alt="img"
                                                 //className={styles.img}
-                                                style={{objectFit: categories[0]?.name !== 'Автокаталог' ? 'cover' : 'contain'}}
+                                                style={{objectFit: categories[0]?.name !== AUTOCATALOG ? 'cover' : 'contain'}}
                                                 priority={true}
                                             />
                                         </div>
@@ -209,14 +209,14 @@ const Page = async ({params}:{params: {slug: string}}) => {
                                             {htmlDesc}
                                         </article>
                                         {
-                                            categories[0]?.name === 'Автокаталог' &&
+                                            categories[0]?.name === AUTOCATALOG &&
                                             <div className={styles.cards}>
-                                                {auto.length && Object.values(auto[0]?.auto.items).map((el: any, index) => {
+                                                {auto[0].items && Object.values(auto[0].items).map((el: any, index) => {
                                                     return <div key={index}><AutoTable data={el}/></div>
                                                 })}
                                             </div>
                                         }
-                                        {categories[0]?.name === 'Автокаталог' && <article className={styles.art}>
+                                        {categories[0]?.name === AUTOCATALOG && <article className={styles.art}>
                                             {htmlArticle}
                                         </article>}
                                     </TabPanel>
@@ -261,7 +261,7 @@ const Page = async ({params}:{params: {slug: string}}) => {
                             <CatalogForm title={'Отправить заявку'} component={'catalog'} idTag={product.name}/>
                         </div>
                     </div>
-                    {categories[0].name !== 'Автокаталог' && <div className={styles.bottomSection}>
+                    {categories[0].name !== AUTOCATALOG && <div className={styles.bottomSection}>
                         <Suspense fallback={null}>
                             <Recomend id={product.id} related={related} unsell={upsell}/>
                         </Suspense>

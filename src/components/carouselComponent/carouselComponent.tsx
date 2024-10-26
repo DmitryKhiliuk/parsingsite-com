@@ -105,11 +105,12 @@ export const CarouselComponent = ({data, title, comp, size}: CarouselComponentPr
                                                               type={'service'}/>}
                             {comp === 'artCard' && <ArtCard key={el.id} id={el.id} url={el.url} title={el.title} description={el.description} type={'pars'}/>}
                             {comp === 'productCard' && <ProductCard
-                                                                    id={el.id}
-                                                                    image={el.images[0]&&el.images[0]!.src}
+                                                                    id={el.databaseId}
+                                                                    image={el.image.sourceUrl ? el.image.sourceUrl : '/product-default.png'}
                                                                     title={el.name}
-                                                                    desc={el.short_description}
                                                                     slug={el.slug}
+                                                                    desc={el.shortDescription}
+                                                                    type={'categories'}
                             />}
                             {comp === 'personal' && <PersonalCard key={el.id} id={el.id} url={el.url} name={el.name} desc={el.desc} role={el.role} contacts={el.contacts}/>}
                             {comp === 'imageCard' && <ImageCard key={el.id} url={el.url} title={el.title} desc={el.desc}/>}

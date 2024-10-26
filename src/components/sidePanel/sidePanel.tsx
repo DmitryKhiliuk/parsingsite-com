@@ -6,7 +6,6 @@ import {companyBase, marketPlaces, menuList} from "@/data/catalogSideSection";
 import {Accordion, AccordionTab} from "primereact/accordion";
 import {Htag} from "@/components/Htag";
 import {LinkComp} from "@/components/sidePanel/linkComp";
-import {log} from "node:util";
 
 
 
@@ -88,7 +87,7 @@ export const SidePanel = async () => {
     const categories = await getCategories()
     const tagsResp = await getTags()
     const tags = tagsResp.length ? tagsResp.filter((el) => el.count !== 0) : []
-
+    console.log('categories', categories)
     const getList = (list: string[]) => {
         const data:any = []
         list.forEach((el) => {
