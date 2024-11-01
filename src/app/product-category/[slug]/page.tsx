@@ -15,11 +15,10 @@ import Image from "next/image";
 
 
 async function getData(slug: string, count: string) {
-
     const url = `${URL}/graphql`
 
     const query = `query ProductsForCategories {
-          products( where: {category: "${slug}", status: "publish", orderby: {field: MENU_ORDER, order: ASC}}, first: ${count?count:9},) {
+          products( where: {category: "${slug}", status: "publish", orderby: {field: MENU_ORDER, order: ASC}}, first: ${count?count:(slug === 'avtokatalog' ? 999 : 9)},) {
             nodes {
               name
               databaseId

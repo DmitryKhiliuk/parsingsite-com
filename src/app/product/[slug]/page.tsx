@@ -211,7 +211,7 @@ const Page = async ({params}:{params: {slug: string}}) => {
                                         {
                                             categories[0]?.name === AUTOCATALOG &&
                                             <div className={styles.cards}>
-                                                {auto[0].items && Object.values(auto[0].items).map((el: any, index) => {
+                                                {auto[0]?.items && Object.values(auto[0].items).map((el: any, index) => {
                                                     return <div key={index}><AutoTable data={el}/></div>
                                                 })}
                                             </div>
