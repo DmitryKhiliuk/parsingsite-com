@@ -157,15 +157,19 @@ const Products = async ({params, searchParams}: {
                                                 type={'categories'}
                             />
                         } else {
-                            return <Link href={`/product/${el.slug}`} key={el.databaseId}><div className={styles.autoCard}>
-                                <Image
-                                    src={el.image.sourceUrl}
-                                    fill={true}
-                                    alt="about"
-                                    className={styles.img}
-                                    quality={100}
-                                />
-                            </div></Link>
+                            return <Link href={`/product/${el.slug}`} key={el.databaseId} className={styles.link}>
+                                <div className={styles.autoCard}>
+                                    <Image
+                                        src={el.image.sourceUrl}
+                                        fill={true}
+                                        alt="about"
+                                        className={styles.img}
+                                        quality={100}
+                                    />
+
+                                </div>
+                                <div className={styles.title}>{el.name}</div>
+                            </Link>
                         }
 
                     })}

@@ -50,12 +50,24 @@
       grid-template-columns: 1fr
       align-content: center
       margin-bottom: 20px
-    .autoCard
-      width: 160px
-      height: 148px
-      position: relative
-      .img
-        object-fit: contain
+    .link
+      display: flex
+      flex-direction: column
+      align-items: center
+      text-decoration: underline
+      &:hover
+        text-decoration: none
+        color: var(--dark_green)
+      .autoCard
+        width: 160px
+        height: 148px
+        position: relative
+        .img
+          object-fit: contain
+      .title
+        margin-top: 10px
+
+
   .button
     text-align: center
     margin-top: 80px

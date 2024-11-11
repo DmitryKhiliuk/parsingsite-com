@@ -124,7 +124,7 @@ const Page = async ({params}:{params: {slug: string}}) => {
     const upsell = product.upsell_ids.slice(0,4)
 
     const autoContent = categories[0]?.name === AUTOCATALOG && await getAutoCatalog()
-
+    console.log(autoContent[0]?.acf)
     // @ts-ignore
     const auto: any = autoContent[0]?.acf && Object.values(Object.values(autoContent[0]?.acf)[0]).filter((el: any) => {
         return el.brand === product.name
