@@ -9,9 +9,10 @@ import Image from "next/image";
 interface ModalWrapperPropsType {
     title: string;
     apperance: "primary" | "secondary" | "ghost"
+    page?: string
 }
 
-export const ModalWrapper = ({title, apperance}:ModalWrapperPropsType) => {
+export const ModalWrapper = ({title, apperance, page}:ModalWrapperPropsType) => {
 
     const [modal, setModal] = useState(false)
 
@@ -21,7 +22,6 @@ export const ModalWrapper = ({title, apperance}:ModalWrapperPropsType) => {
         height={24}
         alt="close"
     />
-
     const onModalHandler = (value: boolean) => {
         setModal(value)
     }
@@ -33,7 +33,7 @@ export const ModalWrapper = ({title, apperance}:ModalWrapperPropsType) => {
                    style={{width: '577px'}}
                    closeIcon={close}
                    header={'Введите свой номер и в течение 15 минут наш менеджер вам перезвонит'}>
-                <ModalForm callBack={onModalHandler}/>
+                <ModalForm callBack={onModalHandler} page={page}/>
             </Modal>
             <ButtonComponent
                 type={'button'}

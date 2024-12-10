@@ -15,9 +15,10 @@ import cn from "classnames";
 interface OrderParserPropsType {
     topID?: string
     visible: boolean
+    type?: 'main' | 'parsing' | 'monitoring' | 'mobile' | 'web' | 'ai' | 'parts'
 }
 
-export const OrderParser = ({topID,visible}:OrderParserPropsType) => {
+export const OrderParser = ({topID,visible, type}:OrderParserPropsType) => {
 
     const elementRef = useRef<HTMLDivElement>(null);
     const [position, setPosition] = useState(0);

@@ -9,6 +9,7 @@ import type {Metadata} from "next";
 import {FormMenu} from "@/components/formMenu/formMenu";
 import Link from "next/link";
 import Image from "next/image";
+import {log} from "node:util";
 
 
 interface TopSectionPropsType {
@@ -38,7 +39,6 @@ export const TopSection = ({data, image}:TopSectionPropsType) => {
         height={35}
         alt="arrow"
     />
-
     return (
         <section className={styles.topSection}>
             <div className={styles.container}>
@@ -63,7 +63,7 @@ export const TopSection = ({data, image}:TopSectionPropsType) => {
                             <div className={styles.buttons}>
                                 <div className={styles.topButton}>
                                     <div className={styles.modalButton}>
-                                        <ModalWrapper title={'Оставить заявку'} apperance={'secondary'}/>
+                                            <ModalWrapper title={'Оставить заявку'} apperance={'secondary'} page={data.title}/>
                                     </div>
                                     <div className={styles.buttonForm}>
                                         <FormMenu productName={data.title}/>

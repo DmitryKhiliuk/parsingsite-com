@@ -63,7 +63,6 @@ export const EditForm = ({data, wooData, callBack, type}:EditFormPropsType) => {
             }
         })
         const data = await res.json()
-        console.log(data)
         if (res.ok) {
             showSuccess()
             setTimeout(() => callBack(false), 2000)
@@ -72,7 +71,6 @@ export const EditForm = ({data, wooData, callBack, type}:EditFormPropsType) => {
         else {
             showError(data.message)
         }
-        console.log(data)
         return data
     }
 
@@ -91,7 +89,6 @@ export const EditForm = ({data, wooData, callBack, type}:EditFormPropsType) => {
 
         } catch (e) {
         }
-        console.log(data)
     }
 
     const formAttributes = [

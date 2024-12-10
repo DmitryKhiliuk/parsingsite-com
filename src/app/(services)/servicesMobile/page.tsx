@@ -10,6 +10,7 @@ import type {Metadata} from "next";
 import {Loader} from "@/components/loader/loader";
 import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
+import {OrderParser} from "@/app/_orderParser";
 
 async function getDataPage() {
 
@@ -61,7 +62,7 @@ const ServicesMobile = async () => {
                    <ExamplesWorksOfMobile data={Object.values(data.examples)}/>
                </Suspense>
             </div>
-
+            <OrderParser visible={true} type={'mobile'}/>
         </div>
     );
 };

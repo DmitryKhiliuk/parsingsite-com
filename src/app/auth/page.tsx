@@ -128,7 +128,7 @@ const Auth = () => {
                                 <ButtonComponent apperance={'secondary'} size={'small'} type={'submit'}><Htag
                                     tag={'link'}>Войти</Htag></ButtonComponent>
                         </div>
-                        <div className={styles.regButton}>
+                        <div className={styles.regButton} style={{display: 'none'}}>
                             <Link href={REGISTRATION}>
                                 <ButtonComponent apperance={'secondary'} size={'small'} type={'button'}><Htag
                                             tag={'link'}>Зарегистрироваться</Htag></ButtonComponent>

@@ -60,7 +60,7 @@ const servicesParsing = async () => {
             <Advantages data={data.block_3}/>
             <Applying data={data.block_4}/>
             <HowItWorks data={data.block_6}/>
-            <OrderParser topID={'#examples-works'} visible={true}/>
+            <OrderParser topID={'#examples-works'} visible={true} type={'ai'}/>
         </div>
     );
 };

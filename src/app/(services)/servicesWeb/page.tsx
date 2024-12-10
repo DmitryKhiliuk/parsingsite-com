@@ -10,6 +10,7 @@ import {Loader} from "@/components/loader/loader";
 import {ExamplesWorks} from "@/app/(services)/servicesParsing/_examplesWorks";
 import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
+import {OrderParser} from "@/app/_orderParser";
 
 async function getDataPage() {
 
@@ -60,7 +61,7 @@ const ServicesWeb = async () => {
                     <ExamplesWorksOfWeb data={Object.values(data.examples)}/>
                 </Suspense>
             </div>
-
+            <OrderParser visible={true} type={'web'}/>
         </div>
     );
 };

@@ -10,6 +10,7 @@ import useSWRMutation from 'swr/mutation'
 import {Toast} from "primereact/toast";
 import {GF} from "@/const/routes";
 import {PhoneInput} from "react-international-phone";
+import {log} from "node:util";
 
 type Inputs = {
     name: string
@@ -18,11 +19,12 @@ type Inputs = {
 
 interface ModalFormPropsType {
     callBack: (value: boolean) => void
+    page?: string
 }
 
 
 
-export const ModalForm = ({callBack}:ModalFormPropsType) => {
+export const ModalForm = ({callBack, page}:ModalFormPropsType) => {
 
     const toast = useRef<Toast>(null);
 
@@ -48,7 +50,6 @@ export const ModalForm = ({callBack}:ModalFormPropsType) => {
         return res
     }
 
-
     const { trigger } = useSWRMutation(`${GF}/call`, setData)
 
     const {
@@ -67,7 +68,10 @@ export const ModalForm = ({callBack}:ModalFormPropsType) => {
                         "field_type": "name" },
                     "6": { "field_name": "\u0422\u0435\u043b\u0435\u0444\u043e\u043d",
                         "field_value": `${data.phone}` ,
-                        "field_type": "телефон" }
+                        "field_type": "телефон" },
+                    "7": { "field_name": "\u0422\u0435\u0433",
+                        "field_value": `${page}`,
+                        "field_type": "text" }
                 }}, /* options */)
 
         } catch (e) {

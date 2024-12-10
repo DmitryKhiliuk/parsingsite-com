@@ -6,6 +6,7 @@ import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import Link from "next/link";
 import {ModalWrapper} from "@/components/modalWrapper";
+import {log} from "node:util";
 
 interface ServiceBodySectionPropsType {
     element: number
@@ -13,7 +14,6 @@ interface ServiceBodySectionPropsType {
     data: any
 }
 export const ServiceBodySection = ({element, href, data}: ServiceBodySectionPropsType) => {
-
     return (
         <div className={styles.main}>
             <div className={styles.container}>
@@ -40,7 +40,7 @@ export const ServiceBodySection = ({element, href, data}: ServiceBodySectionProp
                                 </div>
                             </div>
                             <div className={styles.buttons}>
-                                <ModalWrapper title={'Заказать услугу'} apperance={'primary'}/>
+                                <ModalWrapper title={'Заказать услугу'} apperance={'primary'} page={data.name}/>
                                 <Link href={href} className={styles.link}><Htag tag={'link'}>Узнать подробнее</Htag></Link>
                             </div>
                         </div>

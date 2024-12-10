@@ -31,7 +31,6 @@ export const PayForm = ({active}:PayForm) => {
 
         } catch (e) {
         }
-        console.log(data)
     }
 
     return (

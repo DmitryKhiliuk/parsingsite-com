@@ -14,6 +14,7 @@ import {SectionSevenMonitoring} from "@/app/(services)/monitoring-cen/_sectionSe
 import {ExamplesWorksOfMonitoring} from "@/app/(services)/monitoring-cen/_examplesWorksOfMonitoring";
 import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
+import {OrderParser} from "@/app/_orderParser";
 
 async function getDataPage() {
 
@@ -69,6 +70,7 @@ const ServicesMonitoring = async () => {
                     <ExamplesWorksOfMonitoring data={Object.values(data.examples)}/>
                 </Suspense>
             </div>
+            <OrderParser visible={true} type={'monitoring'}/>
         </div>
     );
 };

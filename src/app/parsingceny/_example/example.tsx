@@ -77,7 +77,6 @@ async function getProduct(id) {
     })
 
     const res = await response.json();
-    console.log(res.data)
     return res.data?.products.nodes;
 }
 
@@ -90,7 +89,6 @@ export const Example = async ({id}:ExamplePropsType) => {
                 <div>
                     <div className={styles.main}>
                         {product.map((el, index) => {
-                            console.log(el)
                                 return <ProductCard key={el.databaseId}
                                                             id={el.databaseId}
                                                             image={el.image.sourceUrl ? el.image.sourceUrl : '/product-default.png'}
