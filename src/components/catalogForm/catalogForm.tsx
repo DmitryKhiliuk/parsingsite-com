@@ -16,7 +16,7 @@ import 'react-international-phone/style.css';
 
 interface CatalogFormPropsType {
     title: string
-    component: 'catalog' | 'contacts' | 'price'
+    component: 'catalog' | 'contacts' | 'price' | 'service'
     idTag: string
 }
 

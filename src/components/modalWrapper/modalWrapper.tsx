@@ -5,14 +5,16 @@ import {ButtonComponent} from "@/components/button";
 import {ModalForm} from "@/components/forms/modalForm";
 import {Modal} from "@/components/modal";
 import Image from "next/image";
+import {CatalogForm} from "@/components/catalogForm";
 
 interface ModalWrapperPropsType {
     title: string;
     apperance: "primary" | "secondary" | "ghost"
     page?: string
+    contentType?: 'modalForm' | 'catalogForm'
 }
 
-export const ModalWrapper = ({title, apperance, page}:ModalWrapperPropsType) => {
+export const ModalWrapper = ({title, apperance, page, contentType}:ModalWrapperPropsType) => {
 
     const [modal, setModal] = useState(false)
 
@@ -33,7 +35,7 @@ export const ModalWrapper = ({title, apperance, page}:ModalWrapperPropsType) => 
                    style={{width: '577px'}}
                    closeIcon={close}
                    header={'Введите свой номер и в течение 15 минут наш менеджер вам перезвонит'}>
-                <ModalForm callBack={onModalHandler} page={page}/>
+                {contentType === 'catalogForm' ? <CatalogForm title={'Заказать'} component={'service'} idTag={page?page:''}/> : <ModalForm callBack={onModalHandler} page={page}/>}
             </Modal>
             <ButtonComponent
                 type={'button'}

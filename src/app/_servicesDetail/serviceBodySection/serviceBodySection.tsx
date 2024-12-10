@@ -1,12 +1,9 @@
 import React from 'react';
 import styles from './serviceBodySection.module.sass'
 import Image from "next/image"
-import {dataDetail} from "@/data/dataServiceDetail";
 import {Htag} from "@/components/Htag";
-import {ButtonComponent} from "@/components/button";
 import Link from "next/link";
 import {ModalWrapper} from "@/components/modalWrapper";
-import {log} from "node:util";
 
 interface ServiceBodySectionPropsType {
     element: number

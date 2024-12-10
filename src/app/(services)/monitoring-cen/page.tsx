@@ -70,7 +70,6 @@ const ServicesMonitoring = async () => {
                     <ExamplesWorksOfMonitoring data={Object.values(data.examples)}/>
                 </Suspense>
             </div>
-            <OrderParser visible={true} type={'monitoring'}/>
         </div>
     );
 };

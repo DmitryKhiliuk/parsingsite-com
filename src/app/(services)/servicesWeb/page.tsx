@@ -1,13 +1,9 @@
-import React, {Suspense} from 'react';
+import React from 'react';
 import {TopSection} from "@/app/(services)/_topSection";
 import {TopImageWeb} from "@/app/(services)/servicesWeb/_topImageWeb";
-import {webServiceTopSection} from "@/data/webService";
 import {SectionTwoWeb} from "@/app/(services)/servicesWeb/_sectionTwoWeb";
 import {SectionThreeWeb} from "@/app/(services)/servicesWeb/_sectionThreeWeb";
-import {ExamplesWorksOfWeb} from "@/app/(services)/servicesWeb/_examplesWorksOfWeb";
 import type {Metadata} from "next";
-import {Loader} from "@/components/loader/loader";
-import {ExamplesWorks} from "@/app/(services)/servicesParsing/_examplesWorks";
 import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {OrderParser} from "@/app/_orderParser";
@@ -56,12 +52,11 @@ const ServicesWeb = async () => {
             <TopSection data={data.main_block} image={<TopImageWeb data={data.main_block}/>}/>
             <SectionTwoWeb data={data.block_2}/>
             <SectionThreeWeb data={data.block_3}/>
-            <div id={'exampleWeb'}>
+            {/*<div id={'exampleWeb'}>
                 <Suspense fallback={<Loader/>}>
                     <ExamplesWorksOfWeb data={Object.values(data.examples)}/>
                 </Suspense>
-            </div>
-            <OrderParser visible={true} type={'web'}/>
+            </div>*/}
         </div>
     );
 };

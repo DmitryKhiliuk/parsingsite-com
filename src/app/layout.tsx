@@ -6,13 +6,13 @@ import {PrimeReactProvider} from "primereact/api";
 import "../styles/primereact-theme/themes/mytheme/theme.scss";
 import {Header} from "@/app/_header";
 import {Footer} from "@/app/_footer";
-import {Background} from "@/components/background";
 import styles from './page.module.sass'
 import {Messenger} from "@/components/messenger";
 import {Dial} from "@/components/dial";
 import NextTopLoader from "nextjs-toploader";
 import {Metrika} from "@/utils/metrika";
 import {Suspense} from "react";
+
 
 const manrope = Manrope({ subsets: ["latin"] });
 

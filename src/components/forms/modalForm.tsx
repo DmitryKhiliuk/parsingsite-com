@@ -1,16 +1,15 @@
 'use client'
-import React, {useRef, useState} from 'react';
+import React, {useRef} from 'react';
 import {Controller, SubmitHandler, useForm} from "react-hook-form"
 import {InputText} from "primereact/inputtext";
 import styles from './modalForm.module.sass'
-import {InputMask} from "primereact/inputmask";
 import {ButtonComponent} from "@/components/button";
 import {Htag} from "@/components/Htag";
 import useSWRMutation from 'swr/mutation'
 import {Toast} from "primereact/toast";
 import {GF} from "@/const/routes";
 import {PhoneInput} from "react-international-phone";
-import {log} from "node:util";
+import 'react-international-phone/style.css';
 
 type Inputs = {
     name: string

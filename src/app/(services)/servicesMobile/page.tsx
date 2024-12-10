@@ -11,6 +11,7 @@ import {Loader} from "@/components/loader/loader";
 import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {OrderParser} from "@/app/_orderParser";
+import {log} from "node:util";
 
 async function getDataPage() {
 
@@ -50,7 +51,7 @@ const ServicesMobile = async () => {
 
     const dataPage = await getDataPage()
     const data = await dataPage[0].acf
-
+    console.log(data)
     return (
         <div>
             <TopSection data={data.main_block} image={<TopImageMobile data={data.main_block}/>}/>
@@ -62,7 +63,6 @@ const ServicesMobile = async () => {
                    <ExamplesWorksOfMobile data={Object.values(data.examples)}/>
                </Suspense>
             </div>
-            <OrderParser visible={true} type={'mobile'}/>
         </div>
     );
 };

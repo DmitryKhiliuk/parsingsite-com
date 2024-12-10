@@ -58,7 +58,6 @@ const ServicesAutoParts = async () => {
             <SectionInterBlocks data={data.image_blocks}/>
             <SectionCards data={data.cards}/>
             <SectionTable data={data.table}/>
-            <OrderParser visible={false} type={'parts'}/>
         </div>
     );
 };

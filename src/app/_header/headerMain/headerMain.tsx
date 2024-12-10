@@ -77,7 +77,7 @@ export const HeaderMain = () => {
                    style={{width: '577px'}}
                    closeIcon={close}
                    header={'Введите свой номер и в течение 15 минут наш менеджер вам перезвонит'}>
-                <ModalForm callBack={onModalHandler}/>
+                <ModalForm callBack={onModalHandler} page={'главная (шапка)'}/>
             </Modal>
             <ModalBooking visible={modal} callBack={onModalHandler}/>
         </div>

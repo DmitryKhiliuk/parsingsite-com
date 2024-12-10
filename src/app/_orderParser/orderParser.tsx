@@ -11,11 +11,12 @@ import {Balls2} from "@/components/balls";
 import gsap from "gsap";
 import {ScrollToPlugin} from "gsap/ScrollToPlugin";
 import cn from "classnames";
+import {ModalWrapper} from "@/components/modalWrapper";
 
 interface OrderParserPropsType {
     topID?: string
     visible: boolean
-    type?: 'main' | 'parsing' | 'monitoring' | 'mobile' | 'web' | 'ai' | 'parts'
+    type?: string
 }
 
 export const OrderParser = ({topID,visible, type}:OrderParserPropsType) => {
@@ -113,8 +114,7 @@ export const OrderParser = ({topID,visible, type}:OrderParserPropsType) => {
                                         </div>
                                     </ButtonComponent>
                                 </Link>
-                                <Link href={CONTACTS} className={styles.link}><Htag tag={'link'}>Написать
-                                    нам</Htag></Link>
+                                <ModalWrapper title={'Заказать услугу'} apperance={'primary'} page={type}/>
                             </div>
 
                         </div>
