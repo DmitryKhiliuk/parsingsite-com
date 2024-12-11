@@ -132,6 +132,7 @@ const Products = async ({params, searchParams}: {
         {label: 'Каталог', url: CATALOG},
         {label: catForTitle.name, url: ''},
     ]
+    console.log(params.slug)
     return (
         <>
             {cat.length && catForTitle ? <div className={styles.main}>
@@ -144,9 +145,9 @@ const Products = async ({params, searchParams}: {
                     </div>
                 </div>
                 <CatalogMenu type={'catalog'}/>
-                <div className={cn(params.slug === 'avtokatalog' ? styles.autocards : styles.cards)}>
+                <div className={cn((params.slug === 'avtokatalog' || params.slug === 'original-catalog') ? styles.autocards : styles.cards)}>
                     {cat[0].map((el) => {
-                        if (params.slug !== 'avtokatalog') {
+                        if ((params.slug !== 'avtokatalog' && params.slug !== 'original-catalog')) {
                             return <ProductCard key={el.databaseId}
                                                 id={el.databaseId}
                                                 image={el.image.sourceUrl ? el.image.sourceUrl : '/product-default.png'}

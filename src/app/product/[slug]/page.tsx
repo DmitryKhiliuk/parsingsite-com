@@ -20,7 +20,7 @@ import {FormMenu} from "@/components/formMenu/formMenu";
 import {Recomend} from "@/app/product/_recomend";
 import {FeedBackForm} from "@/app/product/_feedBackForm";
 import {AutoTable} from "@/components/autoTable";
-import {AUTOCATALOG} from "@/const/names";
+import {AUTOCATALOG, ORIGINALCATALOG} from "@/const/names";
 
 async function getProduct(slug: string) {
 
@@ -68,6 +68,29 @@ async function getReviews(id) {
 
 async function getAutoCatalog() {
     const url = `${WP}/autocatalog?acf_format=standard`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        cache: 'no-cache',
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+
+    return response.json()
+}
+
+async function getOriginalCatalog() {
+    const url = `${WP}/original-catalog?acf_format=standard`
 
     const requestData = {
         url,
