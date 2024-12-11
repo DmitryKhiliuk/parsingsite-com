@@ -59,7 +59,7 @@ export default async function Home() {
             <Numbers version={'white'} data={data.stata}/>
             <ClientSpeaking data={data.clients_speaking}/>
             <SectionsFaq data={data.faq}/>
-            <OrderParser topID={'#FAQ'} visible={true} type={'главная'} title={'услугу'}/>
+            <OrderParser topID={'#FAQ'} visible={true} type={'главная'} />
         </main>
     );
 }
