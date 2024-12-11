@@ -139,7 +139,6 @@ const Page = async ({params}:{params: {slug: string}}) => {
 
     const categories: {name: string, id: string}[] = []
     product.categories.forEach((el) => categories.push({name: el.name, id: el.id}))
-
     const tags: {name: string, id: string}[] = []
     product.tags.forEach((el) => tags.push({name: el.name, id: el.id}))
 
@@ -182,10 +181,10 @@ const Page = async ({params}:{params: {slug: string}}) => {
                                             <div className={styles.shortDesc}>{htmlText}</div>
                                             <div className={styles.categories}>
                                                 <Htag tag={'breadcrumbs'}>Категории:</Htag>
-                                                {categories.map((el) => {
+                                                {product.categories.map((el) => {
                                                     return <div key={el.id} className={styles.items}>
                                                         <Link
-                                                            href={`/catalogSearch/categories/${el.id}?per_page=9`}><Htag
+                                                            href={`/product-category/${el.slug}`}><Htag
                                                             tag={'breadcrumbs'}>{el.name}</Htag></Link>
                                                     </div>
                                                 })}
@@ -193,9 +192,9 @@ const Page = async ({params}:{params: {slug: string}}) => {
                                             <div className={styles.categories}>
                                                 <Htag tag={'breadcrumbs'}>Метки:</Htag>
                                                 <span style={{width: '15px'}}></span>
-                                                {tags.map((el) => {
+                                                {product.tags.map((el) => {
                                                     return <div key={el.id} className={styles.items}>
-                                                        <Link href={`/catalogSearch/tags/${el.id}?per_page=9`}><Htag
+                                                        <Link href={`/product-tag/${el.id}`}><Htag
                                                             tag={'breadcrumbs'}>{el.name}</Htag></Link>
                                                     </div>
                                                 })}
