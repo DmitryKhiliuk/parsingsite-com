@@ -9,6 +9,7 @@ export const REG: string = `${URL}/wp-json/api/v1/mo-jwt-register`
 
 export const MAIN: string = '/'
 export const PRICE: string = '/parsingceny'
+export const CASES: string = '/cases'
 export const CATALOG: string = '/shop'
 export const CATEGORY: string = '/product-category'
 export const TAG: string = '/product-tag'
