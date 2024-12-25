@@ -1,4 +1,4 @@
-interface CrumbsType {
+export interface CrumbsType {
     label: string,
     url: string
 }

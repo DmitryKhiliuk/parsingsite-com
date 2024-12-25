@@ -1,14 +1,44 @@
 import React from 'react';
-import {CASES, MAIN} from "@/const/routes";
+import {CASES, MAIN, WP} from "@/const/routes";
 import styles from './casesItem.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
+import {CrumbsType} from "@/types/types";
+import {oauth} from "@/utils/oauth";
+import {CaseCardPropsType} from "@/app/cases/_caseCard/caseCard";
 
-const Page = ({params}:{params: {slug: string}}) => {
+async function getDataItemPage(id) {
+
+    const url = `${WP}/cases?_fields=acf.cases.${id}`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        cache: 'no-cache',
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+
+    return response.json()
+}
+
+const Page = async ({params}:{params: {slug: string}}) => {
+
+     const res = await getDataItemPage(params.slug)
+    const data: any = Object.values(res[0].acf.cases)[0]
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Кейсы', url: CASES},
-        {label: params.slug, url: ''},
+        {label: data.short_title, url: ''},
     ]
 
     return (

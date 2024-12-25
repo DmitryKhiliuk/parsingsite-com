@@ -5,6 +5,8 @@ import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {oauth} from "@/utils/oauth";
 import {CaseCard} from "@/app/cases/_caseCard";
 import {Htag} from "@/components/Htag";
+import {CrumbsType} from "@/types/types";
+
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},
