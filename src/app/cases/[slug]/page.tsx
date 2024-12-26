@@ -5,6 +5,7 @@ import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {CrumbsType} from "@/types/types";
 import {oauth} from "@/utils/oauth";
 import {CaseCardPropsType} from "@/app/cases/_caseCard/caseCard";
+import { Htag } from '@/components/Htag';
 
 async function getDataItemPage(id) {
 
@@ -41,12 +42,16 @@ const Page = async ({params}:{params: {slug: string}}) => {
         {label: data.short_title, url: ''},
     ]
 
+    const htmlContent = <div dangerouslySetInnerHTML={{ __html: data.content }}/>
+
     return (
         <div className={styles.main}>
             <div className={styles.container}>
                 <div className={styles.crumbs}>
                     <div><BreadCrumbs data={crumbs}/></div>
                 </div>
+                <div className={styles.title}><Htag tag={'h1'}>{data.title}</Htag></div>
+                <div className={styles.content}>{htmlContent}</div>
             </div>
         </div>
     );

@@ -10,6 +10,7 @@ import {Htag} from "@/components/Htag";
 import Link from "next/link";
 import {PrevArticleComp} from "@/app/blog/_prevArticleComp";
 import type {Metadata} from "next";
+import {CrumbsType} from "@/types/types";
 
 interface ArticlePagePropsType {
     id: string
@@ -117,7 +118,7 @@ export const ArticlePage = async ({id, type, category, categoryId}:ArticlePagePr
                             className={styles.img}
                             quality={100}
                         />
-                        <p>{dayjs(post.date).format('DD MMMM YYYY; hh:mm')}</p>
+                        <p>{dayjs(post.date).format('DD MMMM YYYY, hh:mm')}</p>
                     </div>
                     <div className={styles.dateItem}>
                         <Image
