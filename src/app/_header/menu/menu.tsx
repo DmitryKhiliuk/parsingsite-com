@@ -11,7 +11,7 @@ import Drop from '../../../../public/icons/dropBlackIcon.svg'
 import Lock from '../../../../public/icons/lock.svg'
 import {dropDownLinks, links} from "@/data/menuItems";
 import {
-    ABOUT, AI, AUTH, BLOG,
+    ABOUT, AI, AUTH, BLOG, CASES,
     CATALOG,
     CATEGORY,
     CONTACTS, FINANCE,
@@ -120,6 +120,13 @@ export const Menu = () => {
                         className={cn(styles.link, (pathname.includes(CATALOG) || pathname.includes(CATEGORY) || pathname.includes(TAG)) && !openServices && styles.active)}
                         href={CATALOG}>
                         <Htag tag={'link'}>{'Каталог'}</Htag>
+                    </Link>
+                    <span>{separate}</span>
+                </li>
+                <li className={styles.item} onClick={() => setOpenServices(null)}>
+                    <Link className={cn(styles.link, pathname === CASES && !openServices && styles.active)}
+                          href={CASES}>
+                        <Htag tag={'link'}>{'Кейсы'}</Htag>
                     </Link>
                     <span>{separate}</span>
                 </li>
