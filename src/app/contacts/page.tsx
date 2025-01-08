@@ -14,6 +14,8 @@ import {CatalogForm} from "@/components/catalogForm";
 import type {Metadata} from "next";
 import {oauth} from "@/utils/oauth";
 import Link from "next/link";
+import {CrumbsType} from "@/types/types";
+
 
 async function getDataPage() {
 

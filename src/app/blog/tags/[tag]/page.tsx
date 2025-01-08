@@ -9,6 +9,8 @@ import Link from "next/link";
 import {ButtonComponent} from "@/components/button";
 import {BlogCard} from "@/app/blog/_blogCard";
 import type {Metadata} from "next";
+import {CrumbsType} from "@/types/types";
+
 
 
 async function getData(tag:string, count: string) {

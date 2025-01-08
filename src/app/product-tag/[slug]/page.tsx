@@ -9,6 +9,8 @@ import Link from "next/link";
 import {ButtonComponent} from "@/components/button";
 import type {Metadata} from "next";
 import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
+import {CrumbsType} from "@/types/types";
+
 
 
 async function getData(slug: string, count: string) {

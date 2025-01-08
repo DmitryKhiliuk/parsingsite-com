@@ -9,6 +9,8 @@ import {ButtonComponent} from "@/components/button";
 import {BlogCard} from "@/app/blog/_blogCard";
 import type {Metadata, ResolvingMetadata} from "next";
 import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
+import {CrumbsType} from "@/types/types";
+
 
 
 async function getData(category:string, count: string) {

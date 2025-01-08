@@ -13,6 +13,8 @@ import {PersonalCard} from "@/app/about/_personalCard";
 import Link from "next/link";
 import type {Metadata} from "next";
 import {oauth} from "@/utils/oauth";
+import {CrumbsType} from "@/types/types";
+
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},

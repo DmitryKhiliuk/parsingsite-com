@@ -9,6 +9,8 @@ import Link from "next/link";
 import {ButtonComponent} from "@/components/button";
 import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 import {ProductCard} from "@/components/productCard";
+import {CrumbsType} from "@/types/types";
+
 
 async function getData(count: string) {
 

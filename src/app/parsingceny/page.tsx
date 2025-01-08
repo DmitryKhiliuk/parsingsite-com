@@ -16,6 +16,8 @@ import {Loader} from "@/components/loader/loader";
 import {oauth} from "@/utils/oauth";
 import {PriceServ} from "@/app/parsingceny/_priceServ";
 import {Example} from "@/app/parsingceny/_example";
+import {CrumbsType} from "@/types/types";
+
 
 const crumbs: CrumbsType[] = [
     {label: 'Главная', url: MAIN},

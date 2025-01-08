@@ -21,6 +21,8 @@ import {Recomend} from "@/app/product/_recomend";
 import {FeedBackForm} from "@/app/product/_feedBackForm";
 import {AutoTable} from "@/components/autoTable";
 import {AUTOCATALOG, ORIGINALCATALOG} from "@/const/names";
+import {CrumbsType} from "@/types/types";
+
 
 async function getProduct(slug: string) {
 

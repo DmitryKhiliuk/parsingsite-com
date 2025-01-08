@@ -11,6 +11,8 @@ import type {Metadata} from "next";
 import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 import cn from "classnames";
 import Image from "next/image";
+import {CrumbsType} from "@/types/types";
+
 
 
 
