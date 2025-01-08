@@ -33,10 +33,10 @@ export const CarouselComponent = ({data, title, comp, size}: CarouselComponentPr
     const [modal, setModal] = useState(false)
     const [modalImg, setModalImg] = useState(-1)
     const onModalHandler = (value: boolean, index: number) => {
-        if (comp==='client') {
+        /*if (comp==='client') {
             setModal(value)
             setModalImg(index)
-        }
+        }*/
     }
 
     const onCloseModalHandler = (value: boolean) => {
@@ -71,7 +71,7 @@ export const CarouselComponent = ({data, title, comp, size}: CarouselComponentPr
         cssEase: "linear",
         className: styles.slider,
         variableWidth: true,
-        adaptiveHeight: true
+        adaptiveHeight: true,
     };
     return (
         <section >

@@ -54,7 +54,7 @@ const ServicesAutoParts = async () => {
         <div className={styles.main}>
             <MainSection data={data.block_1} place={'parts'}/>
             <SectionBubble data={data.bubbles}/>
-            <SectionBook data={data.book}/>
+            <SectionBook data={data}/>
             {/*<SectionInterBlocks data={data.image_blocks}/>*/}
             <SectionCards data={data.cards}/>
             {/*<SectionTable data={data.table}/>*/}

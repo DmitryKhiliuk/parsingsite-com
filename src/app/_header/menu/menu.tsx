@@ -123,13 +123,13 @@ export const Menu = () => {
                     </Link>
                     <span>{separate}</span>
                 </li>
-                <li className={styles.item} onClick={() => setOpenServices(null)}>
+                {/*<li className={styles.item} onClick={() => setOpenServices(null)}>
                     <Link className={cn(styles.link, pathname === CASES && !openServices && styles.active)}
                           href={CASES}>
                         <Htag tag={'link'}>{'Кейсы'}</Htag>
                     </Link>
                     <span>{separate}</span>
-                </li>
+                </li>*/}
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
                     <Link className={cn(styles.link, pathname === ABOUT && !openServices && styles.active)}
                           href={ABOUT}>

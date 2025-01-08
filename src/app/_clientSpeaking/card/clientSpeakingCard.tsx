@@ -23,7 +23,7 @@ export const ClientSpeakingCard = ({img, title, desc}: CardPropsType) => {
 
     return (
         <div className={styles.main}>
-            <div className={cn(styles.hoverIcon, styles.icon)}>{hoverIcon}</div>
+            {/*<div className={cn(styles.hoverIcon, styles.icon)}>{hoverIcon}</div>*/}
             <div className={cn(styles.card, (!title || !desc) && styles.onlyCard)}>
                 <Image
                     src={img}

@@ -44,7 +44,7 @@ export const SectionBook = ({data}: SectionBookType) => {
 
     const bookRef = useRef<any>(null)
 
-    const dataPages = Object.values(data)
+    const dataPages = Object.values(data.book)
 
     const previous = () => {
         if (bookRef.current) {
@@ -71,12 +71,12 @@ export const SectionBook = ({data}: SectionBookType) => {
     }
 
     const width = getWidth()
-
+    console.log(data)
     return (
         <div className={styles.main}>
             <div className={styles.container}>
 
-                <div className={styles.title}><Htag tag={'h2'}>Заголовок второго блока</Htag></div>
+                <div className={styles.title}><Htag tag={'h2'}>{data.book_title}</Htag></div>
                 <div className={styles.buttonsPage}>
                     <PageUp onClick={previous}/>
                     <PageDown onClick={next}/>
