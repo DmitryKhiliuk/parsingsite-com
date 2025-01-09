@@ -62,7 +62,7 @@ export const SectionBook = ({data}: SectionBookType) => {
                     autoSize={true} startPage={0} size={'fixed'} minWidth={0} maxWidth={0}
                     minHeight={0} maxHeight={0} drawShadow={true} flippingTime={1000} usePortrait={true} startZIndex={0}
                     maxShadowOpacity={1} showCover={false} mobileScrollSupport={true} clickEventForward={true}
-                    useMouseEvents={window.innerWidth > 762} swipeDistance={30} showPageCorners={false} disableFlipByClick={false}
+                    useMouseEvents={typeof window !== "undefined" && window.innerWidth > 762} swipeDistance={30} showPageCorners={false} disableFlipByClick={false}
                 >
                     {dataPages.map((el: any, index) => {
                         return <div key={index} className={styles.page}>
