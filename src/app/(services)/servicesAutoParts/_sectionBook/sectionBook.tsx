@@ -5,40 +5,12 @@ import HTMLFlipBook from 'react-pageflip';
 import {Htag} from "@/components/Htag";
 import PageDown from "../../../../../public/sliderIcons/pageUp.svg";
 import PageUp from "../../../../../public/sliderIcons/pageDown.svg";
-import {CarouselComponent} from "@/components/carouselComponent";
 import {Divider} from "primereact/divider";
 
 interface SectionBookType {
     data: any
 }
 
-
-const getPage = (page: number) => {
-    return <div className={styles.page}>
-        <div className={styles.pageTitle}><Htag tag={'h6'}>{`TitlePage${page}`}</Htag></div>
-        <div className={styles.subBlock}>
-            <Divider/>
-            <div className={styles.text}>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Distinctio id itaque placeat quae voluptatum!
-                Autem consequatur corporis, deserunt dolores ea earum eius eum hic in ipsa nemo officiis omnis sunt?
-            </div>
-        </div>
-        <div className={styles.subBlock}>
-            <Divider/>
-            <div className={styles.text}>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Distinctio id itaque placeat quae voluptatum!
-                Autem consequatur corporis, deserunt dolores ea earum eius eum hic in ipsa nemo officiis omnis sunt?
-            </div>
-        </div>
-        <div className={styles.subBlock}>
-           <Divider/>
-            <div className={styles.text}>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Distinctio id itaque placeat quae voluptatum!
-                Autem consequatur corporis, deserunt dolores ea earum eius eum hic in ipsa nemo officiis omnis sunt?
-            </div>
-        </div>
-    </div>
-}
 
 export const SectionBook = ({data}: SectionBookType) => {
 
@@ -90,7 +62,7 @@ export const SectionBook = ({data}: SectionBookType) => {
                     autoSize={true} startPage={0} size={'fixed'} minWidth={0} maxWidth={0}
                     minHeight={0} maxHeight={0} drawShadow={true} flippingTime={1000} usePortrait={true} startZIndex={0}
                     maxShadowOpacity={1} showCover={false} mobileScrollSupport={true} clickEventForward={true}
-                    useMouseEvents={true} swipeDistance={30} showPageCorners={false} disableFlipByClick={false}
+                    useMouseEvents={window.innerWidth > 762} swipeDistance={30} showPageCorners={false} disableFlipByClick={false}
                 >
                     {dataPages.map((el: any, index) => {
                         return <div key={index} className={styles.page}>
