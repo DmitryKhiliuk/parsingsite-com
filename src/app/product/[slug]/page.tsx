@@ -136,9 +136,8 @@ const Page = async ({params}:{params: {slug: string}}) => {
     ]
 
     const htmlText = <div dangerouslySetInnerHTML={{ __html: product.short_description }}/>
-
     const htmlDesc = <div dangerouslySetInnerHTML={{ __html: product.description }}/>
-
+    console.log(htmlDesc)
     const categories: {name: string, id: string}[] = []
     product.categories.forEach((el) => categories.push({name: el.name, id: el.id}))
     const tags: {name: string, id: string}[] = []
