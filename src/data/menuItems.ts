@@ -24,7 +24,7 @@ export const links: LinksType[] = [
     {name: 'Услуги', path: '#'},
     {name: 'Цены', path: PRICE},
     {name: 'Каталог', path: CATALOG},
-    /*{name: 'Кейсы', path: CASES},*/
+    {name: 'Кейсы', path: CASES},
     {name: 'О нас', path: ABOUT},
     {name: 'Блог', path: BLOG},
     {name: 'Контакты', path: CONTACTS},
@@ -36,7 +36,7 @@ export const linksFooter: LinksType[] = [
     {name: 'Услуги', path: '#'},
     {name: 'Цены', path: PRICE},
     {name: 'Каталог', path: CATALOG},
-    /*{name: 'Кейсы', path: CASES},*/
+    {name: 'Кейсы', path: CASES},
     {name: 'О нас', path: ABOUT},
     {name: 'Блог', path: `${BLOG}/categories/all?per_page=9`},
 ]

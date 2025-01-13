@@ -18,24 +18,26 @@ export interface CaseCardPropsType {
 
 export const CaseCard = ({data}: CaseCardPropsType) => {
     return (
-        <div className={styles.main}>
-            <div className={styles.image}>
-                <Image
-                    src={data.image}
-                    fill={true}
-                    alt="img"
-                    className={styles.img}
-                    priority={true}
-                />
+        <Link href={`/cases/${data.id}`}>
+            <div className={styles.main}>
+                <div className={styles.image}>
+                    <Image
+                        src={data.image}
+                        fill={true}
+                        alt="img"
+                        className={styles.img}
+                        priority={true}
+                    />
+                </div>
+                <div className={styles.rightPanel}>
+                    <div className={styles.title}><Htag tag={'h7'}>{data.short_title}</Htag></div>
+                    <div className={styles.desc}>{data.description}</div>
+                    <div className={styles.lastCardButton}>
+                        <Htag tag={'link'}>Читать далее</Htag>
+                    </div>
+                </div>
             </div>
-            <div className={styles.rightPanel}>
-                <div className={styles.title}><Htag tag={'h7'}>{data.short_title}</Htag></div>
-                <div className={styles.desc}>{data.description}</div>
-                <div className={styles.lastCardButton}><Link
-                    href={`/cases/${data.id}`}><Htag tag={'link'}>Читать
-                    далее</Htag></Link></div>
-            </div>
-        </div>
+        </Link>
     );
 };
 
