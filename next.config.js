@@ -46,6 +46,12 @@ module.exports = {
                 port: '',
                 pathname: '/upload/iblock/**',
             },
+            {
+                protocol: 'http',
+                hostname: '85.198.110.238:8083',
+                port: '',
+                pathname: '/**',
+            },
         ],
     },
 

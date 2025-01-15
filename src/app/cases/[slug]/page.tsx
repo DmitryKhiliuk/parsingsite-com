@@ -42,7 +42,6 @@ const Page = async ({params}:{params: {slug: string}}) => {
     ]
 
     const htmlContent = <div dangerouslySetInnerHTML={{ __html: data.content }} style={{ whiteSpace: "pre-line"}}/>
-    console.log(htmlContent)
     return (
         <div className={styles.main}>
             <div className={styles.container}>
@@ -51,6 +50,7 @@ const Page = async ({params}:{params: {slug: string}}) => {
                 </div>
                 <div className={styles.title}><Htag tag={'h1'}>{data.title}</Htag></div>
                 <div className={styles.content}>{htmlContent}</div>
+                <div className={styles.frame}></div>
             </div>
         </div>
     );
