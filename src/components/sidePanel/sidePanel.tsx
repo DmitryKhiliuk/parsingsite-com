@@ -97,6 +97,13 @@ export const SidePanel = async () => {
         })
         return data
     }
+
+    categories.sort((a, b) => {
+        const indexA = menuList.indexOf(a.name);
+        const indexB = menuList.indexOf(b.name);
+        return indexA - indexB; // Сравнение индексов в menuList
+    });
+
     const data = categories
 
     const dataCompanyBase = getList(companyBase)
