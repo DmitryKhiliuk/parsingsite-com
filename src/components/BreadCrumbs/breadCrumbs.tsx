@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import styles from './breadCrumbs.module.sass'
 import cn from "classnames";
+import {CrumbsType} from "@/types/types";
 
 interface BreadCrumbsPropsType {
     data: CrumbsType[]
