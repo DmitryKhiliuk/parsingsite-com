@@ -20,6 +20,7 @@ export const BreadCrumbs = ({data}: BreadCrumbsPropsType) => {
                             width={24}
                             height={24}
                             alt="close"
+
                         />
                     }</li>
                 } else {
