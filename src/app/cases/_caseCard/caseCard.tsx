@@ -13,12 +13,13 @@ export interface CaseCardPropsType {
         image: string,
         content: string,
         description: string
+        slug: string
     }
 }
 
 export const CaseCard = ({data}: CaseCardPropsType) => {
     return (
-        <Link href={`/cases/${data.id}`}>
+        <Link href={`/cases/${data.slug}`}>
             <div className={styles.main}>
                 <div className={styles.image}>
                     <Image
