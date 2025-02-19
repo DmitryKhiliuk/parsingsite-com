@@ -1,6 +1,6 @@
 import React from 'react';
 import {Metadata} from "next";
-import {MAIN, URL, WP} from "@/const/routes";
+import {HOST, MAIN, URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import styles from '../product-category/[slug]/products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
@@ -11,9 +11,36 @@ import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 import {ProductCard} from "@/components/productCard";
 import {CrumbsType} from "@/types/types";
 import {PaginationComp} from "@/components/paginationComp";
+import {log} from "node:util";
+import to = gsap.to;
+
+let totalPages: string | null = ''
+
+async function getDataRest(page: string = '1'){
+    const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=9&page=${page}`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+    totalPages = response.headers.get('X-WP-Total')
+
+    return response.json()
+}
 
 
-async function getData(count: string) {
+/*async function getData(count: string) {
 
     const url = `${URL}/graphql`
 
@@ -56,7 +83,7 @@ async function getData(count: string) {
     const res = await response.json();
 
     return res.data.products.nodes;
-}
+}*/
 async function getDataPage() {
 
     const url = `${WP}/seocat?acf_format=standard`
@@ -93,7 +120,9 @@ const Page = async ({searchParams}: {
     searchParams: { [key: string]: string }
 }) => {
 
-    const cat = await getData(searchParams.per_page)
+    //const cat = await getData(searchParams.per_page)
+
+    const test = await getDataRest(searchParams.page)
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
@@ -102,7 +131,7 @@ const Page = async ({searchParams}: {
 
     return (
         <>
-            {cat.length ? <div className={styles.main}>
+            {test.length ? <div className={styles.main}>
                     <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                     <div className={styles.topPanel}>
                         <div className={styles.titleBox}>
@@ -111,22 +140,22 @@ const Page = async ({searchParams}: {
                     </div>
                     <CatalogMenu type={'catalog'}/>
                     <div className={styles.cards}>
-                        {cat.map((el: any) => {
-                            if (el.image.sourceUrl) {
+                        {test.map((el: any) => {
+                            if (el.images[0].src) {
                                 return <ProductCard key={el.databaseId}
                                                     id={el.databaseId}
-                                                    image={el.image.sourceUrl ? el.image.sourceUrl : '/product-default.png'}
+                                                    image={el.images[0].src ? el.images[0].src : '/product-default.png'}
                                                     title={el.name}
                                                     slug={el.slug}
-                                                    desc={el.shortDescription}
+                                                    desc={el.short_description}
                                                     type={'categories'}
                                 />
                             }
 
                         })}
                     </div>
-                    {cat[1] && <div className={styles.button}>
-                        <PaginationComp/>
+                    {test[1] && <div className={styles.button}>
+                        <PaginationComp totalPages={totalPages}/>
                         <Link scroll={false}
                               href={{query: {per_page: (searchParams.per_page ? (+searchParams.per_page + 9).toString() : 18)}}}>
                             <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}>
