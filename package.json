@@ -19,7 +19,7 @@
     "matter-js": "^0.20.0",
     "next": "14.1.0",
     "next-plugin-svgr": "^1.1.10",
-    "nextjs-toploader": "^1.6.12",
+    "nextjs-toploader": "^3.6.12",
     "oauth-1.0a": "^2.2.6",
     "primeicons": "^6.0.1",
     "primereact": "^10.5.1",

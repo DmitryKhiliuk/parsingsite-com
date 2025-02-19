@@ -14,6 +14,7 @@ import {Metrika} from "@/utils/metrika";
 import {Suspense} from "react";
 
 
+
 const manrope = Manrope({ subsets: ["latin"] });
 
 export const metadata: Metadata = {

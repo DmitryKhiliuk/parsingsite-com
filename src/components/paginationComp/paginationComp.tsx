@@ -1,7 +1,8 @@
 'use client'
 import React, {useState} from 'react';
 import {Paginator} from "primereact/paginator";
-import {usePathname, useRouter} from "next/navigation";
+import {usePathname} from "next/navigation";
+import { useRouter } from 'nextjs-toploader/app';
 
 type PaginationCompPropsType = {
     totalPages: string | null
