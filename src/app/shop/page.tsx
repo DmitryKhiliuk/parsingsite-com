@@ -10,6 +10,7 @@ import {ButtonComponent} from "@/components/button";
 import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 import {ProductCard} from "@/components/productCard";
 import {CrumbsType} from "@/types/types";
+import {PaginationComp} from "@/components/paginationComp";
 
 
 async function getData(count: string) {
@@ -125,6 +126,7 @@ const Page = async ({searchParams}: {
                         })}
                     </div>
                     {cat[1] && <div className={styles.button}>
+                        <PaginationComp/>
                         <Link scroll={false}
                               href={{query: {per_page: (searchParams.per_page ? (+searchParams.per_page + 9).toString() : 18)}}}>
                             <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}>
