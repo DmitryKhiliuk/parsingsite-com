@@ -204,7 +204,7 @@ const Products = async ({params, searchParams}: {
 
                     })}
                 </div>
-                {cat[1] &&  (params.slug !== '307' && params.slug !== '309') && totalPages && +totalPages > 9  && <div className={styles.button}>
+                {(params.slug !== '307' && params.slug !== '309') && totalPages && +totalPages > 9  && <div className={styles.button}>
                     <PaginationComp totalPages={totalPages}/>
                 </div>}
 

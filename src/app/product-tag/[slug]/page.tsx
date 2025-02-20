@@ -1,68 +1,39 @@
 import React from 'react';
-import {CATALOG, MAIN, URL} from "@/const/routes";
+import {CATALOG, HOST, MAIN, URL} from "@/const/routes";
 import {ProductCard} from "@/components/productCard";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
 import {oauth} from "@/utils/oauth";
-import Link from "next/link";
-import {ButtonComponent} from "@/components/button";
 import type {Metadata} from "next";
 import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 import {CrumbsType} from "@/types/types";
+import {PaginationComp} from "@/components/paginationComp";
 
 
+let totalPages: string | null = ''
 
-async function getData(slug: string, count: string) {
-
-    const url = `${URL}/graphql`
+async function getData(id: string, page: string = '1'){
+    const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=9&page=${page}&tag=${id}`
 
     const requestData = {
         url,
-        method: 'POST',
+        method: 'GET',
     };
-
-
-    const query = `query ProductsForTags {
-          products(first: ${count?count:9}, where: {tagId: ${slug}, status: "publish"}) {
-            nodes {
-              name
-              databaseId
-              shortDescription(format: RENDERED)
-              slug
-              image {
-                 sourceUrl
-              }
-            }
-            pageInfo {
-                hasNextPage
-                endCursor
-            }
-          }
-        }`
-
-
 
     const headers = oauth.toHeader(oauth.authorize(requestData));
 
     const response = await fetch(url, {
         headers: {
             Authorization: headers['Authorization'],
-            "Content-Type": "application/json",
+            "Content-Type": "application/x-www-form-urlencoded"
+
         },
-        method: "POST",
-        body: JSON.stringify({
-            query
-        }),
+        method: "GET"
     })
+    totalPages = response.headers.get('X-WP-Total')
 
-    const res = await response.json();
-
-    const hasNextPage = res.data.products.pageInfo.hasNextPage
-
-
-
-    return [res.data.products.nodes, hasNextPage];
+    return response.json()
 }
 
 async function getCategory(slug: string) {
@@ -125,7 +96,7 @@ const Products = async ({params, searchParams}: {
     searchParams: { [key: string]: string }
 }) => {
 
-    const cat = await getData(params.slug, searchParams.per_page)
+    const cat = await getData(params.slug, searchParams.page)
 
     const catForTitle = await getCategory(params.slug)
 
@@ -144,14 +115,14 @@ const Products = async ({params, searchParams}: {
                 </div>
                 <CatalogMenu type={'catalog'}/>
                 <div className={styles.cards}>
-                    {cat[0].map((el) => {
-                        if (el.image.sourceUrl) {
+                    {cat.map((el) => {
+                        if (el.images[0].src) {
                             return <ProductCard key={el.databaseId}
                                                 id={el.databaseId}
-                                                image={el.image.sourceUrl}
+                                                image={el.images[0].src}
                                                 title={el.name}
                                                 slug={el.slug}
-                                                desc={el.shortDescription}
+                                                desc={el.short_description}
                                                 category={catForTitle.name}
                                                 type={'categories'}
                             />
@@ -159,12 +130,8 @@ const Products = async ({params, searchParams}: {
 
                     })}
                 </div>
-                {cat[1]  && <div className={styles.button}>
-                    <Link scroll={false} href={{query: {per_page: (searchParams.per_page ? (+searchParams.per_page + 9).toString() : 18)}}}>
-                        <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}>
-                            <Htag tag={'link'}>Загрузить еще</Htag>
-                        </ButtonComponent>
-                    </Link>
+                {cat && totalPages && +totalPages > 9  && <div className={styles.button}>
+                    <PaginationComp totalPages={totalPages}/>
                 </div>}
 
             </div> : <Htag tag={'h6'}>404</Htag>}
