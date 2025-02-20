@@ -109,6 +109,7 @@ export const SidePanel = async () => {
     const dataCompanyBase = getList(companyBase)
     const dataMarketPlaces = getList(marketPlaces)
 
+
     return (
         <>
             <Accordion className={styles.main} multiple activeIndex={[0,1]}>
@@ -134,7 +135,7 @@ export const SidePanel = async () => {
                                 </Accordion>
                             } else {*/
                                 return <div key={el.databaseId} style={{display: 'flex', justifyContent: "space-between"}}>
-                                    <div className={styles.item}><LinkComp name={el.name} href={`${CATEGORY}/${el.slug}`}/></div>
+                                    <div className={styles.item}><LinkComp name={el.name} href={`${CATEGORY}/${el.databaseId}`}/></div>
                                     {el.count}
                                 </div>
                            /* }*/

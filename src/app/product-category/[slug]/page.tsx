@@ -1,5 +1,5 @@
 import React from 'react';
-import {CATALOG, MAIN, URL} from "@/const/routes";
+import {CATALOG, HOST, MAIN, URL} from "@/const/routes";
 import {ProductCard} from "@/components/productCard";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
@@ -12,31 +12,38 @@ import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 import cn from "classnames";
 import Image from "next/image";
 import {CrumbsType} from "@/types/types";
+import {PaginationComp} from "@/components/paginationComp";
+import {log} from "node:util";
 
 
 
 
-async function getData(slug: string, count: string) {
+async function getSecondData(slug: string) {
     const url = `${URL}/graphql`
-
+    console.log('slug', slug)
     const query = `query ProductsForCategories {
-          products( where: {category: "${slug}", status: "publish", orderby: {field: MENU_ORDER, order: ASC}}, first: ${count?count:(slug === 'avtokatalog' ? 999 : 9)},) {
-            nodes {
-              name
-              databaseId
-              shortDescription(format: RENDERED)
-              slug
-              menuOrder
-              image {
-                 sourceUrl
-              }
-            }
-            pageInfo {
-                hasNextPage
-                endCursor
-            }
-          }
-        }`
+  products(
+    where: {status: "publish", orderby: {field: MENU_ORDER, order: ASC}, categoryId: ${slug}}
+    first: 999
+  ) {
+    nodes {
+      name
+      databaseId
+      shortDescription(format: RENDERED)
+      slug
+      menuOrder
+      image {
+        sourceUrl
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+      hasPreviousPage
+      startCursor
+    }
+  }
+}`
 
     const requestData = {
         url,
@@ -58,11 +65,32 @@ async function getData(slug: string, count: string) {
 
     const res = await response.json();
 
-    const hasNextPage = res.data.products.pageInfo.hasNextPage
+    return res.data.products.nodes;
+}
 
+let totalPages: string | null = ''
 
+async function getData(id: string, page: string = '1'){
+    const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=9&page=${page}&category=${id}`
 
-    return [res.data.products.nodes, hasNextPage];
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+    totalPages = response.headers.get('X-WP-Total')
+
+    return response.json()
 }
 
 async function getCategory(slug: string) {
@@ -77,18 +105,17 @@ async function getCategory(slug: string) {
 
     const headers = oauth.toHeader(oauth.authorize(requestData));
 
-
     const query = `query ProductsTitleForCategories {
-        productCategories(where: {slug: "${slug}"}) {
-            nodes {
-                seo {
-                    title
-                    metaDesc
-                }
-                name,
-                description
-            }
-        }
+        productCategories(where: {include: "${slug}"}) {
+    nodes {
+      seo {
+        title
+        metaDesc
+      }
+      name
+      description
+    }
+  }
     }`
 
     const response = await fetch(url, {
@@ -105,6 +132,7 @@ async function getCategory(slug: string) {
     })
 
     const res = await response.json();
+
     return res.data.productCategories.nodes[0];
 }
 
@@ -125,7 +153,7 @@ const Products = async ({params, searchParams}: {
     searchParams: { [key: string]: string }
 }) => {
 
-    const cat = await getData(params.slug, searchParams.per_page)
+    const cat = (params.slug !== '307' && params.slug !== '309') ? await getData(params.slug, searchParams.page) : await getSecondData(params.slug)
 
     const catForTitle = await getCategory(params.slug)
 
@@ -134,28 +162,27 @@ const Products = async ({params, searchParams}: {
         {label: 'Каталог', url: CATALOG},
         {label: catForTitle.name, url: ''},
     ]
-    console.log(params.slug)
+
     return (
         <>
-            {cat.length && catForTitle ? <div className={styles.main}>
+            {cat.length &&  catForTitle ? <div className={styles.main}>
                 <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                 <div className={styles.topPanel}>
                     <div className={styles.titleBox}>
                         <div className={styles.title}><Htag tag={'h1'}>{catForTitle.name}</Htag></div>
-                        <div
-                            className={styles.desc}>{catForTitle.description}</div>
+                        <div className={styles.desc}>{catForTitle.description}</div>
                     </div>
                 </div>
                 <CatalogMenu type={'catalog'}/>
-                <div className={cn((params.slug === 'avtokatalog' || params.slug === 'original-catalog') ? styles.autocards : styles.cards)}>
-                    {cat[0].map((el) => {
-                        if ((params.slug !== 'avtokatalog' && params.slug !== 'original-catalog')) {
+                <div className={cn((params.slug === '307' || params.slug === '309') ? styles.autocards : styles.cards)}>
+                    {cat&&cat.map((el) => {
+                        if ((params.slug !== '307' && params.slug !== '309')) {
                             return <ProductCard key={el.databaseId}
                                                 id={el.databaseId}
-                                                image={el.image.sourceUrl ? el.image.sourceUrl : '/product-default.png'}
+                                                image={el.images[0].src ? el.images[0].src : '/product-default.png'}
                                                 title={el.name}
                                                 slug={el.slug}
-                                                desc={el.shortDescription}
+                                                desc={el.short_description}
                                                 category={catForTitle.name}
                                                 type={'categories'}
                             />
@@ -177,13 +204,8 @@ const Products = async ({params, searchParams}: {
 
                     })}
                 </div>
-                {cat[1] && <div className={styles.button}>
-                    <Link scroll={false}
-                          href={{query: {per_page: (searchParams.per_page ? (+searchParams.per_page + 9).toString() : 18)}}}>
-                        <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}>
-                            <Htag tag={'link'}>Загрузить еще</Htag>
-                        </ButtonComponent>
-                    </Link>
+                {cat[1] &&  (params.slug !== '307' && params.slug !== '309') && totalPages && +totalPages > 9  && <div className={styles.button}>
+                    <PaginationComp totalPages={totalPages}/>
                 </div>}
 
             </div> : <Htag tag={'h6'}>404</Htag>}

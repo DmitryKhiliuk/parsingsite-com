@@ -14,17 +14,16 @@ export const PaginationComp = ({totalPages}: PaginationCompPropsType) => {
     const pathname = usePathname()
 
     const [first, setFirst] = useState(0);
-    const [page, setPage] = useState(0);
-    console.log(first)
+    const [rows] = useState(9);
+
     const onPageChange = (event) => {
         setFirst(event.first);
-
         router.push(`${pathname}?page=${event.page + 1}`)
     };
 
     return (
         <div>
-            <Paginator first={first} rows={9} totalRecords={+totalPages!} onPageChange={onPageChange} pageLinkSize={15}/>
+            <Paginator first={first} rows={rows} totalRecords={+totalPages!} onPageChange={onPageChange} pageLinkSize={15}/>
         </div>
     );
 };
