@@ -40,50 +40,6 @@ async function getDataRest(page: string = '1'){
 }
 
 
-/*async function getData(count: string) {
-
-    const url = `${URL}/graphql`
-
-    const query = `query ProductsForCategories {
-          products( where: {status: "publish", categoryNotIn: ["avtokatalog", "original-catalog"],orderby: {field: MENU_ORDER, order: ASC}}, first: ${count?count:9},) {
-            nodes {
-              name
-              databaseId
-              shortDescription(format: RENDERED)
-              slug
-              menuOrder
-              image {
-                 sourceUrl
-              }
-            }
-            pageInfo {
-                hasNextPage
-                endCursor
-            }
-          }
-        }`
-    const requestData = {
-        url,
-        method: 'POST',
-    };
-
-    const headers = oauth.toHeader(oauth.authorize(requestData));
-
-    const response = await fetch(url, {
-        headers: {
-            Authorization: headers['Authorization'],
-            "Content-Type": "application/json",
-        },
-        method: "POST",
-        body: JSON.stringify({
-            query
-        }),
-    })
-
-    const res = await response.json();
-
-    return res.data.products.nodes;
-}*/
 async function getDataPage() {
 
     const url = `${WP}/seocat?acf_format=standard`
@@ -120,7 +76,6 @@ const Page = async ({searchParams}: {
     searchParams: { [key: string]: string }
 }) => {
 
-    //const cat = await getData(searchParams.per_page)
 
     const test = await getDataRest(searchParams.page)
 
@@ -156,12 +111,6 @@ const Page = async ({searchParams}: {
                     </div>
                     {test[1] && <div className={styles.button}>
                         <PaginationComp totalPages={totalPages}/>
-                        <Link scroll={false}
-                              href={{query: {per_page: (searchParams.per_page ? (+searchParams.per_page + 9).toString() : 18)}}}>
-                            <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}>
-                                <Htag tag={'link'}>Загрузить еще</Htag>
-                            </ButtonComponent>
-                        </Link>
                     </div>}
 
                 </div>
