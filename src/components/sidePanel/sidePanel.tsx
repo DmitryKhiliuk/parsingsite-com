@@ -135,7 +135,7 @@ export const SidePanel = async () => {
                                 </Accordion>
                             } else {*/
                                 return <div key={el.databaseId} style={{display: 'flex', justifyContent: "space-between"}}>
-                                    <div className={styles.item}><LinkComp name={el.name} href={`${CATEGORY}/${el.databaseId}`}/></div>
+                                    <div className={styles.item}><LinkComp name={el.name} href={`${CATEGORY}/${el.slug}`}/></div>
                                     {el.count}
                                 </div>
                            /* }*/

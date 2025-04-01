@@ -148,14 +148,54 @@ export async function generateMetadata({params, searchParams}: {
     }
 }
 
+async function getCategories() {
+    //const url = `${HOST}/products/categories?hide_empty=true&per_page=100`;
+    const url = `${URL}/graphql`;
+
+    const requestData = {
+        url,
+        method: 'POST',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/json"
+
+        },
+        method: "POST",
+        body: JSON.stringify({
+            query: `query ProductsCategories {
+                productCategories(where: {hideEmpty: true}, first: 100) {
+                    nodes {
+                        databaseId
+                        name
+                        count
+                        slug
+                    }
+                }
+            }`
+        }),
+    })
+    const res = await response.json();
+
+    return res.data.productCategories.nodes;
+}
+
 const Products = async ({params, searchParams}: {
     params: { slug: string },
     searchParams: { [key: string]: string }
 }) => {
 
-    const cat = (params.slug !== '307' && params.slug !== '309') ? await getData(params.slug, searchParams.page) : await getSecondData(params.slug)
+    const categories = await getCategories()
+    const catForTitle = categories.find((el) => el.slug === params.slug)
+    const id = catForTitle.databaseId
 
-    const catForTitle = await getCategory(params.slug)
+    const cat = (id !== '307' && id !== '309') ? await getData(id, searchParams.page) : await getSecondData(id)
+
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
@@ -174,9 +214,9 @@ const Products = async ({params, searchParams}: {
                     </div>
                 </div>
                 <CatalogMenu type={'catalog'}/>
-                <div className={cn((params.slug === '307' || params.slug === '309') ? styles.autocards : styles.cards)}>
+                <div className={cn((id === '307' || id === '309') ? styles.autocards : styles.cards)}>
                     {cat&&cat.map((el) => {
-                        if ((params.slug !== '307' && params.slug !== '309')) {
+                        if ((id !== '307' && id !== '309')) {
                             return <ProductCard key={el.databaseId}
                                                 id={el.databaseId}
                                                 image={el.images[0].src ? el.images[0].src : '/product-default.png'}
@@ -204,7 +244,7 @@ const Products = async ({params, searchParams}: {
 
                     })}
                 </div>
-                {(params.slug !== '307' && params.slug !== '309') && totalPages && +totalPages > 9  && <div className={styles.button}>
+                {(id !== '307' && id !== '309') && totalPages && +totalPages > 9  && <div className={styles.button}>
                     <PaginationComp totalPages={totalPages}/>
                 </div>}
 
