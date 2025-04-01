@@ -194,8 +194,7 @@ const Products = async ({params, searchParams}: {
     const catForTitle = categories.find((el) => el.slug === params.slug)
     const id = catForTitle.databaseId
 
-    const cat = (id !== '307' && id !== '309') ? await getData(id, searchParams.page) : await getSecondData(id)
-
+    const cat = (id !== 307 && id !== 309) ? await getData(id, searchParams.page) : await getSecondData(id)
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
@@ -214,9 +213,9 @@ const Products = async ({params, searchParams}: {
                     </div>
                 </div>
                 <CatalogMenu type={'catalog'}/>
-                <div className={cn((id === '307' || id === '309') ? styles.autocards : styles.cards)}>
+                <div className={cn((id === 307 || id === 309) ? styles.autocards : styles.cards)}>
                     {cat&&cat.map((el) => {
-                        if ((id !== '307' && id !== '309')) {
+                        if ((id !== 307 && id !== 309)) {
                             return <ProductCard key={el.databaseId}
                                                 id={el.databaseId}
                                                 image={el.images[0].src ? el.images[0].src : '/product-default.png'}
@@ -244,7 +243,7 @@ const Products = async ({params, searchParams}: {
 
                     })}
                 </div>
-                {(id !== '307' && id !== '309') && totalPages && +totalPages > 9  && <div className={styles.button}>
+                {(id !== 307 && id !== 309) && totalPages && +totalPages > 9  && <div className={styles.button}>
                     <PaginationComp totalPages={totalPages}/>
                 </div>}
 
