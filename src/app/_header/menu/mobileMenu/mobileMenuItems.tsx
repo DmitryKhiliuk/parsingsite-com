@@ -41,7 +41,7 @@ export const MobileMenuItems = ({callBack}:MobileMenuItemsPropsType) => {
 
     const items = links.map((el, index) => {
         return <li key={el.path}>
-            {(index !== 1 && index !== 7) ?
+            {(index !== 1 && index !== links.length - 1) ?
                 <div className={cn(styles.item, pathname===el.path&&styles.active)} onClick={onClickHandler}>
                     <Link href={el.path}>
                         <Htag tag={'link'}>{el.name}</Htag>
