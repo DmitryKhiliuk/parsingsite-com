@@ -2,7 +2,7 @@ import React from 'react';
 import styles from './servicesParsing.module.sass'
 
 import type {Metadata} from "next";
-import {WP} from "@/const/routes";
+import {AI, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {TopSection} from "@/app/(services)/_topSection";
 import {TopImageParsing} from "@/app/(services)/servicesAI/_topImageParsing";
@@ -45,6 +45,9 @@ export async function generateMetadata(): Promise<Metadata> {
         title: seo.title,
         description: seo.description,
         keywords: seo.keywords,
+        alternates: {
+            canonical: `${OLD_URL}${AI}`,
+        },
     };
 }
 

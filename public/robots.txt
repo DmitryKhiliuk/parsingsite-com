@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://parsingsite.ru
+
+# Sitemaps
+Sitemap: https://parsingsite.ru/sitemap.xml
