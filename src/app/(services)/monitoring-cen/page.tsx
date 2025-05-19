@@ -12,7 +12,7 @@ import {SectionFiveMonitoring} from "@/app/(services)/monitoring-cen/_sectionFiv
 import {SectionSixMonitoring} from "@/app/(services)/monitoring-cen/_sectionSixMonitoring";
 import {SectionSevenMonitoring} from "@/app/(services)/monitoring-cen/_sectionSevenMonitoring";
 import {ExamplesWorksOfMonitoring} from "@/app/(services)/monitoring-cen/_examplesWorksOfMonitoring";
-import {WP} from "@/const/routes";
+import {AI, MONIT, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {OrderParser} from "@/app/_orderParser";
 
@@ -47,6 +47,9 @@ export async function generateMetadata(): Promise<Metadata> {
         title: seo.title,
         description: seo.description,
         keywords: seo.keywords,
+        alternates: {
+            canonical: `${OLD_URL}${MONIT}`,
+        },
     };
 }
 

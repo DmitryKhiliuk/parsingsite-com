@@ -1,7 +1,7 @@
 import React from 'react';
 import {MapComponent} from "@/app/contacts/_mapComponent";
 import {BreadCrumbs} from "@/components/BreadCrumbs";
-import {CONTACTS, MAIN, WP} from "@/const/routes";
+import {AI, CONTACTS, MAIN, OLD_URL, WP} from "@/const/routes";
 import {Htag} from "@/components/Htag";
 import styles from './contacts.module.sass'
 import Instagram from '../../../public/contactsIcons/ri_instagram-fill.svg'
@@ -54,6 +54,9 @@ export async function generateMetadata(): Promise<Metadata> {
         title: seo.title,
         description: seo.description,
         keywords: seo.keywords,
+        alternates: {
+            canonical: `${OLD_URL}${CONTACTS}`,
+        },
     };
 }
 

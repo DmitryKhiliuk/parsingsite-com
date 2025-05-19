@@ -1,7 +1,7 @@
 import React, {Suspense} from 'react';
 import styles from './price.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
-import {CONTACTS, HOST, MAIN, PRICE, URL, WP} from "@/const/routes";
+import {AI, CONTACTS, HOST, MAIN, OLD_URL, PRICE, URL, WP} from "@/const/routes";
 import {Htag} from "@/components/Htag";
 
 import {Monitoring, monitoringDesc, parserDesc, Parsing, WEBPrice} from "@/data/price";
@@ -105,6 +105,9 @@ export async function generateMetadata(): Promise<Metadata> {
         title: seo.title,
         description: seo.description,
         keywords: seo.keywords,
+        alternates: {
+            canonical: `${OLD_URL}${PRICE}`,
+        },
     };
 }
 

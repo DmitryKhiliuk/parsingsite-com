@@ -2,7 +2,7 @@ import React from 'react';
 import {VideoComponent} from "@/app/about/_videoComponent";
 import styles from './about.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
-import {ABOUT, CONTACTS, MAIN, WP} from "@/const/routes";
+import {ABOUT, AI, CONTACTS, MAIN, OLD_URL, WP} from "@/const/routes";
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import {CarouselComponent} from "@/components/carouselComponent";
@@ -52,6 +52,9 @@ export async function generateMetadata(): Promise<Metadata> {
         title: seo.title,
         description: seo.description,
         keywords: seo.keywords,
+        alternates: {
+            canonical: `${OLD_URL}${ABOUT}`,
+        },
     };
 }
 

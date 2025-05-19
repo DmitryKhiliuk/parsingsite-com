@@ -1,6 +1,6 @@
 import {permanentRedirect} from "next/navigation";
 import type {Metadata} from "next";
-import {WP} from "@/const/routes";
+import {AI, BLOG, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 
 async function getDataPage() {
@@ -34,6 +34,9 @@ export async function generateMetadata(): Promise<Metadata> {
         title: seo.title,
         description: seo.description,
         keywords: seo.keywords,
+        alternates: {
+            canonical: `${OLD_URL}${BLOG}`,
+        },
     };
 }
 

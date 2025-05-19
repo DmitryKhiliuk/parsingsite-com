@@ -1,6 +1,6 @@
 import React from 'react';
 import {Metadata} from "next";
-import {HOST, MAIN, URL, WP} from "@/const/routes";
+import {AI, CATALOG, HOST, MAIN, OLD_URL, URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import styles from '../product-category/[slug]/products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
@@ -70,6 +70,9 @@ export async function generateMetadata(): Promise<Metadata> {
         title: seo.seo.title,
         description: seo.seo.description,
         keywords: seo.seo.keywords,
+        alternates: {
+            canonical: `${OLD_URL}${CATALOG}`,
+        },
     };
 }
 const Page = async ({searchParams}: {

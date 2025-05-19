@@ -1,7 +1,7 @@
 import React from 'react';
 import {ArticlePage} from "@/app/blog/_articlePage";
 import type {Metadata} from "next";
-import {WP} from "@/const/routes";
+import {AI, BLOG, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 
 
@@ -31,7 +31,10 @@ export async function generateMetadata({ params, searchParams }: {params: {id: s
     const blog = await getPost(params.id)
     return {
         title: blog.yoast_head_json.title,
-        description: blog.yoast_head_json.description
+        description: blog.yoast_head_json.description,
+        /*alternates: {
+            canonical: `${OLD_URL}${BLOG}/${params.id}`,
+        },*/
     }
 }
 

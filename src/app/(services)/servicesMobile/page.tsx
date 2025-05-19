@@ -8,7 +8,7 @@ import {SectionFourMobile} from "@/app/(services)/servicesMobile/_sectionFourMob
 import {ExamplesWorksOfMobile} from "@/app/(services)/servicesMobile/_examplesWorksOfMobile";
 import type {Metadata} from "next";
 import {Loader} from "@/components/loader/loader";
-import {WP} from "@/const/routes";
+import {AI, MOBILE, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {OrderParser} from "@/app/_orderParser";
 import {log} from "node:util";
@@ -44,6 +44,9 @@ export async function generateMetadata(): Promise<Metadata> {
         title: seo.title,
         description: seo.description,
         keywords: seo.keywords,
+        alternates: {
+            canonical: `${OLD_URL}${MOBILE}`,
+        },
     };
 }
 

@@ -4,7 +4,7 @@ import {TopImageWeb} from "@/app/(services)/servicesWeb/_topImageWeb";
 import {SectionTwoWeb} from "@/app/(services)/servicesWeb/_sectionTwoWeb";
 import {SectionThreeWeb} from "@/app/(services)/servicesWeb/_sectionThreeWeb";
 import type {Metadata} from "next";
-import {WP} from "@/const/routes";
+import {AI, OLD_URL, WEB, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {OrderParser} from "@/app/_orderParser";
 
@@ -39,6 +39,9 @@ export async function generateMetadata(): Promise<Metadata> {
         title: seo.title,
         description: seo.description,
         keywords: seo.keywords,
+        alternates: {
+            canonical: `${OLD_URL}${WEB}`,
+        },
     };
 }
 

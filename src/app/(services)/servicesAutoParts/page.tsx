@@ -5,7 +5,7 @@ import {SectionCards} from "@/app/(services)/servicesAutoParts/_sectionCards";
 import {SectionTable} from "@/app/(services)/servicesAutoParts/_sectionTable";
 import {OrderParser} from "@/app/_orderParser";
 import {SectionInterBlocks} from "@/app/(services)/servicesAutoParts/_sectionInterBlocks";
-import {WP} from "@/const/routes";
+import {AI, OLD_URL, PARTS, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import type {Metadata} from "next";
 import {SectionBubble} from "@/app/(services)/servicesAutoParts/_sectionBubble";
@@ -42,6 +42,9 @@ export async function generateMetadata(): Promise<Metadata> {
         title: seo.title,
         description: seo.description,
         keywords: seo.keywords,
+        alternates: {
+            canonical: `${OLD_URL}${PARTS}`,
+        },
     };
 }
 

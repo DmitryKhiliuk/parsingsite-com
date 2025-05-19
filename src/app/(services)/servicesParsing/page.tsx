@@ -13,7 +13,7 @@ import {parserServiceTopSection} from "@/data/parserService";
 import {TopImageParsing} from "@/app/(services)/servicesParsing/_topImageParsing";
 import type {Metadata} from "next";
 import {Loader} from "@/components/loader/loader";
-import {WP} from "@/const/routes";
+import {AI, OLD_URL, PARS, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 
 
@@ -48,6 +48,9 @@ export async function generateMetadata(): Promise<Metadata> {
         title: seo.title,
         description: seo.description,
         keywords: seo.keywords,
+        alternates: {
+            canonical: `${OLD_URL}${PARS}`,
+        },
     };
 }
 
