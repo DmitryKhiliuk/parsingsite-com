@@ -1,31 +1,9 @@
-User-agent: *                  # общие правила для роботов всех поисковых систем
-Disallow: /cgi-bin             # служебная папка для хранения серверных скриптов
-Disallow: /?                   # все параметры запроса на главной
-Disallow: /wp-                 # все файлы WP: /wp-json/, /wp-includes, /wp-content/plugins
-Disallow: /wp/                 # если есть подкаталог /wp/, где установлена CMS
-Disallow: /*?s=                # поиск по сайту
-Disallow: /*&s=                # поиск по сайту
-Disallow: /search/             # поиск по сайту
-Disallow: /catalogSearch/      # поиск в каталоге
-Disallow: /*?etext             # параметры etext
-Disallow: /author/             # архив автора
-Disallow: /users/              # архив пользователей
-Disallow: */trackback          # трекбеки, уведомления в комментариях
-Disallow: */feed               # все фиды
-Disallow: */rss                # rss фид
-Disallow: */embed              # все встраивания
-Disallow: /wlwmanifest.xml     # xml-файл манифеста Windows Live Writer
-Disallow: /xmlrpc.php          # файл WordPress API
-Disallow: /*utm_*=             # ссылки с utm-метками
-Disallow: /*openstat=          # ссылки с метками openstat
+# *
+User-agent: *
+Allow: /
 
-Allow: */uploads               # открываем папку с файлами uploads
-Allow: /*.js$                  # открываем файлы скриптов js
-Allow: /*.css$                 # открываем файлы css
-Allow: /*.png$                 # разрешаем индексировать изображения
-Allow: /*.jpg$                 # разрешаем индексировать изображения
-Allow: /*.jpeg$                # разрешаем индексировать изображения
-Allow: /*.gif$                 # разрешаем индексировать гифки
-Allow: /wp-admin/admin-ajax.php # разрешаем ajax
+# Host
+Host: https://parsingsite.ru
 
+# Sitemaps
 Sitemap: https://parsingsite.ru/sitemap.xml
