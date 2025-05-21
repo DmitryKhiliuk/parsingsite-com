@@ -32,9 +32,9 @@ export async function generateMetadata({ params, searchParams }: {params: {id: s
     return {
         title: blog.yoast_head_json.title,
         description: blog.yoast_head_json.description,
-        /*alternates: {
+        alternates: {
             canonical: `${OLD_URL}${BLOG}/${params.id}`,
-        },*/
+        },
     }
 }
 

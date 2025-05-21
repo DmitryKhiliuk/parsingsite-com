@@ -1,5 +1,5 @@
 import React from 'react';
-import {CATALOG, HOST, MAIN, URL} from "@/const/routes";
+import {BLOG, CATALOG, CATEGORY, HOST, MAIN, OLD_URL, URL} from "@/const/routes";
 import {ProductCard} from "@/components/productCard";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
@@ -144,7 +144,10 @@ export async function generateMetadata({params, searchParams}: {
 
     return {
         title: catForTitle.seo.title,
-        description: catForTitle.seo.metaDesc
+        description: catForTitle.seo.metaDesc,
+        alternates: {
+            canonical: `${OLD_URL}${CATEGORY}/${params.slug}`,
+        },
     }
 }
 

@@ -1,11 +1,12 @@
 import React from 'react';
-import {MAIN, URL, WP} from "@/const/routes";
+import {MAIN, OLD_URL, URL, WP} from "@/const/routes";
 import styles from './cases.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {oauth} from "@/utils/oauth";
 import {CaseCard} from "@/app/cases/_caseCard";
 import {Htag} from "@/components/Htag";
 import {CrumbsType} from "@/types/types";
+import type {Metadata} from "next";
 
 
 const crumbs: CrumbsType[] = [
@@ -36,6 +37,11 @@ async function getDataPage() {
 
     return response.json()
 }
+
+export const metadata: Metadata = {
+  title: "Кейсы",
+  description: "Наши успешные кейсы",
+};
 
 const Page = async () => {
 

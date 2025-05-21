@@ -1,5 +1,5 @@
 import React from 'react';
-import {BLOG, CATALOG, HOST, MAIN, URL, WP} from "@/const/routes";
+import {BLOG, CATALOG, CATEGORY, HOST, MAIN, OLD_URL, TAG, URL, WP} from "@/const/routes";
 import {ProductCard} from "@/components/productCard";
 import styles from '../../categories/[category]/products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
@@ -12,8 +12,7 @@ import type {Metadata} from "next";
 import {CrumbsType} from "@/types/types";
 
 
-
-async function getData(tag:string, count: string) {
+async function getData(tag: string, count: string) {
 
     const url = `${WP}/posts?tags=${tag}&per_page=${count}&status=publish`
 
@@ -40,7 +39,7 @@ async function getData(tag:string, count: string) {
     return [json, countHead]
 }
 
-async function getCategory(tag:string) {
+async function getCategory(tag: string) {
 
     //const url = `${WP}/tags/${category}`
     const url = `${URL}/graphql`
@@ -82,18 +81,26 @@ async function getCategory(tag:string) {
 }
 
 
-export async function generateMetadata({ params, searchParams }: { params: {category: string}, searchParams: {[key: string]: string} }): Promise<Metadata> {
-    const catForTitle = await getCategory(params.category)
-
+export async function generateMetadata({params, searchParams}: {
+    params: { tag: string },
+    searchParams: { [key: string]: string }
+}): Promise<Metadata> {
+    const catForTitle = await getCategory(params.tag)
     return {
         title: catForTitle.seo.title,
-        description: catForTitle.seo.metaDesc
+        description: catForTitle.seo.metaDesc,
+        alternates: {
+            canonical: `${OLD_URL}${BLOG}/tags/${params.tag}?per_page=9`,
+        },
     }
 }
 
-const Products = async ({ params, searchParams }: { params: {tag: string}, searchParams: {[key: string]: string} }) => {
+const Products = async ({params, searchParams}: {
+    params: { tag: string },
+    searchParams: { [key: string]: string }
+}) => {
 
-    const tagsProduct = await getData(params.tag,  searchParams.per_page)
+    const tagsProduct = await getData(params.tag, searchParams.per_page)
 
     const tagForTitle = await getCategory(params.tag)
 

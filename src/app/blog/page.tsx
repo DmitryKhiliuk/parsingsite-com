@@ -1,6 +1,6 @@
 import {permanentRedirect} from "next/navigation";
 import type {Metadata} from "next";
-import {AI, BLOG, OLD_URL, WP} from "@/const/routes";
+import {AI, BLOG, CONTACTS, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 
 async function getDataPage() {

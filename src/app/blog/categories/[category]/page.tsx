@@ -1,5 +1,5 @@
 import React from 'react';
-import {BLOG, MAIN, WP} from "@/const/routes";
+import {BLOG, CATEGORY, MAIN, OLD_URL, WP} from "@/const/routes";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
@@ -12,8 +12,7 @@ import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 import {CrumbsType} from "@/types/types";
 
 
-
-async function getData(category:string, count: string) {
+async function getData(category: string, count: string) {
 
     const urlCat = `${WP}/posts?categories=${category}&per_page=${count}&status=publish`
     const emptyUrl = `${WP}/posts?per_page=${count}&status=publish`
@@ -42,7 +41,7 @@ async function getData(category:string, count: string) {
     return [json, countHead]
 }
 
-async function getCategory(category:string) {
+async function getCategory(category: string) {
 
     const url = `${WP}/categories/${category}`
 
@@ -90,7 +89,10 @@ async function getDataPage() {
 }
 
 
-export async function generateMetadata({ params, searchParams }: { params: {category: string}, searchParams: {[key: string]: string} }): Promise<Metadata> {
+export async function generateMetadata({params, searchParams}: {
+    params: { category: string },
+    searchParams: { [key: string]: string }
+}): Promise<Metadata> {
     const catForTitle = await getCategory(params.category)
     const dataPage = await getDataPage();
     const seo = dataPage[0].acf.seo;
@@ -98,19 +100,25 @@ export async function generateMetadata({ params, searchParams }: { params: {cate
         return {
             title: seo.title,
             description: seo.description,
-            keywords: seo.keywords,
-    };
+            keywords: seo.keywords
+        };
     }
     return {
         title: catForTitle.yoast_head_json.title,
-        description: catForTitle.yoast_head_json.description
+        description: catForTitle.yoast_head_json.description,
+        alternates: {
+            canonical: `${OLD_URL}${BLOG}/categories/${params.category}?per_page=9`,
+        },
     }
 }
 
 
-const Products = async ({ params, searchParams }: { params: {category: string}, searchParams: {[key: string]: string} }) => {
+const Products = async ({params, searchParams}: {
+    params: { category: string },
+    searchParams: { [key: string]: string }
+}) => {
 
-    const cat = await getData(params.category,  searchParams.per_page)
+    const cat = await getData(params.category, searchParams.per_page)
 
     const catForTitle = await getCategory(params.category)
     const titleCrumbs = params.category === 'all' ? 'Все категории' : catForTitle.name

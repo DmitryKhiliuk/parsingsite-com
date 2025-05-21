@@ -1,5 +1,5 @@
 import React, {Suspense} from 'react';
-import {CATALOG, HOST, MAIN, WP} from "@/const/routes";
+import {CATALOG, CATEGORY, HOST, MAIN, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import styles from './productPage.module.sass';
 import {BreadCrumbs} from "@/components/BreadCrumbs";
@@ -119,7 +119,10 @@ export async function generateMetadata({params}:{params: {slug: string}}): Promi
     const product = products[0]
     return {
         title: product.yoast_head_json.title,
-        description: product.yoast_head_json.description
+        description: product.yoast_head_json.description,
+        alternates: {
+            canonical: `${OLD_URL}/product/${params.slug}`,
+        },
     }
 }
 
