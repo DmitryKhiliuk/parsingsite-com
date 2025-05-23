@@ -28,7 +28,7 @@ export const links: LinksType[] = [
     {name: 'О нас', path: ABOUT},
     {name: 'Блог', path: BLOG},
     {name: 'Контакты', path: CONTACTS},
-    {name: 'Клиентам', path: PRIVATE},
+    /*{name: 'Клиентам', path: PRIVATE},*/
 ]
 
 export const linksFooter: LinksType[] = [

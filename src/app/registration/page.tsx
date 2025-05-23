@@ -130,7 +130,7 @@ const Auth = () => {
     return (
         <div className={styles.main}>
             <Toast ref={toast} position="bottom-center"/>
-            <div className={styles.content}>
+            {/*<div className={styles.content}>
                     <Htag tag={'h6'}>Регистрация</Htag>
                 <form onSubmit={handleSubmit(onSubmit)} className={styles.forms}>
                     <div className={styles.form}>
@@ -163,7 +163,7 @@ const Auth = () => {
                         </div>
                     </div>}
                 </form>
-            </div>
+            </div>*/}
         </div>
     );
 };
