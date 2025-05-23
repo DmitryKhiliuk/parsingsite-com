@@ -13,7 +13,7 @@ const siteUrl = 'https://parsingsite.ru';
 
 module.exports = {
     siteUrl,
-    generateRobotsTxt: true,
+    generateRobotsTxt: false,
     exclude: [
         '/_not-found',
         '/auth',
