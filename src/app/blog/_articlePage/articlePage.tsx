@@ -70,7 +70,7 @@ export const ArticlePage = async ({id, type, category, categoryId}:ArticlePagePr
 
     const post = await getPost(id)
 
-    const namesFunc = (type: string) => {
+    /*const namesFunc = (type: string) => {
         let url = `${WP}/${type}?include=`
         let variable = []
         type === 'tags' ? variable = post.tags : variable = post.categories
@@ -85,15 +85,15 @@ export const ArticlePage = async ({id, type, category, categoryId}:ArticlePagePr
     const dataCategories = await getName(urlCat)
     const dataTags = await getName(urlTag)
 
-    const htmlTitle = <div dangerouslySetInnerHTML={{ __html: post.title.rendered }}/>
+
 
     const categories: {name: string, id: string}[] = []
     dataCategories.forEach((el) => categories.push({name: el.name, id: el.id}))
 
     const tags: {name: string, id: string}[] = []
-    dataTags.forEach((el) => tags.push({name: el.name, id: el.id}))
+    dataTags.forEach((el) => tags.push({name: el.name, id: el.id}))*/
 
-
+    const htmlTitle = <div dangerouslySetInnerHTML={{ __html: post.title.rendered }}/>
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
@@ -133,7 +133,7 @@ export const ArticlePage = async ({id, type, category, categoryId}:ArticlePagePr
                     </div>
                 </div>
                 <div className={styles.title}><Htag tag={'h1'}>{htmlTitle}</Htag></div>
-                <div className={styles.categories}>
+                {/*<div className={styles.categories}>
                     <Htag tag={'breadcrumbs'}>Категории:</Htag>
                     {categories.map((el) => {
                         return <div key={el.id} className={styles.items}>
@@ -152,7 +152,7 @@ export const ArticlePage = async ({id, type, category, categoryId}:ArticlePagePr
                                 tag={'breadcrumbs'}>{el.name}</Htag></Link>
                         </div>
                     })}
-                </div>
+                </div>*/}
                 {/*<div className={styles.image}>
                     <Image
                         src={post.yoast_head_json.og_image[0].url}
@@ -165,7 +165,7 @@ export const ArticlePage = async ({id, type, category, categoryId}:ArticlePagePr
                 <div className={styles.content}>
                     <div dangerouslySetInnerHTML={{__html: post.content.rendered}} />
                 </div>
-                <div className={styles.prev}><PrevArticleComp id={id}/></div>
+                {/*<div className={styles.prev}><PrevArticleComp id={id}/></div>*/}
             </div>
         </article>
     );
