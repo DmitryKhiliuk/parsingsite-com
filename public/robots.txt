@@ -1,5 +1,6 @@
-User-agent: *                  # общие правила для роботов всех поисковых систем
-Disallow: /cgi-bin             # служебная папка для хранения серверных скриптов
+# новый robots.txt
+User-agent: *                  # общие правила длЯ роботов всех поисковых систем
+Disallow: /cgi-bin             # служебнаЯ папка длЯ хранениЯ серверных скриптов
 Disallow: /?                   # все параметры запроса на главной
 Disallow: /wp-                 # все файлы WP: /wp-json/, /wp-includes, /wp-content/plugins
 Disallow: /wp/                 # если есть подкаталог /wp/, где установлена CMS
@@ -10,10 +11,10 @@ Disallow: /catalogSearch/      # поиск в каталоге
 Disallow: /*?etext             # параметры etext
 Disallow: /author/             # архив автора
 Disallow: /users/              # архив пользователей
-Disallow: */trackback          # трекбеки, уведомления в комментариях
+Disallow: */trackback          # трекбеки, уведомлениЯ в комментариЯх
 Disallow: */feed               # все фиды
 Disallow: */rss                # rss фид
-Disallow: */embed              # все встраивания
+Disallow: */embed              # все встраиваниЯ
 Disallow: /wlwmanifest.xml     # xml-файл манифеста Windows Live Writer
 Disallow: /xmlrpc.php          # файл WordPress API
 Disallow: /*utm_*=             # ссылки с utm-метками
@@ -22,10 +23,32 @@ Disallow: /*openstat=          # ссылки с метками openstat
 Allow: */uploads               # открываем папку с файлами uploads
 Allow: /*.js$                  # открываем файлы скриптов js
 Allow: /*.css$                 # открываем файлы css
-Allow: /*.png$                 # разрешаем индексировать изображения
-Allow: /*.jpg$                 # разрешаем индексировать изображения
-Allow: /*.jpeg$                # разрешаем индексировать изображения
+Allow: /*.png$                 # разрешаем индексировать изображениЯ
+Allow: /*.jpg$                 # разрешаем индексировать изображениЯ
+Allow: /*.jpeg$                # разрешаем индексировать изображениЯ
 Allow: /*.gif$                 # разрешаем индексировать гифки
 Allow: /wp-admin/admin-ajax.php # разрешаем ajax
 
+User-agent: Yandex
+Clean-param: per_page /shop
+Clean-param: per_page /product-category/avto
+Clean-param: per_page /product-category/avtokatalog
+Clean-param: per_page /product-category/original-catalog
+Clean-param: per_page /product-category/bazy-kompaniy
+Clean-param: per_page /product-category/marketpleysy
+Clean-param: per_page /product-category/supermarkety
+Clean-param: per_page /product-category/internet-magaziny
+Clean-param: per_page /product-category/doski-obyavleniy
+Clean-param: per_page /product-category/nedvizhimost
+Clean-param: per_page /product-category/dom-ofis
+Clean-param: per_page /product-category/instrumenty
+Clean-param: per_page /product-category/mebel
+Clean-param: per_page /product-category/programma
+Clean-param: per_page /product-category/proizvoditeli
+Clean-param: per_page /product-category/sudy
+Clean-param: per_page /product-category/bukmekerskie-kompanii
+
 Sitemap: https://parsingsite.ru/sitemap.xml
+Host: https://parsingsite.ru
+
+# end
