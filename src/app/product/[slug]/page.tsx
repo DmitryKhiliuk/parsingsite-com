@@ -22,6 +22,7 @@ import {FeedBackForm} from "@/app/product/_feedBackForm";
 import {AutoTable} from "@/components/autoTable";
 import {AUTOCATALOG, ORIGINALCATALOG} from "@/const/names";
 import {CrumbsType} from "@/types/types";
+import {headers} from "next/headers";
 
 
 async function getProduct(slug: string) {
@@ -132,15 +133,16 @@ const Page = async ({params}:{params: {slug: string}}) => {
     const product = products[0]
     const reviews = await getReviews(product.id)
 
+    const headersList = headers();
+    const previousUrl = headersList.get('referer') || null;
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
-        {label: 'Каталог', url: CATALOG},
+        {label: 'Каталог', url: previousUrl || CATALOG},
         {label: product.name, url: ''},
     ]
 
     const htmlText = <div dangerouslySetInnerHTML={{ __html: product.short_description }}/>
     const htmlDesc = <div dangerouslySetInnerHTML={{ __html: product.description }}/>
-    console.log(htmlDesc)
     const categories: {name: string, id: string}[] = []
     product.categories.forEach((el) => categories.push({name: el.name, id: el.id}))
     const tags: {name: string, id: string}[] = []

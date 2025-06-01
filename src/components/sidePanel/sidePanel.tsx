@@ -146,7 +146,7 @@ export const SidePanel = async () => {
                     {categories.length?<nav className={styles.tagsList}>
                         {tags.map((el) => {
                             return <div key={el.databaseId} className={styles.tagsItem}>
-                                <LinkComp name={el.name} href={`${TAG}/${el.databaseId}`}/>
+                                <LinkComp name={el.name} href={`${TAG}/${el.slug}`}/>
                             </div>
                             //return <Link className={styles.tagsItem} key={el.id} href={`${CATALOG}/tags/${el.id}`}>{el.name}</Link>
                         })}

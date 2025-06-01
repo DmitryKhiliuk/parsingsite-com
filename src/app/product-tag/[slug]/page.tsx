@@ -48,15 +48,15 @@ async function getCategory(slug: string) {
 
     const headers = oauth.toHeader(oauth.authorize(requestData));
 
-
     const query = `query ProductsTitleForTags {
-        productTags(where: {include: ${slug}}) {
+        productTags(where: {slug: "${slug}"}) {
             nodes {
                 seo {
                     title
                     metaDesc
                 }
                 name
+                databaseId
             }
         }
     }`
@@ -75,7 +75,6 @@ async function getCategory(slug: string) {
     })
 
     const res = await response.json();
-
     return res.data.productTags.nodes[0];
 }
 
@@ -98,10 +97,8 @@ const Products = async ({params, searchParams}: {
     params: { slug: string },
     searchParams: { [key: string]: string }
 }) => {
-
-    const cat = await getData(params.slug, searchParams.page)
-
     const catForTitle = await getCategory(params.slug)
+    const cat = await getData(catForTitle.databaseId, searchParams.page)
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
