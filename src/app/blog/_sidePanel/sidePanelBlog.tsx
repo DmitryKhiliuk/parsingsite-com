@@ -34,7 +34,8 @@ async function getCategories() {
                     nodes {
                         databaseId
                         name
-                        count
+                        count,
+                        slug
                     }
                 }
             }`
@@ -70,7 +71,8 @@ async function getTags() {
                     nodes {
                       name
                       databaseId
-                      count
+                      count,
+                      slug
                     }
                   }
                 }`
@@ -96,12 +98,6 @@ export const SidePanelBlog = async () => {
         })
         return data
     }
-
-    const data = getList(menuList)
-    const dataCompanyBase = getList(companyBase)
-    const dataMarketPlaces = getList(marketPlaces)
-
-
     return (
         <>
             <Accordion className={styles.main} multiple activeIndex={[0, 1]}>
@@ -112,7 +108,7 @@ export const SidePanelBlog = async () => {
                         {categories.map((el) => {
                             return <div key={el.databaseId} style={{display: 'flex', justifyContent: "space-between"}}>
                                 <div className={styles.item}><LinkComp name={el.name}
-                                                                       href={`${BLOG}/categories/${el.databaseId}`}/></div>
+                                                                       href={`${BLOG}/categories/${el.slug}`}/></div>
                                 {el.count}
                             </div>
 
@@ -124,7 +120,7 @@ export const SidePanelBlog = async () => {
                     <nav className={styles.tagsList}>
                         {tags.map((el) => {
                             return <div key={el.databaseId} className={styles.tagsItem}>
-                                <LinkComp name={el.name} href={`${BLOG}/tags/${el.databaseId}`}/>
+                                <LinkComp name={el.name} href={`${BLOG}/tags/${el.slug}`}/>
                             </div>
                         })}
                     </nav>

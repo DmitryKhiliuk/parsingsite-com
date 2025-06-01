@@ -39,45 +39,27 @@ async function getData(tag: string, count: string) {
     return [json, countHead]
 }
 
-async function getCategory(tag: string) {
+async function getCategory(category: string) {
 
-    //const url = `${WP}/tags/${category}`
-    const url = `${URL}/graphql`
+    const url = `${WP}/tags?slug=${category}`
+
 
     const requestData = {
         url,
-        method: 'POST',
+        method: 'GET',
     };
 
-
     const headers = oauth.toHeader(oauth.authorize(requestData));
-
-    const query = `query BlogTagTitle {
-      tags(where: {include: "${tag}"}) {
-        nodes {
-          seo {
-            metaDesc
-            title
-          }
-          name
-        }
-      }
-    }`
 
     const response = await fetch(url, {
         headers: {
             Authorization: headers['Authorization'],
-            "Content-Type": "application/json"
+            "Content-Type": "application/x-www-form-urlencoded"
 
         },
-        method: "POST",
-        body: JSON.stringify({
-            query
-        }),
+        method: "GET"
     })
-    const res = await response.json();
-
-    return res.data.tags.nodes[0];
+    return response.json()
 }
 
 
@@ -87,10 +69,10 @@ export async function generateMetadata({params, searchParams}: {
 }): Promise<Metadata> {
     const catForTitle = await getCategory(params.tag)
     return {
-        title: catForTitle.seo.title,
-        description: catForTitle.seo.metaDesc,
+        title: catForTitle[0].yoast_head_json.title,
+        description: catForTitle[0].yoast_head_json.metaDesc,
         alternates: {
-            canonical: `${OLD_URL}${BLOG}/tags/${params.tag}?per_page=9`,
+            canonical: `${OLD_URL}${BLOG}/tags/${params.tag}`,
         },
     }
 }
@@ -100,21 +82,22 @@ const Products = async ({params, searchParams}: {
     searchParams: { [key: string]: string }
 }) => {
 
-    const tagsProduct = await getData(params.tag, searchParams.per_page || '9')
-
     const tagForTitle = await getCategory(params.tag)
+    const tagsProduct = await getData(tagForTitle[0].id, searchParams.per_page || '9')
+
+
 
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Блог', url: BLOG},
-        {label: tagForTitle.name, url: ''},
+        {label: tagForTitle[0].name, url: ''},
     ]
     return (
         <div className={styles.main}>
             <div className={styles.topPanel}>
                 <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
-                <div className={styles.title}><Htag tag={'h1'}>{tagForTitle.name}</Htag></div>
+                <div className={styles.title}><Htag tag={'h1'}>{tagForTitle[0].name}</Htag></div>
             </div>
             <div className={styles.cards}>
                 {tagsProduct[0].map((el) => {

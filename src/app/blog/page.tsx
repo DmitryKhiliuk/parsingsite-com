@@ -5,7 +5,7 @@ import {oauth} from "@/utils/oauth";
 
 async function getDataPage() {
 
-    const url = `${WP}/blog`
+    const url = `${WP}/blog?_fields=acf.seo`
 
     const requestData = {
         url,
@@ -29,7 +29,7 @@ async function getDataPage() {
 export async function generateMetadata(): Promise<Metadata> {
     const dataPage = await getDataPage();
 
-    const seo = dataPage[0].acf.seo;
+    const seo = dataPage[0];
     return {
         title: seo.title,
         description: seo.description,

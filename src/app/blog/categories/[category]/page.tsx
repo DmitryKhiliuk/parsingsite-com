@@ -43,7 +43,7 @@ async function getData(category: string, count: string) {
 
 async function getCategory(category: string) {
 
-    const url = `${WP}/categories/${category}`
+    const url = `${WP}/categories?slug=${category}`
 
 
     const requestData = {
@@ -104,10 +104,10 @@ export async function generateMetadata({params, searchParams}: {
         };
     }
     return {
-        title: catForTitle.yoast_head_json.title,
-        description: catForTitle.yoast_head_json.description,
+        title: catForTitle[0].yoast_head_json.title,
+        description: catForTitle[0].yoast_head_json.description,
         alternates: {
-            canonical: `${OLD_URL}${BLOG}/categories/${params.category}?per_page=9`,
+            canonical: `${OLD_URL}${BLOG}/categories/${params.category}`,
         },
     }
 }
@@ -117,13 +117,10 @@ const Products = async ({params, searchParams}: {
     params: { category: string },
     searchParams: { [key: string]: string }
 }) => {
-
-    const cat = await getData(params.category, searchParams.per_page || '9')
-
     const catForTitle = await getCategory(params.category)
-    const titleCrumbs = params.category === 'all' ? 'Все категории' : catForTitle.name
-    const title = params.category === 'all' ? 'Блог' : catForTitle.name
-
+    const cat = await getData(catForTitle.length ? catForTitle[0].id : 'all', searchParams.per_page || '9')
+    const titleCrumbs = params.category === 'all' ? 'Все категории' : catForTitle[0].name
+    const title = params.category === 'all' ? 'Блог' : catForTitle[0].name
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Блог', url: BLOG},
