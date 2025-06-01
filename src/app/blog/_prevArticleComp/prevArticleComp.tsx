@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './prevArticleComp.module.sass'
-import {WP} from "@/const/routes";
+import {BLOG, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import Link from "next/link";
 import Image from "next/image";
@@ -10,114 +10,62 @@ import IconRight from '../../../../public/IconsRight.svg'
 
 
 interface PrevArticleCompPropsType {
-    id: string
-}
-
-async function getPosts() {
-
-    const url = `${WP}/search?subtype=post&per_page=100`
-
-    const requestData = {
-        url,
-        method: 'GET',
-    };
-
-    const headers = oauth.toHeader(oauth.authorize(requestData));
-
-    const response = await fetch(url, {
-        headers: {
-            Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
-
-        },
-        method: "GET"
-    })
-    return response.json()
-}
-
-async function getPost(id) {
-
-    const url = `${WP}/posts/${id}`;
-
-    const requestData = {
-        url,
-        method: 'GET',
-    };
-
-    const headers = oauth.toHeader(oauth.authorize(requestData));
-
-    const response = await fetch(url, {
-        headers: {
-            Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
-
-        },
-        method: "GET"
-    })
-    return response.json()
-}
-
-export const PrevArticleComp = async ({id}: PrevArticleCompPropsType) => {
-
-    const posts = await getPosts()
-    const getOtherPosts = () => {
-        let res: { title: string, id: string }[] = []
-        for (let i = 0; i < posts.length; i++) {
-            if (posts[i].id === +id && i !== 0 && i !== posts.length - 1) {
-                res.push({title: posts[i - 1].title , id: posts[i - 1].id}, {title: posts[i + 1].title, id: posts[i + 1].id})
-            }
-            if (posts[i].id === +id && i === 0) {
-                res.push({title: posts[posts.length - 1].title,  id: posts[posts.length - 1].id}, {title: posts[i + 1].title, id: posts[i + 1].id})
-            }
-            if (posts[i].id === +id && i === posts.length - 1) {
-                res.push({title: posts[i - 1].title, id: posts[i - 1].id}, {title: posts[0].title, id: posts[0].id})
-            }
-        }
-        return res
+    prev: {
+        id: number
+        title: string
+        slug: string,
+        link: string
+        image: any
     }
-    const otherPosts = getOtherPosts()
+    next: {
+        id: number
+        title: string
+        slug: string,
+        link: string
+        image: any
+    }
 
-    const prevPost = await getPost(otherPosts[0].id)
-    const nextPost = await getPost(otherPosts[1].id)
+}
+
+
+export const PrevArticleComp = async ({prev, next}: PrevArticleCompPropsType) => {
 
     return (
         <div className={styles.main}>
-            <Link className={styles.prevBlock} href={`/blog/${otherPosts[0].id}?type=categories&category=Все%20категории&categoryId=all`}>
+            {prev && <Link className={styles.prevBlock} href={`${BLOG}/${prev.slug}`}>
                 <div className={styles.prevText}>
                     <div className={styles.textBlock}>
                         <IconLeft className={styles.img}/>
                         <p className={styles.txt}>Предыдущий пост</p>
                     </div>
                     <div className={styles.title}>
-                        <Htag tag={'h6'}>{otherPosts[0].title.toUpperCase()}</Htag>
+                        <Htag tag={'h6'}>{prev.title.toUpperCase()}</Htag>
                     </div>
                 </div>
                 <Image
-                    src={prevPost.yoast_head_json.og_image[0].url}
+                    src={prev.image.full}
                     layout={'fill'}
                     alt="prev"
                     className={styles.imgPrev}
                 />
-            </Link>
-            <Link className={styles.nextBlock} href={`/blog/${otherPosts[1].id}?type=categories&category=Все%20категории&categoryId=all`}>
+            </Link>}
+            {next && <Link className={styles.nextBlock} href={`${BLOG}/${next.slug}`}>
                 <div className={styles.nextText}>
                     <div className={styles.textBlock}>
                         <p className={styles.txt}>Следующий пост</p>
                         <IconRight className={styles.img}/>
                     </div>
                     <div className={styles.title}>
-                        <Htag tag={'h6'}>{otherPosts[1].title.toUpperCase()}</Htag>
+                        <Htag tag={'h6'}>{next.title.toUpperCase()}</Htag>
                     </div>
                 </div>
                 <Image
-                    src={nextPost.yoast_head_json.og_image[0].url}
+                    src={next.image.full}
                     layout={'fill'}
                     alt="next"
                     className={styles.imgNext}
                 />
-            </Link>
-            {/* <Link href={`/blog/${otherPosts[0].id}?type=categories&category=Все%20категории&categoryId=all`}>{otherPosts[0].title}</Link>
-            <Link href={`/blog/${otherPosts[1].id}?type=categories&category=Все%20категории&categoryId=all`}>{otherPosts[1].title}</Link>*/}
+            </Link>}
         </div>
     );
 };

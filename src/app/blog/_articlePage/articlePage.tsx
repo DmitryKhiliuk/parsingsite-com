@@ -21,7 +21,7 @@ dayjs.locale('ru')
 
 async function getPost(id) {
 
-    const url = `${WP}/posts/${id}`
+    const url = `${WP}/posts?slug=${id}`
 
     const requestData = {
         url,
@@ -41,64 +41,19 @@ async function getPost(id) {
     return response.json()
 }
 
-async function getName(src:string) {
-
-    const url = src
-
-
-    const requestData = {
-        url,
-        method: 'GET',
-    };
-
-    const headers = oauth.toHeader(oauth.authorize(requestData));
-
-    const response = await fetch(url, {
-        headers: {
-            Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
-
-        },
-        method: "GET"
-    })
-    return response.json()
-}
 
 export const ArticlePage = async ({id, previous}:ArticlePagePropsType) => {
 
     const post = await getPost(id)
-    console.log(post)
-    /*const namesFunc = (type: string) => {
-        let url = `${WP}/${type}?include=`
-        let variable = []
-        type === 'tags' ? variable = post.tags : variable = post.categories
-        variable.map((el) => {
-            url = url + `${el},`
-        })
-        return url
-    }
-    const urlCat = namesFunc(`categories`)
-    const urlTag = namesFunc(`tags`)
 
-    const dataCategories = await getName(urlCat)
-    const dataTags = await getName(urlTag)
-
-
-
-    const categories: {name: string, id: string}[] = []
-    dataCategories.forEach((el) => categories.push({name: el.name, id: el.id}))
-
-    const tags: {name: string, id: string}[] = []
-    dataTags.forEach((el) => tags.push({name: el.name, id: el.id}))*/
-
-    const htmlTitle = <div dangerouslySetInnerHTML={{ __html: post.title.rendered }}/>
+    const htmlTitle = <div dangerouslySetInnerHTML={{ __html: post[0].title.rendered }}/>
 
 
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Блог', url: previous || BLOG},
-        {label: post.yoast_head_json.og_title, url: ''},
+        {label: post[0].yoast_head_json.og_title, url: ''},
     ]
 
     return (
@@ -128,16 +83,16 @@ export const ArticlePage = async ({id, previous}:ArticlePagePropsType) => {
                             className={styles.icon}
                             quality={100}
                         />
-                        <p>{post.yoast_head_json.twitter_misc["Примерное время для чтения"]}</p>
+                        <p>{post[0].yoast_head_json.twitter_misc["Примерное время для чтения"]}</p>
                     </div>
                 </div>
                 <div className={styles.title}><Htag tag={'h1'}>{htmlTitle}</Htag></div>
                 <div className={styles.categories}>
                     <Htag tag={'breadcrumbs'}>Категории:</Htag>
-                    {post.extended_categories.map((el) => {
+                    {post[0].extended_categories.map((el) => {
                         return <div key={el.id} className={styles.items}>
                             <Link
-                                href={`/blog/categories/${el.id}`}><Htag
+                                href={`/blog/categories/${el.slug}`}><Htag
                                 tag={'breadcrumbs'}>{el.name}</Htag></Link>
                         </div>
                     })}
@@ -145,17 +100,17 @@ export const ArticlePage = async ({id, previous}:ArticlePagePropsType) => {
                 <div className={styles.categories}>
                     <Htag tag={'breadcrumbs'}>Метки:</Htag>
                     <span style={{width: '15px'}}></span>
-                    {post.extended_tags.map((el) => {
+                    {post[0].extended_tags.map((el) => {
                         return <div key={el.id} className={styles.items}>
-                            <Link href={`/blog/tags/${el.id}`}><Htag
+                            <Link href={`/blog/tags/${el.slug}`}><Htag
                                 tag={'breadcrumbs'}>{el.name}</Htag></Link>
                         </div>
                     })}
                 </div>
                 <div className={styles.content}>
-                    <div dangerouslySetInnerHTML={{__html: post.content.rendered}} />
+                    <div dangerouslySetInnerHTML={{__html: post[0].content.rendered}} />
                 </div>
-                {/*<div className={styles.prev}><PrevArticleComp id={id}/></div>*/}
+                <div className={styles.prev}><PrevArticleComp prev={post[0].next_post} next={post[0].previous_post}/></div>
             </div>
         </article>
     );

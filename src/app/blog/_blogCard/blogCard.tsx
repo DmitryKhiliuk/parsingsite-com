@@ -12,14 +12,12 @@ interface BlogCard {
     title: string
     url: string
     description: string
-    category: string
-    categoryId: string
-    type: 'categories' | 'tags'
+    slug: string
 }
 
 dayjs.locale('ru')
 
-export const BlogCard = ({id,date,title,url,description, category, categoryId, type}:BlogCard) => {
+export const BlogCard = ({id,date,title,url,description, slug}:BlogCard) => {
 
     const htmlTitle = <div dangerouslySetInnerHTML={{ __html: title }}/>
     const htmlDescription = <div dangerouslySetInnerHTML={{ __html: description }}/>
@@ -48,7 +46,7 @@ export const BlogCard = ({id,date,title,url,description, category, categoryId, t
                     </div>
                     <div className={styles.title}><Htag tag={'h7'}>{htmlTitle}</Htag></div>
                     <div className={styles.desc}>{htmlDescription}</div>
-                    <div className={styles.lastCardButton}><Link href={`/blog/${id}`}><Htag tag={'link'}>Читать далее</Htag></Link></div>
+                    <div className={styles.lastCardButton}><Link href={`/blog/${slug}`}><Htag tag={'link'}>Читать далее</Htag></Link></div>
                 </div>
             </div>
         </div>

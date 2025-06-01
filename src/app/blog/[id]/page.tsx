@@ -6,9 +6,9 @@ import {oauth} from "@/utils/oauth";
 import {headers} from "next/headers";
 
 
-async function getPost(id) {
+async function getPost(slug) {
 
-    const url = `${WP}/posts/${id}`
+    const url = `${WP}/posts?slug=${slug}`
 
     const requestData = {
         url,
@@ -32,10 +32,11 @@ export async function generateMetadata({params, searchParams}: {
     params: { id: string },
     searchParams: { type: string, category: string, categoryId: string }
 }): Promise<Metadata> {
+    console.log('params', params)
     const blog = await getPost(params.id)
     return {
-        title: blog.yoast_head_json.title,
-        description: blog.yoast_head_json.description,
+        title: blog[0].yoast_head_json.title,
+        description: blog[0].yoast_head_json.description,
         alternates: {
             canonical: `${OLD_URL}${BLOG}/${params.id}`,
         },

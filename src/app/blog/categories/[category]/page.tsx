@@ -138,13 +138,11 @@ const Products = async ({params, searchParams}: {
 
                     return <BlogCard key={el.id}
                                      id={el.id}
+                                     slug={el.slug}
                                      date={el.date}
                                      title={el.title.rendered}
                                      description={el.excerpt.rendered}
                                      url={el.yoast_head_json.og_image[0].url}
-                                     category={titleCrumbs}
-                                     categoryId={params.category}
-                                     type={'categories'}
                     />
 
 

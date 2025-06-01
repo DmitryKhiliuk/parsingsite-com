@@ -108,9 +108,7 @@ const Products = async ({params, searchParams}: {
                                      title={el.title.rendered}
                                      description={el.excerpt.rendered}
                                      url={el.yoast_head_json.og_image[0].url}
-                                     category={tagForTitle.name}
-                                     categoryId={params.tag}
-                                     type={'categories'}
+                                     slug={el.slug}
                     />
 
 
