@@ -14,9 +14,7 @@ import {CrumbsType} from "@/types/types";
 
 interface ArticlePagePropsType {
     id: string
-    type: string
-    category: string
-    categoryId: string
+    previous: string | null
 }
 
 dayjs.locale('ru')
@@ -66,10 +64,10 @@ async function getName(src:string) {
     return response.json()
 }
 
-export const ArticlePage = async ({id, type, category, categoryId}:ArticlePagePropsType) => {
+export const ArticlePage = async ({id, previous}:ArticlePagePropsType) => {
 
     const post = await getPost(id)
-
+    console.log(post)
     /*const namesFunc = (type: string) => {
         let url = `${WP}/${type}?include=`
         let variable = []
@@ -95,10 +93,11 @@ export const ArticlePage = async ({id, type, category, categoryId}:ArticlePagePr
 
     const htmlTitle = <div dangerouslySetInnerHTML={{ __html: post.title.rendered }}/>
 
+
+
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
-        {label: 'Блог', url: BLOG},
-        {label: category, url: `${BLOG}/${type}/${categoryId}?per_page=9`},
+        {label: 'Блог', url: previous || BLOG},
         {label: post.yoast_head_json.og_title, url: ''},
     ]
 
@@ -133,12 +132,12 @@ export const ArticlePage = async ({id, type, category, categoryId}:ArticlePagePr
                     </div>
                 </div>
                 <div className={styles.title}><Htag tag={'h1'}>{htmlTitle}</Htag></div>
-                {/*<div className={styles.categories}>
+                <div className={styles.categories}>
                     <Htag tag={'breadcrumbs'}>Категории:</Htag>
-                    {categories.map((el) => {
+                    {post.extended_categories.map((el) => {
                         return <div key={el.id} className={styles.items}>
                             <Link
-                                href={`/blog/categories/${el.id}?per_page=9`}><Htag
+                                href={`/blog/categories/${el.id}`}><Htag
                                 tag={'breadcrumbs'}>{el.name}</Htag></Link>
                         </div>
                     })}
@@ -146,22 +145,13 @@ export const ArticlePage = async ({id, type, category, categoryId}:ArticlePagePr
                 <div className={styles.categories}>
                     <Htag tag={'breadcrumbs'}>Метки:</Htag>
                     <span style={{width: '15px'}}></span>
-                    {tags.map((el) => {
+                    {post.extended_tags.map((el) => {
                         return <div key={el.id} className={styles.items}>
-                            <Link href={`/blog/tags/${el.id}?per_page=9`}><Htag
+                            <Link href={`/blog/tags/${el.id}`}><Htag
                                 tag={'breadcrumbs'}>{el.name}</Htag></Link>
                         </div>
                     })}
-                </div>*/}
-                {/*<div className={styles.image}>
-                    <Image
-                        src={post.yoast_head_json.og_image[0].url}
-                        fill={true}
-                        alt="img"
-                        className={styles.img}
-                        quality={100}
-                    />
-                </div>*/}
+                </div>
                 <div className={styles.content}>
                     <div dangerouslySetInnerHTML={{__html: post.content.rendered}} />
                 </div>

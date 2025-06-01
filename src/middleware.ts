@@ -1,5 +1,5 @@
-import { NextResponse } from 'next/server'
-import type { NextRequest } from 'next/server'
+import {NextResponse} from 'next/server'
+import type {NextRequest} from 'next/server'
 
 
 export function middleware(request: NextRequest) {
@@ -7,6 +7,13 @@ export function middleware(request: NextRequest) {
     const hasCookie = request.cookies.has('pstoken')
     if (!hasCookie) {
         return NextResponse.redirect(new URL('/auth', request.url))
+    }
+
+    const referer = request.headers.get('referer');
+    const response = NextResponse.next();
+    if (referer) {
+        // Сохраняем в cookies
+        response.cookies.set('previous-url', referer);
     }
 
 }

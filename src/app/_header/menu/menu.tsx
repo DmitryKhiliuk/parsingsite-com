@@ -139,7 +139,7 @@ export const Menu = () => {
                 </li>
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
                     <Link className={cn(styles.link, pathname.includes('blog') && !openServices && styles.active)}
-                          href={`${BLOG}/categories/all?per_page=9`}>
+                          href={`${BLOG}/categories/all`}>
                         <Htag tag={'link'}>{'Блог'}</Htag>
                     </Link>
                     <span>{separate}</span>

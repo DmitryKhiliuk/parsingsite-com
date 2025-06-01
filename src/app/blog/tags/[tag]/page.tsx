@@ -100,7 +100,7 @@ const Products = async ({params, searchParams}: {
     searchParams: { [key: string]: string }
 }) => {
 
-    const tagsProduct = await getData(params.tag, searchParams.per_page)
+    const tagsProduct = await getData(params.tag, searchParams.per_page || '9')
 
     const tagForTitle = await getCategory(params.tag)
 
@@ -134,7 +134,7 @@ const Products = async ({params, searchParams}: {
                 })}
             </div>
             {tagsProduct[1] > tagsProduct[0].length && <div className={styles.button}>
-                <Link scroll={false} href={{query: {per_page: ((+searchParams.per_page + 9).toString())}}}>
+                <Link scroll={false} href={{query: {per_page: (((+searchParams.per_page ? +searchParams.per_page : 9) + 9).toString())}}}>
                     <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}>
                         <Htag tag={'link'}>Загрузить еще</Htag>
                     </ButtonComponent>

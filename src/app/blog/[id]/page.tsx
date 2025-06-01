@@ -3,6 +3,7 @@ import {ArticlePage} from "@/app/blog/_articlePage";
 import type {Metadata} from "next";
 import {AI, BLOG, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
+import {headers} from "next/headers";
 
 
 async function getPost(id) {
@@ -27,7 +28,10 @@ async function getPost(id) {
     return response.json()
 }
 
-export async function generateMetadata({ params, searchParams }: {params: {id: string}, searchParams: {type:string, category: string, categoryId: string}}): Promise<Metadata> {
+export async function generateMetadata({params, searchParams}: {
+    params: { id: string },
+    searchParams: { type: string, category: string, categoryId: string }
+}): Promise<Metadata> {
     const blog = await getPost(params.id)
     return {
         title: blog.yoast_head_json.title,
@@ -38,11 +42,15 @@ export async function generateMetadata({ params, searchParams }: {params: {id: s
     }
 }
 
-const Page = ({params, searchParams}:{params: {id: string}, searchParams: {type:string, category: string, categoryId: string}}) => {
-
+const Page = ({params, searchParams}: {
+    params: { id: string },
+    searchParams: { type: string, category: string, categoryId: string }
+}) => {
+    const headersList = headers();
+    const previousUrl = headersList.get('referer') || null;
     return (
         <div>
-            <ArticlePage id={params.id} type={searchParams.type} category={searchParams.category} categoryId={searchParams.categoryId}/>
+            <ArticlePage previous={previousUrl} id={params.id}/>
         </div>
     );
 };

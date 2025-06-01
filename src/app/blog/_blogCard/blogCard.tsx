@@ -48,7 +48,7 @@ export const BlogCard = ({id,date,title,url,description, category, categoryId, t
                     </div>
                     <div className={styles.title}><Htag tag={'h7'}>{htmlTitle}</Htag></div>
                     <div className={styles.desc}>{htmlDescription}</div>
-                    <div className={styles.lastCardButton}><Link href={`/blog/${id}?type=${type}&category=${category}&categoryId=${categoryId}`}><Htag tag={'link'}>Читать далее</Htag></Link></div>
+                    <div className={styles.lastCardButton}><Link href={`/blog/${id}`}><Htag tag={'link'}>Читать далее</Htag></Link></div>
                 </div>
             </div>
         </div>

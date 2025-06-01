@@ -42,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const Blog = async () => {
 
-    permanentRedirect(`/blog/categories/all?per_page=9`)
+    permanentRedirect(`/blog/categories/all`)
 };
 
 export default Blog;
