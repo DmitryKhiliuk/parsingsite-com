@@ -20,7 +20,6 @@ import {log} from "node:util";
 
 async function getSecondData(slug: string) {
     const url = `${URL}/graphql`
-    console.log('slug', slug)
     const query = `query ProductsForCategories {
   products(
     where: {status: "publish", orderby: {field: MENU_ORDER, order: ASC}, categoryId: ${slug}}

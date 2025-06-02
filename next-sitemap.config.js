@@ -71,7 +71,7 @@ module.exports = {
         const posts = await getBlogPosts();
         posts.forEach((post) => {
             paths.push({
-                loc: `/blog/${post.id}`,
+                loc: `/blog/${post.slug}`,
                 ...defaultMeta
             });
         });
@@ -80,7 +80,7 @@ module.exports = {
         const categories = await getBlogCategories();
         categories.forEach((cat) => {
             paths.push({
-                loc: `/blog/categories/${cat.id}?per_page=100`,
+                loc: `/blog/categories/${cat.slug}`,
                 ...defaultMeta
             });
         });
@@ -89,7 +89,7 @@ module.exports = {
         const tags = await getBlogTags();
         tags.forEach((tag) => {
             paths.push({
-                loc: `/blog/tags/${tag.id}?per_page=100`,
+                loc: `/blog/tags/${tag.slug}`,
                 ...defaultMeta
             });
         });
@@ -123,7 +123,7 @@ module.exports = {
 
         // Теги продуктов
         const uniqueTagSlugs = new Set(
-            products.flatMap((product) => product.tags?.map((tag) => tag.id) || [])
+            products.flatMap((product) => product.tags?.map((tag) => tag.slug) || [])
         );
         uniqueTagSlugs.forEach((id) => {
             paths.push({

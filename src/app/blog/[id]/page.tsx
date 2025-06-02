@@ -32,7 +32,6 @@ export async function generateMetadata({params, searchParams}: {
     params: { id: string },
     searchParams: { type: string, category: string, categoryId: string }
 }): Promise<Metadata> {
-    console.log('params', params)
     const blog = await getPost(params.id)
     return {
         title: blog[0].yoast_head_json.title,

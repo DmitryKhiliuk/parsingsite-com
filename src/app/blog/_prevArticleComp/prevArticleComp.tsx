@@ -43,7 +43,7 @@ export const PrevArticleComp = async ({prev, next}: PrevArticleCompPropsType) =>
                     </div>
                 </div>
                 <Image
-                    src={prev.image.full}
+                    src={prev.image?.full}
                     layout={'fill'}
                     alt="prev"
                     className={styles.imgPrev}
@@ -60,7 +60,7 @@ export const PrevArticleComp = async ({prev, next}: PrevArticleCompPropsType) =>
                     </div>
                 </div>
                 <Image
-                    src={next.image.full}
+                    src={next.image?.full}
                     layout={'fill'}
                     alt="next"
                     className={styles.imgNext}

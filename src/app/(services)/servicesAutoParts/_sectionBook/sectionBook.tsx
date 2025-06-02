@@ -43,7 +43,6 @@ export const SectionBook = ({data}: SectionBookType) => {
     }
 
     const width = getWidth()
-    console.log(data)
     return (
         <div className={styles.main}>
             <div className={styles.container}>

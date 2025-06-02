@@ -100,7 +100,10 @@ export async function generateMetadata({params, searchParams}: {
         return {
             title: seo.title,
             description: seo.description,
-            keywords: seo.keywords
+            keywords: seo.keywords,
+            alternates: {
+                canonical: `${OLD_URL}${BLOG}/categories/${params.category}`,
+            },
         };
     }
     return {

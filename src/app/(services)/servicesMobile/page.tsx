@@ -54,7 +54,6 @@ const ServicesMobile = async () => {
 
     const dataPage = await getDataPage()
     const data = await dataPage[0].acf
-    console.log(data)
     return (
         <div>
             <TopSection data={data.main_block} image={<TopImageMobile data={data.main_block}/>}/>
