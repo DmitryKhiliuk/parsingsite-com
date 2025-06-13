@@ -105,7 +105,7 @@ async function getCategory(slug: string) {
     const headers = oauth.toHeader(oauth.authorize(requestData));
 
     const query = `query ProductsTitleForCategories {
-        productCategories(where: {include: "${slug}"}) {
+        productCategories(where: {slug: "${slug}"}) {
     nodes {
       seo {
         title
@@ -140,7 +140,6 @@ export async function generateMetadata({params, searchParams}: {
     searchParams: { [key: string]: string }
 }): Promise<Metadata> {
     const catForTitle = await getCategory(params.slug)
-
     return {
         title: catForTitle.seo.title,
         description: catForTitle.seo.metaDesc,

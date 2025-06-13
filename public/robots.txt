@@ -1,5 +1,4 @@
-# новый robots.txt
-User-agent: *                  # общие правила длџ роботов всех поисковых систем
+User-agent: *                  # общие правила для роботов всех поисковых систем
 Disallow: /cgi-bin             # служебнаџ папка длџ хранениџ серверных скриптов
 Disallow: /?                   # все параметры запроса на главной
 Disallow: /wp-                 # все файлы WP: /wp-json/, /wp-includes, /wp-content/plugins
@@ -8,7 +7,11 @@ Disallow: /*?s=                # поиск по сайту
 Disallow: /*&s=                # поиск по сайту
 Disallow: /search/             # поиск по сайту
 Disallow: /catalogSearch/      # поиск в каталоге
-Disallow: /*?etext             # параметры etext
+Disallow: /*?etext             # параметры etext Яндекс реферер
+Disallow: ?etext               # параметры etext Яндекс реферер
+Disallow: *?etext*             # параметры etext Яндекс реферер
+Disallow: /*/?etext=*          # параметры etext Яндекс реферер
+Disallow: *?etext=             # параметры etext Яндекс реферер
 Disallow: /author/             # архив автора
 Disallow: /users/              # архив пользователей
 Disallow: */trackback          # трекбеки, уведомлениџ в комментариџх
@@ -30,6 +33,9 @@ Allow: /*.gif$                 # разрешаем индексировать �
 Allow: /wp-admin/admin-ajax.php # разрешаем ajax
 
 User-agent: Yandex
+Clean-param: etext
+Clean-param: _ym_status-check 
+Clean-param: _ym_lang
 Clean-param: per_page /shop
 Clean-param: per_page /product-category/avto
 Clean-param: per_page /product-category/avtokatalog
@@ -55,5 +61,3 @@ Clean-param: per_page /blog/categories/iskusstvennyj-intelekt
 
 Sitemap: https://parsingsite.ru/sitemap.xml
 Host: https://parsingsite.ru
-
-# end
