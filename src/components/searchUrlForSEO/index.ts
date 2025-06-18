@@ -1,0 +1,1 @@
+export {SearchUrlForSEO} from './searchUrlForSEO'

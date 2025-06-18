@@ -10,6 +10,7 @@ import type {Metadata} from "next";
 import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {log} from "node:util";
+import {SearchUrlForSEO} from "@/components/searchUrlForSEO";
 
 async function getDataPage() {
 
@@ -60,6 +61,7 @@ export default async function Home() {
             <ClientSpeaking data={data.clients_speaking}/>
             <SectionsFaq data={data.faq}/>
             <OrderParser topID={'#FAQ'} visible={true} type={'главная'} />
+            {/*<SearchUrlForSEO/>*/}
         </main>
     );
 }
