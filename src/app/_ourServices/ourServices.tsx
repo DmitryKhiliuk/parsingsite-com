@@ -19,6 +19,29 @@ export const OurServices = ({data} : OurServicesPropsType) => {
         services.push({name: el.title, number: el.number, img: el.image, href: href[index]})
     })
 
+    const menuLinksList = [
+        [
+            { label: 'Ссылка 1', href: '#' },
+            { label: 'Ссылка 2', href: '#' },
+        ],
+        [
+            { label: 'Ссылка 3', href: '#' },
+            { label: 'Ссылка 4', href: '#' },
+        ],
+        [
+            { label: 'Ссылка 5', href: '#' },
+            { label: 'Ссылка 6', href: '#' },
+        ],
+        [
+            { label: 'Ссылка 7', href: '#' },
+            { label: 'Ссылка 8', href: '#' },
+        ],
+        [
+            { label: 'Ссылка 9', href: '#' },
+            { label: 'Ссылка 10', href: '#' },
+        ],
+    ];
+
     return (
         <section className={styles.main} id={'ourServices'}>
             <div className={styles.container}>
@@ -29,12 +52,16 @@ export const OurServices = ({data} : OurServicesPropsType) => {
 
                 <nav className={styles.cards}>
                     {
-                        services.map((el) => {
+                        services.map((el, idx) => {
+                            // Для третьей плитки (индекс 2) side='left', для остальных 'right'
+                            const side = idx === 2 ? 'left' : 'right';
                             return <Link href={el.href} key={el.number} >
                                 <ServiceCard
-                                             name={el.name}
-                                             number={el.number}
-                                             img={el.img}
+                                    name={el.name}
+                                    number={el.number}
+                                    img={el.img}
+                                    side={side}
+                                    menuLinks={menuLinksList[idx] || []}
                                 />
                             </Link>
                         })
@@ -45,4 +72,3 @@ export const OurServices = ({data} : OurServicesPropsType) => {
         </section>
     );
 };
-
