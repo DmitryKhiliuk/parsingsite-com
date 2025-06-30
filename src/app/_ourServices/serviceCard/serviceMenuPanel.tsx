@@ -20,7 +20,9 @@ export const ServiceMenuPanel = ({links, side, onMouseEnter, onMouseLeave}: Serv
         <div
             className={cn(styles.panel, styles[side], { [styles.expanded]: expanded }, side === 'left' ? 'animate__animated animate__fadeInRight' : 'animate__animated animate__fadeInLeft')}
             onMouseEnter={onMouseEnter}
-            onMouseLeave={onMouseLeave}
+            onMouseLeave={!expanded ? onMouseLeave : () => {}}
+            onClick={e => e.stopPropagation()}
+            style={{ pointerEvents: 'auto' }}
         >
             <ul>
                 {links.map((link) => (
