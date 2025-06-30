@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from './serviceMenuPanel.module.sass'
 import 'animate.css'
 import cn from "classnames";
@@ -11,9 +11,14 @@ interface ServiceMenuPanelProps {
 }
 
 export const ServiceMenuPanel = ({links, side, onMouseEnter, onMouseLeave}: ServiceMenuPanelProps) => {
+    const [expanded, setExpanded] = useState(false);
+    useEffect(() => {
+        const timer = setTimeout(() => setExpanded(true), 500);
+        return () => clearTimeout(timer);
+    }, []);
     return (
         <div
-            className={cn(styles.panel + ' ' + styles[side], 'animate__animated animate__bounceInLeft')}
+            className={cn(styles.panel, styles[side], { [styles.expanded]: expanded }, side === 'left' ? 'animate__animated animate__fadeInRight' : 'animate__animated animate__fadeInLeft')}
             onMouseEnter={onMouseEnter}
             onMouseLeave={onMouseLeave}
         >
@@ -27,4 +32,3 @@ export const ServiceMenuPanel = ({links, side, onMouseEnter, onMouseLeave}: Serv
         </div>
     );
 };
-

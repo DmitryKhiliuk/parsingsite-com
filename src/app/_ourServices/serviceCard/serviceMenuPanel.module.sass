@@ -3,9 +3,14 @@
 .panel
   position: absolute
   top: 0
+  height: 40px
+  min-height: 40px
+  max-height: 40px
+  width: 220px
   min-width: 220px
-  min-height: 100px
-  background: var(--white)
+  max-width: 340px
+  overflow: hidden
+  background: var(--green)
   box-shadow: 0 4px 24px rgba(0,0,0,0.15)
   border-radius: 12px
   padding: 24px 20px
@@ -14,7 +19,7 @@
   flex-direction: column
   justify-content: center
   align-items: flex-start
-  transition: opacity .2s, transform .2s
+  transition: height 0.7s cubic-bezier(.4,0,.2,1), max-height 0.7s cubic-bezier(.4,0,.2,1), min-height 0.7s cubic-bezier(.4,0,.2,1), opacity .5s, transform .3s
   opacity: 1
   pointer-events: auto
   ul
@@ -31,7 +36,12 @@
         font-size: 16px
         transition: color .2s
         &:hover
-          color: var(--green)
+          color: var(--white)
+  &.expanded
+    height: auto
+    min-height: 120px
+    max-height: 600px
+    overflow: visible
 
 .right
   left: 100%

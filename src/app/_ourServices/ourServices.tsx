@@ -23,8 +23,12 @@ export const OurServices = ({data} : OurServicesPropsType) => {
         [
             { label: 'Ссылка 1', href: '#' },
             { label: 'Ссылка 2', href: '#' },
+            { label: 'Ссылка 1', href: '#' },
+            { label: 'Ссылка 2', href: '#' },
         ],
         [
+            { label: 'Ссылка 3', href: '#' },
+            { label: 'Ссылка 4', href: '#' },
             { label: 'Ссылка 3', href: '#' },
             { label: 'Ссылка 4', href: '#' },
         ],
