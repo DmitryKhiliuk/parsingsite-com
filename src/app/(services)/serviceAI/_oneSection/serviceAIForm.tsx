@@ -87,7 +87,7 @@ export const ServiceAiForm = () => {
                 />
             </div>
             <div className={styles.button}>
-                <ButtonComponent apperance={'secondary'} size={'large'} type={'submit'}><Htag tag={'link'}>Оставить
+                <ButtonComponent apperance={'secondary'} size={'small'} type={'submit'}><Htag tag={'link'}>Оставить
                     заявку</Htag></ButtonComponent>
             </div>
         </div>
