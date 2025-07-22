@@ -1,15 +1,21 @@
 import styles from './cardButtonAI.module.sass'
 import Image from "next/image";
 import React from "react";
+import {Htag} from "@/components/Htag";
 
-export const CardButtonAi = () => {
+type CardButtonAiProps = {
+    title: string;
+    icon: string;
+}
+
+export const CardButtonAi = ({title, icon}: CardButtonAiProps) => {
     return (
         <div className={styles.card}>
             <div className={styles.top_block}>
                 <div className={styles.icon_block}>
                     <div className={styles.icon}>
                         <Image
-                            src={'/ai_pic/cards_pic/1.svg'}
+                            src={icon}
                             fill={true}
                             alt="about"
                             className={styles.img}
@@ -50,6 +56,7 @@ export const CardButtonAi = () => {
                     </div>
                 </div>
             </div>
+            <Htag tag={'h7'}>{title}</Htag>
         </div>
     );
 };

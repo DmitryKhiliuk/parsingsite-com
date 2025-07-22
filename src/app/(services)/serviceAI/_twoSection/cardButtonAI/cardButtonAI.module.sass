@@ -3,6 +3,9 @@
   height: 230px
   background-color: var(--bg_form)
   padding: 24px
+  display: flex
+  justify-content: space-between
+  flex-direction: column
   &:hover
     background-color: var(--bg_grey)
     .button
@@ -14,6 +17,9 @@
           transform: translate(150%, -150%)
       .button__icon--copy
         transform: translate(0)
+      .button__circle
+        background: var(--bg_grey)
+
 
   .top_block
     display: flex
@@ -58,8 +64,7 @@
       display: flex
       align-items: center
       justify-content: center
-      &:hover
-        background: var(--bg_grey)
+
 
     .button__icon,
     .button__icon--copy
