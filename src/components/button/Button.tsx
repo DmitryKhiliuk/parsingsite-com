@@ -11,10 +11,10 @@ export interface ButtonProps extends DetailedHTMLProps<ButtonHTMLAttributes<HTML
     flag?: boolean
     type: "submit" | "reset" | "button" | undefined
     size: string
-
+    fullWidth?: boolean // добавлен новый параметр
 }
 
-export const ButtonComponent = ({ apperance, children, callBack, flag, type, size }: ButtonProps):ReactElement | null => {
+export const ButtonComponent = ({ apperance, children, callBack, flag, type, size, fullWidth = false }: ButtonProps):ReactElement | null => {
 
     const onClickHandler = () => {
         callBack&&callBack!(!flag)
@@ -26,7 +26,8 @@ export const ButtonComponent = ({ apperance, children, callBack, flag, type, siz
                 [styles.primary]: apperance === 'primary',
                 [styles.secondary]: apperance === 'secondary',
                 [styles.ghost]: apperance === 'ghost',
-                [styles.small]: size === 'small'
+                [styles.small]: size === 'small',
+                [styles.fullWidth]: fullWidth // добавляем класс для растяжения
             })} onClick={onClickHandler}>
                 <span className={styles.textContainer}>
                         <span className={styles.text}>{children}</span>

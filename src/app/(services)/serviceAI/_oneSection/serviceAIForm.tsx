@@ -91,7 +91,7 @@ export const ServiceAiForm = () => {
                 <div style={{color: 'red'}}>{errors.phone?.message}</div>
             </div>
             <div className={styles.button}>
-                <ButtonComponent apperance={'secondary'} size={'small'} type={'submit'}>
+                <ButtonComponent apperance={'secondary'} size={'small'} type={'submit'} fullWidth={true}>
                     <Htag tag={'link'}>Оставить заявку</Htag>
                 </ButtonComponent>
             </div>

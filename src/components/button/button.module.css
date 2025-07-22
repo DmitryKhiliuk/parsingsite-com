@@ -112,3 +112,9 @@
 .button .item:nth-child(11) {
     --n: 10;
 }
+
+.fullWidth {
+    width: 100% !important;
+    display: block;
+    box-sizing: border-box;
+}
