@@ -7,11 +7,17 @@ import {CrumbsType} from "@/types/types";
 import {MAIN} from "@/const/routes";
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 
-export const OneSection = () => {
+type OneSectionProps = {
+    data: any
+}
+
+export const OneSection = ({data}: OneSectionProps) => {
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Заказать искусственный интеллект', url: ''},
     ]
+
+    console.log(Object.values(data.list))
     return (
         <section className={styles.main}>
             <div className={styles.container}>
@@ -20,26 +26,13 @@ export const OneSection = () => {
                 </div>
                 <div className={styles.content}>
                     <div className={styles.leftContent}>
-                        <div><Htag tag={'h3'}>Закажите искусственный интеллект (ИИ) для бизнеса!</Htag></div>
-                        <div style={{marginTop: 16, marginBottom: 11}}><Htag tag={'h7'}>Решим вашу задачу с
-                            использованием алгоритмов машинного обучения (ML) быстро и
-                            качественно!</Htag></div>
-                        <div className={styles.item}>
-                            <div className={styles.point}/>
-                            Экономьте до 100% затрат на персонал
-                        </div>
-                        <div className={styles.item}>
-                            <div className={styles.point}/>
-                            Получайте результаты обработки данных до 10 000% быстрее
-                        </div>
-                        <div className={styles.item}>
-                            <div className={styles.point}/>
-                            Получите решения с ИИ
-                        </div>
-                        <div className={styles.item}>
-                            <div className={styles.point}/>
-                            Опередите конкурентов
-                        </div>
+                        <div><Htag tag={'h3'}>{data.main_title}</Htag></div>
+                        <div style={{marginTop: 16, marginBottom: 11}}><Htag tag={'h7'}>{data.sub_title}</Htag></div>
+                        <ol>
+                            {Object.values(data.list).map((el: any, index: number) => {
+                            return <div className={styles.item} key={index}><div className={styles.point}/>{el}</div>
+                        })}
+                        </ol>
                         <div>
                             <ServiceAiForm/>
                             <p className={styles.text}>Оставляя данные вы соглашаетесь с политикой обработки
