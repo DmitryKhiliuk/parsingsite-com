@@ -2,6 +2,7 @@
   width: 320px
   height: 230px
   background-color: var(--bg_form)
+  padding: 24px
   &:hover
     background-color: var(--bg_grey)
   .top_block
@@ -21,3 +22,59 @@
         position: relative
         .img
           object-fit: contain
+    .button
+      cursor: pointer
+      border: none
+      background: var(--bg_grey)
+      color: #fff
+      width: 40px
+      height: 40px
+      border-radius: 50%
+      overflow: hidden
+      position: relative
+      display: grid
+      place-content: center
+      transition: background 300ms, transform 200ms
+      font-weight: 600
+
+
+
+    .button__circle
+      position: relative
+      width: 40px
+      height: 40px
+      overflow: hidden
+      background: var(--bg_form)
+      color: var(--green)
+
+      border-radius: 50%
+      display: flex
+      align-items: center
+      justify-content: center
+      &:hover
+        background: var(--bg_grey)
+
+
+    .button__icon,
+    .button__icon--copy
+      width: 21px
+      height: 21px
+      position: absolute
+
+    .button__icon--copy
+      transform: translate(-150%, 150%)
+
+    .button:hover
+      background: #000
+      transform: scale(1.05)
+
+      .button__icon
+        color: var(--dark_green)
+
+      .button__icon:first-child
+        transition: transform 0.3s ease-in-out
+        transform: translate(150%, -150%)
+
+      .button__icon--copy
+        transition: transform 0.3s ease-in-out 0.1s
+        transform: translate(0)
