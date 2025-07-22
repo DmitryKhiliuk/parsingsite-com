@@ -1,6 +1,5 @@
 'use client'
 import {Htag} from "@/components/Htag";
-import {InputText} from "primereact/inputtext";
 import React from "react";
 import {Controller, SubmitHandler, useForm} from "react-hook-form";
 import {PhoneInput} from "react-international-phone";
@@ -12,7 +11,6 @@ type Inputs = {
     task: string
     phone: string
 }
-
 
 const selectData = [
     {name: 'Разработка чат-ботов и голосовых помощников', code: 'Разработка чат-ботов и голосовых помощников'},
@@ -26,9 +24,7 @@ const selectData = [
     {name: 'Интеграция готовых ИИ-сервисов', code: 'Интеграция готовых ИИ-сервисов'},
 ];
 
-
 export const ServiceAiForm = () => {
-
     const {
         register,
         handleSubmit,
@@ -39,7 +35,7 @@ export const ServiceAiForm = () => {
 
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
         try {
-
+            // Ваша логика отправки формы
         } catch (e) {
             console.error("Error submitting form:", e);
         }
@@ -71,26 +67,34 @@ export const ServiceAiForm = () => {
                     name="phone"
                     control={control}
                     rules={{
-                        required: 'Phone number is required', // Поле обязательно
+                        required: 'Phone number is required',
                         validate: value => value.length > 10 || 'Phone number is not valid',
                     }}
                     render={({field}) => (
-                        <div>
+                        <div className={styles.phoneInputContainer}>
                             <PhoneInput
                                 {...field}
                                 defaultCountry="ru"
                                 onChange={field.onChange}
                                 value={field.value}
+                                inputClassName={styles.phoneInput}
+                                countrySelectorStyleProps={{
+                                    buttonClassName: styles.phoneCountryButton,
+                                    dropdownStyleProps: {
+                                        className: styles.phoneCountryDropdown
+                                    }
+                                }}
                             />
                         </div>
                     )}
                 />
+                <div style={{color: 'red'}}>{errors.phone?.message}</div>
             </div>
             <div className={styles.button}>
-                <ButtonComponent apperance={'secondary'} size={'small'} type={'submit'}><Htag tag={'link'}>Оставить
-                    заявку</Htag></ButtonComponent>
+                <ButtonComponent apperance={'secondary'} size={'small'} type={'submit'}>
+                    <Htag tag={'link'}>Оставить заявку</Htag>
+                </ButtonComponent>
             </div>
         </div>
-
     );
 };

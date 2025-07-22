@@ -2,6 +2,7 @@
   display: flex
   align-items: center
   gap: 10px
+
   .form
     display: flex
     flex-direction: column
@@ -19,11 +20,32 @@
       padding-top: 6px
       padding-left: 3px
 
-      .p-dropdown-label
-        display: flex
-        align-items: center
+    .phoneInputContainer
+      .phoneInput
+        height: 52px
+        background-color: var(--bg_form) !important
+        border: none !important
+        border-bottom: 1px solid var(--black) !important
+        width: 248px
+        padding: 10px
+        color: var(--black)
 
+        &:focus
+          outline: none
+          box-shadow: none
 
+      .phoneCountryButton
+        background-color: var(--bg_form) !important
+        border: none !important
+        border-bottom: 1px solid var(--black) !important
+        border-radius: 0 !important
+
+        &:hover
+          background-color: var(--bg_form) !important
+
+      .phoneCountryDropdown
+        background-color: var(--bg_form) !important
+        border: 1px solid var(--black) !important
 
   .button
-    margin-top: 15px
+    margin-top: 30px
