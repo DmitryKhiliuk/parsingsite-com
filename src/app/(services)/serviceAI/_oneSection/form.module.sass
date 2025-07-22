@@ -2,7 +2,10 @@
   display: flex
   align-items: center
   gap: 10px
-
+  flex-wrap: wrap
+  @media (max-width: 968px)
+    flex-direction: column
+    gap: 10px
   .form
     display: flex
     flex-direction: column
