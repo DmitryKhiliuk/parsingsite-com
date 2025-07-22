@@ -5,12 +5,15 @@
   flex-wrap: wrap
   @media (max-width: 968px)
     flex-direction: column
-    gap: 10px
+
+    gap: 0
   .form
     display: flex
     flex-direction: column
     margin-top: 20px
-
+    @media (max-width: 968px)
+      margin-top: 0
+      width: 325px
     .input
       height: 52px
       margin-top: 8px
@@ -22,6 +25,10 @@
       max-width: 248px
       padding-top: 6px
       padding-left: 3px
+      @media (max-width: 968px)
+        width: 325px
+        min-width: 325px
+        max-width: 325px
 
     .phoneInputContainer
       .phoneInput
@@ -32,6 +39,8 @@
         width: 248px
         padding: 10px
         color: var(--black)
+        @media (max-width: 968px)
+          width: 325px
 
         &:focus
           outline: none
@@ -49,6 +58,11 @@
       .phoneCountryDropdown
         background-color: var(--bg_form) !important
         border: 1px solid var(--black) !important
+        @media (max-width: 968px)
+          width: 325px
 
   .button
     margin-top: 30px
+    @media (max-width: 968px)
+      margin-top: 10px
+      width: 325px
