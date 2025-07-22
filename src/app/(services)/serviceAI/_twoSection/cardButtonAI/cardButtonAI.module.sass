@@ -50,7 +50,7 @@
       position: relative
       display: grid
       place-content: center
-      transition: background 300ms, transform 200ms
+      transition: background 0.4s cubic-bezier(0.4,0,0.2,1), transform 0.4s cubic-bezier(0.4,0,0.2,1)
       font-weight: 600
 
     .button__circle
@@ -71,10 +71,11 @@
       width: 21px
       height: 21px
       position: absolute
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1), color 0.4s cubic-bezier(0.4,0,0.2,1)
 
     .button__icon--copy
       transform: translate(-150%, 150%)
-      transition: transform 0.3s ease-in-out 0.1s
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1) 0.15s, opacity 0.25s cubic-bezier(0.4,0,0.2,1)
 
     .button__icon:first-child
-      transition: transform 0.3s ease-in-out
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1)
