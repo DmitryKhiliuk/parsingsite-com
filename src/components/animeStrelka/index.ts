@@ -1,0 +1,1 @@
+export {AnimeStrelka} from './animeStrelka';
