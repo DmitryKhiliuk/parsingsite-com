@@ -1,6 +1,7 @@
 .card
   width: 320px
   height: 230px
+  min-width: 250px
   background-color: var(--bg_form)
   padding: 24px
   display: flex
@@ -19,7 +20,11 @@
         transform: translate(0)
       .button__circle
         background: var(--bg_grey)
-
+  @media (max-width: 680px)
+    &:first-child
+      margin-left: 25px
+    &:last-child
+      margin-right: 25px
 
   .top_block
     display: flex
