@@ -46,12 +46,11 @@ const ServiceAI = async () => {
 
     const dataPage = await getDataPage()
     const data = await dataPage[0].acf
-    console.log(data)
 
     return (
         <div>
             <OneSection data={data.section_1}/>
-            <TwoSection/>
+            <TwoSection data={data.section_2}/>
         </div>
     );
 };

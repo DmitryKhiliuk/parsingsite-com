@@ -17,7 +17,6 @@ export const OneSection = ({data}: OneSectionProps) => {
         {label: 'Заказать искусственный интеллект', url: ''},
     ]
 
-    console.log(Object.values(data.list))
     return (
         <section className={styles.main}>
             <div className={styles.container}>

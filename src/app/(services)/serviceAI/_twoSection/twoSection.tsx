@@ -12,17 +12,21 @@ const data = [
     {title: 'Автоматизация процессов с помощью ИИ для бизнеса', icon: '/ai_pic/cards_pic/1.svg'},
 ]
 
+type TwoSectionProps = {
+    data: any
+}
 
-export const TwoSection = () => {
+
+export const TwoSection = ({data}: TwoSectionProps) => {
     return (
         <div className={styles.main}>
             <div className={styles.container}>
                 <div className={styles.title}>
-                    <Htag tag={'h3'}>Наши ИИ решения для вашего бизнеса</Htag>
+                    <Htag tag={'h3'}>{data.title}</Htag>
                 </div>
                 <div className={styles.cards}>
-                    {data.map((item, index) => (
-                        <CardButtonAi key={index} title={item.title} icon={item.icon}/>
+                    {Object.values(data.cards_buttons).map((item: any, index) => (
+                        <CardButtonAi key={index} title={item.card_title} icon={item.img}/>
                     ))}
                 </div>
             </div>
