@@ -34,7 +34,7 @@ export const OneSection = ({data}: OneSectionProps) => {
                         })}
                         </ol>
                         <div>
-                            <ServiceAiForm/>
+                            <ServiceAiForm tasks={Object.values(data.tasks)}/>
                             <p className={styles.text}>Оставляя данные вы соглашаетесь с политикой обработки
                                 персональных данных и публичной офертой</p>
                         </div>

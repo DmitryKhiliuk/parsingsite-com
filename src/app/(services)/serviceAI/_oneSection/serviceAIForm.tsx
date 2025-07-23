@@ -11,7 +11,7 @@ import {GF} from "@/const/routes";
 import {Toast} from "primereact/toast";
 
 type Inputs = {
-    task: string
+    task: {name: string, code: string }
     phone: string
 }
 
@@ -33,7 +33,11 @@ const selectData = [
     {name: 'Интеграция готовых ИИ-сервисов', code: 'Интеграция готовых ИИ-сервисов'},
 ];
 
-export const ServiceAiForm = () => {
+type PropsType = {
+    tasks: string[]
+}
+
+export const ServiceAiForm = ({tasks}: PropsType) => {
 
     const toast = useRef<Toast>(null);
 
@@ -67,13 +71,14 @@ export const ServiceAiForm = () => {
         control
     } = useForm<Inputs>()
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
+        console.log(data)
         try {
             await trigger({
                 form_id: 2,
                 form_data: {
                     "4.3": {
                         field_name: "Имя (Имя)",
-                        field_value: data.task,
+                        field_value: data.task.name,
                         field_type: "name"
                     },
                     "6": {
@@ -83,7 +88,7 @@ export const ServiceAiForm = () => {
                     },
                     "7": {
                         field_name: "Тег",
-                        field_value: "новая страница ai, тест филдов",
+                        field_value: "страница ai",
                         field_type: "text"
                     }
                 }
@@ -94,6 +99,7 @@ export const ServiceAiForm = () => {
 
     return (
         <form className={styles.forms} onSubmit={handleSubmit(onSubmit)}>
+            <Toast ref={toast} position="bottom-center"/>
             <div className={styles.form}>
                 <Controller
                     name="task"
@@ -103,7 +109,7 @@ export const ServiceAiForm = () => {
                         <Dropdown
                             id="task"
                             value={field.value}
-                            options={selectData}
+                            options={tasks?.map((el: string) => ({name: el, code: el}))}
                             onChange={e => field.onChange(e.value)}
                             optionLabel="name"
                             placeholder="Выберите задачу"
