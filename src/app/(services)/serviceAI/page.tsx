@@ -4,6 +4,7 @@ import {TwoSection} from "@/app/(services)/serviceAI/_twoSection/twoSection";
 import {AI, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import type {Metadata} from "next";
+import {ThreeSection} from "@/app/(services)/serviceAI/_threeSection/threeSection";
 
 async function getDataPage() {
 
@@ -51,6 +52,7 @@ const ServiceAI = async () => {
         <div>
             <OneSection data={data.section_1}/>
             <TwoSection data={data.section_2}/>
+            <ThreeSection />
         </div>
     );
 };

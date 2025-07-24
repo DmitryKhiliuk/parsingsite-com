@@ -71,7 +71,7 @@ let totalPages: string | null = ''
 
 async function getData(id: string, page: string = '1'){
     const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=9&page=${page}&category=${id}`
-
+    console.log(id)
     const requestData = {
         url,
         method: 'GET',
