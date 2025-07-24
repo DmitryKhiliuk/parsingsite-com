@@ -10,15 +10,18 @@ import useSWR from 'swr';
 import {ProductCard} from "@/components/productCard";
 import {Htag} from "@/components/Htag";
 import {Spinner} from "@/components/spinner";
+import {ButtonComponent} from "@/components/button";
+import {Dropdown} from "primereact/dropdown";
+import {log} from "node:util";
 
 const navData = [
-    {title: 'Продажи', id: 315},
-    {title: 'HR', id: 60},
-    {title: 'Маркетинг', id: 305},
-    {title: 'Финтех', id: 79},
-    {title: 'Образование', id: 207},
-    {title: 'Автозапчасти', id: 304},
-    {title: 'Ритейл', id: 80},
+    {name: 'Маркетинг', code: 315},
+    {name: 'Продажи', code: 60},
+    {name: 'Ритейл', code: 305},
+    {name: 'Автозапчасти', code: 79},
+    {name: 'Финтех', code: 207},
+    {name: 'Юриспруденция', code: 304},
+    {name: 'Инновации', code: 80},
 ]
 
 const fetcher = async (id: number, page: string = '1') => {
@@ -39,7 +42,7 @@ export const ThreeSection = () => {
 
     const [active, setActive] = React.useState<number>(315);
     const {data, error, isLoading} = useSWR(['products', active], ([, id]) => fetcher(id), {revalidateOnFocus: false});
-    const activeIndex = navData.findIndex(item => item.id === active) + 1;
+    const activeIndex = navData.findIndex(item => item.code === active) + 1;
 
     const product = data ? JSON.stringify(data, null, 2) : [];
 
@@ -50,43 +53,56 @@ export const ThreeSection = () => {
                 <div className={styles.navWrapper}>
                     <nav
                         className={styles.nav}
-                        style={{'--my-var': navData.length + 'px'} as React.CSSProperties}
                         data-active-index={activeIndex}
                     >
                         {navData.map((item, index) =>
                             <div
-                                onClick={() => setActive(item.id)}
-                                className={cn(styles.item, active === item.id && styles.active)}
-                                key={item.title}
+                                onClick={() => setActive(item.code)}
+                                className={cn(styles.item, active === item.code && styles.active)}
+                                key={item.name}
                             >
-                                {item.title}
+                                {item.name}
                             </div>
                         )}
                     </nav>
-                </div>
-                <div className={styles.cards}>
-                    {!isLoading ? data && data.map((el, index) => {
-                        return <ProductCard key={el.id}
-                                            id={el.id}
-                                            image={el.images[0].src ? el.images[0].src : '/product-default.png'}
-                                            title={el.name}
-                                            slug={el.slug}
-                                            desc={el.short_description}
-                                            type={'cases'}
-                        />
+                    <div className={styles.dropdown}>
+                        <Dropdown
+                        id="task"
+                        value={navData.find(item => item.code === active)}
+                        options={navData}
+                        optionLabel="name"
+                        onChange={e => setActive(e.value.code)}
+                        className={styles.input}
+                    />
+                    </div>
+                    <div className={styles.cards}>
+                        {!isLoading ? data && data.map((el, index) => {
+                            return <div key={el.id} className={styles.card}>
+                                <ProductCard
+                                    id={el.id}
+                                    image={el.images[0].src ? el.images[0].src : '/product-default.png'}
+                                    title={el.name}
+                                    slug={el.slug}
+                                    desc={el.short_description}
+                                    type={'cases'}
+                                />
+                            </div>
 
 
-                    }) : <div style={{
-                        display: "flex",
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        height: '100%',
-                        width: '100%',
-                    }}><Spinner/></div>
-                    }
+                        }) : <div style={{
+                            display: "flex",
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            height: 400,
+                            width: '100%',
+                        }}><Spinner/></div>
+                        }
+                    </div>
                 </div>
-                {/* пример использования данных */}
-                {error && <div>Ошибка загрузки</div>}
+                <div className={styles.button}>
+                    <ButtonComponent apperance={'primary'} type={'button'} size={'large'}><Htag tag={'link'}>Смотреть
+                        все</Htag></ButtonComponent>
+                </div>
             </div>
         </div>
     );

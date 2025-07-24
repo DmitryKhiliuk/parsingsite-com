@@ -202,7 +202,7 @@ const Products = async ({params, searchParams}: {
         {label: 'Каталог', url: CATALOG},
         {label: catForTitle.name, url: ''},
     ]
-
+    console.log('totalPages', totalPages)
     return (
         <>
             {cat.length &&  catForTitle ? <div className={styles.main}>

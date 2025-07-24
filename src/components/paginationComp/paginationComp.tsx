@@ -4,7 +4,7 @@ import {usePathname} from "next/navigation";
 import { useRouter } from 'nextjs-toploader/app';
 
 type PaginationCompPropsType = {
-    totalPages: string | null
+    totalPages: string
 }
 
 export const PaginationComp = ({totalPages}: PaginationCompPropsType) => {
@@ -12,7 +12,7 @@ export const PaginationComp = ({totalPages}: PaginationCompPropsType) => {
     const pathname = usePathname();
 
     const [rows] = useState(9);
-    const total = 10; // или parseInt(totalPages || "0");
+    const total = totalPages ? Math.ceil(+totalPages / 9) : 0;
 
     const getPageFromQuery = (): number => {
         if (typeof window === 'undefined') return 1;
@@ -103,5 +103,3 @@ export const PaginationComp = ({totalPages}: PaginationCompPropsType) => {
         </div>
     );
 };
-
-
