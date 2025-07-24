@@ -74,7 +74,7 @@ export const EditForm = ({data, wooData, callBack, type}:EditFormPropsType) => {
         return data
     }
 
-    const { trigger } = useSWRMutation(type === 'topFormProfile'?`${WP}/users/${data.id}?context=edit` : `${HOST}/customers/${data.id}`, 'topFormProfile' ? changeData : changeDataWooCommerce)
+    const { trigger } = useSWRMutation(type === 'topFormProfile'?`${WP}/users/${data.id}?context=edit` : `${HOST}/customers/${data.id}`, type === 'topFormProfile' ? changeData : changeDataWooCommerce)
     const {
         register,
         handleSubmit,
@@ -159,4 +159,3 @@ export const EditForm = ({data, wooData, callBack, type}:EditFormPropsType) => {
 
     );
 };
-

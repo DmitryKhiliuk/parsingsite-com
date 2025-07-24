@@ -38,14 +38,14 @@ export const ServiceCard = ({name, number, img, side, menuLinks}:ServiceCardProp
             <div className={styles.name}>
                 <Htag tag={'h3accord'}>{name}</Htag>
             </div>
-            {hovered && menuLinks.length && (
+            {/*{hovered && menuLinks.length && (
                 <ServiceMenuPanel
                     links={menuLinks}
                     side={side}
                     onMouseEnter={handleEnter}
                     onMouseLeave={handleLeave}
                 />
-            )}
+            )}*/}
         </div>
     );
 };
