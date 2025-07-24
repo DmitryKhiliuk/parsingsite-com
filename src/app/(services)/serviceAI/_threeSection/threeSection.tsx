@@ -1,18 +1,15 @@
 'use client';
 import React from 'react';
 import styles from './threeSection.module.sass';
-import Link from "next/link";
 import {HOST} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import cn from "classnames";
-import {Example} from "@/app/parsingceny/_example";
 import useSWR from 'swr';
 import {ProductCard} from "@/components/productCard";
 import {Htag} from "@/components/Htag";
 import {Spinner} from "@/components/spinner";
 import {ButtonComponent} from "@/components/button";
 import {Dropdown} from "primereact/dropdown";
-import {log} from "node:util";
 
 const navData = [
     {name: 'Маркетинг', code: 315},
@@ -23,6 +20,10 @@ const navData = [
     {name: 'Юриспруденция', code: 304},
     {name: 'Инновации', code: 80},
 ]
+
+type PropsType = {
+    dataSource: any
+}
 
 const fetcher = async (id: number, page: string = '1') => {
     const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=4&page=${page}&category=${id}`;
@@ -38,24 +39,22 @@ const fetcher = async (id: number, page: string = '1') => {
     return response.json();
 };
 
-export const ThreeSection = () => {
+export const ThreeSection = ({dataSource}: PropsType) => {
 
     const [active, setActive] = React.useState<number>(315);
     const {data, error, isLoading} = useSWR(['products', active], ([, id]) => fetcher(id), {revalidateOnFocus: false});
     const activeIndex = navData.findIndex(item => item.code === active) + 1;
-
-    const product = data ? JSON.stringify(data, null, 2) : [];
-
+    console.log(dataSource)
     return (
         <div className={styles.main}>
             <div className={styles.container}>
-                <div className={styles.title}><Htag tag={'h3'}>{'Успешные кейсы'}</Htag></div>
+                <div className={styles.title}><Htag tag={'h3'}>{dataSource.title}</Htag></div>
                 <div className={styles.navWrapper}>
                     <nav
                         className={styles.nav}
                         data-active-index={activeIndex}
                     >
-                        {navData.map((item, index) =>
+                        {Object.values(dataSource.case_nav).map((item: any, index) =>
                             <div
                                 onClick={() => setActive(item.code)}
                                 className={cn(styles.item, active === item.code && styles.active)}
