@@ -1,9 +1,12 @@
 @import "src/styles/mixins.sass"
 .main
+  padding: 70px 0 140px 0
   .container
     @include container_original
-    .navWrapper
+    .title
+      text-align: center
 
+    .navWrapper
       .nav
         width: 100%
         height: 54px
@@ -13,7 +16,7 @@
         justify-content: space-between
         align-items: center
         position: relative
-
+        margin-top: 40px
 
         .item
           display: flex
@@ -48,6 +51,11 @@
           &[data-active-index="#{$i}"]::before
             width: calc(100% / 7)
             transform: translateX(calc(100% * (#{$i} - 1) - 2px * #{$i}))
+    .cards
+      display: flex
+      justify-content: space-between
+      margin-top: 16px
+      height: 400px
 
 
 

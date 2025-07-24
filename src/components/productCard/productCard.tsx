@@ -13,7 +13,7 @@ interface ProductCardPropsType {
     slug: string
     category?: string
     categoryId?: string
-    type?: 'categories' | 'tags'
+    type?: 'categories' | 'tags' | 'cases'
 }
 
 
@@ -42,7 +42,10 @@ export const ProductCard = ({image,title, desc, id, category, categoryId, type, 
                {/* <Link href={`/catalogSearch/${id}?type=${type}&category=${category}&categoryId=${categoryId}`} className={styles.button}>
                     <ButtonComponent apperance={'primary'} type={'button'} size={'small'}><Htag tag={'link'}>Подробнее</Htag></ButtonComponent>
                 </Link>*/}
-                <ButtonComponent apperance={'primary'} type={'button'} size={'small'}><Htag tag={'link'}>Подробнее</Htag></ButtonComponent>
+
+                {type !== 'cases' ? <ButtonComponent apperance={'primary'} type={'button'} size={'small'}><Htag
+                    tag={'link'}>Подробнее</Htag></ButtonComponent> :
+                    <div className={styles.lastCardButton}><Htag tag={'link'}>Читать далее</Htag></div>}
             </div>
         </Link>
     );
