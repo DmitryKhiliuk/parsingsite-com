@@ -6,15 +6,17 @@ import {ModalForm} from "@/components/forms/modalForm";
 import {Modal} from "@/components/modal";
 import Image from "next/image";
 import {CatalogForm} from "@/components/catalogForm";
+import styles from './modalWrapper.module.sass';
 
 interface ModalWrapperPropsType {
     title: string;
     apperance: "primary" | "secondary" | "ghost"
     page?: string
     contentType?: 'modalForm' | 'catalogForm'
+    typeLink?: 'link' | 'button'
 }
 
-export const ModalWrapper = ({title, apperance, page, contentType}:ModalWrapperPropsType) => {
+export const ModalWrapper = ({title, apperance, page, contentType, typeLink}:ModalWrapperPropsType) => {
 
     const [modal, setModal] = useState(false)
 
@@ -37,12 +39,15 @@ export const ModalWrapper = ({title, apperance, page, contentType}:ModalWrapperP
                    header={'Введите свой номер и в течение 15 минут наш менеджер вам перезвонит'}>
                 {contentType === 'catalogForm' ? <CatalogForm title={'Заказать'} component={'service'} idTag={page?page:''}/> : <ModalForm callBack={onModalHandler} page={page}/>}
             </Modal>
+            {typeLink === 'link' ?
+                <div className={styles.linkMob} onClick={() => onModalHandler(!modal)}>
+                    <Htag tag={'link'}>{title}</Htag>
+                </div> :
             <ButtonComponent
                 type={'button'}
                 callBack={onModalHandler}
                 flag={modal}
                 size={'large'}
-                apperance={ apperance}><Htag tag={'link'}>{title}</Htag></ButtonComponent>
+                apperance={ apperance}><Htag tag={'link'}>{title}</Htag></ButtonComponent>}
         </div>
-    );
-};
+    )}

@@ -1,9 +1,29 @@
+'use client';
 import {Htag} from '@/components/Htag';
 import styles from './fourSection.module.sass';
 import Image from "next/image";
-import React from "react";
+import React, {useState} from "react";
+import {ServiceMenu} from "@/components/serviceMenu";
+import {ButtonComponent} from "@/components/button";
+import Phone from "../../../../../public/icons/phoneIcon.svg";
+import Link from "next/link";
+import {ModalWrapper} from "@/components/modalWrapper";
+
+const navData = [
+    {name: 'Формализация идеи (ТЗ)', code: 315},
+    {name: 'Анализ ИИ-моделей', code: 60},
+    {name: 'Структура ИИ-системы', code: 305},
+]
+
+const list = [
+    'Формализация идеи (Техническое описание)',
+    'Постановка задач машинного обучения',
+    'Документирование результата'
+]
 
 export const FourSection = () => {
+    const [active, setActive] = useState<number>(315);
+    const currentData = navData.find(item => item.code === active);
     return (
         <div className={styles.main}>
             <div className={styles.container}>
@@ -23,12 +43,37 @@ export const FourSection = () => {
                             />
                         </div>
                         <div className={styles.dynamic_content}>
-                            <nav className={styles.nav}></nav>
-                            <div className={styles.subtitle}></div>
-                            <ul className={styles.list}></ul>
-                            <div className={styles.price}></div>
-                            <div className={styles.text}></div>
-                            <div className={styles.buttonsBlock}></div>
+                            <ServiceMenu navData={navData} active={active} setActive={setActive}/>
+                            <div className={styles.subtitle}><Htag tag={'h7'}>{currentData?.name}</Htag></div>
+                            <ol className={styles.list}>
+                                {list.map((item, index) => (
+                                    <li key={index} className={styles.item}>
+                                        <div className={styles.numb}>{index + 1 + '.'}</div>
+                                        <div>{item}</div>
+                                    </li>
+                                ))}
+                            </ol>
+                            <div className={styles.price}>
+                                <div>
+                                    От <span className={styles.price_numb}>45 000 РУБ</span> / от 10 дней
+                                </div>
+                            </div>
+                            <div className={styles.text}>
+                                <Htag tag={'link'}>Закажите прямой СЕЙЧАС!</Htag>
+                            </div>
+                            <div className={styles.buttons}>
+                                <Link href={'tel:+7(989)190-27-19'} className={styles.button}>
+                                    <ButtonComponent apperance={'primary'} size={'large'} type={'button'}>
+                                        <div className={styles.buttonBox}>
+                                            <Phone className={styles.icon}/>
+                                            <Htag
+                                                tag={'link'}>+7(989)190-27-19
+                                            </Htag>
+                                        </div>
+                                    </ButtonComponent>
+                                </Link>
+                                <ModalWrapper title={'Написать нам'} apperance={'primary'} typeLink={'link'}/>
+                            </div>
                         </div>
                     </div>
                 </div>

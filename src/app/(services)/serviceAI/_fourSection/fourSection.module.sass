@@ -1,3 +1,4 @@
+@import "src/styles/mixins.sass"
 .main
   background: var(--gradient)
   padding: 140px 0
@@ -11,13 +12,19 @@
       background: var(--white)
       .title
         text-align: center
+        margin-bottom: 40px
       .content
+        display: flex
+        justify-content: start
+        gap: 160px
         .picture
           display: flex
           align-items: center
           justify-content: center
           min-width: 300px
           min-height: 200px
+          margin-left: 55px
+          margin-bottom: 30px
           .shadow
             height: 450px
             width: 312px
@@ -25,18 +32,57 @@
             border-radius: 10px
             background: var(--dark_green)
           .img
-
+            right: 32px
+            top: 15px
             height: 450px
             width: inherit
             object-fit: contain
             border: 1px solid var(--grey)
             border-radius: 10px
-            position: static
+            position: relative
             rotate: -11deg
         .dynamic_content
-          .nav
+          flex: 1
           .subtitle
+            margin: 16px 0
           .list
+            display: flex
+            flex-direction: column
+            gap: 8px
+            .item
+              display: flex
+              justify-content: start
+              align-items: center
+              gap: 10px
+              .numb
+                color: var(--green)
           .price
+            margin: 32px 0
+            @include text(600, 20px, 130%)
+            @media (max-width: 1024px)
+              @include text(600, 16px, 130%)
+            .price_numb
+                font-size: 32px
+                font-weight: 700
+                line-height: 40px
+                color: var(--green)
           .text
-          .buttonsBlock
+          .buttons
+            margin-top: 30px
+            display: flex
+            align-items: center
+            justify-content: flex-start
+            gap: 40px
+            @media (max-width: 1024px)
+              flex-direction: column
+            .button
+              .buttonBox
+                display: flex
+                gap: 10px
+                .icon
+                  stroke: var(--black)
+                  transition: stroke .5s
+              &:hover .icon
+                color: var(--white)
+                stroke: var(--white)
+
