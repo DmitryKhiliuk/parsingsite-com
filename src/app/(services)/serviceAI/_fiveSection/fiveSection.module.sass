@@ -1,0 +1,34 @@
+@import "src/styles/mixins.sass"
+.main
+  background: var(--bg_grey)
+  .container
+    @include container_original
+    .block
+      .step
+      .title
+        @include text(700, 32px, 110%)
+        @media (max-width: 1024px)
+          @include text(600, 24px, 130%)
+        margin: 8px 0 24px
+      .numb_list
+        .numb_item
+          display: flex
+          align-items: center
+          justify-content: start
+          gap: 10px
+          .number
+            width: 35px
+            height: 35px
+            display: flex
+            justify-content: center
+            align-items: center
+            border-radius: 50%
+
+            background: var(--green)
+          .cont
+            display: flex
+            flex-direction: column
+            gap: 4px
+            .title
+              font-weight: bold
+            .desc

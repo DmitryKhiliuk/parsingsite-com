@@ -6,6 +6,7 @@ import {oauth} from "@/utils/oauth";
 import type {Metadata} from "next";
 import {ThreeSection} from "@/app/(services)/serviceAI/_threeSection/threeSection";
 import {FourSection} from "@/app/(services)/serviceAI/_fourSection";
+import {FiveSection} from "@/app/(services)/serviceAI/_fiveSection";
 
 async function getDataPage() {
 
@@ -55,6 +56,7 @@ const ServiceAI = async () => {
             <TwoSection data={data.section_2}/>
             <ThreeSection dataSource={data.section_3}/>
             <FourSection />
+            <FiveSection dataSource={data.section_5}/>
         </div>
     );
 };
