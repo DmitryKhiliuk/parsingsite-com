@@ -10,27 +10,40 @@
     .block
       padding: 64px
       background: var(--white)
+      @media (max-width: 968px)
+        padding: 40px 16px
       .title
         text-align: center
         margin-bottom: 40px
+        @media (max-width: 968px)
+          margin-bottom: 0px
       .content
         display: flex
         justify-content: start
         gap: 160px
+        @media (max-width: 1385px)
+            flex-direction: column-reverse
+            width: 100%
+            align-items: center
+            gap: 40px
         .picture
           display: flex
           align-items: center
           justify-content: center
-          min-width: 300px
-          min-height: 200px
+
           margin-left: 55px
           margin-bottom: 30px
+          flex: 1
+
           .shadow
             height: 450px
             width: 312px
             position: absolute
             border-radius: 10px
             background: var(--dark_green)
+            @media (max-width: 968px)
+              height: 335px
+              width: 235px
           .img
             right: 32px
             top: 15px
@@ -41,8 +54,15 @@
             border-radius: 10px
             position: relative
             rotate: -11deg
+            @media (max-width: 968px)
+              height: 335px
         .dynamic_content
-          flex: 1
+          flex: 2
+          @media (max-width: 1385px)
+            width: 100%
+            text-align: center
+            @media (max-width: 968px)
+              text-align: start
           .subtitle
             margin: 16px 0
           .list
@@ -67,6 +87,8 @@
                 line-height: 40px
                 color: var(--green)
           .text
+            @media (max-width: 968px)
+              text-align: center
           .buttons
             margin-top: 30px
             display: flex
@@ -75,10 +97,11 @@
             gap: 40px
             @media (max-width: 1024px)
               flex-direction: column
+              gap: 10px
             .button
               .buttonBox
                 display: flex
-                gap: 10px
+                gap: 20px
                 .icon
                   stroke: var(--black)
                   transition: stroke .5s
