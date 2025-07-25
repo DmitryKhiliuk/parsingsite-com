@@ -75,9 +75,17 @@
         margin-top: 16px
         min-height: 400px
         gap: 8px
-        flex-wrap: wrap
+        overflow: auto
+        @media (max-width: 1060px)
+          margin: 0 -25px 25px
+
         .card
           margin-top: 8px
+          @media (max-width: 1060px)
+            &:first-child
+              margin-left: 25px
+            &:last-child
+              margin-right: 25px
     .button
       margin-top: 24px
       display: flex
