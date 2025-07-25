@@ -112,7 +112,7 @@ const Page = async ({searchParams}: {
 
                         })}
                     </div>
-                    {test[1] && <div className={styles.button}>
+                    {test[1] && totalPages && <div className={styles.button}>
                         <PaginationComp totalPages={totalPages}/>
                     </div>}
 
