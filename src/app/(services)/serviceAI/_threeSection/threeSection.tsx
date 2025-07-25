@@ -10,6 +10,7 @@ import {Htag} from "@/components/Htag";
 import {Spinner} from "@/components/spinner";
 import {ButtonComponent} from "@/components/button";
 import {Dropdown} from "primereact/dropdown";
+import {ServiceMenu} from "@/components/serviceMenu";
 
 const navData = [
     {name: 'Маркетинг', code: 315},
@@ -43,13 +44,14 @@ export const ThreeSection = ({dataSource}: PropsType) => {
 
     const [active, setActive] = React.useState<number>(315);
     const {data, error, isLoading} = useSWR(['products', active], ([, id]) => fetcher(id), {revalidateOnFocus: false});
-    const activeIndex = navData.findIndex(item => item.code === active) + 1;
+    const activeIndex = Object.values(dataSource.case_nav).findIndex((item: any) => item.code === active) + 1;
     console.log(dataSource)
     return (
         <div className={styles.main}>
             <div className={styles.container}>
                 <div className={styles.title}><Htag tag={'h3'}>{dataSource.title}</Htag></div>
                 <div className={styles.navWrapper}>
+                    <ServiceMenu navData={Object.values(dataSource.case_nav)} active={active} setActive={setActive}/>
                     <nav
                         className={styles.nav}
                         data-active-index={activeIndex}
