@@ -9,21 +9,28 @@ import Phone from "../../../../../public/icons/phoneIcon.svg";
 import Link from "next/link";
 import {ModalWrapper} from "@/components/modalWrapper";
 
-const navData = [
+/*const navData = [
     {name: 'Формализация идеи (ТЗ)', code: 315},
     {name: 'Анализ ИИ-моделей', code: 60},
     {name: 'Структура ИИ-системы', code: 305},
-]
+]*/
 
-const list = [
+/*const list = [
     'Формализация идеи (Техническое описание)',
     'Постановка задач машинного обучения',
     'Документирование результата'
-]
+]*/
 
-export const FourSection = () => {
-    const [active, setActive] = useState<number>(315);
-    const currentData = navData.find(item => item.code === active);
+type PropsType = {
+    dataSource: any
+}
+
+export const FourSection = ({dataSource}: PropsType) => {
+
+    const navData = Object.values(dataSource).map((el: any) => ({name: el.title, code: el.title}))
+
+    const [active, setActive] = useState<number>(navData[0].code);
+    const currentData: any = Object.values(dataSource).find((item: any) => item.title === active);
     return (
         <div className={styles.main}>
             <div className={styles.container}>
@@ -44,9 +51,9 @@ export const FourSection = () => {
                         </div>
                         <div className={styles.dynamic_content}>
                             <ServiceMenu navData={navData} active={active} setActive={setActive}/>
-                            <div className={styles.subtitle}><Htag tag={'h7'}>{currentData?.name}</Htag></div>
+                            <div className={styles.subtitle}><Htag tag={'h7'}>{currentData?.title}</Htag></div>
                             <ol className={styles.list}>
-                                {list.map((item, index) => (
+                                {Object.values(currentData.list).map((item: any, index) => (
                                     <li key={index} className={styles.item}>
                                         <div className={styles.numb}>{index + 1 + '.'}</div>
                                         <div>{item}</div>
@@ -55,7 +62,7 @@ export const FourSection = () => {
                             </ol>
                             <div className={styles.price}>
                                 <div>
-                                    От <span className={styles.price_numb}>45 000 РУБ</span> / от 10 дней
+                                    От <span className={styles.price_numb}>{currentData.price} РУБ</span> / от 10 дней
                                 </div>
                             </div>
                             <div className={styles.text}>

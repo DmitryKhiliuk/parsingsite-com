@@ -9,7 +9,11 @@
         display: flex
         justify-content: space-between
         align-items: center
+        padding: 70px 0
+        @media (max-width: 1024px)
+          flex-direction: column
         .text_content
+          width: 50%
           .step
           .title
             @include text(700, 32px, 110%)
@@ -17,6 +21,7 @@
               @include text(600, 24px, 130%)
             margin: 8px 0 24px
           .content
+
             .lists
               .lists_title
                 font-weight: bold
@@ -35,7 +40,7 @@
                     justify-content: start
                     gap: 16px
                     .list_number
-                      width: 32px
+                      min-width: 32px
                       height: 32px
                       display: flex
                       justify-content: center
@@ -64,7 +69,10 @@
                       .list_title
                         font-weight: bold
                       .list_desc
-
+          .total
+            margin-top: 20px
+            .pref
+              font-weight: bold
           .price
             margin: 32px 0
             color: var(--grey)
@@ -98,3 +106,7 @@
               &:hover .icon
                 color: var(--white)
                 stroke: var(--white)
+.orient
+  flex-direction: row-reverse
+  @media (max-width: 1024px)
+    flex-direction: column-reverse

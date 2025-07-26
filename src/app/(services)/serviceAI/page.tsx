@@ -55,7 +55,7 @@ const ServiceAI = async () => {
             <OneSection data={data.section_1}/>
             <TwoSection data={data.section_2}/>
             <ThreeSection dataSource={data.section_3}/>
-            <FourSection />
+            <FourSection dataSource={data.section_4}/>
             <FiveSection dataSource={data.section_5}/>
         </div>
     );

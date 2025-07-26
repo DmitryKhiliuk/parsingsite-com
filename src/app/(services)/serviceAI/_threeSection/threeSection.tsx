@@ -41,9 +41,9 @@ const fetcher = async (id: number, page: string = '1') => {
 };
 
 export const ThreeSection = ({dataSource}: PropsType) => {
-
-    const [active, setActive] = React.useState<number>(315);
-    const {data, error, isLoading} = useSWR(['products', active], ([, id]) => fetcher(id), {revalidateOnFocus: false});
+    console.log(Object.values(dataSource.case_nav))
+    const [active, setActive] = React.useState<string>('315');
+    const {data, error, isLoading} = useSWR(['products', active], ([, id]) => fetcher(+id), {revalidateOnFocus: false});
     const activeIndex = Object.values(dataSource.case_nav).findIndex((item: any) => item.code === active) + 1;
     return (
         <div className={styles.main}>

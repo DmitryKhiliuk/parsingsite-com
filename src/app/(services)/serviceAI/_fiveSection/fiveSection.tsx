@@ -8,6 +8,7 @@ import Link from "next/link";
 import {ButtonComponent} from "@/components/button";
 import Phone from "../../../../../public/icons/phoneIcon.svg";
 import {ModalWrapper} from "@/components/modalWrapper";
+import cn from "classnames";
 
 
 type PropsType = {
@@ -25,7 +26,7 @@ export const FiveSection = ({dataSource}: PropsType) => {
 
                 <div className={styles.block_list} >
                     {Object.values(dataSource).map((block: any, index) => {
-                        return <div className={styles.block} key={index} style={{flexDirection: block.orient_text === 'left' ? 'row' : 'row-reverse'}}>
+                        return <div className={cn(styles.block, block.orient_text === 'right' && styles.orient)} key={index} >
                             <div className={styles.text_content}>
                                 <div className={styles.step}>{block.step}</div>
                                 <div className={styles.title}>{block.title}</div>
@@ -64,6 +65,10 @@ export const FiveSection = ({dataSource}: PropsType) => {
                                         </div>
                                     })}
                                 </div>
+                                {block.total && <div className={styles.total}>
+                                    <span className={styles.pref}>Итог: </span>
+                                    {block.total}
+                                </div>}
                                 <div className={styles.price}>
                                     <div>
                                         От <span className={styles.price_numb}>{block.price} РУБ</span> /
