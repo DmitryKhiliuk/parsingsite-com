@@ -3,32 +3,98 @@
   background: var(--bg_grey)
   .container
     @include container_original
-    .block
-      .step
-      .title
-        @include text(700, 32px, 110%)
-        @media (max-width: 1024px)
-          @include text(600, 24px, 130%)
-        margin: 8px 0 24px
-      .numb_list
-        .numb_item
-          display: flex
-          align-items: center
-          justify-content: start
-          gap: 10px
-          .number
-            width: 35px
-            height: 35px
-            display: flex
-            justify-content: center
-            align-items: center
-            border-radius: 50%
+    .block_list
 
-            background: var(--green)
-          .cont
+      .block
+        display: flex
+        justify-content: space-between
+        align-items: center
+        .text_content
+          .step
+          .title
+            @include text(700, 32px, 110%)
+            @media (max-width: 1024px)
+              @include text(600, 24px, 130%)
+            margin: 8px 0 24px
+          .content
+            .lists
+              .lists_title
+                font-weight: bold
+                margin: 20px 0
+              .list
+                display: flex
+                flex-direction: column
+                gap: 12px
+                .items
+                  display: flex
+                  flex-direction: column
+                  gap: 12px
+                  .list_item
+                    display: flex
+                    align-items: center
+                    justify-content: start
+                    gap: 16px
+                    .list_number
+                      width: 32px
+                      height: 32px
+                      display: flex
+                      justify-content: center
+                      align-items: center
+                      border-radius: 50%
+                      background: var(--green)
+                    .icon_block
+                      display: flex
+                      justify-content: center
+                      align-items: center
+                      padding: 10px
+                      width: 48px
+                      height: 48px
+                      background-color: var(--green)
+                      border-radius: 100%
+                      .icon
+                        width: 40px
+                        height: 40px
+                        position: relative
+                        .img
+                          object-fit: contain
+                    .list_cont
+                      display: flex
+                      flex-direction: column
+                      gap: 4px
+                      .list_title
+                        font-weight: bold
+                      .list_desc
+
+          .price
+            margin: 32px 0
+            color: var(--grey)
+            @include text(600, 20px, 130%)
+            @media (max-width: 1024px)
+              @include text(600, 16px, 130%)
+            .price_numb
+              font-size: 32px
+              font-weight: 700
+              line-height: 40px
+              color: var(--black)
+          .text
+            @media (max-width: 968px)
+              text-align: center
+          .buttons
+            margin-top: 16px
             display: flex
-            flex-direction: column
-            gap: 4px
-            .title
-              font-weight: bold
-            .desc
+            align-items: center
+            justify-content: flex-start
+            gap: 40px
+            @media (max-width: 1024px)
+              flex-direction: column
+              gap: 10px
+            .button
+              .buttonBox
+                display: flex
+                gap: 20px
+                .icon
+                  stroke: var(--black)
+                  transition: stroke .5s
+              &:hover .icon
+                color: var(--white)
+                stroke: var(--white)
