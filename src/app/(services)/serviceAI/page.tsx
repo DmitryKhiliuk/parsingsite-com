@@ -7,6 +7,7 @@ import type {Metadata} from "next";
 import {ThreeSection} from "@/app/(services)/serviceAI/_threeSection/threeSection";
 import {FourSection} from "@/app/(services)/serviceAI/_fourSection";
 import {FiveSection} from "@/app/(services)/serviceAI/_fiveSection";
+import {SevenSection} from "@/app/(services)/serviceAI/_sevenSection";
 
 async function getDataPage() {
 
@@ -57,6 +58,7 @@ const ServiceAI = async () => {
             <ThreeSection dataSource={data.section_3}/>
             <FourSection dataSource={data.section_4}/>
             <FiveSection dataSource={data.section_5}/>
+            <SevenSection/>
         </div>
     );
 };
