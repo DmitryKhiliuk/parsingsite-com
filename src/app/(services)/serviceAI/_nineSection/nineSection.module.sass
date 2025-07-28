@@ -1,0 +1,11 @@
+@import "src/styles/mixins.sass"
+.main
+  padding: 70px 0
+  .container
+    @include container_original
+    .title
+      margin: 0 auto 40px
+      text-align: center
+      width: 950px
+      @media (max-width: 968px)
+        width: 100%
