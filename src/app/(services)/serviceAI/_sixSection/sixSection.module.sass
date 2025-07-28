@@ -1,0 +1,46 @@
+@import "src/styles/mixins.sass"
+.main
+  padding: 70px 0
+  .container
+    @include container_original
+    .title
+      text-align: center
+    .cards
+      margin-top: 40px
+      display: grid
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr))
+      gap: 40px
+      @media (max-width: 968px)
+        grid-template-columns: repeat(auto-fit, minmax(325px, 1fr))
+      .card
+        padding-left: 25px
+        border-left: 1px solid var(--bg_grey)
+        @media (max-width: 968px)
+          padding-left: 0
+          border-left: none
+        .pic
+          height: 200px
+          width: 200px
+          object-fit: contain
+          position: relative
+          .img
+
+        .cardTitle
+          margin: 8px 0 10px
+        .cardList
+          .cardItem
+            display: flex
+            align-items: center
+
+            gap: 10px
+            .point
+              width: 5px
+              height: 5px
+              background: var(--black)
+              border-radius: 50%
+            .text
+        .link
+          border-bottom: 2px solid var(--green)
+          display: inline-block
+          cursor: pointer
+          margin-top: 30px

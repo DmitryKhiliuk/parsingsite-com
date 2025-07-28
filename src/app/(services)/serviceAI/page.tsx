@@ -8,6 +8,7 @@ import {ThreeSection} from "@/app/(services)/serviceAI/_threeSection/threeSectio
 import {FourSection} from "@/app/(services)/serviceAI/_fourSection";
 import {FiveSection} from "@/app/(services)/serviceAI/_fiveSection";
 import {SevenSection} from "@/app/(services)/serviceAI/_sevenSection";
+import {SixSection} from "@/app/(services)/serviceAI/_sixSection";
 
 async function getDataPage() {
 
@@ -58,6 +59,7 @@ const ServiceAI = async () => {
             <ThreeSection dataSource={data.section_3}/>
             <FourSection dataSource={data.section_4}/>
             <FiveSection dataSource={data.section_5}/>
+            <SixSection dataSource={data.section_6}/>
             <SevenSection/>
         </div>
     );
