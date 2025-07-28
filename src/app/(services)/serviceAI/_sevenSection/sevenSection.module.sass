@@ -27,7 +27,10 @@
   gap: 40px
   justify-content: space-between
   //flex-wrap: wrap
-
+  @media (max-width: 1450px)
+    gap: 20px
+  @media (max-width: 1430px)
+    flex-wrap: wrap
 .card
   width: 329px
   min-width: 329px
@@ -95,7 +98,6 @@
   .cards
     flex-direction: column
     align-items: center
-    flex-wrap: wrap
     gap: 16px
 
   .card
