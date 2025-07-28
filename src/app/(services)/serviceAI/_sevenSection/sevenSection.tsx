@@ -10,7 +10,6 @@ type PropsType = {
 const cardClasses = ['cardGreen', 'cardBlack', 'cardWhite', 'cardBlue'];
 
 export const SevenSection = ({dataSource}: PropsType) => {
-    console.log(dataSource.cards.card_1.img)
     return (
         <section className={styles.wrapper}>
             <div className={styles.container}>
@@ -35,56 +34,6 @@ export const SevenSection = ({dataSource}: PropsType) => {
                             <div className={styles.catd_text}>{card.text}</div>
                         </div>
                     )}
-                    {/*<div className={`${styles.card} ${styles.cardGreen} ${styles.rotateLeftStrong}`}>
-                        <div className={styles.icon}>
-                             <Image
-                                src={dataSource.cards.card_1.img}
-                                alt="img"
-                                fill={true}
-                                className={styles.img}
-                                quality={100}
-                                style={{borderRadius: 16, objectFit: 'contain'}}
-                            />
-                        </div>
-                        <h3>Доказанный опыт</h3>
-                        <p>
-                            Свыше 4 лет в разработке ИИ-решений и машинного обучения. Наши
-                            технологии используются во многих передовых компаниях.
-                        </p>
-                    </div>
-
-                    <div className={`${styles.card} ${styles.cardBlack} ${styles.rotateRightStrong}`}>
-                        <div className={styles.icon}>
-                            <img src="/icons/stars.svg" alt="Экспертность"/>
-                        </div>
-                        <h3>Экспертный уровень</h3>
-                        <p>
-                            Каждый член команды — профи в анализе данных, обработке текстов
-                            (NLP), CV и разработке AI-решений.
-                        </p>
-                    </div>
-
-                    <div className={`${styles.card} ${styles.cardWhite} ${styles.rotateLeftLight}`}>
-                        <div className={styles.icon}>
-                            <img src="/icons/chart.svg" alt="Вклад"/>
-                        </div>
-                        <h3>Измеримый вклад</h3>
-                        <p>
-                            Мы не просто создаем ИИ — мы решаем критически важные задачи.
-                        </p>
-                    </div>
-
-                    <div className={`${styles.card} ${styles.cardBlue} ${styles.rotateRightLight}`}>
-                        <div className={styles.icon}>
-                            <img src="/icons/document.svg" alt="Экспертиза"/>
-                        </div>
-                        <h3>Признанная экспертиза</h3>
-                        <p>
-                            Наши специалисты — не просто практики, но и авторы научных работ,
-                            представленных в международных базах данных. Их разработки
-                            становятся частью академического дискурса.
-                        </p>
-                    </div>*/}
                 </div>
             </div>
         </section>

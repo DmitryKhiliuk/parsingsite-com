@@ -3,24 +3,13 @@ import React from 'react';
 import styles from './threeSection.module.sass';
 import {HOST} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
-import cn from "classnames";
 import useSWR from 'swr';
 import {ProductCard} from "@/components/productCard";
 import {Htag} from "@/components/Htag";
 import {Spinner} from "@/components/spinner";
 import {ButtonComponent} from "@/components/button";
-import {Dropdown} from "primereact/dropdown";
 import {ServiceMenu} from "@/components/serviceMenu";
 
-const navData = [
-    {name: 'Маркетинг', code: 315},
-    {name: 'Продажи', code: 60},
-    {name: 'Ритейл', code: 305},
-    {name: 'Автозапчасти', code: 79},
-    {name: 'Финтех', code: 207},
-    {name: 'Юриспруденция', code: 304},
-    {name: 'Инновации', code: 80},
-]
 
 type PropsType = {
     dataSource: any
@@ -41,7 +30,7 @@ const fetcher = async (id: number, page: string = '1') => {
 };
 
 export const ThreeSection = ({dataSource}: PropsType) => {
-    console.log(Object.values(dataSource.case_nav))
+
     const [active, setActive] = React.useState<string>('315');
     const {data, error, isLoading} = useSWR(['products', active], ([, id]) => fetcher(+id), {revalidateOnFocus: false});
     const activeIndex = Object.values(dataSource.case_nav).findIndex((item: any) => item.code === active) + 1;
