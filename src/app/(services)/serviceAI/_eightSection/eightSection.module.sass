@@ -1,0 +1,39 @@
+@import "src/styles/mixins.sass"
+.main
+  padding: 70px 0
+  .container
+    @include container_original
+    .title
+      margin: 0 auto 40px
+      text-align: center
+      width: 950px
+      @media (max-width: 968px)
+        width: 100%
+    .blocks
+      display: flex
+      flex-direction: column
+      gap: 40px
+      .title_block
+        margin-bottom: 16px
+      .items
+        display: grid
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr))
+        gap: 40px
+        .item
+          //width: 207px
+          min-width: 190px
+          height: 140px
+          position: relative
+          display: flex
+          align-items: center
+          justify-content: center
+          border-top: 1px solid #ACACAC
+
+          .pic
+
+          .name
+            @include text(400, 14px, 140%)
+            color: #46484E
+            position: absolute
+            bottom: 0
+            right: 0
