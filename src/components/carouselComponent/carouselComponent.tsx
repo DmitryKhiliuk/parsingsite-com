@@ -20,11 +20,12 @@ import {ArtCard} from "@/components/artCard";
 import {ProductCard} from "@/components/productCard";
 import {PersonalCard} from "@/app/about/_personalCard";
 import {ImageCard} from "@/app/(services)/servicesAutoParts/_sectionInterBlocks/imageCard";
+import {ClientSpeakAi} from "@/components/clientSpeakAi";
 
 interface CarouselComponentPropsType {
     data: any
     title?: string,
-    comp: 'client' | 'about'| 'infoCard' | 'artCard' | 'productCard' | 'personal' | 'imageCard',
+    comp: 'client' | 'about'| 'infoCard' | 'artCard' | 'productCard' | 'personal' | 'imageCard' | 'clientAi',
     size?: string,
 }
 
@@ -77,8 +78,8 @@ export const CarouselComponent = ({data, title, comp, size}: CarouselComponentPr
         <section >
             <div className={cn(styles.main)} style={comp==='productCard'? {paddingBottom: "40px"} : {marginBottom: 0}}>
                 <div className={styles.titleBox} style={comp==='productCard'? {marginBottom: "20px"} : {marginBottom: "90px"}}>
-                    <div className={styles.title} style={comp==='productCard'? {display: "none"} : {display: 'block'}}>
-                        <Htag tag={'h2'}>{title}</Htag>
+                    <div className={cn(comp === 'clientAi' ? styles.titleAi : styles.title)} style={comp==='productCard'? {display: "none"} : {display: 'block'}}>
+                        {comp === 'clientAi' ? <div><Htag tag={'h3'}>{title}</Htag></div> : <Htag tag={'h2'}>{title}</Htag>}
                     </div>
                     <div className={styles.buttonsTitle}>
                         <PageDown onClick={previous} style={{stroke: comp==='imageCard' ? '#FFF' : '#242424'}}/>
@@ -91,6 +92,7 @@ export const CarouselComponent = ({data, title, comp, size}: CarouselComponentPr
                     {data.map((el, index) => {
                         return <div key={index} onClick={()=>onModalHandler(true, index)}>
                             {comp === 'client' && <ClientSpeakingCard img={el.url!} title={el.title!} desc={el.description}/>}
+                            {comp === 'clientAi' && <ClientSpeakAi text={el.text} name={el.name} link={el.link} img={el.img} rating={el.rating} date={el.date} />}
                             {comp === 'about' && <AboutCard img={el.url!} title={el.title!} desc={el.description}/>}
                             {comp === 'infoCard' && <InfoCard id={el.id!}
                                                               size={size}
