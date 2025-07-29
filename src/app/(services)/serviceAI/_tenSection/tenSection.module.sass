@@ -1,0 +1,56 @@
+@import "src/styles/mixins.sass"
+.main
+  padding: 140px 0
+  background: var(--bg_grey)
+  .container
+    @include container_original
+    .content
+      background: var(--white)
+      padding: 62px 83px
+      display: flex
+      justify-content: space-between
+      .leftBlock
+        .title
+          width: 500px
+        .list
+          display: flex
+          justify-content: flex-start
+          flex-direction: column
+          gap: 15px
+          margin-top: 24px
+          .item
+            display: flex
+            justify-content: flex-start
+            align-items: center
+            gap: 15px
+            .point
+              width: 10px
+              height: 10px
+              border-radius: 50%
+              background-color: black
+            .text
+        .buttons
+            margin-top: 40px
+            display: flex
+            align-items: center
+            justify-content: flex-start
+            gap: 40px
+            @media (max-width: 1024px)
+              flex-direction: column
+              gap: 10px
+            .button
+              .buttonBox
+                display: flex
+                gap: 20px
+                .icon
+                  stroke: var(--black)
+                  transition: stroke .5s
+              &:hover .icon
+                color: var(--white)
+                stroke: var(--white)
+      .rightBlock
+        height: 356px
+        width: 534px
+        object-fit: contain
+        position: relative
+        .img
