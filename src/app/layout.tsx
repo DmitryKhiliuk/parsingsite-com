@@ -12,6 +12,7 @@ import {Dial} from "@/components/dial";
 import NextTopLoader from "nextjs-toploader";
 import {Metrika} from "@/utils/metrika";
 import {Suspense} from "react";
+import {CookieBanner} from "@/components/warningCookies";
 
 
 
@@ -35,6 +36,7 @@ export default function RootLayout({
                 <Suspense>
                     <Metrika />
                 </Suspense>
+                <CookieBanner />
                 {/*<div className={styles.wrapper}>
                     <Background/>
                 </div>*/}
