@@ -13,6 +13,7 @@ import NextTopLoader from "nextjs-toploader";
 import {Metrika} from "@/utils/metrika";
 import {Suspense} from "react";
 import {CookieBanner} from "@/components/warningCookies";
+import { cookies } from 'next/headers'
 
 
 
@@ -28,15 +29,18 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+    const cookieStore = cookies()
+    const consent = cookieStore.get('cookieConsent')?.value === 'true';
+
 
     return (
         <html lang="ru">
             <body className={manrope.className}>
             <PrimeReactProvider >
-                <Suspense>
-                    <Metrika />
-                </Suspense>
                 <CookieBanner />
+                <Suspense>
+                    <Metrika consent={consent}/>
+                </Suspense>
                 {/*<div className={styles.wrapper}>
                     <Background/>
                 </div>*/}
