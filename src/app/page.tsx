@@ -54,7 +54,6 @@ export default async function Home() {
 
     return (
         <main>
-            <WarningCookies />
             <MainSection data={data.block_1} place={'main'}/>
             <OurServices data={data.blok_2}/>
             <ServicesDetail data={data.block_3}/>

@@ -9,7 +9,7 @@ export const WarningCookies = () => {
     return (
         <div>
             <Button onClick={() => setModal(true)}>Modal</Button>
-            <Modal callBack={(value) => setModal(value)} visible={modal} header={"WarningCookies"} >
+            <Modal callBack={(value) => setModal(value)} visible={modal} header={"Политика конфиденциальности сайта parsingite.ru"} >
                 <Document/>
             </Modal>
         </div>
