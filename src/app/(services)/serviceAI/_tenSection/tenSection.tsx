@@ -43,10 +43,10 @@ export const TenSection = ({dataSource}: PropsType) => {
                         <Image
                             src={'/ai_pic/sec_10_pic.png'}
                             alt="img"
-                            fill={true}
+                            width={534}
+                            height={356}
                             className={styles.img}
                             quality={100}
-                            //style={{borderRadius: 16, objectFit: 'contain'}}
                         />
                     </div>
                 </div>
@@ -54,4 +54,3 @@ export const TenSection = ({dataSource}: PropsType) => {
         </section>
     );
 };
-

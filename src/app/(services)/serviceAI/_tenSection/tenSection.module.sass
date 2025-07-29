@@ -2,6 +2,8 @@
 .main
   padding: 140px 0
   background: var(--bg_grey)
+  @media (max-width: 1024px)
+    padding: 40px 0
   .container
     @include container_original
     .content
@@ -9,9 +11,16 @@
       padding: 62px 83px
       display: flex
       justify-content: space-between
+      @media (max-width: 1024px)
+        flex-direction: column
+        gap: 24px
+        padding: 40px 16px 16px
       .leftBlock
         .title
           width: 500px
+          @media (max-width: 1024px)
+            width: 100%
+            text-align: center
         .list
           display: flex
           justify-content: flex-start
@@ -24,8 +33,8 @@
             align-items: center
             gap: 15px
             .point
-              width: 10px
-              height: 10px
+              min-width: 10px
+              min-height: 10px
               border-radius: 50%
               background-color: black
             .text
@@ -49,8 +58,13 @@
                 color: var(--white)
                 stroke: var(--white)
       .rightBlock
-        height: 356px
+        //height: 356px
+        height: auto
         width: 534px
-        object-fit: contain
+        object-fit: fill
         position: relative
+        @media (max-width: 1024px)
+          width: 100%
         .img
+          max-width: 100%
+          height: auto
