@@ -11,6 +11,7 @@ import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {log} from "node:util";
 import {SearchUrlForSEO} from "@/components/searchUrlForSEO";
+import {WarningCookies} from "@/components/warningCookies";
 
 async function getDataPage() {
 
@@ -53,6 +54,7 @@ export default async function Home() {
 
     return (
         <main>
+            <WarningCookies />
             <MainSection data={data.block_1} place={'main'}/>
             <OurServices data={data.blok_2}/>
             <ServicesDetail data={data.block_3}/>
