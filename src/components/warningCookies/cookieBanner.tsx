@@ -1,5 +1,5 @@
 'use client'
-import React, {useEffect, useRef, useState} from 'react';
+import React, {ReactNode, useEffect, useRef, useState} from 'react';
 import {Button} from "primereact/button";
 import {getCookie, setCookie} from "cookies-next";
 import {Toast} from "primereact/toast";
@@ -31,7 +31,7 @@ export const CookieBanner = () => {
             severity: 'success', // зеленый цвет
             summary: 'Мы используем cookies',
             sticky: true,
-            content: (): any => (
+            content: (): ReactNode => (
                 <div className="flex flex-column" style={{flex: '1'}}>
                     <div className="text-center">
                         <p>
