@@ -1,50 +1,72 @@
 'use client'
-import React, {useEffect, useState} from 'react';
-import {Dialog} from "primereact/dialog";
+import React, {useEffect, useRef, useState} from 'react';
 import {Button} from "primereact/button";
 import {getCookie, setCookie} from "cookies-next";
-
+import {Toast} from "primereact/toast";
 
 export const CookieBanner = () => {
-    const [visible, setVisible] = useState(false);
+    const toast = useRef<Toast>(null);
+    const [showBanner, setShowBanner] = useState(false);
 
     useEffect(() => {
         const saved = getCookie('cookieConsent');
-        if (!saved) {
-            setVisible(true);
+        if (saved === undefined) {
+            setShowBanner(true);
         }
     }, []);
 
-    const accept = () => {
-        setCookie('cookieConsent', 'true', { path: '/' });
-        setVisible(false);
+    useEffect(() => {
+        if (showBanner) {
+            showCookieToast();
+        }
+    }, [showBanner]);
 
+    const showCookieToast = () => {
+        // Очищаем предыдущие тосты перед показом нового
+        toast.current?.clear();
+
+        toast.current?.show({
+            severity: 'info',
+            summary: 'Мы используем cookies',
+            sticky: true,
+            content: () => (
+                <div className="flex flex-column" style={{flex: '1'}}>
+                    <div className="text-center">
+                        <p>
+                            Мы используем cookies для улучшения работы сайта, аналитики и персонализации.
+                            Продолжая использовать сайт, вы соглашаетесь с использованием файлов cookies.
+                            Подробнее в [Политике конфиденциальности].
+                        </p>
+                    </div>
+                    <div className="flex justify-content-end gap-2 mt-3">
+                        <Button
+                            label="Отклонить"
+                            onClick={decline}
+                            className="p-button-text p-button-sm"
+                        />
+                        <Button
+                            label="Принять"
+                            onClick={accept}
+                            className="p-button-sm"
+                            autoFocus
+                        />
+                    </div>
+                </div>
+            )
+        });
+    };
+
+    const accept = () => {
+        setCookie('cookieConsent', 'true', {path: '/'});
+        setShowBanner(false);
+        toast.current?.clear();
     };
 
     const decline = () => {
-        setCookie('cookieConsent', 'false', { path: '/' });
-        setVisible(false);
-
+        setCookie('cookieConsent', 'false', {path: '/'});
+        setShowBanner(false);
+        toast.current?.clear();
     };
 
-    if (!visible) return null;
-
-    const footerContent = (
-        <div>
-            <Button label="No" icon="pi pi-times" onClick={decline} className="p-button-text" />
-            <Button label="Yes" icon="pi pi-check" onClick={accept} autoFocus />
-        </div>
-    );
-
-    return (
-
-        <Dialog header="Header" visible={visible} position={'bottom-left'} style={{width: '50vw'}} onHide={() => {
-            if (!visible) return;
-            setVisible(false);
-        }} footer={footerContent} draggable={false} resizable={false}>
-            <p >
-                Мы используем cookies для улучшения работы сайта, аналитики и персонализации. Продолжая использовать сайт, вы соглашаетесь с использованием файлов cookies. Подробнее в [Политике конфиденциальности].
-            </p>
-        </Dialog>
-    );
+    return <Toast ref={toast} position="bottom-center" />;
 };
