@@ -19,6 +19,11 @@
         display: grid
         grid-template-columns: repeat(auto-fit, minmax(190px, 1fr))
         gap: 40px
+        @media (max-width: 768px)
+          display: flex
+          justify-content: space-between
+          overflow: auto
+          padding-bottom: 20px
         .item
           //width: 207px
           min-width: 207px

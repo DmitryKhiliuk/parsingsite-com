@@ -8,7 +8,6 @@ type PropsType = {
 }
 
 export const EightSection = ({dataSource}: PropsType) => {
-    console.log('dadasdasdas', dataSource.title)
     return (
         <section className={styles.main}>
             <div className={styles.container}>
