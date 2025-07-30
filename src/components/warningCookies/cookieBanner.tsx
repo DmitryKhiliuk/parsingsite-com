@@ -59,6 +59,7 @@ export const CookieBanner = () => {
     const accept = () => {
         setCookie('cookieConsent', 'true', {path: '/'});
         setShowBanner(false);
+        //location.reload()
         toast.current?.clear();
     };
 

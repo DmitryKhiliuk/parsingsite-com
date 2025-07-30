@@ -2,6 +2,7 @@
 import React, { useEffect } from 'react';
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
+import {getCookie, setCookie} from "cookies-next";
 
 declare global {
   interface Window {
@@ -9,9 +10,10 @@ declare global {
   }
 }
 
-export const Metrika = ({ consent }: { consent: boolean }) => {
+export const Metrika = () => {
   const pathName = usePathname();
   const searchParams = useSearchParams();
+  const consent = getCookie('cookieConsent') === 'true';
 
   // Хит отправляем только если Метрика подключена
   useEffect(() => {
@@ -21,9 +23,9 @@ export const Metrika = ({ consent }: { consent: boolean }) => {
   }, [pathName, searchParams, consent]);
 
   // Если нет согласия — вообще не подключаем скрипт
-  if (!consent) {
+  /*if (!consent) {
     return null;
-  }
+  }*/
 
   return (
     <Script id="yandex-metrika">
