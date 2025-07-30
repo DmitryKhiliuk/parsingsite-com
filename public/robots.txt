@@ -7,7 +7,6 @@ Disallow: /*?s=                # поиск по сайту
 Disallow: /*&s=                # поиск по сайту
 Disallow: /search/             # поиск по сайту
 Disallow: /catalogSearch/      # поиск в каталоге
-Disallow: /*?etext             # параметры etext Яндекс реферер
 Disallow: ?etext               # параметры etext Яндекс реферер
 Disallow: *?etext*             # параметры etext Яндекс реферер
 Disallow: /*/?etext=*          # параметры etext Яндекс реферер
@@ -36,6 +35,8 @@ User-agent: Yandex
 Clean-param: etext
 Clean-param: _ym_status-check 
 Clean-param: _ym_lang
+Clean-param: tgwebapp
+Clean-param: name
 Clean-param: per_page /shop
 Clean-param: per_page /product-category/avto
 Clean-param: per_page /product-category/avtokatalog

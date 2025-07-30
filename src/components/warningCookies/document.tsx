@@ -74,8 +74,8 @@ export const Document = () => {
                         <li>Данные могут передаваться и храниться на серверах компаний за пределами России и Беларуси.</li>
                         <li>Использование этих сервисов регулируется их политиками конфиденциальности:
                             <ol type="a">
-                                <li>Политика конфиденциальности Google</li>
-                                <li>Политика конфиденциальности Яндекс</li>
+                                <li ><a style={{textDecoration: 'underline'}} href="https://policies.google.com/privacy">Политика конфиденциальности Google</a></li>
+                                <li ><a style={{textDecoration: 'underline'}} href="https://yandex.ru/legal/confidential/">Политика конфиденциальности Яндекс</a></li>
                             </ol>
                         </li>
                     </ol>
