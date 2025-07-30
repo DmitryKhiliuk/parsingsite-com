@@ -31,7 +31,7 @@ export const CookieBanner = () => {
             severity: 'success', // зеленый цвет
             summary: 'Мы используем cookies',
             sticky: true,
-            content: (): ReactNode => (
+            content:  (
                 <div className="flex flex-column" style={{flex: '1'}}>
                     <div className="text-center">
                         <p>
