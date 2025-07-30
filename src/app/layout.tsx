@@ -13,6 +13,7 @@ import NextTopLoader from "nextjs-toploader";
 import {Metrika} from "@/utils/metrika";
 import {Suspense} from "react";
 import {CookieBanner} from "@/components/warningCookies";
+import {Metrika1} from "@/utils/metrika1";
 
 
 
@@ -37,7 +38,7 @@ export default function RootLayout({
             <PrimeReactProvider >
                 <CookieBanner />
                 <Suspense>
-                    <Metrika />
+                    <Metrika1 />
                 </Suspense>
                 {/*<div className={styles.wrapper}>
                     <Background/>
