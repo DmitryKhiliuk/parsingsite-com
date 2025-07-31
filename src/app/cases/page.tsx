@@ -15,29 +15,7 @@ const crumbs: CrumbsType[] = [
     {label: 'Кейсы', url: ''},
 ]
 
-async function getDataPage() {
 
-    const url = `${WP}/cases?acf_format=standard`
-
-    const requestData = {
-        url,
-        method: 'GET',
-    };
-
-    const headers = oauth.toHeader(oauth.authorize(requestData));
-
-    const response = await fetch(url, {
-        cache: 'no-cache',
-        headers: {
-            Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
-
-        },
-        method: "GET"
-    })
-
-    return response.json()
-}
 
 export const metadata: Metadata = {
   title: "Кейсы",
@@ -48,7 +26,7 @@ const Page = async () => {
 
     permanentRedirect(`/cases/categories/all`)
 
-    /*const res = await getDataPage()
+    /*const res = await getDataPageForCases()
     const data = Object.values(res[0].acf.cases)
     console.log(data)
     return (

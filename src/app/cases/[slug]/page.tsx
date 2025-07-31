@@ -4,35 +4,13 @@ import styles from './casesItem.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {CrumbsType} from "@/types/types";
 import {oauth} from "@/utils/oauth";
-import { Htag } from '@/components/Htag';
+import {Htag} from '@/components/Htag';
+import {getDataItemPageForCases} from "@/requests/cases";
 
-async function getDataItemPage(id) {
 
-    const url = `${WP}/cases?_fields=acf.cases.${id}`
+const Page = async ({params}: { params: { slug: string } }) => {
 
-    const requestData = {
-        url,
-        method: 'GET',
-    };
-
-    const headers = oauth.toHeader(oauth.authorize(requestData));
-
-    const response = await fetch(url, {
-        cache: 'no-cache',
-        headers: {
-            Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
-
-        },
-        method: "GET"
-    })
-
-    return response.json()
-}
-
-const Page = async ({params}:{params: {slug: string}}) => {
-
-     const res = await getDataItemPage(params.slug)
+    const res = await getDataItemPageForCases(params.slug)
     const data: any = Object.values(res[0].acf.cases)[0]
 
     const crumbs: CrumbsType[] = [
@@ -41,7 +19,7 @@ const Page = async ({params}:{params: {slug: string}}) => {
         {label: data.short_title, url: ''},
     ]
 
-    const htmlContent = <div dangerouslySetInnerHTML={{ __html: data.content }} style={{ whiteSpace: "pre-line"}}/>
+    const htmlContent = <div dangerouslySetInnerHTML={{__html: data.content}} style={{whiteSpace: "pre-line"}}/>
     return (
         <div className={styles.main}>
             <div className={styles.container}>

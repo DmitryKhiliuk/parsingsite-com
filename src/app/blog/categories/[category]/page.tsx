@@ -1,18 +1,9 @@
 import React from 'react';
-import {BLOG, CATEGORY, MAIN, OLD_URL, WP} from "@/const/routes";
-import styles from './products.module.sass'
-import {BreadCrumbs} from "@/components/BreadCrumbs";
-import {Htag} from "@/components/Htag";
-import {oauth} from "@/utils/oauth";
-import Link from "next/link";
-import {ButtonComponent} from "@/components/button";
-import {BlogCard} from "@/app/blog/_blogCard";
-import type {Metadata, ResolvingMetadata} from "next";
-import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
+import {BLOG, MAIN, OLD_URL} from "@/const/routes";
+import type {Metadata} from "next";
 import {CrumbsType} from "@/types/types";
 import {getCategoryForBlog, getDataForBlog, getDataPageForBlog} from "@/requests/blog/forBlog";
-
-
+import {BlogPageList} from "@/app/blog/_blogPageList";
 
 
 export async function generateMetadata({params, searchParams}: {
@@ -55,39 +46,7 @@ const Products = async ({params, searchParams}: {
         {label: 'Блог', url: BLOG},
         {label: titleCrumbs, url: ''},
     ]
-    return (
-        <div className={styles.main}>
-            <div className={styles.topPanel}>
-                <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
-                <div className={styles.title}><Htag tag={'h1'}>{title}</Htag></div>
-            </div>
-            <CatalogMenu type={'blog'}/>
-            <div className={styles.cards}>
-                {cat[0].map((el) => {
-
-                    return <BlogCard key={el.id}
-                                     id={el.id}
-                                     slug={el.slug}
-                                     date={el.date}
-                                     title={el.title.rendered}
-                                     description={el.excerpt.rendered}
-                                     url={el.yoast_head_json.og_image[0].url}
-                    />
-
-
-                })}
-            </div>
-            {cat[1] > cat[0].length && <div className={styles.button}>
-                <Link scroll={false} href={{query: {per_page: (((+searchParams.per_page ? +searchParams.per_page : 9) + 9).toString())}}}>
-                    <ButtonComponent apperance={'secondary'} size={'large'} type={'button'}>
-                        <Htag tag={'link'}>Загрузить еще</Htag>
-                    </ButtonComponent>
-                </Link>
-            </div>}
-
-        </div>
-
-    );
+    return <BlogPageList title={title} cat={cat} crumbs={crumbs} searchParams={searchParams} />;
 };
 
 export default Products;
