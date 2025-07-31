@@ -3,7 +3,6 @@ import {CASES, MAIN, WP} from "@/const/routes";
 import styles from './casesItem.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {CrumbsType} from "@/types/types";
-import {oauth} from "@/utils/oauth";
 import {Htag} from '@/components/Htag';
 import {getDataItemPageForCases} from "@/requests/cases";
 

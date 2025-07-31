@@ -42,13 +42,9 @@ const Products = async ({params, searchParams}: {
 }) => {
 
 
-   /* const catForTitle = await getDataCustomCases(params.category)
-    const cat = await getData(catForTitle.length ? catForTitle[0].id : 'all', searchParams.per_page || '9')
-    const titleCrumbs = params.category === 'all' ? 'Все категории' : catForTitle[0].name
-    const title = params.category === 'all' ? 'Блог' : catForTitle[0].name*/
 
     const data = await getDataCustomCases(params.category)
-    console.log(data)
+
     const title = params.category !== 'all' ? data[0].case.category.name : 'Все категории';
 
 
