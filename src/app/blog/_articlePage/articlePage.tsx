@@ -11,6 +11,7 @@ import Link from "next/link";
 import {PrevArticleComp} from "@/app/blog/_prevArticleComp";
 import type {Metadata} from "next";
 import {CrumbsType} from "@/types/types";
+import {getPost} from "@/requests/blog/forBlog";
 
 interface ArticlePagePropsType {
     id: string
@@ -18,28 +19,6 @@ interface ArticlePagePropsType {
 }
 
 dayjs.locale('ru')
-
-async function getPost(id) {
-
-    const url = `${WP}/posts?slug=${id}`
-
-    const requestData = {
-        url,
-        method: 'GET',
-    };
-
-    const headers = oauth.toHeader(oauth.authorize(requestData));
-
-    const response = await fetch(url, {
-        headers: {
-            Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
-
-        },
-        method: "GET"
-    })
-    return response.json()
-}
 
 
 export const ArticlePage = async ({id, previous}:ArticlePagePropsType) => {

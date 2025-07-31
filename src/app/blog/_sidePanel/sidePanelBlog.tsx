@@ -1,91 +1,15 @@
 import React from 'react';
 import styles from './sidePanel.module.sass'
-import {BLOG, CATALOG, HOST, URL, WP} from "@/const/routes";
-import {oauth} from "@/utils/oauth";
-import {companyBase, marketPlaces, menuList} from "@/data/catalogSideSection";
+import {BLOG} from "@/const/routes";
 import {Accordion, AccordionTab} from "primereact/accordion";
 import {Htag} from "@/components/Htag";
 import {LinkComp} from "@/app/blog/_sidePanel/linkComp";
+import {getCategoriesForBlog, getTagsForBlog} from "@/requests/blog/getCategoriesAndTagsForBlog";
 
-
-
-async function getCategories() {
-    //const url = `${WP}/categories?hide_empty=true&per_page=100`;
-    const url = `${URL}/graphql`;
-
-    const requestData = {
-        url,
-        method: 'POST',
-    };
-
-    const headers = oauth.toHeader(oauth.authorize(requestData));
-
-    const response = await fetch(url, {
-
-        headers: {
-            Authorization: headers['Authorization'],
-            "Content-Type": "application/json"
-
-        },
-        method: "POST",
-        body: JSON.stringify({
-            query: `query PostsCategories {
-                categories(where: {hideEmpty: true}, first: 100) {
-                    nodes {
-                        databaseId
-                        name
-                        count,
-                        slug
-                    }
-                }
-            }`
-        }),
-    })
-    const res = await response.json();
-
-    return res.data.categories.nodes;
-}
-
-async function getTags() {
-    //const url = `${WP}/tags?hide_empty=true&per_page=100`;
-    const url = `${URL}/graphql`;
-
-    const requestData = {
-        url,
-        method: 'POST',
-    };
-
-    const headers = oauth.toHeader(oauth.authorize(requestData));
-
-    const response = await fetch(url, {
-
-        headers: {
-            Authorization: headers['Authorization'],
-            "Content-Type": "application/json"
-
-        },
-        method: "POST",
-        body: JSON.stringify({
-            query: `query PostsTags {
-                  tags(first: 100, where: {hideEmpty: true}) {
-                    nodes {
-                      name
-                      databaseId
-                      count,
-                      slug
-                    }
-                  }
-                }`
-        }),
-    })
-    const res = await response.json();
-
-    return res.data.tags.nodes;
-}
 
 export const SidePanelBlog = async () => {
-    const categories = await getCategories()
-    const tagsResp = await getTags()
+    const categories = await getCategoriesForBlog()
+    const tagsResp = await getTagsForBlog()
     const tags = tagsResp.filter((el) => el.count !== 0)
 
 

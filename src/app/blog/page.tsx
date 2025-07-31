@@ -2,32 +2,11 @@ import {permanentRedirect} from "next/navigation";
 import type {Metadata} from "next";
 import {AI, BLOG, CONTACTS, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
+import {getDataPageForBlogSEO} from "@/requests/blog/forBlog";
 
-async function getDataPage() {
 
-    const url = `${WP}/blog?_fields=acf.seo`
-
-    const requestData = {
-        url,
-        method: 'GET',
-    };
-
-    const headers = oauth.toHeader(oauth.authorize(requestData));
-
-    const response = await fetch(url, {
-        cache: 'no-cache',
-        headers: {
-            Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
-
-        },
-        method: "GET"
-    })
-
-    return response.json()
-}
 export async function generateMetadata(): Promise<Metadata> {
-    const dataPage = await getDataPage();
+    const dataPage = await getDataPageForBlogSEO();
 
     const seo = dataPage[0];
     return {

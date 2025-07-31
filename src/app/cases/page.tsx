@@ -7,6 +7,7 @@ import {CaseCard} from "@/app/cases/_caseCard";
 import {Htag} from "@/components/Htag";
 import {CrumbsType} from "@/types/types";
 import type {Metadata} from "next";
+import {permanentRedirect} from "next/navigation";
 
 
 const crumbs: CrumbsType[] = [
@@ -45,9 +46,11 @@ export const metadata: Metadata = {
 
 const Page = async () => {
 
-    const res = await getDataPage()
-    const data = Object.values(res[0].acf.cases)
+    permanentRedirect(`/cases/categories/all`)
 
+    /*const res = await getDataPage()
+    const data = Object.values(res[0].acf.cases)
+    console.log(data)
     return (
         <div className={styles.main}>
             <div className={styles.container}>
@@ -65,7 +68,7 @@ const Page = async () => {
 
             </div>
         </div>
-    );
+    );*/
 };
 
 export default Page;

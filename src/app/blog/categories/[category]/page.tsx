@@ -10,91 +10,17 @@ import {BlogCard} from "@/app/blog/_blogCard";
 import type {Metadata, ResolvingMetadata} from "next";
 import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 import {CrumbsType} from "@/types/types";
+import {getCategoryForBlog, getDataForBlog, getDataPageForBlog} from "@/requests/blog/forBlog";
 
 
-async function getData(category: string, count: string) {
-
-    const urlCat = `${WP}/posts?categories=${category}&per_page=${count}&status=publish`
-    const emptyUrl = `${WP}/posts?per_page=${count}&status=publish`
-    const url = category === 'all' ? emptyUrl : urlCat
-
-    const requestData = {
-        url,
-        method: 'GET',
-    };
-
-    const headers = oauth.toHeader(oauth.authorize(requestData));
-
-    const response = await fetch(url, {
-        headers: {
-            Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
-
-        },
-        method: "GET"
-    })
-
-    const countHead = response.headers.get('X-Wp-Total')
-
-    const json = await response.json()
-
-    return [json, countHead]
-}
-
-async function getCategory(category: string) {
-
-    const url = `${WP}/categories?slug=${category}`
-
-
-    const requestData = {
-        url,
-        method: 'GET',
-    };
-
-    const headers = oauth.toHeader(oauth.authorize(requestData));
-
-    const response = await fetch(url, {
-        headers: {
-            Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
-
-        },
-        method: "GET"
-    })
-    return response.json()
-}
-
-async function getDataPage() {
-
-    const url = `${WP}/blog`
-
-    const requestData = {
-        url,
-        method: 'GET',
-    };
-
-    const headers = oauth.toHeader(oauth.authorize(requestData));
-
-    const response = await fetch(url, {
-        cache: 'no-cache',
-        headers: {
-            Authorization: headers['Authorization'],
-            "Content-Type": "application/x-www-form-urlencoded"
-
-        },
-        method: "GET"
-    })
-
-    return response.json()
-}
 
 
 export async function generateMetadata({params, searchParams}: {
     params: { category: string },
     searchParams: { [key: string]: string }
 }): Promise<Metadata> {
-    const catForTitle = await getCategory(params.category)
-    const dataPage = await getDataPage();
+    const catForTitle = await getCategoryForBlog(params.category)
+    const dataPage = await getDataPageForBlog();
     const seo = dataPage[0].acf.seo;
     if (params.category === 'all') {
         return {
@@ -120,8 +46,8 @@ const Products = async ({params, searchParams}: {
     params: { category: string },
     searchParams: { [key: string]: string }
 }) => {
-    const catForTitle = await getCategory(params.category)
-    const cat = await getData(catForTitle.length ? catForTitle[0].id : 'all', searchParams.per_page || '9')
+    const catForTitle = await getCategoryForBlog(params.category)
+    const cat = await getDataForBlog(catForTitle.length ? catForTitle[0].id : 'all', searchParams.per_page || '9')
     const titleCrumbs = params.category === 'all' ? 'Все категории' : catForTitle[0].name
     const title = params.category === 'all' ? 'Блог' : catForTitle[0].name
     const crumbs: CrumbsType[] = [
