@@ -7,10 +7,11 @@ import {Sidebar} from "primereact/sidebar";
 import {SidePanelBlog} from "@/app/blog/_sidePanel";
 import {Loader} from "@/components/loader/loader";
 import {SidePanel} from "@/components/sidePanel";
+import {SidePanelCases} from "@/app/cases/_sidePanel/sidePanelCases";
 
 
 interface CatalogMenuPropsType {
-    type: 'catalog' | 'blog'
+    type: 'catalog' | 'blog' | 'cases'
 }
 
 const icon = <Image
@@ -38,6 +39,7 @@ export const CatalogMenu = ({type}:CatalogMenuPropsType) => {
     const getContent = () => {
         if (type === 'catalog') {return <SidePanel/>}
         if (type === 'blog') {return <SidePanelBlog/>}
+        if (type === 'cases') {return <SidePanelCases/>}
     }
     const content = getContent()
 

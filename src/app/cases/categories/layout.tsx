@@ -1,6 +1,6 @@
 import type {Metadata} from "next";
 import * as React from "react";
-import styles from '../_sidePanel/sidePanel.module.sass'
+import styles from '../cases.module.sass'
 import {SidePanelCases} from "@/app/cases/_sidePanel/sidePanelCases";
 
 export const metadata: Metadata = {

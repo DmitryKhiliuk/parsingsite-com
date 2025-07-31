@@ -1,17 +1,18 @@
 .main
-  min-height: 100vh
   .container
-    max-width: 1440px
     margin: 0 auto
-    padding: 0 10px
-    .crumbs
-      margin-top: 30px
-    .title
-      margin: 60px 0
-    .caseItems
+    max-width: 1440px
+    @media (max-width: 1450px)
+      padding: 0 25px
+    .content
+      padding: 0 0 140px
       display: flex
-      flex-direction: column
       gap: 40px
-      margin-bottom: 40px
+      justify-content: space-between
+      .side
+        position: relative
+        top: 213px
+        @media (max-width: 1124px)
+          display: none
 
 

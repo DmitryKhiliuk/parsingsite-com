@@ -124,8 +124,8 @@ export const Menu = () => {
                     <span>{separate}</span>
                 </li>
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
-                    <Link className={cn(styles.link, pathname === CASES && !openServices && styles.active)}
-                          href={CASES}>
+                    <Link className={cn(styles.link, pathname.includes('cases') && !openServices && styles.active)}
+                          href={`${CASES}/categories/all`}>
                         <Htag tag={'link'}>{'Кейсы'}</Htag>
                     </Link>
                     <span>{separate}</span>

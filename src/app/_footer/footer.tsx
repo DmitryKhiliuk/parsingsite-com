@@ -8,6 +8,7 @@ import {dropDownLinks, links, linksFooter} from "@/data/menuItems";
 import cn from "classnames";
 import {Accordion, AccordionTab} from "primereact/accordion";
 import {BLOG, CONTACTS} from "@/const/routes";
+import {WarningCookies} from "@/components/warningCookies";
 
 const contacts = ['info@parsingsite.ru', '+7(989)190-27-19', 'Россия, г. Москва, Ленинский пр-кт д 64/2 - 146']
 
@@ -75,6 +76,7 @@ export const Footer = () => {
                             return <li key={el} className={styles.item}><Link href={'#'}>{el}</Link></li>
                         })}
                     </ol>
+                    <div style={{marginTop: 20}}><WarningCookies text={'Политика конфиденциальности'}/></div>
                     <div className={styles.link}>
                         <Link href={CONTACTS}><Htag tag={'link'}>Написать нам</Htag></Link>
                     </div>

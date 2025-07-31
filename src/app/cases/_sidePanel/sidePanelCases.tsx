@@ -12,8 +12,20 @@ export const SidePanelCases = async () => {
     const data: any = await getDataPageForCases()
     const arr: any = Object.values(data[0].acf.cases)
 
-    const categories: any = []
-    arr.forEach((item: any) => !categories.find((el) => item.category.slug === el.slug) ? categories.push(item.category) : item)
+    const categories: any[] = [];
+
+    arr.forEach((item: any) => {
+        const catIndex = categories.findIndex((el) => item.category.slug === el.slug);
+
+        if (catIndex === -1) {
+            // Если категории ещё нет — добавляем
+            categories.push({...item.category, count: 1});
+        } else {
+            // Если категория есть — увеличиваем счётчик
+            categories[catIndex].count += 1;
+        }
+    });
+
 
     return (
         <>
@@ -26,7 +38,7 @@ export const SidePanelCases = async () => {
                             return <div key={index} style={{display: 'flex', justifyContent: "space-between"}}>
                                 <div className={styles.item}><LinkComp name={el.name}
                                                                        href={`${CASES}/categories/${el.slug}`}/></div>
-                                {1}
+                                {el.count}
                             </div>
 
                         })}

@@ -1,19 +1,12 @@
 import React from 'react';
-import {BLOG, CATEGORY, MAIN, OLD_URL, WP} from "@/const/routes";
+import {BLOG, MAIN} from "@/const/routes";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
-import {oauth} from "@/utils/oauth";
-import Link from "next/link";
-import {ButtonComponent} from "@/components/button";
-import {BlogCard} from "@/app/blog/_blogCard";
-import type {Metadata, ResolvingMetadata} from "next";
 import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 import {CrumbsType} from "@/types/types";
 import {getDataCustomCases} from "@/requests/cases";
 import {CaseCard} from "@/app/cases/_caseCard";
-
-
 
 
 /*export async function generateMetadata({params, searchParams}: {
@@ -56,28 +49,24 @@ const Products = async ({params, searchParams}: {
 
     const data = await getDataCustomCases(params.category)
     console.log(data)
-    const title = data[0].case.category.name;
+    const title = params.category !== 'all' ? data[0].case.category.name : 'Все категории';
 
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
-        {label: 'Блог', url: BLOG},
+        {label: 'Кейсы', url: BLOG},
         {label: title, url: ''},
     ]
     return (
         <div className={styles.main}>
             <div className={styles.topPanel}>
                 <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
-                <div className={styles.title}><Htag tag={'h1'}>{title}</Htag></div>
+                <div className={styles.title}><Htag tag={'h1'}>Кейсы</Htag></div>
             </div>
-            <CatalogMenu type={'blog'}/>
+            <CatalogMenu type={'cases'}/>
             <div className={styles.cards}>
                 {data.map((el,) => {
-
                     return <CaseCard key={el.id} data={el.case}/>
-
-
-
                 })}
             </div>
             {/*{cat[1] > cat[0].length && <div className={styles.button}>
