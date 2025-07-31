@@ -2,9 +2,11 @@ import styles from "@/app/cases/categories/[category]/products.module.sass";
 import React from "react";
 import {getDataCustomCases} from "@/requests/cases";
 import {CrumbsType} from "@/types/types";
-import {BLOG, MAIN} from "@/const/routes";
+import {BLOG, CASES, MAIN} from "@/const/routes";
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
+import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
+import {CaseCard} from "@/app/cases/_caseCard";
 
 const Page = async ({params,}: {
     params: { category: string, sub: string },
@@ -18,18 +20,22 @@ const Page = async ({params,}: {
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Кейсы', url: BLOG},
-        {label: title, url: ''},
+        {label: title, url: `${CASES}/categories/${title}`},
         {label: subTitle, url: ''},
     ]
 
-    console.log('dataSource', data)
     return (
         <div className={styles.main}>
             <div className={styles.topPanel}>
                 <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
-                <div className={styles.title}><Htag tag={'h1'}>Кейсы</Htag></div>
+                <div className={styles.title}><Htag tag={'h1'}>{subTitle}</Htag></div>
             </div>
-            {params.sub}
+            <CatalogMenu type={'cases'}/>
+            <div className={styles.cards}>
+                {data.map((el,) => {
+                    return <CaseCard key={el.id} data={el.case}/>
+                })}
+            </div>
         </div>
 
     );

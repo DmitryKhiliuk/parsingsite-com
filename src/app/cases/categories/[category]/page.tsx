@@ -1,5 +1,5 @@
 import React from 'react';
-import {BLOG, MAIN} from "@/const/routes";
+import {BLOG, CASES, MAIN} from "@/const/routes";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
@@ -50,14 +50,14 @@ const Products = async ({params, searchParams}: {
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
-        {label: 'Кейсы', url: BLOG},
+        {label: 'Кейсы', url: `${CASES}/categories/all`},
         {label: title, url: ''},
     ]
     return (
         <div className={styles.main}>
             <div className={styles.topPanel}>
                 <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
-                <div className={styles.title}><Htag tag={'h1'}>Кейсы</Htag></div>
+                <div className={styles.title}><Htag tag={'h1'}>{title}</Htag></div>
             </div>
             <CatalogMenu type={'cases'}/>
             <div className={styles.cards}>
