@@ -7,6 +7,7 @@ import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
 import {ServiceAiForm} from "@/app/(services)/serviceAI/_oneSection";
 import Image from "next/image";
+import {SliderArticle} from "@/app/(services)/serviceAI/[slug]/_sliderArticle/sliderArticle";
 
 
 async function getDataPage(slug: string) {
@@ -63,7 +64,7 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
                         src={data.main_image}
                         alt="main_img"
                         fill={true}
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
+                        //sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
                         style={{
                             objectFit: 'cover',
                         }}
@@ -72,7 +73,8 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
                     />
                 </div>
                 <article className={styles.article}>
-                    <div dangerouslySetInnerHTML={{ __html: data.article.text_1 }}/>
+                    <div className={styles.redactor} dangerouslySetInnerHTML={{ __html: data.article.text_1 }}/>
+                    <SliderArticle data={Object.values(data.article.slider_1)} />
                 </article>
             </div>
         </div>

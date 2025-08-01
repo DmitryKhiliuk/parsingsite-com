@@ -1,0 +1,32 @@
+.main
+  width: 100%
+  overflow: hidden
+
+  .slider
+    width: 100%
+
+    .slide
+      margin: 0 5px // Отступы между слайдами
+      @media (max-width: 768px)
+        margin: 0 2px
+      .imageContainer
+        position: relative
+        width: 464px
+        height: 300px
+
+        @media (max-width: 500px)
+          width: 325px
+          height: 200px
+  .buttonsTitle
+    display: flex
+    justify-content: space-between
+    cursor: pointer
+    @media (max-width: 500px)
+      justify-content: flex-start
+      gap: 20px
+
+
+
+
+
+
