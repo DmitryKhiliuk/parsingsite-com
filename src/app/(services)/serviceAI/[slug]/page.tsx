@@ -71,6 +71,9 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
                         priority
                     />
                 </div>
+                <article className={styles.article}>
+                    <div dangerouslySetInnerHTML={{ __html: data.article.text_1 }}/>
+                </article>
             </div>
         </div>
     );
