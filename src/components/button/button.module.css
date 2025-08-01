@@ -23,6 +23,10 @@
     padding: 10px 20px;
 }
 
+.middle {
+    padding: 15px 20px;
+}
+
 .ghost {
     background: var(--bg_form);
     color: var(--white);

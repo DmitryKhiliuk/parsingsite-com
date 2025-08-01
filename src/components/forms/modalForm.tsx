@@ -162,9 +162,6 @@ export const ModalForm = ({callBack, page}: ModalFormPropsType) => {
                 <ButtonComponent apperance={'secondary'} size={'large'} type={'submit'}><Htag tag={'link'}>Отправить
                     заявку</Htag></ButtonComponent>
             </div>
-            <div className={styles.agreement}>
-                <p>Нажимая кнопку «Отправить заявку», вы даете согласие на обработку персональных данных</p>
-            </div>
 
         </form>
     )

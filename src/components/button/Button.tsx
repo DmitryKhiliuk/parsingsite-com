@@ -27,6 +27,7 @@ export const ButtonComponent = ({ apperance, children, callBack, flag, type, siz
                 [styles.secondary]: apperance === 'secondary',
                 [styles.ghost]: apperance === 'ghost',
                 [styles.small]: size === 'small',
+                [styles.middle]: size === 'middle',
                 [styles.fullWidth]: fullWidth // добавляем класс для растяжения
             })} onClick={onClickHandler}>
                 <span className={styles.textContainer}>

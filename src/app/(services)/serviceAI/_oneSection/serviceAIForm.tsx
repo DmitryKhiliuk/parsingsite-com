@@ -9,32 +9,19 @@ import styles from './form.module.sass';
 import useSWRMutation from "swr/mutation";
 import {GF} from "@/const/routes";
 import {Toast} from "primereact/toast";
+import {OverlayPanel} from "primereact/overlaypanel";
+import {WarningCookies} from "@/components/warningCookies";
+import cn from "classnames";
 
 type Inputs = {
-    task: {name: string, code: string }
-    phone: string
+    task: { name: string, code: string }
+    phone: string,
+    accept: boolean
 }
 
-const selectData = [
-    {name: 'Разработка чат-ботов и голосовых помощников', code: 'Разработка чат-ботов и голосовых помощников'},
-    {name: 'Анализ и автоматизация бизнес-процессов', code: 'Анализ и автоматизация бизнес-процессов'},
-    {name: 'Внедрение систем компьютерного зрения', code: 'Внедрение систем компьютерного зрения'},
-    {
-        name: 'Обработка и анализ больших данных (Big Data + ML)',
-        code: 'IОбработка и анализ больших данных (Big Data + ML)ST'
-    },
-    {name: 'Персонализация предложений и рекомендаций', code: 'Персонализация предложений и рекомендаций'},
-    {name: 'Предиктивная аналитика', code: 'Предиктивная аналитика'},
-    {
-        name: 'Внедрение систем обработки естественного языка (NLP)',
-        code: 'Внедрение систем обработки естественного языка (NLP)'
-    },
-    {name: 'Генерация контента с помощью ИИ', code: 'Генерация контента с помощью ИИ'},
-    {name: 'Интеграция готовых ИИ-сервисов', code: 'Интеграция готовых ИИ-сервисов'},
-];
 
 type PropsType = {
-    tasks: string[]
+    tasks?: string[]
 }
 
 export const ServiceAiForm = ({tasks}: PropsType) => {
@@ -97,61 +84,98 @@ export const ServiceAiForm = ({tasks}: PropsType) => {
         }
     }
 
+    const link = <WarningCookies text={'условия обработки персональных данных'}/>
+    const op = useRef<any>(null)
+
     return (
-        <form className={styles.forms} onSubmit={handleSubmit(onSubmit)}>
+        <form onSubmit={handleSubmit(onSubmit)}>
             <Toast ref={toast} position="bottom-center"/>
-            <div className={styles.form}>
-                <Controller
-                    name="task"
-                    control={control}
-                    rules={{required: "Это поле обязательно"}}
-                    render={({field}) => (
-                        <Dropdown
-                            id="task"
-                            value={field.value}
-                            options={tasks?.map((el: string) => ({name: el, code: el}))}
-                            onChange={e => field.onChange(e.value)}
-                            optionLabel="name"
-                            placeholder="Выберите задачу"
-                            className={styles.input}
-                        />
-                    )}
-                />
-                <div style={{color: 'red'}}>{errors.task?.message}</div>
-            </div>
-            <div className={styles.form}>
-                <Controller
-                    name="phone"
-                    control={control}
-                    rules={{
-                        required: 'Phone number is required',
-                        validate: value => value.length > 10 || 'Phone number is not valid',
-                    }}
-                    render={({field}) => (
-                        <div className={styles.phoneInputContainer}>
-                            <PhoneInput
-                                {...field}
-                                defaultCountry="ru"
-                                onChange={field.onChange}
+            <div className={styles.forms}>
+                {tasks && <div className={styles.form}>
+                    <Controller
+                        name="task"
+                        control={control}
+                        rules={{required: "Это поле обязательно"}}
+                        render={({field}) => (
+                            <Dropdown
+                                id="task"
                                 value={field.value}
-                                inputClassName={styles.phoneInput}
-                                countrySelectorStyleProps={{
-                                    buttonClassName: styles.phoneCountryButton,
-                                    dropdownStyleProps: {
-                                        className: styles.phoneCountryDropdown
-                                    }
-                                }}
+                                options={tasks?.map((el: string) => ({name: el, code: el}))}
+                                onChange={e => field.onChange(e.value)}
+                                optionLabel="name"
+                                placeholder="Выберите задачу"
+                                className={styles.input}
                             />
+                        )}
+                    />
+                    <div style={{color: 'red'}}>{errors.task?.message}</div>
+                </div>}
+                <div className={cn(styles.form, !tasks && styles.flex)}>
+                    <Controller
+                        name="phone"
+                        control={control}
+                        rules={{
+                            required: 'Phone number is required',
+                            validate: value => value.length > 10 || 'Phone number is not valid',
+                        }}
+                        render={({field}) => (
+                            <div className={styles.phoneInputContainer}>
+                                <PhoneInput
+                                    {...field}
+                                    defaultCountry="ru"
+                                    onChange={field.onChange}
+                                    value={field.value}
+                                    inputClassName={styles.phoneInput}
+                                    countrySelectorStyleProps={{
+                                        buttonClassName: styles.phoneCountryButton,
+                                        dropdownStyleProps: {
+                                            className: styles.phoneCountryDropdown
+                                        }
+                                    }}
+                                />
+                            </div>
+                        )}
+                    />
+                    <div style={{color: 'red'}}>{errors.phone?.message}</div>
+                </div>
+                <div className={styles.button}>
+                    <ButtonComponent apperance={'secondary'} size={'middle'} type={'submit'} fullWidth={true}>
+                        <Htag tag={'link'}>Оставить заявку</Htag>
+                    </ButtonComponent>
+                </div>
+            </div>
+            <div className={styles.form}>
+                <div style={{display: 'flex', alignItems: 'center'}}>
+                    <input
+                        style={{width: 20, height: 20, accentColor: '#279400'}}
+                        type="checkbox"
+                        id="accept"
+                        {...register("accept", {required: "Необходимо согласие"})}
+                    />
+                    <label htmlFor="accept" style={{marginLeft: 8, cursor: 'pointer'}}>
+                        Я принимаю {link} <span onClick={(e) => op.current.toggle(e)}
+                                                className="pi pi-question-circle"
+                                                style={{marginLeft: 10, fontSize: '14px'}}></span>
+                    </label>
+                    <OverlayPanel ref={op}>
+                        <div style={{fontSize: '11px', width: 300, padding: '10px'}}>
+                            Нажимая кнопку Отправить, я даю согласие Частному торговому унитарному предприятию
+                            «ВараниСтройМаркет» (УНП: 591007296) на обработку моих персональных данных (имя, телефон,
+                            email) для связи по коммерческому запросу. Я осознаю, что мои данные могут передаваться и
+                            обрабатываться на территории Республики Беларусь, где физически размещён сервер оператора.
+                            Также я согласен(на) с обработкой моих данных с помощью сервисов веб-аналитики Google
+                            Analytics и Яндекс.Метрика, которые собирают обезличенную информацию о взаимодействии с
+                            сайтом и могут передавать данные за пределы России и Беларуси в соответствии с их политиками
+                            конфиденциальности. Обработка данных после заключения договора регулируется его условиями. Я
+                            ознакомлен(а) с Политикой конфиденциальности и даю согласие на трансграничную передачу моих
+                            персональных данных в соответствии с законодательством РФ и РБ. Я могу отозвать согласие,
+                            направив запрос на [info@parsingsite.ru].
                         </div>
-                    )}
-                />
-                <div style={{color: 'red'}}>{errors.phone?.message}</div>
+                    </OverlayPanel>
+                </div>
+                <div style={{color: 'red'}}>{errors.accept?.message}</div>
             </div>
-            <div className={styles.button}>
-                <ButtonComponent apperance={'secondary'} size={'small'} type={'submit'} fullWidth={true}>
-                    <Htag tag={'link'}>Оставить заявку</Htag>
-                </ButtonComponent>
-            </div>
+
         </form>
     );
 };

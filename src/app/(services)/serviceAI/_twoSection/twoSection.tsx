@@ -1,6 +1,8 @@
 import {Htag} from '@/components/Htag';
 import styles from './twoSection.module.sass';
 import {CardButtonAi} from "@/app/(services)/serviceAI/_twoSection/cardButtonAI/cardButtonAI";
+import Link from "next/link";
+import {AI2, CASES} from "@/const/routes";
 
 const data = [
     {title: 'Диалоговые ассистенты, чат-боты, ИИ агенты для бизнеса', icon: '/ai_pic/cards_pic/1.svg'},
@@ -26,7 +28,7 @@ export const TwoSection = ({data}: TwoSectionProps) => {
                 </div>
                 <div className={styles.cards}>
                     {Object.values(data.cards_buttons).map((item: any, index) => (
-                        <CardButtonAi key={index} title={item.card_title} icon={item.img}/>
+                        <Link href={`${AI2}/${item.slug}`} key={index}><CardButtonAi  title={item.card_title} icon={item.img}/></Link>
                     ))}
                 </div>
             </div>
