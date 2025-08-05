@@ -8,6 +8,8 @@ import {Htag} from "@/components/Htag";
 import {ServiceAiForm} from "@/app/(services)/serviceAI/_oneSection";
 import Image from "next/image";
 import {SliderArticle} from "@/app/(services)/serviceAI/[slug]/_sliderArticle/sliderArticle";
+import {BracketText} from "@/app/(services)/serviceAI/[slug]/_bracketText";
+import {AiTable} from "@/app/(services)/serviceAI/[slug]/_ai_table";
 
 
 async function getDataPage(slug: string) {
@@ -75,6 +77,8 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
                 <article className={styles.article}>
                     <div className={styles.redactor} dangerouslySetInnerHTML={{ __html: data.article.text_1 }}/>
                     <SliderArticle data={Object.values(data.article.slider_1)} />
+                    <BracketText/>
+                    <AiTable/>
                 </article>
             </div>
         </div>
