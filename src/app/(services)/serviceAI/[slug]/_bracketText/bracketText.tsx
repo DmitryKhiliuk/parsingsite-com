@@ -2,7 +2,7 @@ import styles from "./bracketText.module.sass";
 import Image from "next/image";
 import React from "react";
 
-export const BracketText = () => {
+export const BracketText = ({data}: {data: string}) => {
     return (
         <div className={styles.main}>
             <div className={styles.pic}>
@@ -16,7 +16,7 @@ export const BracketText = () => {
                 />
             </div>
             <div className={styles.text}>
-                Трёх камерные. В трёх камерном холодильнике три камеры. Это стандартная холодильная, морозильная для глубокой заморозки, а также третья универсальная холодильная или специальная с зоной свежести для хранения овощей/ягод/фруктов при температурах, приближенных к нулю.
+                {data}
             </div>
         </div>
     );

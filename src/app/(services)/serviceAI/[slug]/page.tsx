@@ -10,6 +10,7 @@ import Image from "next/image";
 import {SliderArticle} from "@/app/(services)/serviceAI/[slug]/_sliderArticle/sliderArticle";
 import {BracketText} from "@/app/(services)/serviceAI/[slug]/_bracketText";
 import {AiTable} from "@/app/(services)/serviceAI/[slug]/_ai_table";
+import {AiVideo} from "@/app/(services)/serviceAI/[slug]/_ai_video/ai_video";
 
 
 async function getDataPage(slug: string) {
@@ -75,10 +76,23 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
                     />
                 </div>
                 <article className={styles.article}>
-                    <div className={styles.redactor} dangerouslySetInnerHTML={{ __html: data.article.text_1 }}/>
-                    <SliderArticle data={Object.values(data.article.slider_1)} />
-                    <BracketText/>
-                    <AiTable/>
+                    {Object.keys(data.article).map(key => {
+                        if (key.startsWith('text_')) {
+                            return <div key={key} className={styles.redactor}
+                                        dangerouslySetInnerHTML={{__html: data.article[key]}}/>;
+                        } else if (key.startsWith('slider_')) {
+                            return <SliderArticle key={key} data={Object.values(data.article[key])}/>;
+                        } else if (key.startsWith('bracket_')) {
+                            return <BracketText key={key} data={data.article[key]}/>;
+                        } else if (key.startsWith('table_')) {
+                            return <AiTable key={key} data={data.article[key]}/>;
+                        } else if (key.startsWith('video_')) {
+                            return <AiVideo key={key} url={data.article[key]}/>;
+                        }
+                        return null;
+                    })}
+
+
                 </article>
             </div>
         </div>
