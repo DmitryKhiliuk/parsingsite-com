@@ -15,21 +15,29 @@ const data = [
 ]
 
 type TwoSectionProps = {
-    data: any
+    data: any,
+    except?: number  // кроме этого индекса
+    another_title?: string // другой заголовок
 }
 
 
-export const TwoSection = ({data}: TwoSectionProps) => {
+export const TwoSection = ({data, except, another_title}: TwoSectionProps) => {
+    console.log(data)
+    let count = 0
     return (
         <div className={styles.main}>
             <div className={styles.container}>
                 <div className={styles.title}>
-                    <Htag tag={'h3'}>{data.title}</Htag>
+                    <Htag tag={'h3'}>{another_title || data.title}</Htag>
                 </div>
                 <div className={styles.cards}>
-                    {Object.values(data.cards_buttons).map((item: any, index) => (
-                        <Link href={`${AI2}/${item.slug}`} key={index}><CardButtonAi  title={item.card_title} icon={item.img}/></Link>
-                    ))}
+                    {Object.values(data.cards_buttons || data).map((item: any, index) => {
+                        if (except && index !== except && count < 9) {
+                            count += 1
+                            return <Link href={`${AI2}/${item.slug}`} key={index}><CardButtonAi title={item.card_title || item.main_title} icon={item.img}/></Link>
+                        }
+                        return <Link href={`${AI2}/${item.slug}`} key={index}><CardButtonAi title={item.card_title || item.main_title} icon={item.img}/></Link>
+                    })}
                 </div>
             </div>
         </div>

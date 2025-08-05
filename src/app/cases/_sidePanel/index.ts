@@ -1,1 +1,1 @@
-export {SidePanelBlog} from './sidePanelCases'
+export {SidePanelCases} from './sidePanelCases'

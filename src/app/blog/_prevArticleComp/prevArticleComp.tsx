@@ -32,7 +32,7 @@ export const PrevArticleComp = async ({prev, next}: PrevArticleCompPropsType) =>
 
     return (
         <div className={styles.main}>
-            {prev && <Link className={styles.prevBlock} href={`${BLOG}/${prev.slug}`}>
+            {prev && <Link className={styles.prevBlock} href={prev.link}>
                 <div className={styles.prevText}>
                     <div className={styles.textBlock}>
                         <IconLeft className={styles.img}/>
@@ -43,13 +43,13 @@ export const PrevArticleComp = async ({prev, next}: PrevArticleCompPropsType) =>
                     </div>
                 </div>
                 <Image
-                    src={prev.image?.full}
+                    src={prev.image?.full || prev.image}
                     layout={'fill'}
                     alt="prev"
                     className={styles.imgPrev}
                 />
             </Link>}
-            {next && <Link className={styles.nextBlock} href={`${BLOG}/${next.slug}`}>
+            {next && <Link className={styles.nextBlock} href={next.link}>
                 <div className={styles.nextText}>
                     <div className={styles.textBlock}>
                         <p className={styles.txt}>Следующий пост</p>
@@ -60,7 +60,7 @@ export const PrevArticleComp = async ({prev, next}: PrevArticleCompPropsType) =>
                     </div>
                 </div>
                 <Image
-                    src={next.image?.full}
+                    src={next.image?.full || next.image}
                     layout={'fill'}
                     alt="next"
                     className={styles.imgNext}

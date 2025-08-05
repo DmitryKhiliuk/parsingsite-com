@@ -12,6 +12,9 @@ import {BracketText} from "@/app/(services)/serviceAI/[slug]/_bracketText";
 import {AiTable} from "@/app/(services)/serviceAI/[slug]/_ai_table";
 import {AiVideo} from "@/app/(services)/serviceAI/[slug]/_ai_video/ai_video";
 import {PrevArticleComp} from "@/app/blog/_prevArticleComp";
+import {TwoSection} from "@/app/(services)/serviceAI/_twoSection/twoSection";
+import {SectionsFaq} from "@/app/_sectionsFAQ";
+import {TenSection} from "@/app/(services)/serviceAI/_tenSection";
 
 
 async function getDataPage(slug: string) {
@@ -43,6 +46,7 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
 
     const dataSource = await getDataPage(params.slug)
     const data: any = dataSource[0].acf[params.slug];
+    const idx = Object.values(dataSource[0].acf).findIndex((item: any) => item.slug === params.slug)
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
@@ -50,6 +54,29 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
         {label: data.main_title, url: ''},
     ]
 
+    function getPrevNext(arr: any[]) {
+        const prev_data = arr[(idx - 1 + arr.length) % arr.length];
+        const next_data = arr[(idx + 1) % arr.length];
+        const prev = {
+            id: idx,
+            title: prev_data.main_title,
+            slug: prev_data.slug,
+            link: `${AI2}/${prev_data.slug}`,
+            image: prev_data.main_image,
+        }
+        const next = {
+            id: idx,
+            title: next_data.main_title,
+            slug: next_data.slug,
+            link: `${AI2}/${next_data.slug}`,
+            image: next_data.main_image,
+        }
+        return {prev, next};
+    }
+
+    const {prev, next} = getPrevNext(Object.values(dataSource[0].acf));
+    console.log('prev', prev)
+    console.log('next', next)
 
     return (
         <div className={styles.main}>
@@ -93,7 +120,14 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
                         return null;
                     })}
                 </article>
-                {/*<PrevArticleComp prev={} next={}/>*/}
+                <div className={styles.prev}>
+                    <PrevArticleComp prev={prev} next={next}/>
+                </div>
+                <TwoSection data={dataSource[0].acf} another_title={'Изучите другие ИИ решения'} except={idx}/>
+                <div className={styles.faq}>
+                    <SectionsFaq data={data.faq} place={'ai'}/>
+                </div>
+                <TenSection dataSource={data.bottom}/>
             </div>
         </div>
     );
