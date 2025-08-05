@@ -1,6 +1,5 @@
 import React from 'react';
-import {BLOG, CATALOG, CATEGORY, HOST, MAIN, OLD_URL, TAG, URL, WP} from "@/const/routes";
-import {ProductCard} from "@/components/productCard";
+import {BLOG, MAIN, OLD_URL, WP} from "@/const/routes";
 import styles from '../../categories/[category]/products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";

@@ -11,11 +11,13 @@ import {SliderArticle} from "@/app/(services)/serviceAI/[slug]/_sliderArticle/sl
 import {BracketText} from "@/app/(services)/serviceAI/[slug]/_bracketText";
 import {AiTable} from "@/app/(services)/serviceAI/[slug]/_ai_table";
 import {AiVideo} from "@/app/(services)/serviceAI/[slug]/_ai_video/ai_video";
+import {PrevArticleComp} from "@/app/blog/_prevArticleComp";
 
 
 async function getDataPage(slug: string) {
 
-    const url = `${WP}/ai-sub-pages?acf_format=standard&_fields=acf.${slug}`
+    //const url = `${WP}/ai-sub-pages?acf_format=standard&_fields=acf.${slug}`
+    const url = `${WP}/ai-sub-pages?acf_format=standard&_fields=acf`
 
     const requestData = {
         url,
@@ -40,8 +42,7 @@ async function getDataPage(slug: string) {
 const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
 
     const dataSource = await getDataPage(params.slug)
-    const data: any = Object.values(dataSource[0].acf)[0];
-    console.log(data)
+    const data: any = dataSource[0].acf[params.slug];
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
@@ -91,9 +92,8 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
                         }
                         return null;
                     })}
-
-
                 </article>
+                {/*<PrevArticleComp prev={} next={}/>*/}
             </div>
         </div>
     );
