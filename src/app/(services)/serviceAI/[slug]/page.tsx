@@ -75,8 +75,6 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
     }
 
     const {prev, next} = getPrevNext(Object.values(dataSource[0].acf));
-    console.log('prev', prev)
-    console.log('next', next)
 
     return (
         <div className={styles.main}>
