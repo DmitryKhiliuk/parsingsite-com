@@ -25,7 +25,7 @@ const iconClose = <Image
     priority={true}
 />
 
-export const Dial = () => {
+const Dial = () => {
 
     const items:MenuItem[] = []
 
@@ -103,3 +103,4 @@ export const Dial = () => {
     );
 };
 
+export default Dial

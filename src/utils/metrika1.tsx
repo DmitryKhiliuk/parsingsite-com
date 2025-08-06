@@ -4,7 +4,7 @@ import React, {useEffect} from 'react';
 import Script from "next/script";
 import {usePathname, useSearchParams} from "next/navigation";
 
-export const Metrika1 = () => {
+const Metrika1 = () => {
     const pathName = usePathname();
     const searchParams = useSearchParams();
     useEffect(() => {
@@ -31,3 +31,5 @@ export const Metrika1 = () => {
         </Script>
     );
 };
+
+export default Metrika1

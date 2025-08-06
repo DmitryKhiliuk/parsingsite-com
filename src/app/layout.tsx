@@ -1,22 +1,23 @@
 import * as React from "react";
+import {Suspense} from "react";
 import type {Metadata} from "next";
 import {Manrope} from "next/font/google";
 import "./globals.css";
 import {PrimeReactProvider} from "primereact/api";
 import "../styles/primereact-theme/themes/mytheme/theme.scss";
 import styles from './page.module.sass'
-import {Messenger} from "@/components/messenger";
-import {Dial} from "@/components/dial";
-import NextTopLoader from "nextjs-toploader";
-import {Metrika} from "@/utils/metrika";
-import {Suspense} from "react";
-import {CookieBanner} from "@/components/warningCookies";
-import {Metrika1} from "@/utils/metrika1";
+
+
 
 
 const manrope = Manrope({ subsets: ["latin"] });
 const Header = React.lazy(() => import("@/app/_header/header"));
 const Footer = React.lazy(() => import("@/app/_footer/footer"));
+const Messenger = React.lazy(() => import("@/components/messenger/messenger"));
+const Dial = React.lazy(() => import("@/components/dial/dial"));
+const Metrika1 = React.lazy(() => import("@/utils/metrika1"));
+const NextTopLoader = React.lazy(() => import("nextjs-toploader"));
+const CookieBanner = React.lazy(() => import("@/components/warningCookies/cookieBanner"));
 
 export const metadata: Metadata = {
   title: "Парсер сайтов, товаров, данных в Excel CSV JSON",
@@ -34,18 +35,16 @@ export default function RootLayout({
         <html lang="ru">
             <body className={manrope.className}>
                 <PrimeReactProvider >
-                    <CookieBanner />
-                    <Suspense>
-                        <Metrika1 />
-                    </Suspense>
+                    <Suspense fallback={<div>loading</div>}><CookieBanner /></Suspense>
+                    <Suspense><Metrika1 /></Suspense>
                     {/*<div className={styles.wrapper}>
                         <Background/>
                     </div>*/}
                     <div className={styles.messenger}>
-                        <Messenger/>
+                        <Suspense fallback={<div>loading</div>}><Messenger/></Suspense>
                     </div>
                     <div className={styles.dial}>
-                        <Dial/>
+                        <Suspense fallback={<div>loading</div>}><Dial/></Suspense>
                     </div>
                     <Suspense fallback={'<div>Загрузка...</div>'}>
                         <Header/>

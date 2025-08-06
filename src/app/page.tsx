@@ -9,6 +9,7 @@ import {SectionsFaq} from "@/app/_sectionsFAQ";
 import type {Metadata} from "next";
 import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
+import {Htag} from "@/components/Htag";
 
 async function getDataPage() {
 
@@ -51,6 +52,7 @@ export default async function Home() {
 
     return (
         <main>
+            {/*<Htag tag={'h1title'}>Cfvsq ukfysq pfujkjdjr</Htag>*/}
             <MainSection data={data.block_1} place={'main'}/>
             <OurServices data={data.blok_2}/>
             <ServicesDetail data={data.block_3}/>

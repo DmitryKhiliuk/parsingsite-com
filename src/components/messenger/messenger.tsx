@@ -4,7 +4,7 @@ import {addressForMessenger} from "@/data/address";
 import Image from "next/image";
 import Link from "next/link";
 
-export const Messenger = () => {
+const Messenger = () => {
     return (
         <ol className={styles.main}>
             {addressForMessenger.map((el) => {
@@ -22,4 +22,4 @@ export const Messenger = () => {
         </ol>
     );
 };
-
+export default Messenger

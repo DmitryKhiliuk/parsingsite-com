@@ -6,7 +6,7 @@ import {Toast} from "primereact/toast";
 import styles from './cookieBanner.module.sass';
 import {WarningCookies} from "@/components/warningCookies/warningCookies";
 
-export const CookieBanner = () => {
+const CookieBanner = () => {
     const toast = useRef<Toast>(null);
     const [showBanner, setShowBanner] = useState(false);
 
@@ -74,3 +74,5 @@ export const CookieBanner = () => {
 
     return <Toast ref={toast} position="bottom-left" />;
 };
+
+export default CookieBanner
