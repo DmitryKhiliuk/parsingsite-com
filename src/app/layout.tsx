@@ -10,7 +10,11 @@ import styles from './page.module.sass'
 
 
 
-const manrope = Manrope({ subsets: ["latin"] });
+const manrope = Manrope({
+  subsets: ['latin', 'cyrillic'],
+  weight: ['200', '400', '600', '800'],
+  display: 'swap'
+})
 const Header = React.lazy(() => import("@/app/_header/header"));
 const Footer = React.lazy(() => import("@/app/_footer/footer"));
 const Messenger = React.lazy(() => import("@/components/messenger/messenger"));
