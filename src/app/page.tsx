@@ -9,9 +9,6 @@ import {SectionsFaq} from "@/app/_sectionsFAQ";
 import type {Metadata} from "next";
 import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
-import {log} from "node:util";
-import {SearchUrlForSEO} from "@/components/searchUrlForSEO";
-import {WarningCookies} from "@/components/warningCookies";
 
 async function getDataPage() {
 

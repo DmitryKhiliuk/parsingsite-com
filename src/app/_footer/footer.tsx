@@ -12,7 +12,7 @@ import {WarningCookies} from "@/components/warningCookies";
 
 const contacts = ['info@parsingsite.ru', '+7(989)190-27-19', 'Россия, г. Москва, Ленинский пр-кт д 64/2 - 146']
 
-export const Footer = () => {
+const Footer = () => {
     return (
         <footer className={styles.main} id={'footer'}>
             <div className={styles.container}>
@@ -86,3 +86,4 @@ export const Footer = () => {
     );
 };
 
+export default Footer;

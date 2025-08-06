@@ -4,7 +4,7 @@ import {HeaderTop} from "@/app/_header/headerTop";
 import {HeaderMain} from "@/app/_header/headerMain";
 
 
-export const Header = () => {
+const Header = () => {
 
 
     return (
@@ -15,3 +15,4 @@ export const Header = () => {
     );
 };
 
+export default Header;
