@@ -7,10 +7,10 @@ Disallow: /*?s=                # поиск по сайту
 Disallow: /*&s=                # поиск по сайту
 Disallow: /search/             # поиск по сайту
 Disallow: /catalogSearch/      # поиск в каталоге
-Disallow: ?etext               # параметры etext Яндекс реферер
-Disallow: *?etext*             # параметры etext Яндекс реферер
-Disallow: /*/?etext=*          # параметры etext Яндекс реферер
 Disallow: *?etext=             # параметры etext Яндекс реферер
+Disallow: *?etext*             # параметры etext Яндекс реферер
+Disallow: /*?etext*            # параметры etext Яндекс реферер
+Disallow: /*/?etext=*          # параметры etext Яндекс реферер
 Disallow: /author/             # архив автора
 Disallow: /users/              # архив пользователей
 Disallow: */trackback          # трекбеки, уведомлениџ в комментариџх
