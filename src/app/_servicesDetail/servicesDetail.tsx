@@ -5,7 +5,7 @@ import {ServiceBodySection} from "@/app/_servicesDetail/serviceBodySection";
 import cn from "classnames";
 import {AI, MOBILE, MONIT, PARS, WEB} from "@/const/routes";
 
-export const ServicesDetail = ({data}:any) => {
+const ServicesDetail = ({data}:any) => {
     return (
         <section className={styles.main}>
             <article className={cn(styles.item, styles.one)} id={'el_3'}>
@@ -32,4 +32,5 @@ export const ServicesDetail = ({data}:any) => {
         </section>
     );
 };
+export default ServicesDetail;
 

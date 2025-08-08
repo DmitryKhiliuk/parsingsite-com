@@ -6,7 +6,7 @@ import {ItemFaq} from "@/app/_sectionsFAQ/itemFAQ";
 import {Htag} from "@/components/Htag";
 
 
-export const SectionsFaq = ({data, place}:any) => {
+const SectionsFaq = ({data, place}:any) => {
 
     const [active, setActive] = useState<number|number[]|null>(null)
 
@@ -57,3 +57,4 @@ export const SectionsFaq = ({data, place}:any) => {
     );
 };
 
+export default SectionsFaq;

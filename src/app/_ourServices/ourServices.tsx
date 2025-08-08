@@ -9,7 +9,7 @@ interface OurServicesPropsType {
     data: any;
 }
 
-export const OurServices = ({data} : OurServicesPropsType) => {
+const OurServices = ({data} : OurServicesPropsType) => {
 
     const href = [PARS, MONIT, WEB, MOBILE, AI, PARTS]
 
@@ -73,3 +73,4 @@ export const OurServices = ({data} : OurServicesPropsType) => {
         </section>
     );
 };
+export default OurServices;

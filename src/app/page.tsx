@@ -1,15 +1,18 @@
-import {MainSection} from "@/app/_mainSection";
-import {OurServices} from "@/app/_ourServices";
-import {ServicesDetail} from "@/app/_servicesDetail";
-import {AboutMain} from "@/app/_aboutMain";
-import {Numbers} from "@/app/_numbers";
-import {OrderParser} from "@/app/_orderParser";
-import {ClientSpeaking} from "@/app/_clientSpeaking";
-import {SectionsFaq} from "@/app/_sectionsFAQ";
 import type {Metadata} from "next";
 import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {Htag} from "@/components/Htag";
+import {Suspense, lazy} from "react";
+
+// Lazy imports для компонентов
+const MainSection = lazy(() => import("@/app/_mainSection/mainSection"));
+const OurServices = lazy(() => import("@/app/_ourServices/ourServices"));
+const ServicesDetail = lazy(() => import("@/app/_servicesDetail/servicesDetail"));
+const AboutMain = lazy(() => import("@/app/_aboutMain/aboutMain"));
+const Numbers = lazy(() => import("@/app/_numbers/numbers"));
+const ClientSpeaking = lazy(() => import("@/app/_clientSpeaking/clientSpeaking"));
+const SectionsFaq = lazy(() => import("@/app/_sectionsFAQ/sectionsFAQ"));
+const OrderParser = lazy(() => import("@/app/_orderParser/orderParser"));
 
 async function getDataPage() {
 
@@ -53,14 +56,14 @@ export default async function Home() {
     return (
         <main>
             {/*<Htag tag={'h1title'}>Cfvsq ukfysq pfujkjdjr</Htag>*/}
-            <MainSection data={data.block_1} place={'main'}/>
-            <OurServices data={data.blok_2}/>
-            <ServicesDetail data={data.block_3}/>
-            <AboutMain data={data.block_4}/>
-            <Numbers version={'white'} data={data.stata}/>
-            <ClientSpeaking data={data.clients_speaking}/>
-            <SectionsFaq data={data.faq}/>
-            <OrderParser topID={'#FAQ'} visible={true} type={'главная'} />
+            <Suspense fallback={<div/>}><MainSection data={data.block_1} place={'main'}/></Suspense>
+            <Suspense fallback={<div/>}><OurServices data={data.blok_2}/></Suspense>
+            <Suspense fallback={<div/>}><ServicesDetail data={data.block_3}/></Suspense>
+            <Suspense fallback={<div/>}><AboutMain data={data.block_4}/></Suspense>
+            <Suspense fallback={<div/>}><Numbers version={'white'} data={data.stata}/></Suspense>
+            <Suspense fallback={<div/>}><ClientSpeaking data={data.clients_speaking}/></Suspense>
+            <Suspense fallback={<div/>}><SectionsFaq data={data.faq}/></Suspense>
+            <Suspense fallback={<div/>}><OrderParser topID={'#FAQ'} visible={true} type={'главная'} /></Suspense>
             {/*<SearchUrlForSEO/>*/}
         </main>
     );

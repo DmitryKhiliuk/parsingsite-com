@@ -4,8 +4,9 @@ import type {Metadata} from "next";
 import {Manrope} from "next/font/google";
 import "./globals.css";
 import {PrimeReactProvider} from "primereact/api";
-import "../styles/primereact-theme/themes/mytheme/theme.scss";
+//import "../styles/primereact-theme/themes/mytheme/theme.scss";
 import styles from './page.module.sass'
+import ThemeLoader from "@/utils/ThemeLoader";
 
 
 
@@ -40,6 +41,7 @@ export default function RootLayout({
             <body className={manrope.className}>
                 <PrimeReactProvider >
                     <Suspense fallback={<div>loading</div>}><CookieBanner /></Suspense>
+                    <ThemeLoader />
                     <Suspense><Metrika1 /></Suspense>
                     {/*<div className={styles.wrapper}>
                         <Background/>

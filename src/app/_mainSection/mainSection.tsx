@@ -1,12 +1,12 @@
 'use client'
-import React, {useRef} from 'react';
+import React, {Suspense, useRef} from 'react';
 import styles from './mainSection.module.sass'
 import {Htag} from "@/components/Htag";
-import {Slider} from "@/app/_mainSection/slider";
 import {Balls2} from "@/components/balls";
 import gsap from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import Link from "next/link";
+import Slider from "@/app/_mainSection/slider/slider";
 
 
 interface MainSectionPropsType {
@@ -14,7 +14,7 @@ interface MainSectionPropsType {
    place: 'parts' | 'main'
 }
 
-export const MainSection = ({data, place}: MainSectionPropsType) => {
+const MainSection = ({data, place}: MainSectionPropsType) => {
 
     gsap.registerPlugin(ScrollToPlugin)
 
@@ -61,10 +61,11 @@ export const MainSection = ({data, place}: MainSectionPropsType) => {
                     </ol>
                 </header>
                 <div className={styles.slider}>
-                    <Slider data={data.slider}/>
+                    <Suspense fallback={<div/>}><Slider data={data.slider}/></Suspense>
                 </div>
             </div>
         </section>
     );
 };
+export default MainSection;
 

@@ -19,7 +19,7 @@ interface OrderParserPropsType {
     type?: string
 }
 
-export const OrderParser = ({topID,visible, type}:OrderParserPropsType) => {
+const OrderParser = ({topID,visible, type}:OrderParserPropsType) => {
 
     const elementRef = useRef<HTMLDivElement>(null);
     const [position, setPosition] = useState(0);
@@ -138,3 +138,4 @@ export const OrderParser = ({topID,visible, type}:OrderParserPropsType) => {
     );
 };
 
+export default OrderParser;

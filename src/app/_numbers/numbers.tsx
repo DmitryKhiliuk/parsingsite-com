@@ -9,7 +9,7 @@ interface NumbersPropsType {
     data: any
 }
 
-export const Numbers = ({version,data}: NumbersPropsType) => {
+const Numbers = ({version,data}: NumbersPropsType) => {
 
 
     return (
@@ -45,4 +45,4 @@ export const Numbers = ({version,data}: NumbersPropsType) => {
         </section>
     );
 };
-
+export default Numbers;

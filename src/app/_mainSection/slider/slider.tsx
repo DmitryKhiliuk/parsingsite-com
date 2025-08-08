@@ -16,7 +16,7 @@ interface SliderPropsType {
     data: any
 }
 
-export const Slider = ({data}: SliderPropsType) => {
+const Slider = ({data}: SliderPropsType) => {
 
     const [count, setCount] = useState(0)
     const [but, setBut] = useState(false)
@@ -230,4 +230,4 @@ export const Slider = ({data}: SliderPropsType) => {
         </div>
     );
 };
-
+export default Slider

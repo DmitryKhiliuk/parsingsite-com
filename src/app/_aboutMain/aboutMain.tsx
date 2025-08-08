@@ -11,7 +11,7 @@ import gsap from "gsap";
 import {ScrollToPlugin} from "gsap/ScrollToPlugin";
 
 
-export const AboutMain = ({data}: any) => {
+const AboutMain = ({data}: any) => {
 
     const elementRef = useRef<HTMLDivElement>(null);
     const [position, setPosition] = useState(0);
@@ -92,4 +92,4 @@ export const AboutMain = ({data}: any) => {
         </section>
     );
 };
-
+export default AboutMain;

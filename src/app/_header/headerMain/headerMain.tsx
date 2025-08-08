@@ -72,14 +72,14 @@ export const HeaderMain = () => {
                     <div className={styles.mobileMenu}><MobileMenu/></div>
                 </div>
             </div>
-            <Modal callBack={onModalHandler}
+            {modal && <Modal callBack={onModalHandler}
                    visible={modal}
                    style={{width: '577px'}}
                    closeIcon={close}
                    header={'Введите свой номер и в течение 15 минут наш менеджер вам перезвонит'}>
                 <ModalForm callBack={onModalHandler} page={'главная (шапка)'}/>
-            </Modal>
-            <ModalBooking visible={modal} callBack={onModalHandler}/>
+            </Modal>}
+            {modal && <ModalBooking visible={modal} callBack={onModalHandler}/>}
         </div>
     );
 };

@@ -5,7 +5,7 @@ import {CarouselComponent} from "@/components/carouselComponent";
 import {clientCard} from "@/data/clientSpeak";
 
 
-export const ClientSpeaking = ({data}:any) => {
+const ClientSpeaking = ({data}:any) => {
 
     return (
         <section className={styles.main}>
@@ -14,3 +14,4 @@ export const ClientSpeaking = ({data}:any) => {
     );
 };
 
+export default ClientSpeaking;
