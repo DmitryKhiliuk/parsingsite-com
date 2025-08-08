@@ -1,13 +1,38 @@
 'use client'
-import React, {Suspense, useRef} from 'react';
+import React, {Suspense, useRef, useState, useEffect} from 'react';
 import styles from './mainSection.module.sass'
 import {Htag} from "@/components/Htag";
-import {Balls2} from "@/components/balls";
+import dynamic from 'next/dynamic';
 import gsap from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import Link from "next/link";
 import Slider from "@/app/_mainSection/slider/slider";
 
+// Динамический импорт Balls2 только для больших экранов
+const Balls2 = dynamic(() => import("@/components/balls").then(mod => ({ default: mod.Balls2 })), {
+    ssr: false,
+    loading: () => null
+});
+
+// Хук для проверки размера экрана
+const useIsDesktop = () => {
+    const [isDesktop, setIsDesktop] = useState(false);
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+        const checkScreenSize = () => {
+            setIsDesktop(window.innerWidth > 1400);
+        };
+
+        checkScreenSize();
+        window.addEventListener('resize', checkScreenSize);
+
+        return () => window.removeEventListener('resize', checkScreenSize);
+    }, []);
+
+    return { isDesktop, mounted };
+};
 
 interface MainSectionPropsType {
    data: any;
@@ -15,6 +40,7 @@ interface MainSectionPropsType {
 }
 
 const MainSection = ({data, place}: MainSectionPropsType) => {
+    const { isDesktop, mounted } = useIsDesktop();
 
     gsap.registerPlugin(ScrollToPlugin)
 
@@ -34,9 +60,11 @@ const MainSection = ({data, place}: MainSectionPropsType) => {
 
     return (
         <section className={styles.main}>
-            <div onWheel={handleScroll} className={styles.balls}>
-                <Balls2 colorBall={'rgba(0,0,0,0.1)'}/>
-            </div>
+            {mounted && isDesktop && (
+                <div onWheel={handleScroll} className={styles.balls}>
+                    <Balls2 colorBall={'rgba(0,0,0,0.1)'}/>
+                </div>
+            )}
             <div className={styles.container}>
                 <header className={styles.header}>
                     <div className={styles.title}>
@@ -68,4 +96,3 @@ const MainSection = ({data, place}: MainSectionPropsType) => {
     );
 };
 export default MainSection;
-
