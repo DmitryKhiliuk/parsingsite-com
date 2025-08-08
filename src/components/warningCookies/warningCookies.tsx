@@ -8,9 +8,9 @@ export const WarningCookies = ({text}: {text: string}) => {
     const [modal, setModal] = useState(false);
     return (
         <>
-            <a style={{color: '#22c55e', textDecoration: 'underline', cursor: 'pointer'}} onClick={() => setModal(true)}>
+            <span style={{color: '#22c55e', textDecoration: 'underline', cursor: 'pointer'}} onClick={() => setModal(true)}>
                 {text}
-            </a>
+            </span>
             <Modal callBack={(value) => setModal(value)} visible={modal} header={"Политика конфиденциальности сайта parsingite.ru"} >
                 <Document/>
             </Modal>
