@@ -1,6 +1,5 @@
 import React, {Suspense} from 'react';
 import {TopSection} from "@/app/(services)/_topSection";
-import {mobileServiceTopSection} from "@/data/mobileService";
 import {TopImageMobile} from "@/app/(services)/servicesMobile/_topImageMobile";
 import {SectionTwoMobile} from "@/app/(services)/servicesMobile/_sectionTwoMobile";
 import {SectionThreeMobile} from "@/app/(services)/servicesMobile/_sectionThreeMobile";
@@ -8,10 +7,8 @@ import {SectionFourMobile} from "@/app/(services)/servicesMobile/_sectionFourMob
 import {ExamplesWorksOfMobile} from "@/app/(services)/servicesMobile/_examplesWorksOfMobile";
 import type {Metadata} from "next";
 import {Loader} from "@/components/loader/loader";
-import {AI, MOBILE, OLD_URL, WP} from "@/const/routes";
+import {MOBILE, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
-import {OrderParser} from "@/app/_orderParser";
-import {log} from "node:util";
 
 async function getDataPage() {
 

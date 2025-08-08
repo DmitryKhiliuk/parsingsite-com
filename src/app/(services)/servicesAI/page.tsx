@@ -10,7 +10,6 @@ import {SecondSection} from "@/app/(services)/servicesAI/_secondSection";
 import {Advantages} from "@/app/(services)/servicesAI/_advantages";
 import {Applying} from "@/app/(services)/servicesAI/_applying";
 import {HowItWorks} from "@/app/(services)/servicesAI/_howItWorks";
-import {OrderParser} from "@/app/_orderParser";
 
 
 

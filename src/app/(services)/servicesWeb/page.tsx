@@ -4,9 +4,8 @@ import {TopImageWeb} from "@/app/(services)/servicesWeb/_topImageWeb";
 import {SectionTwoWeb} from "@/app/(services)/servicesWeb/_sectionTwoWeb";
 import {SectionThreeWeb} from "@/app/(services)/servicesWeb/_sectionThreeWeb";
 import type {Metadata} from "next";
-import {AI, OLD_URL, WEB, WP} from "@/const/routes";
+import {OLD_URL, WEB, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
-import {OrderParser} from "@/app/_orderParser";
 
 async function getDataPage() {
 

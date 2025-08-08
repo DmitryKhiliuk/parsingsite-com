@@ -1,8 +1,8 @@
 import type {Metadata} from "next";
 import * as React from "react";
 import styles from '../blog.module.sass'
-import {OrderParser} from "@/app/_orderParser";
 import {SidePanelBlog} from "@/app/blog/_sidePanel";
+import OrderParser from "@/app/_orderParser/orderParser";
 
 export const metadata: Metadata = {
     title: "Каталог",

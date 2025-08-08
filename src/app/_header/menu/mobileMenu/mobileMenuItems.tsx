@@ -6,6 +6,7 @@ import {dropDownLinks, links, privateLinks} from "@/data/menuItems";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {getCookie} from "cookies-next";
+import {Accordion, AccordionTab} from "primereact/accordion";
 
 
 interface MobileMenuItemsPropsType {
@@ -40,12 +41,12 @@ export const MobileMenuItems = ({callBack}:MobileMenuItemsPropsType) => {
 
     const items = links.map((el, index) => {
         return <li key={el.path}>
-            {/*{(index !== 1 && index !== links.length - 1) ?*/}
+            {(index !== 1 && index !== links.length - 1) ?
                 <div className={cn(styles.item, pathname===el.path&&styles.active)} onClick={onClickHandler}>
                     <Link href={el.path}>
                         <Htag tag={'link'}>{el.name}</Htag>
                     </Link>
-                </div> {/*:
+                </div> :
                 <div className={cn(styles.item, pathname===el.path&&styles.active)}>
                     <Accordion>
                         <AccordionTab disabled={index===1?false:!token} header={<Htag tag={'link'}>{index===1?'Услуги':'Клиентам'}</Htag>}>
@@ -54,8 +55,7 @@ export const MobileMenuItems = ({callBack}:MobileMenuItemsPropsType) => {
                             </ol>
                         </AccordionTab>
                     </Accordion>
-                </div>
-            }*/}
+                </div>}
         </li>
     })
 

@@ -1,6 +1,5 @@
 import React, {Suspense} from 'react';
 import {TopSection} from "../_topSection";
-import {monitoringServiceTopSection} from "@/data/monitoringSevice";
 
 import type {Metadata} from "next";
 import {Loader} from "@/components/loader/loader";
@@ -12,9 +11,8 @@ import {SectionFiveMonitoring} from "@/app/(services)/monitoring-cen/_sectionFiv
 import {SectionSixMonitoring} from "@/app/(services)/monitoring-cen/_sectionSixMonitoring";
 import {SectionSevenMonitoring} from "@/app/(services)/monitoring-cen/_sectionSevenMonitoring";
 import {ExamplesWorksOfMonitoring} from "@/app/(services)/monitoring-cen/_examplesWorksOfMonitoring";
-import {AI, MONIT, OLD_URL, WP} from "@/const/routes";
+import {MONIT, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
-import {OrderParser} from "@/app/_orderParser";
 
 async function getDataPage() {
 

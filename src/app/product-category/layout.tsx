@@ -1,11 +1,10 @@
 import type {Metadata} from "next";
 import * as React from "react";
 import styles from './catalog.module.sass'
-
-import {OrderParser} from "@/app/_orderParser";
 import {Suspense} from "react";
 import {Loader} from "@/components/loader/loader";
 import {SidePanel} from "@/components/sidePanel";
+import OrderParser from "@/app/_orderParser/orderParser";
 
 export const metadata: Metadata = {
     title: "Каталог",

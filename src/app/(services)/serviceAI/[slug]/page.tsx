@@ -13,8 +13,8 @@ import {AiTable} from "@/app/(services)/serviceAI/[slug]/_ai_table";
 import {AiVideo} from "@/app/(services)/serviceAI/[slug]/_ai_video/ai_video";
 import {PrevArticleComp} from "@/app/blog/_prevArticleComp";
 import {TwoSection} from "@/app/(services)/serviceAI/_twoSection/twoSection";
-import {SectionsFaq} from "@/app/_sectionsFAQ";
 import {TenSection} from "@/app/(services)/serviceAI/_tenSection";
+import SectionsFaq from "@/app/_sectionsFAQ/sectionsFAQ";
 
 
 async function getDataPage(slug: string) {
