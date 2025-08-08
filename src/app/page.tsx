@@ -1,8 +1,7 @@
 import type {Metadata} from "next";
 import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
-import {Htag} from "@/components/Htag";
-import {Suspense, lazy} from "react";
+import {lazy, Suspense} from "react";
 
 // Lazy imports для компонентов
 const MainSection = lazy(() => import("@/app/_mainSection/mainSection"));
@@ -55,7 +54,6 @@ export default async function Home() {
 
     return (
         <main>
-            {/*<Htag tag={'h1title'}>Cfvsq ukfysq pfujkjdjr</Htag>*/}
             <Suspense fallback={<div/>}><MainSection data={data.block_1} place={'main'}/></Suspense>
             <Suspense fallback={<div/>}><OurServices data={data.blok_2}/></Suspense>
             <Suspense fallback={<div/>}><ServicesDetail data={data.block_3}/></Suspense>
@@ -64,7 +62,6 @@ export default async function Home() {
             <Suspense fallback={<div/>}><ClientSpeaking data={data.clients_speaking}/></Suspense>
             <Suspense fallback={<div/>}><SectionsFaq data={data.faq}/></Suspense>
             <Suspense fallback={<div/>}><OrderParser topID={'#FAQ'} visible={true} type={'главная'} /></Suspense>
-            {/*<SearchUrlForSEO/>*/}
         </main>
     );
 }
