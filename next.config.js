@@ -57,6 +57,185 @@ module.exports = {
 
     async redirects() {
         return [
+            // Редиректы пропавших страниц из поисковой выдачи
+
+            {
+                source: '/product/parser-ozon-ru)',
+                destination: '/product/parser-ozon-ru',
+                permanent: true
+            },
+            {
+                source: '/product/parser-ozon-ru%29',
+                destination: '/product/parser-ozon-ru',
+                permanent: true
+            },
+            {
+                source: '/product/parser-wildberries-ru-2.',
+                destination: '/product/parser-wildberries-ru-2',
+                permanent: true
+            },
+            {
+                source: '/product/parser-wildberries-ru-2)',
+                destination: '/product/parser-wildberries-ru-2',
+                permanent: true
+            },
+            {
+                source: '/blog/8204',
+                destination: '/blog/ii-na-strazhe-i-pod-podozreniem-gde-zakanchivaetsya-bezopasnost-i-nachinaetsya-slezhka',
+                permanent: true
+            },
+            {
+                source: '/blog/categories/261?per_page=9',
+                destination: '/blog/categories/iskusstvennyj-intelekt',
+                permanent: true
+            },
+            {
+                source: '/blog/8208',
+                destination: '/blog/na-shag-vperedi-kak-analitika-operezhaet-rynok',
+                permanent: true
+            },
+            {
+                source: '/blog/8243',
+                destination: '/blog/kogda-ii-lechit-stroit-i-uchit-5-realnyh-sposobov-kak-algoritmy-podtolknuli-evoljuciju',
+                permanent: true
+            },
+            {
+                source: '/product/parser-allautoparts-ru)',
+                destination: '/product/parser-allautoparts-ru',
+                permanent: true
+            },
+            {
+                source: '/catalogSearch/281?type=undefined&category=undefined&categoryId=undefined',
+                destination: '/product/parser-dok-ua',
+                permanent: true
+            },
+            {
+                source: '/blog/6885',
+                destination: '/blog/kogda-ii-oshibaetsya-samye-zabavnye-i-opasnye-fejly-nejrosetej',
+                permanent: true
+            },
+            {
+                source: '/product-tag/286',
+                destination: '/product-tag/mebel',
+                permanent: true
+            },
+            {
+                source: '/blog/8196',
+                destination: '/blog/pogruzites-v-budushhee-s-ii-resheniya-kotorye-menyajut-realnost',
+                permanent: true
+            },
+            {
+                source: '/blog/713',
+                destination: '/blog/parsing-dannyh-chto-eto-takoe-i-dlya-chego-on-ispolzuetsya',
+                permanent: true
+            },
+            {
+                source: '/product/parser-autostels-ru)',
+                destination: '/product/parser-autostels-ru',
+                permanent: true
+            },
+            {
+                source: '/product-tag/287',
+                destination: '/product-tag/otzyvy',
+                permanent: true
+            },
+            {
+                source: '/product/parser-srotas24-co-uk)',
+                destination: '/product/parser-srotas24-co-uk',
+                permanent: true
+            },
+            {
+                source: '/catalogSearch/443?type=tags&category=%D0%91%D0%BE%D0%BA%D1%81%D1%8B&categoryId=118',
+                destination: '/product/parser-es-auto-ru',
+                permanent: true
+            },
+            {
+                source: '/blog/5637',
+                destination: '/blog/rol-parsinga-v-fintech-kak-dannye-pomogajut-analizirovat-finansovye-rynki',
+                permanent: true
+            },
+            {
+                source: '/product/bot-wildberries-ru%29',
+                destination: '/product/bot-wildberries-ru',
+                permanent: true
+            },
+            {
+                source: '/catalogSearch/1248?type=categories&category=%D0%9C%D0%B0%D1%80%D0%BA%D0%B5%D1%82%D0%BF%D0%BB%D0%B5%D0%B9%D1%81%D1%8B&categoryId=83',
+                destination: '/product/parser-kazanexpress-ru',
+                permanent: true
+            },
+            {
+                source: '/catalogSearch/1164?type=categories&category=%D0%91%D0%B0%D0%B7%D1%8B%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D0%B9&categoryId=61',
+                destination: '/product/parsing-deal-by',
+                permanent: true
+            },
+            {
+                source: '/catalogSearch/1243?type=categories&category=%D0%9F%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D0%B8&categoryId=70',
+                destination: '/product/parser-ecoyurus-ru',
+                permanent: true
+            },
+            {
+                source: '/product/parser-froza-ru)',
+                destination: '/product/parser-froza-ru',
+                permanent: true
+            },
+            {
+                source: '/catalogSearch/964?type=categories&category=%D0%9F%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D0%B8&categoryId=70',
+                destination: '/product/parser-kvt-su',
+                permanent: true
+            },
+            {
+                source: '/blog/tags/268?per_page=9',
+                destination: '/product/parser-kvt-su',
+                permanent: true
+            },
+            {
+                source: '/blog/categories/267?per_page=9',
+                destination: '/product/parser-kvt-su',
+                permanent: true
+            },
+            {
+                source: '/product-tag/301',
+                destination: '/product-tag/novosti',
+                permanent: true
+            },
+            {
+                source: '/blog/categories/233?per_page=9',
+                destination: '/blog/categories/napolnenie',
+                permanent: true
+            },
+            {
+                source: '/blog/1917?type=categories&category=%D0%92%D1%81%D0%B5%20%D0%BA%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D0%B8&categoryId=all',
+                destination: 'https://parsingsite.ru/blog/categories/all',
+                permanent: true
+            },
+            {
+                source: '/product-category/medicinskie-kliniki',
+                destination: 'https://parsingsite.ru/product-tag/vrachi',
+                permanent: true
+            },
+            {
+                source: '/product/parser-autoeuro-ru',
+                destination: 'https://parsingsite.ru/product/autoeuro-ru',
+                permanent: true
+            },
+            {
+                source: '/product-category/ozon',
+                destination: 'https://parsingsite.ru/product/parser-ozon-ru',
+                permanent: true
+            },
+            {
+                source: '/product-category/avito',
+                destination: 'https://parsingsite.ru/product/parser-avito-ru',
+                permanent: true
+            },
+            {
+                source: '/product-category/wildberries',
+                destination: 'https://parsingsite.ru/product/parser-wildberries-ru-2',
+                permanent: true
+            },
+
+
             // Редиректы для медиафайлов WordPress
             {
                 source: '/wp-content/uploads/2022/07/Screenshot_1-4.png',
