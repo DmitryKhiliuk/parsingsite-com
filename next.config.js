@@ -85,7 +85,7 @@ module.exports = {
                 permanent: true
             },
             {
-                source: '/blog/categories/261?per_page=9',
+                source: '/blog/categories/261',
                 destination: '/blog/categories/iskusstvennyj-intelekt',
                 permanent: true
             },
@@ -105,7 +105,7 @@ module.exports = {
                 permanent: true
             },
             {
-                source: '/catalogSearch/281?type=undefined&category=undefined&categoryId=undefined',
+                source: '/catalogSearch/281',
                 destination: '/product/parser-dok-ua',
                 permanent: true
             },
@@ -145,7 +145,7 @@ module.exports = {
                 permanent: true
             },
             {
-                source: '/catalogSearch/443?type=tags&category=%D0%91%D0%BE%D0%BA%D1%81%D1%8B&categoryId=118',
+                source: '/catalogSearch/443',
                 destination: '/product/parser-es-auto-ru',
                 permanent: true
             },
@@ -160,17 +160,17 @@ module.exports = {
                 permanent: true
             },
             {
-                source: '/catalogSearch/1248?type=categories&category=%D0%9C%D0%B0%D1%80%D0%BA%D0%B5%D1%82%D0%BF%D0%BB%D0%B5%D0%B9%D1%81%D1%8B&categoryId=83',
+                source: '/catalogSearch/1248',
                 destination: '/product/parser-kazanexpress-ru',
                 permanent: true
             },
             {
-                source: '/catalogSearch/1164?type=categories&category=%D0%91%D0%B0%D0%B7%D1%8B%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D0%B9&categoryId=61',
+                source: '/catalogSearch/1164',
                 destination: '/product/parsing-deal-by',
                 permanent: true
             },
             {
-                source: '/catalogSearch/1243?type=categories&category=%D0%9F%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D0%B8&categoryId=70',
+                source: '/catalogSearch/1243',
                 destination: '/product/parser-ecoyurus-ru',
                 permanent: true
             },
@@ -180,17 +180,17 @@ module.exports = {
                 permanent: true
             },
             {
-                source: '/catalogSearch/964?type=categories&category=%D0%9F%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D0%B8&categoryId=70',
+                source: '/catalogSearch/964',
                 destination: '/product/parser-kvt-su',
                 permanent: true
             },
             {
-                source: '/blog/tags/268?per_page=9',
+                source: '/blog/tags/268',
                 destination: '/product/parser-kvt-su',
                 permanent: true
             },
             {
-                source: '/blog/categories/267?per_page=9',
+                source: '/blog/categories/267',
                 destination: '/product/parser-kvt-su',
                 permanent: true
             },
@@ -200,12 +200,12 @@ module.exports = {
                 permanent: true
             },
             {
-                source: '/blog/categories/233?per_page=9',
+                source: '/blog/categories/233',
                 destination: '/blog/categories/napolnenie',
                 permanent: true
             },
             {
-                source: '/blog/1917?type=categories&category=%D0%92%D1%81%D0%B5%20%D0%BA%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D0%B8&categoryId=all',
+                source: '/blog/1917',
                 destination: 'https://parsingsite.ru/blog/categories/all',
                 permanent: true
             },
