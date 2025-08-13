@@ -190,11 +190,6 @@ module.exports = {
                 permanent: true
             },
             {
-                source: '/blog/categories/267',
-                destination: '/product/parser-kvt-su',
-                permanent: true
-            },
-            {
                 source: '/product-tag/301',
                 destination: '/product-tag/novosti',
                 permanent: true
@@ -206,27 +201,27 @@ module.exports = {
             },
             {
                 source: '/blog/1917',
-                destination: 'https://parsingsite.ru/blog/categories/all',
+                destination: '/blog/categories/all',
                 permanent: true
             },
             {
                 source: '/product-category/medicinskie-kliniki',
-                destination: 'https://parsingsite.ru/product-tag/vrachi',
+                destination: '/product-tag/vrachi',
                 permanent: true
             },
             {
                 source: '/product/parser-autoeuro-ru',
-                destination: 'https://parsingsite.ru/product/autoeuro-ru',
+                destination: '/product/autoeuro-ru',
                 permanent: true
             },
             {
                 source: '/product-category/ozon',
-                destination: 'https://parsingsite.ru/product/parser-ozon-ru',
+                destination: '/product/parser-ozon-ru',
                 permanent: true
             },
             {
                 source: '/product-category/avito',
-                destination: 'https://parsingsite.ru/product/parser-avito-ru',
+                destination: '/product/parser-avito-ru',
                 permanent: true
             },
             {
@@ -392,7 +387,7 @@ module.exports = {
             },
             {
                 source: '/blog/categories/267',
-                destination: '/blog/categories/mobilnye-prilozheniya',
+                destination: '/product/parser-kvt-su',
                 permanent: true
             },
             {

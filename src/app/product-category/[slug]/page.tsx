@@ -192,6 +192,7 @@ const Products = async ({params, searchParams}: {
 }) => {
 
     const categories = await getCategories()
+    console.log(categories)
     const catForTitle = categories.find((el) => el.slug === params.slug)
     const id = catForTitle.databaseId
 

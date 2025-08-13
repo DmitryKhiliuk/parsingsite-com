@@ -4,6 +4,13 @@ import type { NextRequest } from 'next/server'
 export function middleware(request: NextRequest) {
     const { pathname, searchParams } = request.nextUrl
 
+    // Функция для создания редиректа без query параметров
+    const redirectWithoutQuery = (destination: string) => {
+        const redirectUrl = new URL(destination, request.url)
+        redirectUrl.search = ''
+        return NextResponse.redirect(redirectUrl, 308)
+    }
+
     // Редирект для конкретного пути с query
     if (
         pathname === '/catalogSearch/443' &&
@@ -11,10 +18,7 @@ export function middleware(request: NextRequest) {
         searchParams.get('category') === 'Боксы' &&
         searchParams.get('categoryId') === '118'
     ) {
-        return NextResponse.redirect(
-            new URL('/product/parser-es-auto-ru', request.url),
-            308 // 308 = permanent redirect
-        )
+        return redirectWithoutQuery('/product/parser-es-auto-ru')
     }
 
     // Новые редиректы
@@ -24,10 +28,7 @@ export function middleware(request: NextRequest) {
         searchParams.get('category') === 'Маркетплейсы' &&
         searchParams.get('categoryId') === '83'
     ) {
-        return NextResponse.redirect(
-            new URL('/product/parser-kazanexpress-ru', request.url),
-            308
-        )
+        return redirectWithoutQuery('/product/parser-kazanexpress-ru')
     }
 
     if (
@@ -36,10 +37,7 @@ export function middleware(request: NextRequest) {
         searchParams.get('category') === 'Базы компаний' &&
         searchParams.get('categoryId') === '61'
     ) {
-        return NextResponse.redirect(
-            new URL('/product/parsing-deal-by', request.url),
-            308
-        )
+        return redirectWithoutQuery('/product/parsing-deal-by')
     }
 
     if (
@@ -48,10 +46,7 @@ export function middleware(request: NextRequest) {
         searchParams.get('category') === 'Производители' &&
         searchParams.get('categoryId') === '70'
     ) {
-        return NextResponse.redirect(
-            new URL('/product/parser-ecoyurus-ru', request.url),
-            308
-        )
+        return redirectWithoutQuery('/product/parser-ecoyurus-ru')
     }
 
     if (
@@ -60,10 +55,7 @@ export function middleware(request: NextRequest) {
         searchParams.get('category') === 'Производители' &&
         searchParams.get('categoryId') === '70'
     ) {
-        return NextResponse.redirect(
-            new URL('/product/parser-kvt-su', request.url),
-            308
-        )
+        return redirectWithoutQuery('/product/parser-kvt-su')
     }
 
     // Редиректы для блога с query параметрами
@@ -71,30 +63,21 @@ export function middleware(request: NextRequest) {
         pathname === '/blog/tags/268' &&
         searchParams.get('per_page') === '9'
     ) {
-        return NextResponse.redirect(
-            new URL('/product/parser-kvt-su', request.url),
-            308
-        )
+        return redirectWithoutQuery('/product/parser-kvt-su')
     }
 
     if (
         pathname === '/blog/categories/267' &&
         searchParams.get('per_page') === '9'
     ) {
-        return NextResponse.redirect(
-            new URL('/product/parser-kvt-su', request.url),
-            308
-        )
+        return redirectWithoutQuery('/product/parser-kvt-su')
     }
 
     if (
         pathname === '/blog/categories/233' &&
         searchParams.get('per_page') === '9'
     ) {
-        return NextResponse.redirect(
-            new URL('/blog/categories/napolnenie', request.url),
-            308
-        )
+        return redirectWithoutQuery('/blog/categories/napolnenie')
     }
 
     if (
@@ -103,20 +86,14 @@ export function middleware(request: NextRequest) {
         searchParams.get('category') === 'Все категории' &&
         searchParams.get('categoryId') === 'all'
     ) {
-        return NextResponse.redirect(
-            new URL('/blog/categories/all', request.url),
-            308
-        )
+        return redirectWithoutQuery('/blog/categories/all')
     }
 
     if (
         pathname === '/blog/categories/261' &&
         searchParams.get('per_page') === '9'
     ) {
-        return NextResponse.redirect(
-            new URL('/blog/categories/iskusstvennyj-intelekt', request.url),
-            308
-        )
+        return redirectWithoutQuery('/blog/categories/iskusstvennyj-intelekt')
     }
 
     if (
@@ -125,14 +102,28 @@ export function middleware(request: NextRequest) {
         searchParams.get('category') === 'undefined' &&
         searchParams.get('categoryId') === 'undefined'
     ) {
-        return NextResponse.redirect(
-            new URL('/product/parser-dok-ua', request.url),
-            308
-        )
+        return redirectWithoutQuery('/product/parser-dok-ua')
     }
 
+    // Удаляем query параметры с любых конечных URL
+    /*const endpointPaths = [
+        '/blog/categories/iskusstvennyj-intelekt',
+        '/blog/categories/napolnenie',
+        '/blog/categories/all',
+        '/product/parser-es-auto-ru',
+        '/product/parser-kazanexpress-ru',
+        '/product/parsing-deal-by',
+        '/product/parser-ecoyurus-ru',
+        '/product/parser-kvt-su',
+        '/product/parser-dok-ua'
+    ]
+
+    if (endpointPaths.includes(pathname) && searchParams.toString()) {
+        return redirectWithoutQuery(pathname)
+    }*/
+
     // Проверка cookie
-    const hasCookie = request.cookies.has('pstoken')
+    /*const hasCookie = request.cookies.has('pstoken')
     if (!hasCookie) {
         return NextResponse.redirect(new URL('/auth', request.url))
     }
@@ -143,7 +134,7 @@ export function middleware(request: NextRequest) {
     if (referer) {
         response.cookies.set('previous-url', referer)
     }
-    return response
+    return response*/
 }
 
 export const config = {
@@ -152,5 +143,6 @@ export const config = {
         '/catalogSearch/:path*',
         '/blog/tags/:path*',
         '/blog/categories/:path*',
+
     ],
 }
