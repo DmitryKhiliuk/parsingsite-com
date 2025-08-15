@@ -21,8 +21,6 @@ Disallow: /wlwmanifest.xml     # xml-файл манифеста Windows Live Wr
 Disallow: /xmlrpc.php          # файл WordPress API
 Disallow: /*utm_*=             # ссылки с utm-метками
 Disallow: /*openstat=          # ссылки с метками openstat
-
-User-agent: *                  # общие правила для роботов всех поисковых систем
 Allow: */uploads               # открываем папку с файлами uploads
 Allow: /*.js$                  # открываем файлы скриптов js
 Allow: /*.css$                 # открываем файлы css
@@ -32,7 +30,6 @@ Allow: /*.jpeg$                # разрешаем индексировать �
 Allow: /*.gif$                 # разрешаем индексировать гифки
 Allow: /wp-admin/admin-ajax.php # разрешаем ajax
 
-User-agent: Yandex				#  правила только для Yandex
 Clean-param: etext
 Clean-param: per_page
 Clean-param: _ym_status-check 
@@ -66,6 +63,5 @@ Clean-param: per_page /blog/tags/captcha
 Clean-param: per_page /blog/tags/parsing-dannyh
 Clean-param: per_page /blog/tags/wildberries-bot
 
-User-agent: *                  # общие правила для роботов всех поисковых систем
 Sitemap: https://parsingsite.ru/sitemap.xml
 Host: https://parsingsite.ru
