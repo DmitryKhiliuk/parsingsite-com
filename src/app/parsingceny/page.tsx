@@ -147,7 +147,7 @@ const Price = async () => {
                             <div className={styles.infoDesc}>Парсинг цена, складывается: из часа работы программиста и
                                 проект-менеджера
                             </div>
-                            <div className={styles.infoPrice}><Htag tag={'h7'}>{`Час работы ${data.price_work}₽`}</Htag></div>
+                            <div className={styles.infoPrice}><Htag tag={'h7'}>{`Час работы ${data.price_work}`}</Htag></div>
                         </div>
 
                     </div>
