@@ -76,8 +76,8 @@ const Footer = () => {
                             return <li key={el} className={styles.item}><Link href={'#'}>{el}</Link></li>
                         })}
                     </ol>
-                    <div ><WarningCookies text={'Политика конфиденциальности'}/></div>
-                    <div ><WarningCookies text={'Договор-оферта'} type={'contract'}/></div>
+                    <div style={{marginTop: 10}}><WarningCookies text={'Политика конфиденциальности'}/></div>
+                    <div style={{marginTop: 10}}><WarningCookies text={'Договор-оферта'} type={'contract'}/></div>
                     <div className={styles.link}>
                         <Link href={CONTACTS}><Htag tag={'link'}>Написать нам</Htag></Link>
                     </div>
