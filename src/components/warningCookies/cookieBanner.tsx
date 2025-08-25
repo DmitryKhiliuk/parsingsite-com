@@ -1,3 +1,4 @@
+// Компонент CookieBanner: баннер для согласия на использование cookies
 'use client'
 import React, {useEffect, useRef, useState} from 'react';
 import {Button} from "primereact/button";
@@ -11,6 +12,7 @@ const CookieBanner = () => {
     const [showBanner, setShowBanner] = useState(false);
     const [isDesktop, setIsDesktop] = useState(false);
 
+    // Определяем тип устройства (десктоп/мобильный)
     useEffect(() => {
         const checkScreenSize = () => {
             setIsDesktop(window.innerWidth > 1400);
@@ -22,6 +24,7 @@ const CookieBanner = () => {
         return () => window.removeEventListener('resize', checkScreenSize);
     }, []);
 
+    // Логика показа баннера: сразу для десктопа, с задержкой для мобильных
     useEffect(() => {
         const saved = getCookie('cookieConsent');
         if (saved === undefined) {
@@ -39,12 +42,14 @@ const CookieBanner = () => {
         }
     }, [isDesktop]);
 
+    // Показываем toast при появлении баннера
     useEffect(() => {
         if (showBanner) {
             showCookieToast();
         }
     }, [showBanner]); // eslint-disable-line react-hooks/exhaustive-deps
 
+    // Функция показа toast
     const showCookieToast = () => {
         // Очищаем предыдущие тосты перед показом нового
         toast.current?.clear();

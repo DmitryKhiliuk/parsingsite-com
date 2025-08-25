@@ -1,3 +1,4 @@
+// Главный layout приложения. Здесь подключаются глобальные стили, шрифты, провайдеры и основные компоненты интерфейса.
 import * as React from "react";
 import {Suspense} from "react";
 import type {Metadata} from "next";
@@ -8,14 +9,14 @@ import {PrimeReactProvider} from "primereact/api";
 import styles from './page.module.sass'
 import ThemeLoader from "@/utils/ThemeLoader";
 
-
-
-
+// Подключение шрифта Manrope
 const manrope = Manrope({
   subsets: ['latin', 'cyrillic'],
   weight: ['200', '400', '600', '800'],
   display: 'swap'
 })
+
+// Ленивое подключение основных компонентов
 const Header = React.lazy(() => import("@/app/_header/header"));
 const Footer = React.lazy(() => import("@/app/_footer/footer"));
 const Messenger = React.lazy(() => import("@/components/messenger/messenger"));
@@ -24,37 +25,43 @@ const Metrika1 = React.lazy(() => import("@/utils/metrika1"));
 const NextTopLoader = React.lazy(() => import("nextjs-toploader"));
 const CookieBanner = React.lazy(() => import("@/components/warningCookies/cookieBanner"));
 
+// Метаданные для SEO
 export const metadata: Metadata = {
   title: "Парсер сайтов, товаров, данных в Excel CSV JSON",
   description: "Ищете парсер сайтов для сбора данных или товаров с сайтов конкурентов? Закажите парсинг сайтов в таблицу Ексель, CSV JSON у нас со скидкой!",
 };
 
+// Основная функция layout, оборачивает все страницы приложения
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
 
-
     return (
         <html lang="ru">
             <body className={manrope.className}>
+                {/* Провайдер PrimeReact для UI-библиотеки */}
                 <PrimeReactProvider >
+                    {/* Баннер cookies, лениво загружается */}
                     <Suspense fallback={<div>loading</div>}><CookieBanner /></Suspense>
+                    {/* Загрузка темы */}
                     <ThemeLoader />
+                    {/* Метрика Яндекс, лениво загружается */}
                     <Suspense><Metrika1 /></Suspense>
-                    {/*<div className={styles.wrapper}>
-                        <Background/>
-                    </div>*/}
+                    {/* Мессенджер, лениво загружается */}
                     <div className={styles.messenger}>
                         <Suspense fallback={<div>loading</div>}><Messenger/></Suspense>
                     </div>
+                    {/* Кнопка быстрого набора, лениво загружается */}
                     <div className={styles.dial}>
                         <Suspense fallback={<div>loading</div>}><Dial/></Suspense>
                     </div>
+                    {/* Шапка сайта, лениво загружается */}
                     <Suspense fallback={'<div>Загрузка...</div>'}>
                         <Header/>
                     </Suspense>
+                    {/* Лоадер для переходов между страницами */}
                     <NextTopLoader
                         color='#279400'
                         initialPosition={0.08}
@@ -70,7 +77,9 @@ export default function RootLayout({
                         zIndex={1600}
                         showAtBottom={false}
                     />
+                    {/* Контент страницы */}
                     {children}
+                    {/* Подвал сайта, лениво загружается */}
                     <Suspense fallback={'<div>loading</div>'}>
                         <Footer/>
                     </Suspense>

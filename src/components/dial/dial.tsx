@@ -1,3 +1,4 @@
+// Компонент Dial: кнопка быстрого набора с анимацией и переходами к мессенджерам
 'use client'
 import React from 'react';
 import styles from './dial.module.sass'
@@ -7,6 +8,7 @@ import {MenuItem} from "primereact/menuitem";
 import Image from "next/image";
 import {addressForMessenger} from "@/data/address";
 
+// Иконка для открытия SpeedDial
 const iconShow = <Image
         src={'/icons/dialIcon.svg'}
         width={24}
@@ -16,6 +18,7 @@ const iconShow = <Image
         priority={true}
     />
 
+// Иконка для закрытия SpeedDial
 const iconClose = <Image
     src={'/icons/closeWhite.svg'}
     width={24}
@@ -26,30 +29,27 @@ const iconClose = <Image
 />
 
 const Dial = () => {
-
+    // Формируем список пунктов для SpeedDial из адресов мессенджеров
     const items:MenuItem[] = []
-
-        addressForMessenger.forEach((el) => {
-        {
-            items.push({
-                label: el.name,
-                icon: <Image
-                    src={el.src}
-                    width={24}
-                    height={24}
-                    alt={el.name}
-                    className={styles.img}
-                    priority={true}
-                />,
-                command: () => {
-                    window.location.href = el.href
-                }
-            })
-        }
+    addressForMessenger.forEach((el) => {
+        items.push({
+            label: el.name,
+            icon: <Image
+                src={el.src}
+                width={24}
+                height={24}
+                alt={el.name}
+                className={styles.img}
+                priority={true}
+            />, // Иконка мессенджера
+            command: () => {
+                window.location.href = el.href // Переход по ссылке
+            }
+        })
     })
 
+    // Пример дополнительных пунктов (не используется)
     const items1: MenuItem[] = [
-
         {
             label: 'Add',
             icon: 'pi pi-pencil',
@@ -87,6 +87,7 @@ const Dial = () => {
 
     return (
         <div style={{cursor: 'none'}}>
+            {/* SpeedDial с анимацией и переходами */}
             <SpeedDial model={items}
                        direction="up"
                        buttonClassName={styles.button}
@@ -95,6 +96,7 @@ const Dial = () => {
                        buttonStyle={{background: 'sec'}}
                        style={{right: -56, bottom: -56, display: 'flex'}}
                        rotateAnimation={true}/>
+            {/* Анимация пульсации вокруг кнопки */}
             <div className={styles.pulse} style={{animationDelay: '-3s'}}></div>
             <div className={styles.pulse} style={{animationDelay: '-2s'}}></div>
             <div className={styles.pulse} style={{animationDelay: '-1s'}}></div>
