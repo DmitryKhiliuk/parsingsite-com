@@ -79,25 +79,27 @@ async function getPricePage() {
                       }
                     }`
 
+    // Получаем данные страницы с сервера (WordPress GraphQL)
     const response = await fetch(url, {
         cache: 'no-cache',
         headers: {
             Authorization: headers['Authorization'],
             "Content-Type": "application/json"
-
         },
         method: "POST",
         body: JSON.stringify({
             query
         }),
-
     })
 
+    // Преобразуем ответ в JSON
     const res = await response.json();
 
+    // Возвращаем первую найденную страницу
     return res.data.pages.nodes[0];
 }
 
+// Генерируем SEO-метаданные для страницы "Цены"
 export async function generateMetadata(): Promise<Metadata> {
     const dataPage = await getDataPage();
     const seo = dataPage[0].acf.seo;
@@ -112,11 +114,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const Price = async () => {
-
+    // Получаем данные страницы с сервера
     const dataPage = await getDataPage()
     const data = await dataPage[0].acf
 
-
+    // Формируем массив предложений из блока данных
     const offers = Object.values(data.block_1)
     const dataOffers: any = offers.map((offer: any) => {
         return {title: offer.title, data: Object.values(offer.services)}

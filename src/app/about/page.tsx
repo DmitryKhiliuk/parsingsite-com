@@ -62,14 +62,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 
 const About = async () => {
-
+    // Получаем данные страницы "О нас" с сервера
     const dataPage = await getDataPage()
+    // Извлекаем объект данных из ответа
     const data = dataPage[0].acf
 
     return (
         <div className={styles.main}>
+            {/* Верхний блок с заголовком, описанием, кнопкой и видео */}
             <section className={styles.topSection}>
                 <div className={styles.container}>
+                    {/* Хлебные крошки для навигации */}
                     <div className={styles.crumbs}><BreadCrumbs data={crumbs}/></div>
                     <div className={styles.titleBox}>
                         <div className={styles.title}><Htag tag={'h1'}>{data.title}</Htag></div>
@@ -77,6 +80,7 @@ const About = async () => {
                             <div className={styles.titleDesc}>
                                 {data.description}
                             </div>
+                            {/* Кнопка для перехода к заявке */}
                             <Link href={CONTACTS} className={styles.titleButton}>
                                 <ButtonComponent apperance={'secondary'} type={'submit'} size={'large'}>
                                     <Htag tag={'link'}>Оставить заявку</Htag>
@@ -84,15 +88,19 @@ const About = async () => {
                             </Link>
                         </div>
                     </div>
+                    {/* Видео-блок */}
                     <div className={styles.video}>
                         <VideoComponent/>
                     </div>
                 </div>
             </section>
+            {/* Блок с карточками преимуществ и слайдером */}
             <section className={styles.secondSection}>
                 <CarouselComponent data={Object.values(data.block_1.cards)} title={data.block_1.sub_title} comp={'about'}/>
             </section>
+            {/* Блок с цифрами/статистикой */}
             <Numbers version={'black'} data={data.stata}/>
+            {/* Блок "Почему с нами?" с карточками и кнопкой */}
             <section className={styles.whyUns}>
                 <div className={styles.whyTitleBox}>
                     <Htag tag={'h2'}>Почему с нами?</Htag>
@@ -103,11 +111,13 @@ const About = async () => {
                     </Link>
                 </div>
                 <div className={styles.cards}>
+                    {/* Карточки преимуществ */}
                     {Object.values(data.block_2.cards).map((el:any) => {
                         return <ArtCard key={el.id} id={el.id} title={el.title} url={el.url}
                                         description={el.description} type={'about'}/>
                     })}
                 </div>
+                {/* Слайдер преимуществ */}
                 <div className={styles.slider}>
                     <CarouselComponent data={Object.values(data.block_2.cards)} comp={'artCard'}/>
                 </div>

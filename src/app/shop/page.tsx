@@ -1,18 +1,15 @@
+/*Страница каталога с выбором всех категорий*/
 import React from 'react';
 import {Metadata} from "next";
-import {AI, CATALOG, HOST, MAIN, OLD_URL, URL, WP} from "@/const/routes";
+import {CATALOG, HOST, MAIN, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import styles from '../product-category/[slug]/products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
-import Link from "next/link";
-import {ButtonComponent} from "@/components/button";
 import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 import {ProductCard} from "@/components/productCard";
 import {CrumbsType} from "@/types/types";
 import {PaginationComp} from "@/components/paginationComp";
-import {log} from "node:util";
-import to = gsap.to;
 
 let totalPages: string | null = ''
 
@@ -39,7 +36,7 @@ async function getDataRest(page: string = '1'){
     return response.json()
 }
 
-
+/*seo*/
 async function getDataPage() {
 
     const url = `${WP}/seocat?acf_format=standard`
@@ -62,7 +59,7 @@ async function getDataPage() {
     })
     return response.json()
 }
-
+// Генерация SEO-метаданных для страницы
 export async function generateMetadata(): Promise<Metadata> {
     const dataPage = await getDataPage();
     const seo = dataPage[0].acf.catalog;
@@ -79,9 +76,10 @@ const Page = async ({searchParams}: {
     searchParams: { [key: string]: string }
 }) => {
 
-
+    // Получаем данные каталога с сервера, учитываем пагинацию
     const test = await getDataRest(searchParams.page)
 
+    // Формируем хлебные крошки для навигации
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Каталог', url: ''},
@@ -89,6 +87,7 @@ const Page = async ({searchParams}: {
 
     return (
         <>
+            {/* Если есть товары, отображаем каталог */}
             {test.length ? <div className={styles.main}>
                     <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                     <div className={styles.topPanel}>
@@ -96,8 +95,10 @@ const Page = async ({searchParams}: {
                             <div className={styles.title}><Htag tag={'h1'}>Каталог</Htag></div>
                         </div>
                     </div>
+                    {/* Меню каталога */}
                     <CatalogMenu type={'catalog'}/>
                     <div className={styles.cards}>
+                        {/* Выводим карточки товаров */}
                         {test.map((el: any) => {
                             if (el.images[0].src) {
                                 return <ProductCard key={el.databaseId}
@@ -112,13 +113,15 @@ const Page = async ({searchParams}: {
 
                         })}
                     </div>
+                    {/* Пагинация, если есть несколько страниц */}
                     {test[1] && totalPages && <div className={styles.button}>
                         <PaginationComp totalPages={totalPages}/>
                     </div>}
 
                 </div>
                 : <Htag tag={'h6'}>404</Htag>}
-            </>
+            {/* Если нет товаров, показываем 404 */}
+        </>
     );
 };
 

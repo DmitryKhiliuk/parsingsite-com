@@ -1,17 +1,12 @@
 'use client'
-import {Htag} from "@/components/Htag";
-import {InputText} from "primereact/inputtext";
-import {ButtonComponent} from "@/components/button";
 import React, {useEffect, useRef, useState} from "react";
 import useSWRMutation from "swr/mutation";
-import {AUTH, MAINPROF, PRIVATE, PROFILE, REG, REGISTRATION, TOKEN} from "@/const/routes";
+import {MAINPROF, PRIVATE, REG, TOKEN} from "@/const/routes";
 import {SubmitHandler, useForm} from "react-hook-form";
 import {Toast} from "primereact/toast";
 import {getCookie, setCookie} from "cookies-next";
 import styles from '../auth/auth.module.sass'
-import {ProgressSpinner} from "primereact/progressspinner";
 import {useRouter} from "next/navigation";
-import Link from "next/link";
 
 
 type Inputs = {
@@ -37,6 +32,7 @@ const Auth = () => {
     const token = getCookie('pstoken');
     const [loading, setLoading] = useState(false)
     /*-------------------------------------------------------------------------------------------------------*/
+    // Проверяем токен при изменении triggerHook
     async function isValidate(url) {
         const res = await fetch(url, {
             method: 'POST',
@@ -57,35 +53,35 @@ const Auth = () => {
         triggerHook.trigger()
     },[triggerHook])
 
+    // Функция авторизации пользователя
     async function isAuth(url, { arg }: { arg: any}) {
         setLoading(true)
         const res = await fetch(url, {
             method: 'POST',
             body: JSON.stringify(arg),
             headers: {
-                //Authorization: `Bearer ${arg}`
                "Content-Type": "application/json"
             }
         })
         const data = await res.json()
         if (res.ok) {
-
             setLoading(false)
-            showSuccess()
-            router.push(PRIVATE)
+            showSuccess() // Показываем toast об успешной авторизации
+            router.push(PRIVATE) // Перенаправляем в личный кабинет
         }
         else {
             setLoading(false)
-            showError(data.message)
+            showError(data.message) // Показываем ошибку
         }
-        setCookie('pstoken', data.token)
+        setCookie('pstoken', data.token) // Сохраняем токен
         return data
     }
 
+    // Хук для авторизации
     const triggerAuth = useSWRMutation(TOKEN, isAuth)
 
-
     /*-------------------------------------------------------------------------------------------------------*/
+    // Функция регистрации пользователя
     async function isReg(url, { arg }: { arg: any}) {
         setLoading(true)
         const res = await fetch(url, {
@@ -98,13 +94,13 @@ const Auth = () => {
         const data = await res.json()
         if (res.ok) {
             setLoading(false)
-            showSuccess()
+            showSuccess() // Показываем toast об успешной регистрации
             //router.push(PRIVATE)
-            triggerAuth.trigger(arg)
+            triggerAuth.trigger(arg) // После регистрации сразу авторизуем
         }
         else {
             setLoading(false)
-            showError(data.error_description)
+            showError(data.error_description) // Показываем ошибку
         }
         return data
     }

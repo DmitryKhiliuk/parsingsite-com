@@ -28,6 +28,7 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
 
     //const [menu, setMenu] = useState(false)
 
+    // Формируем массив с основными данными профиля для отображения
     const mainDataProfile = [
         {title: 'Дата регистрации:', value: dayjs(data.registered_date).format('YYYY-MM-DD HH:mm')},
         /*{title: 'Пользователь:', value: data.roles[0]},*/
@@ -35,6 +36,7 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
         {title: 'Email:', value: data.email},
     ]
 
+    // Формируем массив с дополнительными данными профиля для отображения
     const otherDataProfile = [
         {title: 'Имя:', value: wooData.billing.first_name},
         {title: 'Фамилия:', value: wooData.billing.last_name},
@@ -48,18 +50,21 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
         {title: 'Телефон:', value: wooData.billing.phone},
         {title: 'Email:', value: wooData.billing.email},
     ]
+    // Функция для показа уведомления об успешном сохранении изменений
     const showSuccess = () => {
         toast.current?.show({severity:'success', summary: 'Success', detail:'Изменения сохранены', life: 3000});
     }
 
+    // Функция для показа уведомления об ошибке
     const showError = () => {
         toast.current?.show({severity:'error', summary: 'Error', detail:'Произошла ошибка', life: 3000});
     }
+    // Получаем токен пользователя из cookie
     const token = getCookie('pstoken');
 
-
-
+    // Функция для смены фото профиля пользователя
     async function changePhoto(url, { arg }: { arg: any}) {
+        // Отправляем файл на сервер для загрузки
         const res = await fetch(url, {
             method: 'POST',
             body: arg,
@@ -67,7 +72,9 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
                 Authorization: `Bearer ${token}`,
             }
         })
+        // Получаем ответ с id медиафайла
         const mediaResponse = await res.json()
+        // Отправляем запрос на смену фото профиля с новым media_id
         const response = await fetch(`http://wp.parsingsite.ru/wp-json/mpp/v2/profile-image/change?user_id=${data.id}&media_id=${mediaResponse.id}`, {
             method: 'POST',
             body: arg,
@@ -75,10 +82,12 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
                 Authorization: `Bearer ${token}`,
             }
         })
+        // Если загрузка успешна, показываем уведомление и обновляем страницу
         if (res.ok) {
             showSuccess()
             location.reload()
         }
+        // В случае ошибки показываем уведомление об ошибке
         else showError()
         return res
     }
@@ -183,4 +192,3 @@ export const ProfileContent = ({data, wooData}:ProfileContentPropsType) => {
         </div>
     );
 };
-

@@ -62,34 +62,43 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const Contacts = async () => {
 
+    // Получаем данные страницы контактов с сервера
     const dataPage = await getDataPage()
+    // Извлекаем объект данных из ответа
     const data = await dataPage[0].acf
 
     return (
         <div className={styles.container}>
             <div className={styles.crumbs}>
+                {/* Хлебные крошки для навигации */}
                 <BreadCrumbs data={crumbs}/>
             </div>
+            {/* Заголовок страницы */}
             <Htag tag={'h1'}>Контакты</Htag>
             <div className={styles.content}>
                 <div className={styles.contacts}>
                     <div className={styles.title}>
+                        {/* Заголовок блока контактов */}
                         <Htag tag={'h6'}>{data.title}</Htag>
                     </div>
                     <div className={styles.contactTable}>
+                        {/* Блок с почтой */}
                         <div className={styles.item}>
                             <div className={styles.itemTitle}><Htag tag={'h7'}>ПОЧТА</Htag></div>
                             <Link href={"mailto:info@parsingsite.ru"} className={styles.itemText}>{data.email}</Link>
                         </div>
+                        {/* Блок с названием компании */}
                         <div className={styles.item}>
                             <div className={styles.itemTitle}><Htag tag={'h7'}>НАЗВАНИЕ</Htag></div>
                             <div className={styles.itemText}>{data.name}</div>
                         </div>
+                        {/* Блок с адресами */}
                         <div className={styles.item}>
                             <div className={styles.itemTitle}><Htag tag={'h7'}>АДРЕС</Htag></div>
                             <div className={styles.itemText}>{data.address_ru}</div>
                             <div className={styles.itemText}>{data.address_by}</div>
                         </div>
+                        {/* Блок с телефонами */}
                         <div className={styles.item}>
                             <div className={styles.itemTitle}><Htag tag={'h7'}>ТЕЛЕФОН</Htag></div>
                             <div className={styles.itemText}>
@@ -99,13 +108,16 @@ const Contacts = async () => {
                                 <Link href={'tel:+375(29) 377-88-53'} >{data.phone_by}</Link>
                             </div>
                         </div>
+                        {/* Блок с УНП */}
                         <div className={styles.item}>
                             <div className={styles.itemTitle}><Htag tag={'h7'}>УНП</Htag></div>
                             <div className={styles.itemText}>{data.unp}</div>
                         </div>
+                        {/* Блок с мессенджерами */}
                         <div className={styles.item}>
                             <div className={styles.itemTitle}><Htag tag={'h7'}>МЕССЕНДЖЕРЫ</Htag></div>
                             <div className={styles.messages}>
+                                {/* Ссылки на мессенджеры */}
                                 <Link href={data.messengers.instagram} target="_blank"><Instagram className={styles.img}/></Link>
                                 <Link href={data.messengers.facebook} target="_blank"><Facebook className={styles.img}/></Link>
                                 <Link href={data.messengers.whatsapp} target="_blank"><Whatsapp className={styles.img}/></Link>

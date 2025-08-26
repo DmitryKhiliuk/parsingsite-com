@@ -38,6 +38,7 @@ export const SidePanelCases = async () => {
         let cat = categoryMap.get(category.slug);
 
         if (!cat) {
+            // Если категории ещё нет в Map — создаём новую
             cat = {
                 name: category.name,
                 slug: category.slug,
@@ -50,11 +51,12 @@ export const SidePanelCases = async () => {
         // Увеличиваем счётчик категории
         cat.count++;
 
-        // Если есть валидная подкатегория — добавляем её
+        // Если есть валидная подкатегория — добавляем её в Map
         if (subCategory?.slug && subCategory?.name) {
             let subCat = cat.subMap.get(subCategory.slug);
 
             if (!subCat) {
+                // Если подкатегории ещё нет — создаём новую
                 subCat = {
                     name: subCategory.name,
                     slug: subCategory.slug,
@@ -63,11 +65,12 @@ export const SidePanelCases = async () => {
                 cat.subMap.set(subCategory.slug, subCat);
             }
 
+            // Увеличиваем счётчик подкатегории
             subCat.count++;
         }
     }
 
-    // Преобразуем Map в массив
+    // Преобразуем Map категорий в массив для рендера
     const categories: Category[] = Array.from(categoryMap.values()).map((cat) => ({
         name: cat.name,
         slug: cat.slug,
@@ -75,6 +78,7 @@ export const SidePanelCases = async () => {
         subCategories: Array.from(cat.subMap.values())
     }));
 
+    // Рендерим аккордеон с категориями и подкатегориями
     return (
         <Accordion className={styles.main} multiple activeIndex={[0]}>
             <AccordionTab
@@ -85,6 +89,7 @@ export const SidePanelCases = async () => {
                 }
             >
                 <nav className={styles.categoryList}>
+                    {/* Ссылка на все категории */}
                     <div className={styles.item}>
                         <LinkComp name="Все категории" href={`${CASES}/categories/all`} />
                     </div>
@@ -148,5 +153,3 @@ export const SidePanelCases = async () => {
         </Accordion>
     );
 };
-
-

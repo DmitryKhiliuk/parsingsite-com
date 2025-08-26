@@ -23,12 +23,13 @@ dayjs.locale('ru')
 
 export const ArticlePage = async ({id, previous}:ArticlePagePropsType) => {
 
+    // Получаем пост по id
     const post = await getPost(id)
 
+    // Формируем HTML для заголовка статьи
     const htmlTitle = <div dangerouslySetInnerHTML={{ __html: post[0].title.rendered }}/>
 
-
-
+    // Формируем массив хлебных крошек для навигации
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Блог', url: previous || BLOG},
@@ -39,10 +40,12 @@ export const ArticlePage = async ({id, previous}:ArticlePagePropsType) => {
         <article className={styles.main}>
             <div className={styles.container}>
                 <div className={styles.crumbs}>
+                    {/* Хлебные крошки */}
                     <BreadCrumbs data={crumbs}/>
                 </div>
                 <div className={styles.datePost}>
                     <div className={styles.dateItem}>
+                        {/* Иконка календаря и дата публикации */}
                         <Image
                             src={'/calendar-02.svg'}
                             width={24}
@@ -54,6 +57,7 @@ export const ArticlePage = async ({id, previous}:ArticlePagePropsType) => {
                         <p>{dayjs(post.date).format('DD MMMM YYYY, hh:mm')}</p>
                     </div>
                     <div className={styles.dateItem}>
+                        {/* Иконка часов (время публикации) */}
                         <Image
                             src={'/clock-01.svg'}
                             width={24}
@@ -94,4 +98,3 @@ export const ArticlePage = async ({id, previous}:ArticlePagePropsType) => {
         </article>
     );
 };
-

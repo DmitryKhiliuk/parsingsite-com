@@ -129,29 +129,40 @@ export async function generateMetadata({params}:{params: {slug: string}}): Promi
 
 const Page = async ({params}:{params: {slug: string}}) => {
 
+    // Получаем массив товаров по slug
     const products = await getProduct(params.slug)
+    // Берём первый товар из массива
     const product = products[0]
+    // Получаем отзывы для текущего товара
     const reviews = await getReviews(product.id)
 
+    // Получаем предыдущий URL для хлебных крошек (если есть)
     const headersList = headers();
     const previousUrl = headersList.get('referer') || null;
+    // Формируем хлебные крошки для навигации
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Каталог', url: previousUrl || CATALOG},
         {label: product.name, url: ''},
     ]
 
+    // Формируем HTML для короткого описания и полного описания товара
     const htmlText = <div dangerouslySetInnerHTML={{ __html: product.short_description }}/>
     const htmlDesc = <div dangerouslySetInnerHTML={{ __html: product.description }}/>
+    // Собираем массив категорий товара
     const categories: {name: string, id: string}[] = []
     product.categories.forEach((el) => categories.push({name: el.name, id: el.id}))
+    // Собираем массив тегов товара
     const tags: {name: string, id: string}[] = []
     product.tags.forEach((el) => tags.push({name: el.name, id: el.id}))
 
+    // Получаем связанные товары (related) и upsell (рекомендуемые) — максимум 4
     const related = product.related_ids.slice(0,4)
     const upsell = product.upsell_ids.slice(0,4)
 
+    // Если категория — автокаталог, получаем доп. контент автокаталога
     const autoContent = categories[0]?.name === AUTOCATALOG && await getAutoCatalog()
+    // Фильтруем данные автокаталога по бренду товара
     // @ts-ignore
     const auto: any = autoContent[0]?.acf && Object.values(Object.values(autoContent[0]?.acf)[0]).filter((el: any) => {
         return el.brand === product.name
@@ -207,6 +218,7 @@ const Page = async ({params}:{params: {slug: string}}) => {
                                             </div>
                                         </div>
                                         <div className={styles.buttons}>
+                                            {/* Кнопка для скачивания примера, если есть файл */}
                                             {
                                                 product.downloads.length ?
                                                 <Link href={product.downloads[0].file} download={true}
@@ -217,6 +229,7 @@ const Page = async ({params}:{params: {slug: string}}) => {
                                                 </Link> : <div></div>
                                             }
 
+                                            {/* Форма заказа парсинга для текущего товара */}
                                             <div className={styles.buttonForm}>
                                                 <FormMenu productName={product.name}/>
                                             </div>
@@ -231,10 +244,12 @@ const Page = async ({params}:{params: {slug: string}}) => {
                             </div>
                             <div className={styles.pages}>
                                 <TabView>
+                                    {/* Вкладка с описанием товара */}
                                     <TabPanel header="Описание">
                                         <article className={styles.text}>
                                             {htmlDesc}
                                         </article>
+                                        {/* Если категория автокаталог, выводим таблицы и статью */}
                                         {
                                             categories[0]?.name === AUTOCATALOG &&
                                             <div className={styles.cards}>
@@ -247,6 +262,7 @@ const Page = async ({params}:{params: {slug: string}}) => {
                                             {htmlArticle}
                                         </article>}
                                     </TabPanel>
+                                    {/* Вкладка с отзывами */}
                                     <TabPanel header={`Отзывы(${reviews.length})`}>
                                         <div className={styles.reviews}>
                                             {

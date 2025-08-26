@@ -7,12 +7,12 @@ import {headers} from "next/headers";
 import {getPost} from "@/requests/blog/forBlog";
 
 
-
-
+// Генерируем SEO-метаданные для страницы поста блога
 export async function generateMetadata({params, searchParams}: {
     params: { id: string },
     searchParams: { type: string, category: string, categoryId: string }
 }): Promise<Metadata> {
+    // Получаем данные поста по id
     const blog = await getPost(params.id)
     return {
         title: blog[0].yoast_head_json.title,
@@ -23,12 +23,15 @@ export async function generateMetadata({params, searchParams}: {
     }
 }
 
+// Основной компонент страницы поста блога
 const Page = ({params, searchParams}: {
     params: { id: string },
     searchParams: { type: string, category: string, categoryId: string }
 }) => {
+    // Получаем предыдущий URL для хлебных крошек (если есть)
     const headersList = headers();
     const previousUrl = headersList.get('referer') || null;
+    // Рендерим компонент ArticlePage с передачей предыдущего URL и id поста
     return (
         <div>
             <ArticlePage previous={previousUrl} id={params.id}/>

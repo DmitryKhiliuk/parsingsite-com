@@ -37,6 +37,7 @@ const Auth = () => {
     const token = getCookie('pstoken');
     const [loading, setLoading] = useState(false)
     /*-------------------------------------------------------------------------------------------------------*/
+    // Функция для валидации токена пользователя
     async function isValidate(url) {
         const res = await fetch(url, {
             method: 'POST',
@@ -46,18 +47,22 @@ const Auth = () => {
             }
         })
         const data = await res.json()
+        // Если токен валиден, перенаправляем пользователя в профиль
         if(data.data.status === 200) {
             router.push(MAINPROF)
         }
         return data
     }
+    // Хук для вызова валидации токена
     const triggerHook = useSWRMutation(`${TOKEN}/validate`, isValidate)
 
     useEffect(() => {
+        // Проверяем токен при изменении triggerHook
         triggerHook.trigger()
     },[triggerHook])
 
     /*-------------------------------------------------------------------------------------------------------*/
+    // Функция авторизации пользователя
     async function isAuth(url, { arg }: { arg: any}) {
         setLoading(true)
         const res = await fetch(url, {
@@ -69,8 +74,8 @@ const Auth = () => {
             }
         })
         const data = await res.json()
+        // Если авторизация успешна, показываем уведомление и перенаправляем в личный кабинет
         if (res.ok) {
-
             setLoading(false)
             showSuccess()
             router.push(PRIVATE)
@@ -79,10 +84,12 @@ const Auth = () => {
             setLoading(false)
             showError(data.message)
         }
+        // Сохраняем токен пользователя
         setCookie('pstoken', data.token)
         return data
     }
 
+    // Хук для вызова авторизации
     const { trigger } = useSWRMutation(TOKEN, isAuth)
 
     const {

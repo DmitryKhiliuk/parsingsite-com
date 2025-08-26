@@ -67,9 +67,12 @@ export const Recomend = async ({id, related, unsell}: RecomendPropsType) => {
 
     return (
         <div>
+            {/* Заголовок для блока рекомендуемых товаров */}
             <div className={styles.title}><Htag tag={'h2'}>Похожие товары</Htag></div>
+            {/* Блок рекомендуемых товаров для десктопа */}
             <div className={styles.products}>
                 {recProducts.map((el, index) => {
+                    // Проверяем наличие изображения и выводим карточку товара
                     if (el.image.sourceUrl) {
                         return <ProductCard key={el.databaseId}
                                                     id={el.databaseId}
@@ -82,12 +85,16 @@ export const Recomend = async ({id, related, unsell}: RecomendPropsType) => {
                     }
                 })}
             </div>
+            {/* Блок рекомендуемых товаров для мобильных устройств (карусель) */}
             <div className={styles.mobile}>
                 <CarouselComponent data={recProducts} comp={'productCard'}/>
             </div>
+            {/* Заголовок для блока похожих товаров */}
             <div className={styles.title}><Htag tag={'h2'}>Рекомендуем посмотреть</Htag></div>
+            {/* Блок похожих товаров для десктопа */}
             <div className={styles.products}>
                 {sameProducts.map((el, index) => {
+                    // Проверяем наличие изображения и выводим карточку товара
                     if (el.image.sourceUrl) {
                         return <ProductCard key={el.databaseId}
                                                     id={el.databaseId}
@@ -101,6 +108,7 @@ export const Recomend = async ({id, related, unsell}: RecomendPropsType) => {
 
                 })}
             </div>
+            {/* Блок похожих товаров для мобильных устройств (карусель) */}
             <div className={styles.mobile}>
                 <CarouselComponent data={sameProducts} comp={'productCard'}/>
             </div>
@@ -108,4 +116,3 @@ export const Recomend = async ({id, related, unsell}: RecomendPropsType) => {
 
     );
 };
-

@@ -1,21 +1,17 @@
 import React from 'react';
-import {BLOG, CATALOG, CATEGORY, HOST, MAIN, OLD_URL, URL} from "@/const/routes";
+import {CATALOG, CATEGORY, HOST, MAIN, OLD_URL, URL} from "@/const/routes";
 import {ProductCard} from "@/components/productCard";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
 import {oauth} from "@/utils/oauth";
 import Link from "next/link";
-import {ButtonComponent} from "@/components/button";
 import type {Metadata} from "next";
 import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 import cn from "classnames";
 import Image from "next/image";
 import {CrumbsType} from "@/types/types";
 import {PaginationComp} from "@/components/paginationComp";
-import {log} from "node:util";
-
-
 
 
 async function getSecondData(slug: string) {
@@ -191,13 +187,16 @@ const Products = async ({params, searchParams}: {
     searchParams: { [key: string]: string }
 }) => {
 
+    // Получаем список категорий для отображения
     const categories = await getCategories()
     console.log(categories)
+    // Находим категорию по slug из параметров
     const catForTitle = categories.find((el) => el.slug === params.slug)
+    // Получаем id категории
     const id = catForTitle.databaseId
-
+    // В зависимости от id выбираем источник данных (основной или альтернативный)
     const cat = (id !== 307 && id !== 309) ? await getData(id, searchParams.page) : await getSecondData(id)
-
+    // Формируем хлебные крошки для навигации
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Каталог', url: CATALOG},
@@ -206,6 +205,7 @@ const Products = async ({params, searchParams}: {
     console.log('totalPages', totalPages)
     return (
         <>
+            {/* Если есть товары и категория, отображаем страницу категории */}
             {cat.length &&  catForTitle ? <div className={styles.main}>
                 <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                 <div className={styles.topPanel}>
@@ -214,8 +214,10 @@ const Products = async ({params, searchParams}: {
                         <div className={styles.desc}>{catForTitle.description}</div>
                     </div>
                 </div>
+                {/* Меню каталога */}
                 <CatalogMenu type={'catalog'}/>
                 <div className={cn((id === 307 || id === 309) ? styles.autocards : styles.cards)}>
+                    {/* Выводим карточки товаров по категории */}
                     {cat&&cat.map((el) => {
                         if ((id !== 307 && id !== 309)) {
                             return <ProductCard key={el.databaseId}
@@ -248,8 +250,8 @@ const Products = async ({params, searchParams}: {
                 {(id !== 307 && id !== 309) && totalPages && +totalPages > 9  && <div className={styles.button}>
                     <PaginationComp totalPages={totalPages}/>
                 </div>}
-
             </div> : <Htag tag={'h6'}>404</Htag>}
+            {/* Если нет товаров или категории, показываем 404 */}
         </>
 
 
@@ -257,4 +259,3 @@ const Products = async ({params, searchParams}: {
 };
 
 export default Products;
-

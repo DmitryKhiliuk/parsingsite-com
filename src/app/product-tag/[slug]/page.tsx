@@ -1,5 +1,5 @@
 import React from 'react';
-import {CATALOG, CATEGORY, HOST, MAIN, OLD_URL, TAG, URL} from "@/const/routes";
+import {CATALOG, HOST, MAIN, OLD_URL, TAG, URL} from "@/const/routes";
 import {ProductCard} from "@/components/productCard";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
@@ -100,6 +100,7 @@ const Products = async ({params, searchParams}: {
     const catForTitle = await getCategory(params.slug)
     const cat = await getData(catForTitle.databaseId, searchParams.page)
 
+    // Формируем хлебные крошки для навигации по тегу
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Каталог', url: CATALOG},
@@ -108,13 +109,16 @@ const Products = async ({params, searchParams}: {
 
     return (
         <>
+            {/* Если есть товары и категория, отображаем страницу тега */}
             {cat.length && catForTitle ? <div className={styles.main}>
                 <div className={styles.topPanel}>
                     <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                     <div className={styles.title}><Htag tag={'h1'}>{catForTitle.name}</Htag></div>
                 </div>
+                {/* Меню каталога */}
                 <CatalogMenu type={'catalog'}/>
                 <div className={styles.cards}>
+                    {/* Выводим карточки товаров по тегу */}
                     {cat.map((el) => {
                         if (el.images[0].src) {
                             return <ProductCard key={el.databaseId}
@@ -130,11 +134,13 @@ const Products = async ({params, searchParams}: {
 
                     })}
                 </div>
+                {/* Пагинация, если товаров больше 9 */}
                 {cat && totalPages && +totalPages > 9  && <div className={styles.button}>
                     <PaginationComp totalPages={totalPages}/>
                 </div>}
 
             </div> : <Htag tag={'h6'}>404</Htag>}
+            {/* Если нет товаров или категории, показываем 404 */}
         </>
 
 
@@ -142,4 +148,3 @@ const Products = async ({params, searchParams}: {
 };
 
 export default Products;
-

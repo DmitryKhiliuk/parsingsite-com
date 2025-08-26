@@ -9,24 +9,32 @@ import {getDataItemPageForCases} from "@/requests/cases";
 
 const Page = async ({params}: { params: { slug: string } }) => {
 
+    // Получаем данные кейса по slug из параметров
     const res = await getDataItemPageForCases(params.slug)
+    // Извлекаем объект данных кейса из ответа
     const data: any = Object.values(res[0].acf.cases)[0]
 
+    // Формируем массив хлебных крошек для навигации
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Кейсы', url: `${CASES}/categories/all`},
         {label: data.short_title, url: ''},
     ]
 
+    // Формируем HTML-контент кейса для вывода на страницу
     const htmlContent = <div dangerouslySetInnerHTML={{__html: data.content}} style={{whiteSpace: "pre-line"}}/>
     return (
         <div className={styles.main}>
             <div className={styles.container}>
                 <div className={styles.crumbs}>
+                    {/* Хлебные крошки */}
                     <div><BreadCrumbs data={crumbs}/></div>
                 </div>
+                {/* Заголовок кейса */}
                 <div className={styles.title}><Htag tag={'h1'}>{data.title}</Htag></div>
+                {/* Основной контент кейса */}
                 <div className={styles.content}>{htmlContent}</div>
+                {/* Дополнительный фрейм (может быть для медиа/доп. информации) */}
                 <div className={styles.frame}></div>
             </div>
         </div>

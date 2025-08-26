@@ -1,9 +1,10 @@
+/*Главная страница*/
 import type {Metadata} from "next";
 import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {lazy, Suspense} from "react";
 
-// Lazy imports для компонентов
+// Lazy imports для компонентов главной страницы
 const MainSection = lazy(() => import("@/app/_mainSection/mainSection"));
 const OurServices = lazy(() => import("@/app/_ourServices/ourServices"));
 const ServicesDetail = lazy(() => import("@/app/_servicesDetail/servicesDetail"));
@@ -13,6 +14,8 @@ const ClientSpeaking = lazy(() => import("@/app/_clientSpeaking/clientSpeaking")
 const SectionsFaq = lazy(() => import("@/app/_sectionsFAQ/sectionsFAQ"));
 const OrderParser = lazy(() => import("@/app/_orderParser/orderParser"));
 
+
+// Получение данных для главной страницы с сервера WordPress
 async function getDataPage() {
 
     const url = `${WP}/main?acf_format=standard`
@@ -37,9 +40,10 @@ async function getDataPage() {
     return response.json()
 }
 
+// Генерация SEO-метаданных для страницы
 export async function generateMetadata(): Promise<Metadata> {
     const dataPage = await getDataPage();
-    const seo = dataPage[0].acf.seo; // Assuming seo is within acf
+    const seo = dataPage[0].acf.seo; // Предполагается, что seo находится внутри acf
     return {
         title: seo.title,
         description: seo.description,
