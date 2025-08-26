@@ -10,6 +10,8 @@ interface ServiceBodySectionPropsType {
     href: string
     data: any
 }
+
+// Компонент ServiceBodySection отвечает за вывод подробной информации об услуге
 export const ServiceBodySection = ({element, href, data}: ServiceBodySectionPropsType) => {
     return (
         <div className={styles.main}>
@@ -56,4 +58,3 @@ export const ServiceBodySection = ({element, href, data}: ServiceBodySectionProp
         </div>
     );
 };
-

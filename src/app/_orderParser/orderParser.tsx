@@ -19,12 +19,16 @@ interface OrderParserPropsType {
     type?: string
 }
 
+// Компонент OrderParser отвечает за вывод блока заказа парсинга и обработку скролла
 const OrderParser = ({topID,visible, type}:OrderParserPropsType) => {
-
+    // Ссылка на DOM-элемент блока
     const elementRef = useRef<HTMLDivElement>(null);
+    // Состояние позиции блока относительно окна
     const [position, setPosition] = useState(0);
+    // Регистрируем GSAP ScrollToPlugin для анимации скролла
     gsap.registerPlugin(ScrollToPlugin)
 
+    // Эффект отслеживания скролла: обновляет позицию блока
     useEffect(() => {
         const onScroll = () => {
             if (elementRef.current) {
@@ -42,14 +46,16 @@ const OrderParser = ({topID,visible, type}:OrderParserPropsType) => {
         };
     }, []);
 
+    // Обработчик скролла мышью: плавно скроллит к нужному блоку
     const handleScroll = (event) => {
-
+        // Скролл вниз: если блок выше, скроллим к orderParser или footer
         if (event.deltaY > 0 && position > 0) {
             gsap.to(window, {duration: 0.1, scrollTo: '#orderParser'})
         }
         if (event.deltaY > 0 && position <= 10) {
             gsap.to(window, {duration: 0.1, scrollTo: '#footer'})
         }
+        // Скролл вверх: если блок ниже, скроллим к orderParser или topID
         if (event.deltaY < 0 && position < -1) {
             gsap.to(window, {duration: 0.1, scrollTo: '#orderParser'})
         }

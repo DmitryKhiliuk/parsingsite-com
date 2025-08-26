@@ -42,14 +42,17 @@ export const ServiceAiForm = ({tasks}: PropsType) => {
             method: 'POST',
             body: JSON.stringify(arg)
         })
+        // Проверяем успешность запроса и показываем соответствующее сообщение
         if (res.ok) {
             showSuccess()
         } else showError()
         return res
     }
 
+    // Хук для отправки данных формы через SWR
     const {trigger} = useSWRMutation(`${GF}/call`, setData)
 
+    // Инициализация react-hook-form
     const {
         register,
         handleSubmit,
@@ -57,6 +60,7 @@ export const ServiceAiForm = ({tasks}: PropsType) => {
         formState: {errors},
         control
     } = useForm<Inputs>()
+    // Обработчик отправки формы
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
         console.log(data)
         try {
@@ -81,10 +85,13 @@ export const ServiceAiForm = ({tasks}: PropsType) => {
                 }
             } as any); // <--- добавлено приведение к any для обхода ошибки типов
         } catch (e) {
+            // Ошибка отправки формы
         }
     }
 
+    // Ссылка на компонент с предупреждением об обработке данных
     const link = <WarningCookies text={'условия обработки персональных данных'}/>
+    // Реф для управления фокусом или доступом к DOM-элементу
     const op = useRef<any>(null)
 
     return (

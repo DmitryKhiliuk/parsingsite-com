@@ -10,12 +10,17 @@ import {CONTACTS, PRICE} from "@/const/routes";
 import {CarouselComponent} from "@/components/carouselComponent";
 import {parserService} from "@/data/parserService";
 
+// Компонент SectionFourMonitoring отвечает за вывод блока преимуществ мониторинга цен
 export const SectionFourMonitoring = () => {
     return (
+        // Основной контейнер секции преимуществ мониторинга
         <section className={styles.main}>
             <div className={styles.container}>
+                {/* Заголовок секции */}
                 <div className={styles.title}> <Htag tag={'h2'}>Преимущества мониторинга цен</Htag></div>
+                {/* Подзаголовок секции */}
                 <div className={styles.subTitle}>Мониторинг цен на товары предоставляет следующие возможности для бизнеса:</div>
+                {/* Карточки преимуществ */}
                 <div className={styles.cards}>
                     {monitoringCardsService.map((el) => {
                         return <InfoCard key={el.id} id={el.id} image={
@@ -29,9 +34,11 @@ export const SectionFourMonitoring = () => {
                         } title={el.title} text={el.text} type={'service'}/>
                     })}
                 </div>
+                {/* Слайдер карточек преимуществ */}
                 <div className={styles.slider}>
                     <CarouselComponent data={monitoringCardsService} comp={'infoCard'}/>
                 </div>
+                {/* Кнопки для связи и перехода к ценам */}
                 <div  className={styles.buttons}>
                     <Link href={CONTACTS}>
                         <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
@@ -44,4 +51,3 @@ export const SectionFourMonitoring = () => {
         </section>
     );
 };
-

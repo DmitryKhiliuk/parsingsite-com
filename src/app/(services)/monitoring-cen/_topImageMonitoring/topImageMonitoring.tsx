@@ -13,11 +13,13 @@ interface TopImageMonitoringPropsType {
     }
 }
 
-
+// Компонент TopImageMonitoring отвечает за вывод блока с изображениями для секции мониторинга цен
 export const TopImageMonitoring = ({data}: TopImageMonitoringPropsType) => {
     return (
+        // Основной контейнер блока изображений
         <div className={styles.topImage}>
             <div className={styles.largeImg}>
+                {/* Основное (большое) изображение */}
                 <Image
                     src={data.image}
                     fill={true}
@@ -27,6 +29,7 @@ export const TopImageMonitoring = ({data}: TopImageMonitoringPropsType) => {
                 />
             </div>
             <div className={styles.smallImg1}>
+                {/* Первое дополнительное (малое) изображение */}
                 <Image
                     src={data.small_image}
                     fill={true}
@@ -36,6 +39,7 @@ export const TopImageMonitoring = ({data}: TopImageMonitoringPropsType) => {
                 />
             </div>
             <div className={styles.smallImg2}>
+                {/* Второе дополнительное (малое) изображение */}
                 <Image
                     src={data.small_image_2}
                     fill={true}
@@ -47,4 +51,3 @@ export const TopImageMonitoring = ({data}: TopImageMonitoringPropsType) => {
         </div>
     );
 };
-

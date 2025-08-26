@@ -46,45 +46,53 @@ export const InputSearch = ({onClose}: InputSearchPropsType) => {
 
     const getLinks = () => {
         data&&data.forEach((el) => {
+            // Добавляем ссылку для типа 'site'
             if (el.subtype === 'product') {
                 links.push({name: el.title, href: el.url.replace('wp.', '')})
             }
+            // Добавляем ссылку для типа 'post'
             if (el.subtype === 'post') {
                 links.push({name: el.title, href: `/blog/${el.id}?type=categories&category=Все%20категории&categoryId=all`})
             }
+            // Добавляем ссылку для типа 'page'
             if (el.subtype === 'page') {
+                // Для каждой страницы по id формируем правильный href
                 if (el.id === 1343) links.push({name: el.title, href: PRICE})
                 if (el.id === 216) links.push({name: el.title, href: BLOG})
                 if (el.id === 204) links.push({name: el.title, href: CATALOG})
                 if (el.id === 119) links.push({name: el.title, href: CONTACTS})
                 if (el.id === 118) links.push({name: el.title, href: ABOUT})
+                // Если id не совпадает — добавляем ссылку на главную
                 else links.push({name: el.name, href: MAIN})
             }
         })
+        // Возвращаем массив ссылок для рендера
         return links
     }
 
     getLinks()
 
-
-
     return (
         <div className={styles.main}>
-
+            {/* Блок поиска */}
             <div>
                 {search}
             </div>
+            {/* Поле ввода запроса */}
             <InputText placeholder="Введите ваш запрос и нажмите Enter" className={styles.input}
                        onChange={onChangeHandler}/>
+            {/* Кнопка закрытия поиска */}
             <div onClick={onClose} style={{cursor: "pointer"}}>
                 {close}
             </div>
+            {/* Ссылки по результатам поиска */}
             {data && <ol className={styles.searchLinks} style={{display: data.length ? 'block' : 'none'}}>
                 {links.map((el) => {
-                    return <li className={styles.item} key={el.href} ><Link onClick={onCloseHandler} href={el.href}><Htag tag={'link'}>{el.name}</Htag></Link></li>
+                    return <li className={styles.item} key={el.href} >
+                        <Link onClick={onCloseHandler} href={el.href}><Htag tag={'link'}>{el.name}</Htag></Link>
+                    </li>
                 })}
             </ol>}
         </div>
     );
 };
-

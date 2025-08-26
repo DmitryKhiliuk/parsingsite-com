@@ -17,11 +17,12 @@ import {ModalBooking} from "@/app/_header/modalBooking";
 import {LogoComp} from "@/components/logoComp";
 
 export const HeaderMain = () => {
-
+    // Состояние для отображения компонента поиска
     const [searchComp, setSearchComp] = useState(false)
+    // Состояние для отображения модального окна
     const [modal, setModal] = useState(false)
 
-
+    // Иконка поиска
     const search = <Image
         src="/icons/sarchIcon.svg"
         width={24}
@@ -29,6 +30,7 @@ export const HeaderMain = () => {
         alt="searchIcon"
     />
 
+    // Иконка закрытия
     const close = <Image
         src="/icons/close.svg"
         width={24}
@@ -36,30 +38,37 @@ export const HeaderMain = () => {
         alt="close"
     />
 
+    // Открыть компонент поиска
     const onClickHandler = () => {
         setSearchComp(true)
     }
 
+    // Закрыть компонент поиска
     const onClose = () => {
         setSearchComp(false)
     }
 
+    // Открыть/закрыть модальное окно
     const onModalHandler = (value: boolean) => {
         setModal(value)
     }
 
     return (
+        // Основной контейнер хедера
         <div className={styles.headerMain}>
             <div className={styles.headerSubMain}>
                 <div className={styles.container}>
+                    {/* Логотип с переходом на главную */}
                     <Link href={MAIN}><LogoComp/></Link>
                     <div className={styles.navigate}>
+                        {/* Если открыт поиск — показываем InputSearch, иначе меню */}
                         {searchComp ?
                             <div className={styles.input}><InputSearch onClose={onClose}/></div> :
                             <div className={styles.menu}><Menu/></div>
                         }
                     </div>
                     <div className={styles.buttons}>
+                        {/* Кнопка открытия поиска */}
                         <div onClick={onClickHandler}
                              className={cn(styles.icon, searchComp && styles.active)}>{search}</div>
                         <ButtonComponent
@@ -83,4 +92,3 @@ export const HeaderMain = () => {
         </div>
     );
 };
-

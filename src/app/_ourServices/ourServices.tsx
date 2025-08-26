@@ -9,16 +9,18 @@ interface OurServicesPropsType {
     data: any;
 }
 
+// Компонент OurServices отвечает за вывод секции "Наши услуги" на главной странице
 const OurServices = ({data} : OurServicesPropsType) => {
-
+    // href — массив ссылок для каждой услуги
     const href = [PARS, MONIT, WEB, MOBILE, AI, PARTS]
 
-
+    // Формируем массив объектов услуг для передачи в ServiceCard
     const services: any= []
     Object.values(data).map((el: any, index) => {
         services.push({name: el.title, number: el.number, img: el.image, href: href[index]})
     })
 
+    // menuLinksList — массив ссылок для меню каждой услуги (пример структуры)
     const menuLinksList = [
         [
             { label: 'Ссылка 1', href: '#' },
@@ -44,10 +46,13 @@ const OurServices = ({data} : OurServicesPropsType) => {
     ];
 
     return (
+        // Основной контейнер секции "Наши услуги"
         <section className={styles.main} id={'ourServices'}>
             <div className={styles.container}>
                 <header className={styles.header}>
+                    {/* Заголовок секции */}
                     <Htag tag={'h2'}>Наши услуги</Htag>
+                    {/* Подзаголовок секции */}
                     <Htag tag={'h3accord'}>Что мы предлагаем</Htag>
                 </header>
 

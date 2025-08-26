@@ -11,13 +11,17 @@ type PropsType = {
     dataSource: any
 }
 
+// Компонент TenSection отвечает за вывод финального блока секции AI
 export const TenSection = ({dataSource}: PropsType) => {
     return (
+        // Основной контейнер секции
         <section className={styles.main}>
             <div className={styles.container}>
                 <div className={styles.content}>
                     <div className={styles.leftBlock}>
+                        {/* Заголовок секции */}
                         <div className={styles.title}><Htag tag={'h2'}>{dataSource.title}</Htag></div>
+                        {/* Список преимуществ/опций */}
                         <div className={styles.list}>
                             {Object.values(dataSource.list).map((item: any, index: number) => <div
                                 className={styles.item} key={index}>
@@ -26,6 +30,7 @@ export const TenSection = ({dataSource}: PropsType) => {
                             </div>)}
                         </div>
                         <div className={styles.buttons}>
+                            {/* Кнопка для звонка */}
                             <Link href={'tel:+7(989)190-27-19'} className={styles.button}>
                                 <ButtonComponent apperance={'primary'} size={'large'} type={'button'}>
                                     <div className={styles.buttonBox}>
@@ -36,9 +41,11 @@ export const TenSection = ({dataSource}: PropsType) => {
                                     </div>
                                 </ButtonComponent>
                             </Link>
+                            {/* Кнопка для открытия модального окна "Написать нам" */}
                             <ModalWrapper title={'Написать нам'} apperance={'primary'} typeLink={'link'}/>
                         </div>
                     </div>
+                    {/* Блок с изображением */}
                     <div className={styles.rightBlock}>
                         <Image
                             src={'/ai_pic/sec_10_pic.png'}

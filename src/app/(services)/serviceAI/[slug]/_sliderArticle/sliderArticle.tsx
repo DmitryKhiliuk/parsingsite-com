@@ -38,20 +38,26 @@ export const SliderArticle = ({data}: { data: string[] }) => {
         ]
     };
 
+    // Функция перехода к следующему слайду
     const next = () => {
         sliderRef.current?.slickNext();
     };
 
+    // Функция перехода к предыдущему слайду
     const previous = () => {
         sliderRef.current?.slickPrev();
     };
 
     return (
+        // Основной контейнер слайдера
         <div className={styles.main}>
+            {/* Компонент слайдера с настройками */}
             <Slider {...settings} ref={sliderRef}>
+                {/* Перебор и отображение слайдов */}
                 {data.map((item, index) => (
                     <div key={index} className={styles.slide}>
                         <div className={styles.imageContainer}>
+                            {/* Картинка с предпросмотром через PrimeImage */}
                             <PrimeImage src={item} alt={`Slide ${index}`} preview
                                         height={window.innerWidth >= 500 ? '325' : '250'}>
                                 <Image
@@ -70,6 +76,7 @@ export const SliderArticle = ({data}: { data: string[] }) => {
                     </div>
                 ))}
             </Slider>
+            {/* Кнопки управления слайдером */}
             <div className={styles.buttonsTitle}>
                 <PageDown onClick={previous} />
                 <PageUp onClick={next} />

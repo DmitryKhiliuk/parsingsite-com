@@ -10,7 +10,7 @@ import {Balls2} from "@/components/balls";
 import gsap from "gsap";
 import {ScrollToPlugin} from "gsap/ScrollToPlugin";
 
-
+// Компонент AboutMain отвечает за вывод секции "О компании" на главной странице
 const AboutMain = ({data}: any) => {
 
     const elementRef = useRef<HTMLDivElement>(null);
@@ -37,6 +37,7 @@ const AboutMain = ({data}: any) => {
         };
     }, []);
 
+    // Обработчик скролла мышью: скроллит к блоку "el_3" при определённых условиях
     const handleScroll = (event) => {
 
         if (event.deltaY > 0 && position > 0) {
@@ -54,18 +55,21 @@ const AboutMain = ({data}: any) => {
 
     }
     return (
+        // Основной контейнер секции "О компании"
         <section className={styles.about} id={'aboutMain'} ref={elementRef}>
+            {/* Декоративные шары */}
             <div onWheel={handleScroll} className={styles.balls}>
                 <Balls2 colorBall={'rgba(39, 148, 0, 0.5)'}/>
             </div>
             <div className={styles.container}>
                 <div className={styles.titleBox}>
-
+                    {/* Заголовок секции */}
                     <div className={styles.title}>
                         <Htag tag={'h2'}>{data.title}</Htag>
                     </div>
                 </div>
                 <div className={styles.content}>
+                    {/* Фото компании */}
                     <div className={styles.photo}>
                         <Image
                             src="/photo/aboutMain.jpg"
@@ -74,9 +78,10 @@ const AboutMain = ({data}: any) => {
                             className={styles.img}
                         />
                     </div>
+                    {/* Описание компании и кнопка перехода */}
                     <div className={styles.description}>
                         <div className={styles.text}>
-                            {/*<p>{data.text_1}<br/><br/>{data.text_1}</p>*/}
+                            {/* Описание из данных (HTML) */}
                             <div dangerouslySetInnerHTML={{__html: data.text}}/>
                         </div>
                         <Link href={ABOUT} className={styles.button}>

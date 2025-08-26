@@ -52,6 +52,7 @@ export const TopSection = ({data, image}:TopSectionPropsType) => {
                         <div className={styles.topDecorSm}></div>
                         <div className={styles.line}></div>
                         <div className={styles.leftContent}>
+                            {/* Блок с заголовком и описанием услуги */}
                             <div className={styles.topText}>
                                 <div className={styles.topTitle}>
                                     <Htag tag={'h1'}>{data.title}</Htag>
@@ -61,6 +62,7 @@ export const TopSection = ({data, image}:TopSectionPropsType) => {
                                 </div>
                             </div>
                             <div className={styles.buttons}>
+                                {/* Кнопки: модальное окно заявки, форма заказа, переход к ценам */}
                                 <div className={styles.topButton}>
                                     <div className={styles.modalButton}>
                                             <ModalWrapper title={'Оставить заявку'} apperance={'secondary'} page={data.title}/>
@@ -77,6 +79,7 @@ export const TopSection = ({data, image}:TopSectionPropsType) => {
                                 </Link>
                             </div>
                         </div>
+                        {/* Блок с изображением услуги */}
                         <div className={styles.image}>
                             {image}
                         </div>
@@ -88,4 +91,3 @@ export const TopSection = ({data, image}:TopSectionPropsType) => {
         </section>
     );
 };
-

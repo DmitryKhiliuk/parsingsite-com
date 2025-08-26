@@ -9,16 +9,19 @@ interface ServiceHeadSectionPropsType {
     name: string
 }
 
+// Компонент ServiceHeadSection отвечает за заголовок секции услуги и обработку скролла/клика
 export const ServiceHeadSection = ({element, name}: ServiceHeadSectionPropsType) => {
-
+    // width — ширина окна, scroll — текущая позиция скролла
     const [width, setWidth] = React.useState(0);
     const [scroll, setScroll] = React.useState(0);
 
 
+    // Обработчик скролла: обновляет scroll и width
     const handleScroll = () => {
         setScroll(window.scrollY)
         setWidth(window.innerWidth)
     }
+    // Обработчик клика по заголовку: скроллит к нужному блоку в зависимости от element и ширины экрана
     const onClickHandler = () => {
         if (element === 0 ) {
             if (width > 1280) window.scrollTo(0, 2048)
@@ -41,11 +44,13 @@ export const ServiceHeadSection = ({element, name}: ServiceHeadSectionPropsType)
         }
     }
 
+    // Подписываемся на событие скролла при маунте компонента
     React.useEffect(() => {
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, [])
 
+    // Возвращает компонент "ПОДРОБНЕЕ" при достижении определённого скролла для каждого блока
     const getDetail = () => {
         if(scroll > 2730 && element === 0 ) return  <Htag tag={'h7'}>ПОДРОБНЕЕ</Htag>
         if(scroll > 3400 && element === 1 ) return  <Htag tag={'h7'}>ПОДРОБНЕЕ</Htag>
@@ -75,4 +80,3 @@ export const ServiceHeadSection = ({element, name}: ServiceHeadSectionPropsType)
         </section>
     );
 };
-

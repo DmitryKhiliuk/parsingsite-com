@@ -70,15 +70,19 @@ export const Menu = () => {
         setOpenServices(!openServices)
     }
 
+    // dropDownItems — массив элементов выпадающего меню "Услуги"
     const dropDownItems = dropDownLinks.map((el) => {
         return <li key={el.name} onClick={() => setOpenServices(false)} className={styles.dropItem}><Link className={cn(styles.dropLink,( pathname === el.path && openServices) && styles.dropActive)} href={el.path}><Htag tag={'link'}>{el.name}</Htag></Link></li>
     })
 
+    // renderLock — иконка замка, если есть токен
     const renderLock = token&&<Lock stroke={(pathname === AUTH) ? '#279400' : '#242424'} style={{cursor: 'pointer'}}/>
 
     return (
 
+        // Основной контейнер меню
         <div className={styles.menu} ref={ref}>
+            {/* Выпадающее меню "Услуги" */}
             <div className={cn(styles.dropdown, {
                 [styles.activeMenu]: openServices === true,
                 [styles.disableMenu]: openServices === false
@@ -88,13 +92,16 @@ export const Menu = () => {
                 </ol>
 
             </div>
+            {/* Основной список пунктов меню */}
             <ol className={styles.list}>
+                {/* Пункт "Главная" */}
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
                     <Link className={cn(styles.link, pathname === MAIN && !openServices && styles.active)} href={MAIN}>
                         <Htag tag={'link'}>{'Главная'}</Htag>
                     </Link>
                     <span>{separate}</span>
                 </li>
+                {/* Пункт "Услуги" с выпадающим меню */}
                 <li className={styles.item}>
                     <span className={styles.itemDrop} onClick={onClickHandler}>
                         <Link
@@ -108,6 +115,7 @@ export const Menu = () => {
                     </span>
                     <span>{separate}</span>
                 </li>
+                {/* Пункт "Цены" */}
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
                     <Link className={cn(styles.link, pathname === PRICE && !openServices && styles.active)}
                           href={PRICE}>
@@ -115,6 +123,7 @@ export const Menu = () => {
                     </Link>
                     <span>{separate}</span>
                 </li>
+                {/* Пункт "Каталог" */}
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
                     <Link
                         className={cn(styles.link, (pathname.includes(CATALOG) || pathname.includes(CATEGORY) || pathname.includes(TAG)) && !openServices && styles.active)}
@@ -123,6 +132,7 @@ export const Menu = () => {
                     </Link>
                     <span>{separate}</span>
                 </li>
+                {/* Пункт "Кейсы" */}
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
                     <Link className={cn(styles.link, pathname.includes('cases') && !openServices && styles.active)}
                           href={`${CASES}/categories/all`}>
@@ -130,6 +140,7 @@ export const Menu = () => {
                     </Link>
                     <span>{separate}</span>
                 </li>
+                {/* Пункт "О нас" */}
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
                     <Link className={cn(styles.link, pathname === ABOUT && !openServices && styles.active)}
                           href={ABOUT}>
@@ -137,6 +148,7 @@ export const Menu = () => {
                     </Link>
                     <span>{separate}</span>
                 </li>
+                {/* Пункт "Блог" */}
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
                     <Link className={cn(styles.link, pathname.includes('blog') && !openServices && styles.active)}
                           href={`${BLOG}/categories/all`}>
@@ -144,6 +156,7 @@ export const Menu = () => {
                     </Link>
                     <span>{separate}</span>
                 </li>
+                {/* Пункт "Контакты" */}
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
                     <Link className={cn(styles.link, pathname === CONTACTS && !openServices && styles.active)}
                           href={CONTACTS}>
@@ -167,4 +180,3 @@ export const Menu = () => {
 
     );
 };
-

@@ -66,19 +66,23 @@ export const FiveSection = ({dataSource}: PropsType) => {
                                     })}
                                 </div>
                                 {block.total && <div className={styles.total}>
+                                    {/* Итоговая сумма/результат блока */}
                                     <span className={styles.pref}>Итог: </span>
                                     {block.total}
                                 </div>}
                                 <div className={styles.price}>
+                                    {/* Блок с ценой и сроком выполнения */}
                                     <div>
                                         От <span className={styles.price_numb}>{block.price} РУБ</span> /
                                         от {block.term} дней
                                     </div>
                                 </div>
                                 <div className={styles.text}>
+                                    {/* Призыв к действию */}
                                     <Htag tag={'link'}>Закажите прямой СЕЙЧАС!</Htag>
                                 </div>
                                 <div className={styles.buttons}>
+                                    {/* Кнопка для звонка */}
                                     <Link href={'tel:+7(989)190-27-19'} className={styles.button}>
                                         <ButtonComponent apperance={'primary'} size={'large'} type={'button'}>
                                             <div className={styles.buttonBox}>
@@ -89,9 +93,11 @@ export const FiveSection = ({dataSource}: PropsType) => {
                                             </div>
                                         </ButtonComponent>
                                     </Link>
+                                    {/* Кнопка для открытия модального окна */}
                                     <ModalWrapper title={'Написать нам'} apperance={'primary'} typeLink={'link'}/>
                                 </div>
                             </div>
+                            {/* Блок с изображением, если оно есть */}
                             <ImageBlock url={block.picture}/>
                         </div>
 
@@ -102,4 +108,3 @@ export const FiveSection = ({dataSource}: PropsType) => {
         </section>
     );
 };
-

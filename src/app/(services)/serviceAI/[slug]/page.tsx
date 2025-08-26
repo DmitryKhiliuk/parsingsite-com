@@ -16,10 +16,11 @@ import {TwoSection} from "@/app/(services)/serviceAI/_twoSection/twoSection";
 import {TenSection} from "@/app/(services)/serviceAI/_tenSection";
 import SectionsFaq from "@/app/_sectionsFAQ/sectionsFAQ";
 
-
+// Функция для получения данных страницы по слагу
 async function getDataPage(slug: string) {
 
     //const url = `${WP}/ai-sub-pages?acf_format=standard&_fields=acf.${slug}`
+    // Формируем URL для запроса данных
     const url = `${WP}/ai-sub-pages?acf_format=standard&_fields=acf`
 
     const requestData = {
@@ -27,8 +28,10 @@ async function getDataPage(slug: string) {
         method: 'GET',
     };
 
+    // Формируем заголовки авторизации OAuth
     const headers = oauth.toHeader(oauth.authorize(requestData));
 
+    // Выполняем запрос к API WordPress
     const response = await fetch(url, {
         cache: 'no-cache',
         headers: {
@@ -42,21 +45,28 @@ async function getDataPage(slug: string) {
     return response.json()
 }
 
+// Основной компонент страницы сервиса ИИ
 const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
-
+    // Получаем данные страницы по слагу
     const dataSource = await getDataPage(params.slug)
+    // Извлекаем данные конкретной подстраницы
     const data: any = dataSource[0].acf[params.slug];
+    // Индекс текущей страницы среди всех подстраниц
     const idx = Object.values(dataSource[0].acf).findIndex((item: any) => item.slug === params.slug)
 
+    // Массив хлебных крошек для навигации
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Искусственный интеллект', url: AI2},
         {label: data.main_title, url: ''},
     ]
 
+    // Функция для получения предыдущей и следующей статьи
     function getPrevNext(arr: any[]) {
+        // Получаем данные предыдущей и следующей статьи
         const prev_data = arr[(idx - 1 + arr.length) % arr.length];
         const next_data = arr[(idx + 1) % arr.length];
+        // Формируем объект предыдущей статьи
         const prev = {
             id: idx,
             title: prev_data.main_title,
@@ -64,6 +74,7 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
             link: `${AI2}/${prev_data.slug}`,
             image: prev_data.main_image,
         }
+        // Формируем объект следующей статьи
         const next = {
             id: idx,
             title: next_data.main_title,

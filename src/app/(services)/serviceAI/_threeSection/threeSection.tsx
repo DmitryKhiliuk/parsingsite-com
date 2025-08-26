@@ -29,18 +29,24 @@ const fetcher = async (id: number, page: string = '1') => {
     return response.json();
 };
 
+// Компонент ThreeSection отвечает за вывод секции с карточками товаров и навигацией по категориям
 export const ThreeSection = ({dataSource}: PropsType) => {
-
+    // active — id активной категории
     const [active, setActive] = React.useState<string>('315');
+    // Получаем данные товаров по активной категории
     const {data, error, isLoading} = useSWR(['products', active], ([, id]) => fetcher(+id), {revalidateOnFocus: false});
+    // Индекс активной категории для навигации
     const activeIndex = Object.values(dataSource.case_nav).findIndex((item: any) => item.code === active) + 1;
     return (
         <div className={styles.main}>
             <div className={styles.container}>
+                {/* Заголовок секции */}
                 <div className={styles.title}><Htag tag={'h3'}>{dataSource.title}</Htag></div>
                 <div className={styles.navWrapper}>
+                    {/* Навигация по категориям */}
                     <ServiceMenu navData={Object.values(dataSource.case_nav)} active={active} setActive={setActive}/>
                     <div className={styles.cards}>
+                        {/* Выводим карточки товаров, если нет загрузки */}
                         {!isLoading ? data && data.map((el, index) => {
                             return <div key={el.id} className={styles.card}>
                                 <ProductCard
@@ -52,8 +58,6 @@ export const ThreeSection = ({dataSource}: PropsType) => {
                                     type={'cases'}
                                 />
                             </div>
-
-
                         }) : <div style={{
                             display: "flex",
                             justifyContent: 'center',

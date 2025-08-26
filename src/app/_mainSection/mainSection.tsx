@@ -8,13 +8,15 @@ import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import Link from "next/link";
 import Slider from "@/app/_mainSection/slider/slider";
 
+// Компонент MainSection отвечает за главный блок главной страницы
+
 // Динамический импорт Balls2 только для больших экранов
 const Balls2 = dynamic(() => import("@/components/balls").then(mod => ({ default: mod.Balls2 })), {
     ssr: false,
     loading: () => null
 });
 
-// Хук для проверки размера экрана
+// Хук для проверки размера экрана (isDesktop)
 const useIsDesktop = () => {
     const [isDesktop, setIsDesktop] = useState(false);
     const [mounted, setMounted] = useState(false);
@@ -39,20 +41,24 @@ interface MainSectionPropsType {
    place: 'parts' | 'main'
 }
 
+// Основной компонент главной секции
 const MainSection = ({data, place}: MainSectionPropsType) => {
+    // Получаем информацию о размере экрана
     const { isDesktop, mounted } = useIsDesktop();
 
+    // Регистрируем GSAP ScrollToPlugin для анимации скролла
     gsap.registerPlugin(ScrollToPlugin)
 
+    // Обработчик скролла мышью: скроллит к блоку услуг или вверх
     const handleScroll = (event) => {
 
         if (event.deltaY > 0) {
-
+            // Скролл вниз — к секции "Наши услуги"
             gsap.to(window, {duration: 0.1, scrollTo: '#ourServices'})
 
         }
         if (event.deltaY < 0) {
-
+            // Скролл вверх — к началу страницы
             gsap.to(window, {duration: 0, scrollTo: 0})
         }
 

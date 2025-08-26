@@ -14,6 +14,7 @@ import {ExamplesWorksOfMonitoring} from "@/app/(services)/monitoring-cen/_exampl
 import {MONIT, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 
+// Генерация SEO-метаданных для страницы мониторинга цен
 async function getDataPage() {
 
     const url = `${WP}/monitoring?acf_format=standard`
@@ -38,6 +39,7 @@ async function getDataPage() {
     return response.json()
 }
 
+// Основной компонент страницы мониторинга цен
 export async function generateMetadata(): Promise<Metadata> {
     const dataPage = await getDataPage();
     const seo = dataPage[0].acf.seo;
@@ -52,20 +54,27 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const ServicesMonitoring = async () => {
-
+    // Получаем данные страницы с сервера
     const dataPage = await getDataPage()
     const data = await dataPage[0].acf
 
-
     return (
         <div>
+            {/* Блок с заголовком и изображением */}
             <TopSection data={data.main_block} image={<TopImageMonitoring data={data.main_block}/>}/>
+            {/* Второй блок секции мониторинга */}
             <SectionTwoMonitoring data={data.block_2}/>
+            {/* Третий блок секции мониторинга */}
             <SectionThreeMonitoring data={data.block_3}/>
+            {/* Блок преимуществ мониторинга */}
             <SectionFourMonitoring/>
+            {/* Блок областей применения мониторинга */}
             <SectionFiveMonitoring/>
+            {/* Блок "Вклад парсинга цен в продажи" */}
             <SectionSixMonitoring/>
+            {/* Блок "Процесс мониторинга цен: пошаговое руководство" */}
             <SectionSevenMonitoring/>
+            {/* Блок примеров работ мониторинга */}
             <div id={'exampleMonitoring'}>
                 <Suspense fallback={<Loader/>}>
                     <ExamplesWorksOfMonitoring data={Object.values(data.examples)}/>

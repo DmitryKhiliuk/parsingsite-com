@@ -10,19 +10,24 @@ import {Accordion, AccordionTab} from "primereact/accordion";
 import {BLOG, CONTACTS} from "@/const/routes";
 import {WarningCookies} from "@/components/warningCookies";
 
+// Компонент Footer отвечает за вывод подвала сайта
 const contacts = ['info@parsingsite.ru', '+7(989)190-27-19', 'Россия, г. Москва, Ленинский пр-кт д 64/2 - 146']
 
 const Footer = () => {
     return (
+        // Основной контейнер подвала
         <footer className={styles.main} id={'footer'}>
             <div className={styles.container}>
                 <div className={styles.logoBox}>
+                    {/* Логотип и переход на главную */}
                     <Link href={'/'}><Logo size={'large'}/></Link>
                     <div className={styles.mobile}>
+                        {/* Аккордеон для мобильного меню */}
                         <Accordion>
                             <AccordionTab
                                 header={<div className={styles.header}><Htag tag={'h5'}>МЕНЮ</Htag></div>}>
                                 <ol className={styles.listMob}>
+                                    {/* Ссылки меню для мобильной версии */}
                                     {linksFooter.map((el) => {
                                         return <li key={el.name} className={styles.itemMob}><Link
                                             href={el.path}>{el.name}</Link></li>
@@ -32,6 +37,7 @@ const Footer = () => {
                             <AccordionTab className={styles.acc}
                                           header={<div className={styles.header}><Htag tag={'h5'}>УСЛУГИ</Htag></div>}>
                                 <ol className={styles.listMob}>
+                                    {/* Ссылки услуг для мобильной версии */}
                                     {dropDownLinks.map((el) => {
                                         return <li key={el.name} className={styles.itemMob}><Link
                                             href={el.path}>{el.name}</Link></li>
@@ -41,16 +47,19 @@ const Footer = () => {
                             <AccordionTab className={styles.acc}
                                 header={<div className={styles.header}><Htag tag={'h5'}>КОНТАКТЫ</Htag></div>}>
                                 <ol className={styles.listMob}>
+                                    {/* Контактные данные для мобильной версии */}
                                     {contacts.map((el) => {
                                         return <li key={el} className={styles.itemMob}><Link href={'#'}>{el}</Link></li>
                                     })}
                                 </ol>
                             </AccordionTab>
                         </Accordion>
+                        {/* Ссылка для обратной связи на мобильной версии */}
                         <div className={styles.linkMob}>
                             <Link href={'#'}><Htag tag={'link'}>Написать нам</Htag></Link>
                         </div>
                     </div>
+                    {/* Копирайт */}
                     <p>© parsingsite.ru — Парсинг сайтов и мониторинг цен</p>
                 </div>
                 <div className={cn(styles.box, styles.menuBox)}>
@@ -62,6 +71,7 @@ const Footer = () => {
                     </ol>
                 </div>
                 <div className={cn(styles.box, styles.servicesBox)}>
+                    {/* Блок услуг для десктопа */}
                     <Htag tag={'h5'}>УСЛУГИ</Htag>
                     <ol className={styles.list}>
                         {dropDownLinks.map((el) => {
@@ -70,6 +80,7 @@ const Footer = () => {
                     </ol>
                 </div>
                 <div className={cn(styles.box, styles.contactsBox)}>
+                    {/* Блок контактов для десктопа */}
                     <Htag tag={'h5'}>КОНТАКТЫ</Htag>
                     <ol className={styles.list}>
                         {contacts.map((el) => {
@@ -78,6 +89,7 @@ const Footer = () => {
                     </ol>
                     <div style={{marginTop: 10}}><WarningCookies text={'Политика конфиденциальности'}/></div>
                     <div style={{marginTop: 10}}><WarningCookies text={'Договор-оферта'} type={'contract'}/></div>
+                    {/* Ссылка для обратной связи для десктопа */}
                     <div className={styles.link}>
                         <Link href={CONTACTS}><Htag tag={'link'}>Написать нам</Htag></Link>
                     </div>

@@ -11,14 +11,17 @@ interface TopImageMonitoringPropsType {
     }
 }
 
+// Компонент SectionTwoMonitoring отвечает за вывод второго блока секции мониторинга цен
 export const SectionTwoMonitoring = ({data}:TopImageMonitoringPropsType) => {
-
+    // htmlText — HTML-контент описания секции
     const htmlText = <div dangerouslySetInnerHTML={{ __html: data.text }}/>
 
     return (
+        // Основной контейнер секции мониторинга
         <section className={styles.main}>
             <div className={styles.container}>
                 <div className={styles.content}>
+                    {/* Блок с изображением мониторинга */}
                     <div className={styles.leftContent}>
                         <Image
                             src={data.image}
@@ -28,6 +31,7 @@ export const SectionTwoMonitoring = ({data}:TopImageMonitoringPropsType) => {
                             quality={100}
                         />
                     </div>
+                    {/* Блок с заголовком и описанием */}
                     <div className={styles.rightContent}>
                         <div className={styles.title}>
                             <Htag tag={'h2'}>{data.title}</Htag>
