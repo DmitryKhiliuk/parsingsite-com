@@ -16,17 +16,22 @@ import {oauth} from "@/utils/oauth";
 import OrderParser from "@/app/_orderParser/orderParser";
 
 
+// Функция для получения данных страницы парсинга
 async function getDataPage() {
 
+    // Формируем URL для запроса
     const url = `${WP}/parsing_sites?acf_format=standard`
 
+    // Формируем параметры запроса
     const requestData = {
         url,
         method: 'GET',
     };
 
+    // Формируем заголовки авторизации OAuth
     const headers = oauth.toHeader(oauth.authorize(requestData));
 
+    // Выполняем запрос к API WordPress
     const response = await fetch(url, {
         cache: 'no-cache',
         headers: {
@@ -40,9 +45,10 @@ async function getDataPage() {
     return response.json()
 }
 
+// Генерация метаданных для SEO
 export async function generateMetadata(): Promise<Metadata> {
     const dataPage = await getDataPage();
-    const seo = dataPage[0].acf.seo; // Assuming seo is within acf
+    const seo = dataPage[0].acf.seo; // Предполагается, что seo находится внутри acf
     return {
         title: seo.title,
         description: seo.description,
@@ -53,13 +59,16 @@ export async function generateMetadata(): Promise<Metadata> {
     };
 }
 
+// Основной компонент страницы сервиса парсинга
 const servicesParsing = async () => {
-
+    // Получаем данные страницы
     const dataPage = await getDataPage()
     const data = await dataPage[0].acf
 
     return (
+        // Основной контейнер страницы
         <div className={styles.main}>
+            {/* Главная секция с заголовком и изображением */}
             <TopSection data={data.main_block} image={<TopImageParsing data={data.main_block}/>}/>
             <SecondSection data={data.block_2}/>
             <Advantages data={data.block_3}/>

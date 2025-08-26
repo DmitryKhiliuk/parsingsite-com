@@ -11,14 +11,18 @@ import PageDown from "../../../../../public/sliderIcons/pageDown.svg";
 import PageUp from "../../../../../public/sliderIcons/pageUp.svg";
 import {CarouselComponent} from "@/components/carouselComponent";
 
+// Тип пропсов для компонента секции преимуществ
 interface AdvantagesInterface {
     data: any
 }
-export const Advantages = ({data}: AdvantagesInterface) => {
 
+export const Advantages = ({data}: AdvantagesInterface) => {
     return (
+        // Основная секция преимуществ парсинга
         <section className={styles.advantages}>
+            {/* Заголовок секции */}
             <div className={styles.advantagesTitle}><Htag tag={'h2'}>{data.title}</Htag></div>
+            {/* Список карточек преимуществ */}
             <div className={styles.cards}>
                 {Object.values(data.items).map((el: any, index) => {
                     return <InfoCard key={el.id} id={el.id}
@@ -32,6 +36,7 @@ export const Advantages = ({data}: AdvantagesInterface) => {
                                      text={el.text}
                                      type={'service'}/>
                 })}
+                {/* Последняя карточка с призывом к действию */}
                 <div className={styles.lastCard}>
                     <div className={styles.lastCardTitle}><Htag tag={'h7'}>Заказать парсер сайтов</Htag></div>
                     <div className={styles.lastCardText}>Купить парсер сайтов онлайн в интернете можно у нас через форму
@@ -41,10 +46,10 @@ export const Advantages = ({data}: AdvantagesInterface) => {
                         нам</Htag></Link></div>
                 </div>
             </div>
+            {/* Слайдер с карточками преимуществ для мобильных устройств */}
             <div className={styles.slider}>
                 <CarouselComponent data={Object.values(data.items)} comp={'infoCard'} title={'Преимущества парсинга'}/>
             </div>
         </section>
     );
 };
-

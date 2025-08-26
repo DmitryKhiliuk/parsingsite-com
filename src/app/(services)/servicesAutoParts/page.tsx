@@ -8,8 +8,10 @@ import type {Metadata} from "next";
 import {SectionBubble} from "@/app/(services)/servicesAutoParts/_sectionBubble";
 import MainSection from "@/app/_mainSection/mainSection";
 
+// Функция для получения данных страницы автозапчастей
 async function getDataPage() {
 
+    // Формируем URL для запроса
     const url = `${WP}/autoparts?acf_format=standard`
 
     const requestData = {
@@ -17,8 +19,10 @@ async function getDataPage() {
         method: 'GET',
     };
 
+    // Формируем заголовки авторизации OAuth
     const headers = oauth.toHeader(oauth.authorize(requestData));
 
+    // Выполняем запрос к API WordPress
     const response = await fetch(url, {
         cache: 'no-cache',
         headers: {
@@ -32,6 +36,7 @@ async function getDataPage() {
     return response.json()
 }
 
+// Генерация метаданных для SEO
 export async function generateMetadata(): Promise<Metadata> {
     const dataPage = await getDataPage();
     const seo = dataPage[0].acf.seo;
@@ -45,14 +50,18 @@ export async function generateMetadata(): Promise<Metadata> {
     };
 }
 
+// Основной компонент страницы автозапчастей
 const ServicesAutoParts = async () => {
-
+    // Получаем данные страницы
     const dataPage = await getDataPage()
     const data = await dataPage[0].acf
 
     return (
+        // Основной контейнер страницы
         <div className={styles.main}>
+            {/* Главный блок с заголовком и описанием */}
             <MainSection data={data.block_1} place={'parts'}/>
+            {/* Секция с пузырьками (категории, преимущества) */}
             <SectionBubble data={data.bubbles}/>
             <SectionBook data={data}/>
             {/*<SectionInterBlocks data={data.image_blocks}/>*/}

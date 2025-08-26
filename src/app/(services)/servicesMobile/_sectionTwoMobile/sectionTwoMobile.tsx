@@ -5,24 +5,33 @@ import {ButtonComponent} from "@/components/button";
 import Image from "next/image";
 import Link from "next/link";
 
+// Тип пропсов для компонента секции
 interface SecondSectionInterface {
     data: any
 }
+
 export const SectionTwoMobile = ({data}: SecondSectionInterface) => {
     return (
+        // Основная секция преимуществ мобильных сервисов
         <section className={styles.main}>
             <div className={styles.container}>
                 <div className={styles.content}>
+                    {/* Левая часть: заголовок, подзаголовок, текст, кнопка */}
                     <div className={styles.leftContent}>
+                        {/* Заголовок секции */}
                         <div className={styles.title}><Htag tag={'h2'}>{data.title}</Htag></div>
+                        {/* Подзаголовок секции */}
                         <div className={styles.subtitle}><Htag tag={'h7'}>{data.subtitle}</Htag></div>
+                        {/* Описание/текст секции */}
                         <div className={styles.text}>{data.text}</div>
+                        {/* Кнопка для перехода к примерам работ */}
                         <Link href={'#mobileExample'} className={styles.button}>
                             <ButtonComponent apperance={'primary'} type={'button'} size={'large'}>
                                 <Htag tag={'link'}>Смотреть примеры работ</Htag>
                             </ButtonComponent>
                         </Link>
                     </div>
+                    {/* Правая часть: изображение */}
                     <div className={styles.image}>
                         <Image
                             src={data.image}
@@ -37,4 +46,3 @@ export const SectionTwoMobile = ({data}: SecondSectionInterface) => {
         </section>
     );
 };
-

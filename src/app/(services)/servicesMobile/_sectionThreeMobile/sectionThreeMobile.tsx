@@ -7,18 +7,23 @@ import {Htag} from "@/components/Htag";
 import {CarouselComponent} from "@/components/carouselComponent";
 import {parserService} from "@/data/parserService";
 
+// Тип пропсов для компонента секции
 interface SectionThreeMobileInterface {
     data: any
 }
 
 export const SectionThreeMobile = ({data}: SectionThreeMobileInterface) => {
     return (
+        // Основная секция с карточками преимуществ
         <section className={styles.main}>
             <div className={styles.container}>
+                {/* Заголовок секции */}
                 <div className={styles.title}><Htag tag={'h2'}>{data.title}</Htag></div>
+                {/* Список карточек преимуществ */}
                 <div className={styles.cards}>
                     {Object.values(data.content).map((el: any,index) => {
                         return <InfoCard key={el.id} id={el.id} image={
+                            // Картинка карточки
                             <Image
                                 src={mobileCardsOneService[index].src}
                                 width={40}
@@ -29,6 +34,7 @@ export const SectionThreeMobile = ({data}: SectionThreeMobileInterface) => {
                         } title={el.title} text={el.text} type={'service'}/>
                     })}
                 </div>
+                {/* Слайдер с карточками для мобильных устройств */}
                 <div className={styles.slider}>
                     <CarouselComponent data={Object.values(data.content)} comp={'infoCard'}/>
                 </div>
@@ -36,4 +42,3 @@ export const SectionThreeMobile = ({data}: SectionThreeMobileInterface) => {
         </section>
     );
 };
-

@@ -52,6 +52,7 @@ export const SectionBook = ({data}: SectionBookType) => {
                     <PageUp onClick={previous}/>
                     <PageDown onClick={next}/>
                 </div>
+                {/* Компонент книги с перелистыванием страниц */}
                 <HTMLFlipBook
                     ref={bookRef}
                     className={styles.book}
@@ -63,10 +64,13 @@ export const SectionBook = ({data}: SectionBookType) => {
                     maxShadowOpacity={1} showCover={false} mobileScrollSupport={true} clickEventForward={true}
                     useMouseEvents={typeof window !== "undefined" && window.innerWidth > 762} swipeDistance={30} showPageCorners={false} disableFlipByClick={false}
                 >
+                    {/* Перебор страниц книги */}
                     {dataPages.map((el: any, index) => {
                         return <div key={index} className={styles.page}>
+                            {/* Заголовок страницы */}
                             <div className={styles.pageTitle}><Htag tag={'h6'}>{el.title}</Htag></div>
                             <div className={styles.icon}>
+                                {/* Иконка для страниц, кроме первой и последней */}
                                 {(index !== 0 && index !== dataPages.length - 1) && <span className={index % 2 ? 'pi pi-refresh' : 'pi pi-replay'}
                                       style={{
                                           position: "absolute",
@@ -75,12 +79,15 @@ export const SectionBook = ({data}: SectionBookType) => {
                                           right: index % 2 ? 20 : 'initial'
                                       }}/>}
                             </div>
+                            {/* Список элементов на странице */}
                             {Object.values(el.list).map((item: any, index) => {
                                 if (Object.values(el.list)[index]) {
                                     return <div key={index} className={styles.subBlock}>
+                                        {/* Текст элемента */}
                                         <div key={index} className={styles.text}>
                                         {item}
                                         </div>
+                                        {/* Разделитель между элементами */}
                                         <Divider/>
                                     </div>
                                 }
@@ -93,4 +100,3 @@ export const SectionBook = ({data}: SectionBookType) => {
 
     );
 };
-

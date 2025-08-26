@@ -2,6 +2,7 @@ import React, {ReactElement} from 'react';
 import styles from './topImageParsing.module.sass'
 import Image from "next/image";
 
+// Тип пропсов для компонента изображения в секции парсинга
 interface TopImageParsingPropsType {
     data: {
         page: string
@@ -14,8 +15,10 @@ interface TopImageParsingPropsType {
 
 export const TopImageParsing = ({data}: TopImageParsingPropsType) => {
     return (
+        // Основной контейнер изображения секции
         <div className={styles.topImage}>
             <div className={styles.largeImg}>
+                {/* Большое изображение секции */}
                 <Image
                     src={data.image}
                     fill={true}
@@ -25,6 +28,7 @@ export const TopImageParsing = ({data}: TopImageParsingPropsType) => {
                 />
             </div>
             <div className={styles.smallImg}>
+                {/* Малое изображение секции */}
                 <Image
                     src={data.small_image}
                     fill={true}
@@ -36,4 +40,3 @@ export const TopImageParsing = ({data}: TopImageParsingPropsType) => {
         </div>
     );
 };
-
