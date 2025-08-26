@@ -117,6 +117,10 @@ export const SidePanel = async () => {
                     {categories.length?<nav className={styles.categoryList}>
                         <div className={styles.item}><LinkComp name={'Все категории'} href={CATALOG}/></div>
                         {data.map((el) => {
+                            /*
+                            Если элемент — "Базы компаний", то отображаем аккордеон с подменю.
+                            В противном случае — обычный пункт меню с количеством.
+                            */
                             /*if (el.name === 'Базы компаний') {
                                 return <Accordion key={el.databaseId}>
                                     <AccordionTab header={<div  style={{display: 'flex', justifyContent: "space-between"}}>
@@ -134,6 +138,7 @@ export const SidePanel = async () => {
                                     </AccordionTab>
                                 </Accordion>
                             } else {*/
+                            // Обычный пункт меню с количеством
                                 return <div key={el.databaseId} style={{display: 'flex', justifyContent: "space-between"}}>
                                     <div className={styles.item}><LinkComp name={el.name} href={`${CATEGORY}/${el.slug}`}/></div>
                                     {el.count}
@@ -141,9 +146,11 @@ export const SidePanel = async () => {
                            /* }*/
                         })}
                     </nav>:<Htag tag={'h6'}>404</Htag>}
+                {/* Аккордеон с метками */}
                 </AccordionTab>
                 <AccordionTab style={{marginTop: 40}} header={<div className={styles.categoryTitle}><Htag tag={'h7'}>Метки</Htag></div>}>
                     {categories.length?<nav className={styles.tagsList}>
+                        {/* Перебор меток и отображение каждой как ссылки */}
                         {tags.map((el) => {
                             return <div key={el.databaseId} className={styles.tagsItem}>
                                 <LinkComp name={el.name} href={`${TAG}/${el.slug}`}/>
@@ -158,4 +165,3 @@ export const SidePanel = async () => {
 
     );
 };
-

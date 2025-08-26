@@ -28,24 +28,30 @@ const close = <Image
     alt="close"
 />
 
+// Основной компонент меню каталога/блога/кейсов
 export const CatalogMenu = ({type}:CatalogMenuPropsType) => {
 
+    // Состояние видимости сайдбара
     const [visible, setVisible] = useState(false)
 
+    // Обработчик клика по кнопке открытия/закрытия сайдбара
     const onClickHandler = () => {
         setVisible(!visible)
     }
 
+    // Функция для получения нужного контента в зависимости от типа
     const getContent = () => {
         if (type === 'catalog') {return <SidePanel/>}
         if (type === 'blog') {return <SidePanelBlog/>}
         if (type === 'cases') {return <SidePanelCases/>}
     }
+    // Контент для отображения в сайдбаре
     const content = getContent()
 
     return (
         <>
             <div>
+                {/* Сайдбар с фильтрами и сортировкой */}
                 <Sidebar visible={visible}
                          closeIcon={close}
                          header={<Htag tag={'h5'}>Сортировка и фильтры</Htag>}
@@ -54,6 +60,7 @@ export const CatalogMenu = ({type}:CatalogMenuPropsType) => {
                          blockScroll={true}
                          style={{width: 1024, paddingLeft: 15, borderWidth: 1, borderColor: 'rgba(36,36,36,.2)'}}>
                     <div className={styles.content}>
+                        {/* Контент сайдбара с Suspense для асинхронной загрузки */}
                         <Suspense fallback={
                             <div style={{
                                 marginLeft: "100px",
