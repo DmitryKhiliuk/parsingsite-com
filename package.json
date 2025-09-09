@@ -27,6 +27,7 @@
     "primereact": "^10.5.1",
     "react": "^18",
     "react-dom": "^18",
+    "react-file-upload-button": "^1.0.6",
     "react-hook-form": "^7.60.0",
     "react-international-phone": "^4.3.0",
     "react-pageflip": "^2.0.3",
