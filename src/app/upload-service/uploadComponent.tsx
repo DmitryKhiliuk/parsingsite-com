@@ -10,20 +10,150 @@ export const EnhancedUploadComponent = () => {
     const [isUploading, setIsUploading] = useState(false);
     // Состояние для отслеживания drag-and-drop
     const [isDragOver, setIsDragOver] = useState(false);
+    // Состояние для прогресса обработки
+    const [processingProgress, setProcessingProgress] = useState(0);
+    // Состояние для этапов обработки
+    const [processingStage, setProcessingStage] = useState('');
+    // Состояние для результата загрузки
+    const [uploadResult, setUploadResult] = useState<{
+        success: boolean;
+        downloadUrl?: string;
+        processedFileName?: string;
+    } | null>(null);
 
     // Реф для скрытого input файла
     const fileInputRef = useRef<HTMLInputElement>(null);
 
+    // Функция для загрузки файла на сервер
+    const uploadFileToServer = async (file: File) => {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        try {
+            const response = await fetch('https://petstore.swagger.io/v2/pet/1/uploadImage', {
+                method: 'POST',
+                headers: {
+                    'accept': 'application/json',
+                },
+                body: formData
+            });
+
+            if (response.ok) {
+                const result = await response.json();
+                return { success: true, data: result };
+            } else {
+                throw new Error(`Ошибка загрузки: ${response.status}`);
+            }
+        } catch (error) {
+            console.error('Ошибка при загрузке файла:', error);
+            return { success: false, error: error instanceof Error ? error.message : 'Неизвестная ошибка' };
+        }
+    };
+
+    // Функция для имитации обработки файла с прогрессом
+    const simulateFileProcessing = async () => {
+        const stages = [
+            { name: 'Анализ файла...', duration: 800 },
+            { name: 'Обработка изображения...', duration: 1200 },
+            { name: 'Применение фильтров...', duration: 1000 },
+            { name: 'Оптимизация...', duration: 800 },
+            { name: 'Завершение...', duration: 400 }
+        ];
+
+        let totalProgress = 0;
+        const progressStep = 100 / stages.length;
+
+        for (let i = 0; i < stages.length; i++) {
+            const stage = stages[i];
+            setProcessingStage(stage.name);
+
+            // Плавное увеличение прогресса внутри этапа
+            const stepStart = totalProgress;
+            const stepEnd = Math.min(totalProgress + progressStep, 100);
+
+            await new Promise(resolve => {
+                let currentProgress = stepStart;
+                const interval = setInterval(() => {
+                    currentProgress += (stepEnd - stepStart) / (stage.duration / 50);
+                    if (currentProgress >= stepEnd) {
+                        currentProgress = stepEnd;
+                        clearInterval(interval);
+                        resolve(undefined);
+                    }
+                    setProcessingProgress(Math.round(currentProgress));
+                }, 50);
+            });
+
+            totalProgress = stepEnd;
+        }
+    };
+
     // Обработчик выбора файла
-    const handleFileSelect = (file: File) => {
+    const handleFileSelect = async (file: File) => {
         setSelectedFile(file);
+        setUploadResult(null);
         console.log('Выбранный файл:', file);
 
-        // Имитация процесса загрузки
+        // Начинаем процесс загрузки
         setIsUploading(true);
-        setTimeout(() => {
-            setIsUploading(false);
-        }, 2000);
+        setProcessingProgress(0);
+        setProcessingStage('Загрузка файла на сервер...');
+
+        try {
+            // Загружаем файл на сервер
+            const uploadResponse = await uploadFileToServer(file);
+
+            if (uploadResponse.success) {
+                // Если загрузка успешна, начинаем имитацию обработки
+                await simulateFileProcessing();
+
+                // Создаем фейковый результат для скачивания
+                const processedFileName = `processed_${file.name}`;
+                const downloadUrl = URL.createObjectURL(file); // В реальности здесь был бы URL обработанного файла
+
+                setUploadResult({
+                    success: true,
+                    downloadUrl,
+                    processedFileName
+                });
+            } else {
+                setUploadResult({
+                    success: false
+                });
+            }
+        } catch (error) {
+            console.error('Ошибка при обработке файла:', error);
+            setUploadResult({
+                success: false
+            });
+        }
+
+        setIsUploading(false);
+        setProcessingStage('');
+        setProcessingProgress(0);
+    };
+
+    // Обработчик скачивания обработанного файла
+    const handleDownload = () => {
+        if (uploadResult?.downloadUrl && uploadResult?.processedFileName) {
+            const link = document.createElement('a');
+            link.href = uploadResult.downloadUrl;
+            link.download = uploadResult.processedFileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    };
+
+    // Сброс состояния для новой загрузки
+    const handleReset = () => {
+        setSelectedFile(null);
+        setUploadResult(null);
+        setProcessingProgress(0);
+        setProcessingStage('');
+        if (uploadResult?.downloadUrl) {
+            URL.revokeObjectURL(uploadResult.downloadUrl);
+        }
     };
 
     // Обработчик клика по всему компоненту
@@ -119,15 +249,15 @@ export const EnhancedUploadComponent = () => {
                 border: `2px dashed ${isDragOver ? '#60DC00' : isHovered ? '#60DC00' : 'transparent'}`,
                 position: 'relative',
                 overflow: 'hidden',
-                cursor: isUploading ? 'not-allowed' : 'pointer'
+                cursor: (isUploading || uploadResult) ? 'default' : 'pointer'
             }}
-            onMouseEnter={() => setIsHovered(true)}
+            onMouseEnter={() => !isUploading && !uploadResult && setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            onClick={handleContainerClick}
-            onDragEnter={handleDragEnter}
-            onDragLeave={handleDragLeave}
-            onDragOver={handleDragOver}
-            onDrop={handleDrop}
+            onClick={() => !isUploading && !uploadResult && handleContainerClick()}
+            onDragEnter={!isUploading && !uploadResult ? handleDragEnter : undefined}
+            onDragLeave={!isUploading && !uploadResult ? handleDragLeave : undefined}
+            onDragOver={!isUploading && !uploadResult ? handleDragOver : undefined}
+            onDrop={!isUploading && !uploadResult ? handleDrop : undefined}
         >
             {/* Скрытый input для загрузки файлов */}
             <input
@@ -155,189 +285,376 @@ export const EnhancedUploadComponent = () => {
 
             {/* Основной контент */}
             <div style={{ position: 'relative', zIndex: 2, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                {/* Иконка загрузки с анимацией */}
-                <div style={{
-                    width: '100px',
-                    height: '100px',
-                    borderRadius: '50%',
-                    backgroundColor: isDragOver ? '#f0fdf4' : isHovered ? '#f0fdf4' : '#f8fafc',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginBottom: '1.5rem',
-                    border: `3px dashed ${isDragOver ? '#60DC00' : isHovered ? '#60DC00' : '#cbd5e1'}`,
-                    transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-                    transform: isDragOver ? 'scale(1.15) rotate(-5deg)' : isHovered ? 'scale(1.1) rotate(5deg)' : 'scale(1)',
-                    position: 'relative'
-                }}>
-                    {isUploading ? (
-                        <div style={{
-                            width: '40px',
-                            height: '40px',
-                            border: '4px solid #e5e7eb',
-                            borderTop: '4px solid #60DC00',
-                            borderRadius: '50%',
-                            animation: 'spin 1s linear infinite'
-                        }} />
-                    ) : (
-                        <span style={{
-                            fontSize: '3rem',
-                            transition: 'transform 0.3s ease',
-                            transform: isDragOver ? 'scale(1.3) rotate(10deg)' : isHovered ? 'scale(1.2)' : 'scale(1)'
-                        }}>
-                            {isDragOver ? '📂' : '📤'}
-                        </span>
-                    )}
-                </div>
-
-                {/* Заголовок с градиентным текстом */}
-                <h2 style={{
-                    background: isDragOver || isHovered
-                        ? 'linear-gradient(135deg, #60DC00, #279400)'
-                        : 'transparent',
-                    backgroundClip: isDragOver || isHovered ? 'text' : 'unset',
-                    WebkitBackgroundClip: isDragOver || isHovered ? 'text' : 'unset',
-                    WebkitTextFillColor: isDragOver || isHovered ? 'transparent' : 'unset',
-                    color: isDragOver || isHovered ? 'transparent' : '#242424',
-                    marginBottom: '0.75rem',
-                    fontSize: '1.75rem',
-                    fontWeight: '700',
-                    transition: 'all 0.3s ease',
-                    textAlign: 'center',
-                    lineHeight: '1.2',
-                    display: 'block',
-                    overflow: 'visible'
-                }}>
-                    {isUploading ? 'Загрузка файла...' : isDragOver ? 'Отпустите файл здесь' : 'Загрузите ваш файл'}
-                </h2>
-
-                {/* Описание */}
-                <p style={{
-                    color: '#5A7480',
-                    marginBottom: '2rem',
-                    textAlign: 'center',
-                    fontSize: '1rem',
-                    lineHeight: '1.5',
-                    transition: 'color 0.3s ease'
-                }}>
-                    Поддерживаемые форматы: JPG, PNG, PDF, DOC<br />
-                    <span style={{ fontSize: '0.875rem', color: '#5A7480' }}>
-                        Максимальный размер: 10MB
-                    </span>
-                </p>
-
-                {/* Кнопка загрузки с анимацией (теперь декоративная) */}
-                <div style={{
-                    transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-                    transform: isDragOver || isHovered ? 'translateY(-8px) scale(1.05)' : 'translateY(0) scale(1)',
-                    marginBottom: '1.5rem',
-                    pointerEvents: 'none' // Отключаем события для кнопки, так как теперь весь контейнер кликабельный
-                }}>
-                    <div
-                        style={{
-                            padding: '16px 32px',
-                            background: isUploading
-                                ? 'linear-gradient(135deg, #94a3b8 0%, #64748b 100%)'
-                                : isDragOver
-                                    ? 'linear-gradient(135deg, #279400 0%, #1a5f00 100%)'
-                                    : isHovered
-                                        ? 'linear-gradient(135deg, #60DC00 0%, #279400 100%)'
-                                        : 'linear-gradient(135deg, #7de600 0%, #279400 100%)',
-                            color: 'white',
-                            border: 'none',
-                            borderRadius: '50px',
-                            fontSize: '1.1rem',
-                            fontWeight: '600',
-                            transition: 'all 0.3s ease',
-                            boxShadow: (isDragOver || isHovered) && !isUploading
-                                ? '0 15px 25px rgba(96, 220, 0, 0.4)'
-                                : '0 8px 15px rgba(96, 220, 0, 0.2)',
-                            position: 'relative',
-                            overflow: 'hidden',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center'
-                        }}
-                    >
-                        {isUploading ? 'Загружается...' : isDragOver ? 'Отпустите файл' : 'Выбрать файл'}
-                    </div>
-                </div>
-
-                {/* Информация о выбранном файле */}
-                {selectedFile && (
+                {/* Результат обработки */}
+                {uploadResult && (
                     <div style={{
-                        marginTop: '1rem',
-                        padding: '1.5rem',
-                        backgroundColor: '#F4F4F6',
-                        borderRadius: '12px',
                         width: '100%',
-                        textAlign: 'left',
-                        border: '1px solid rgba(36,36,36,.2)',
-                        transition: 'all 0.3s ease',
-                        transform: 'scale(0.98)',
+                        textAlign: 'center',
                         animation: 'fadeInUp 0.5s ease forwards'
                     }}>
-                        <div style={{ display: 'flex', alignItems: 'center', marginBottom: '1rem' }}>
-                            <span style={{ fontSize: '2rem', marginRight: '0.75rem' }}>
-                                {getFileIcon(selectedFile.name)}
-                            </span>
-                            <h3 style={{
-                                margin: 0,
-                                color: '#242424',
-                                fontSize: '1.2rem',
-                                fontWeight: '600'
-                            }}>
-                                Выбранный файл
-                            </h3>
-                        </div>
-
-                        <div style={{ display: 'grid', gap: '0.5rem' }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                <span style={{ color: '#5A7480', fontWeight: '500' }}>Имя:</span>
-                                <span style={{ color: '#242424', fontWeight: '600' }}>{selectedFile.name}</span>
-                            </div>
-                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                <span style={{ color: '#5A7480', fontWeight: '500' }}>Размер:</span>
-                                <span style={{ color: '#242424', fontWeight: '600' }}>{formatFileSize(selectedFile.size)}</span>
-                            </div>
-                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                <span style={{ color: '#5A7480', fontWeight: '500' }}>Тип:</span>
-                                <span style={{ color: '#242424', fontWeight: '600' }}>{selectedFile.type || 'Неизвестно'}</span>
-                            </div>
-                        </div>
-
-                        {/* Прогресс бар при загрузке */}
-                        {isUploading && (
-                            <div style={{
-                                marginTop: '1rem',
-                                height: '6px',
-                                backgroundColor: '#E0E0E0',
-                                borderRadius: '3px',
-                                overflow: 'hidden'
-                            }}>
+                        {uploadResult.success ? (
+                            <>
+                                {/* Иконка успеха */}
                                 <div style={{
-                                    height: '100%',
-                                    background: 'linear-gradient(90deg, #60DC00, #279400)',
-                                    borderRadius: '3px',
-                                    animation: 'progressBar 2s ease-in-out'
-                                }} />
-                            </div>
+                                    width: '80px',
+                                    height: '80px',
+                                    borderRadius: '50%',
+                                    backgroundColor: '#f0fdf4',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    margin: '0 auto 1.5rem',
+                                    border: '3px solid #60DC00'
+                                }}>
+                                    <span style={{ fontSize: '2.5rem' }}>✅</span>
+                                </div>
+
+                                <h2 style={{
+                                    color: '#242424',
+                                    marginBottom: '1rem',
+                                    fontSize: '1.75rem',
+                                    fontWeight: '700'
+                                }}>
+                                    Файл успешно обработан!
+                                </h2>
+
+                                <p style={{
+                                    color: '#5A7480',
+                                    marginBottom: '2rem',
+                                    fontSize: '1rem'
+                                }}>
+                                    Ваш файл готов к скачиванию
+                                </p>
+
+                                {/* Кнопка скачивания */}
+                                <button
+                                    onClick={handleDownload}
+                                    style={{
+                                        padding: '16px 32px',
+                                        background: 'linear-gradient(135deg, #60DC00 0%, #279400 100%)',
+                                        color: 'white',
+                                        border: 'none',
+                                        borderRadius: '50px',
+                                        fontSize: '1.1rem',
+                                        fontWeight: '600',
+                                        cursor: 'pointer',
+                                        transition: 'all 0.3s ease',
+                                        boxShadow: '0 8px 15px rgba(96, 220, 0, 0.3)',
+                                        marginBottom: '1rem'
+                                    }}
+                                    onMouseEnter={(e) => {
+                                        e.currentTarget.style.transform = 'translateY(-2px)';
+                                        e.currentTarget.style.boxShadow = '0 12px 20px rgba(96, 220, 0, 0.4)';
+                                    }}
+                                    onMouseLeave={(e) => {
+                                        e.currentTarget.style.transform = 'translateY(0)';
+                                        e.currentTarget.style.boxShadow = '0 8px 15px rgba(96, 220, 0, 0.3)';
+                                    }}
+                                >
+                                    📥 Скачать обработанный файл
+                                </button>
+
+                                {/* Кнопка для новой загрузки */}
+                                <button
+                                    onClick={handleReset}
+                                    style={{
+                                        padding: '12px 24px',
+                                        background: 'transparent',
+                                        color: '#5A7480',
+                                        border: '2px solid #E0E0E0',
+                                        borderRadius: '50px',
+                                        fontSize: '1rem',
+                                        fontWeight: '500',
+                                        cursor: 'pointer',
+                                        transition: 'all 0.3s ease'
+                                    }}
+                                    onMouseEnter={(e) => {
+                                        e.currentTarget.style.borderColor = '#60DC00';
+                                        e.currentTarget.style.color = '#60DC00';
+                                    }}
+                                    onMouseLeave={(e) => {
+                                        e.currentTarget.style.borderColor = '#E0E0E0';
+                                        e.currentTarget.style.color = '#5A7480';
+                                    }}
+                                >
+                                    🔄 Загрузить другой файл
+                                </button>
+                            </>
+                        ) : (
+                            <>
+                                {/* Иконка ошибки */}
+                                <div style={{
+                                    width: '80px',
+                                    height: '80px',
+                                    borderRadius: '50%',
+                                    backgroundColor: '#fef2f2',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    margin: '0 auto 1.5rem',
+                                    border: '3px solid #ef4444'
+                                }}>
+                                    <span style={{ fontSize: '2.5rem' }}>❌</span>
+                                </div>
+
+                                <h2 style={{
+                                    color: '#242424',
+                                    marginBottom: '1rem',
+                                    fontSize: '1.75rem',
+                                    fontWeight: '700'
+                                }}>
+                                    Ошибка обработки
+                                </h2>
+
+                                <p style={{
+                                    color: '#5A7480',
+                                    marginBottom: '2rem',
+                                    fontSize: '1rem'
+                                }}>
+                                    Произошла ошибка при обработке файла
+                                </p>
+
+                                <button
+                                    onClick={handleReset}
+                                    style={{
+                                        padding: '16px 32px',
+                                        background: 'linear-gradient(135deg, #60DC00 0%, #279400 100%)',
+                                        color: 'white',
+                                        border: 'none',
+                                        borderRadius: '50px',
+                                        fontSize: '1.1rem',
+                                        fontWeight: '600',
+                                        cursor: 'pointer',
+                                        transition: 'all 0.3s ease',
+                                        boxShadow: '0 8px 15px rgba(96, 220, 0, 0.3)'
+                                    }}
+                                >
+                                    🔄 Попробовать снова
+                                </button>
+                            </>
                         )}
                     </div>
                 )}
 
-                {/* Подсказка */}
-                <p style={{
-                    marginTop: '1.5rem',
-                    color: '#5A7480',
-                    fontSize: '0.875rem',
-                    fontStyle: 'italic',
-                    textAlign: 'center',
-                    opacity: isDragOver || isHovered ? 0.8 : 1,
-                    transition: 'opacity 0.3s ease'
-                }}>
-                    💡 Перетащите файл сюда или нажмите в любом месте для выбора
-                </p>
+                {/* Обычный интерфейс загрузки */}
+                {!uploadResult && (
+                    <>
+                        {/* Иконка загрузки с анимацией */}
+                        <div style={{
+                            width: '100px',
+                            height: '100px',
+                            borderRadius: '50%',
+                            backgroundColor: isDragOver ? '#f0fdf4' : isHovered ? '#f0fdf4' : '#f8fafc',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            marginBottom: '1.5rem',
+                            border: `3px dashed ${isDragOver ? '#60DC00' : isHovered ? '#60DC00' : '#cbd5e1'}`,
+                            transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+                            transform: isDragOver ? 'scale(1.15) rotate(-5deg)' : isHovered ? 'scale(1.1) rotate(5deg)' : 'scale(1)',
+                            position: 'relative'
+                        }}>
+                            {isUploading ? (
+                                <div style={{
+                                    width: '40px',
+                                    height: '40px',
+                                    border: '4px solid #e5e7eb',
+                                    borderTop: '4px solid #60DC00',
+                                    borderRadius: '50%',
+                                    animation: 'spin 1s linear infinite'
+                                }} />
+                            ) : (
+                                <span style={{
+                                    fontSize: '3rem',
+                                    transition: 'transform 0.3s ease',
+                                    transform: isDragOver ? 'scale(1.3) rotate(10deg)' : isHovered ? 'scale(1.2)' : 'scale(1)'
+                                }}>
+                                    {isDragOver ? '📂' : '📤'}
+                                </span>
+                            )}
+                        </div>
+
+                        {/* Заголовок с градиентным текстом */}
+                        <h2 style={{
+                            background: isDragOver || isHovered
+                                ? 'linear-gradient(135deg, #60DC00, #279400)'
+                                : 'transparent',
+                            backgroundClip: isDragOver || isHovered ? 'text' : 'unset',
+                            WebkitBackgroundClip: isDragOver || isHovered ? 'text' : 'unset',
+                            WebkitTextFillColor: isDragOver || isHovered ? 'transparent' : 'unset',
+                            color: isDragOver || isHovered ? 'transparent' : '#242424',
+                            marginBottom: '0.75rem',
+                            fontSize: '1.75rem',
+                            fontWeight: '700',
+                            transition: 'all 0.3s ease',
+                            textAlign: 'center',
+                            lineHeight: '1.2',
+                            display: 'block',
+                            overflow: 'visible'
+                        }}>
+                            {isUploading ? 'Загрузка и обработка...' : isDragOver ? 'Отпустите файл здесь' : 'Загрузите ваш файл'}
+                        </h2>
+
+                        {/* Этап обработки */}
+                        {isUploading && processingStage && (
+                            <p style={{
+                                color: '#60DC00',
+                                marginBottom: '1rem',
+                                textAlign: 'center',
+                                fontSize: '1rem',
+                                fontWeight: '500'
+                            }}>
+                                {processingStage}
+                            </p>
+                        )}
+
+                        {/* Прогресс бар */}
+                        {isUploading && (
+                            <div style={{
+                                width: '100%',
+                                maxWidth: '300px',
+                                height: '8px',
+                                backgroundColor: '#E0E0E0',
+                                borderRadius: '4px',
+                                overflow: 'hidden',
+                                marginBottom: '1rem'
+                            }}>
+                                <div style={{
+                                    height: '100%',
+                                    background: 'linear-gradient(90deg, #60DC00, #279400)',
+                                    borderRadius: '4px',
+                                    width: `${processingProgress}%`,
+                                    transition: 'width 0.3s ease'
+                                }} />
+                            </div>
+                        )}
+
+                        {/* Процент прогресса */}
+                        {isUploading && (
+                            <p style={{
+                                color: '#242424',
+                                marginBottom: '1rem',
+                                fontSize: '1.2rem',
+                                fontWeight: '600'
+                            }}>
+                                {processingProgress}%
+                            </p>
+                        )}
+
+                        {/* Описание */}
+                        {!isUploading && (
+                            <p style={{
+                                color: '#5A7480',
+                                marginBottom: '2rem',
+                                textAlign: 'center',
+                                fontSize: '1rem',
+                                lineHeight: '1.5',
+                                transition: 'color 0.3s ease'
+                            }}>
+                                Поддерживаемые форматы: JPG, PNG, PDF, DOC<br />
+                                <span style={{ fontSize: '0.875rem', color: '#5A7480' }}>
+                                    Максимальный размер: 10MB
+                                </span>
+                            </p>
+                        )}
+
+                        {/* Кнопка загрузки с анимацией (теперь декоративная) */}
+                        {!isUploading && (
+                            <div style={{
+                                transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+                                transform: isDragOver || isHovered ? 'translateY(-8px) scale(1.05)' : 'translateY(0) scale(1)',
+                                marginBottom: '1.5rem',
+                                pointerEvents: 'none'
+                            }}>
+                                <div
+                                    style={{
+                                        padding: '16px 32px',
+                                        background: isDragOver
+                                            ? 'linear-gradient(135deg, #279400 0%, #1a5f00 100%)'
+                                            : isHovered
+                                                ? 'linear-gradient(135deg, #60DC00 0%, #279400 100%)'
+                                                : 'linear-gradient(135deg, #7de600 0%, #279400 100%)',
+                                        color: 'white',
+                                        border: 'none',
+                                        borderRadius: '50px',
+                                        fontSize: '1.1rem',
+                                        fontWeight: '600',
+                                        transition: 'all 0.3s ease',
+                                        boxShadow: (isDragOver || isHovered)
+                                            ? '0 15px 25px rgba(96, 220, 0, 0.4)'
+                                            : '0 8px 15px rgba(96, 220, 0, 0.2)',
+                                        position: 'relative',
+                                        overflow: 'hidden',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center'
+                                    }}
+                                >
+                                    {isDragOver ? 'Отпустите файл' : 'Выбрать файл'}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Информация о выбранном файле */}
+                        {selectedFile && !isUploading && (
+                            <div style={{
+                                marginTop: '1rem',
+                                padding: '1.5rem',
+                                backgroundColor: '#F4F4F6',
+                                borderRadius: '12px',
+                                width: '100%',
+                                textAlign: 'left',
+                                border: '1px solid rgba(36,36,36,.2)',
+                                transition: 'all 0.3s ease',
+                                animation: 'fadeInUp 0.5s ease forwards'
+                            }}>
+                                <div style={{ display: 'flex', alignItems: 'center', marginBottom: '1rem' }}>
+                                    <span style={{ fontSize: '2rem', marginRight: '0.75rem' }}>
+                                        {getFileIcon(selectedFile.name)}
+                                    </span>
+                                    <h3 style={{
+                                        margin: 0,
+                                        color: '#242424',
+                                        fontSize: '1.2rem',
+                                        fontWeight: '600'
+                                    }}>
+                                        Выбранный файл
+                                    </h3>
+                                </div>
+
+                                <div style={{ display: 'grid', gap: '0.5rem' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                        <span style={{ color: '#5A7480', fontWeight: '500' }}>Имя:</span>
+                                        <span style={{ color: '#242424', fontWeight: '600' }}>{selectedFile.name}</span>
+                                    </div>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                        <span style={{ color: '#5A7480', fontWeight: '500' }}>Размер:</span>
+                                        <span style={{ color: '#242424', fontWeight: '600' }}>{formatFileSize(selectedFile.size)}</span>
+                                    </div>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                        <span style={{ color: '#5A7480', fontWeight: '500' }}>Тип:</span>
+                                        <span style={{ color: '#242424', fontWeight: '600' }}>{selectedFile.type || 'Неизвестно'}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Подсказка */}
+                        {!isUploading && (
+                            <p style={{
+                                marginTop: '1.5rem',
+                                color: '#5A7480',
+                                fontSize: '0.875rem',
+                                fontStyle: 'italic',
+                                textAlign: 'center',
+                                opacity: isDragOver || isHovered ? 0.8 : 1,
+                                transition: 'opacity 0.3s ease'
+                            }}>
+                                💡 Перетащите файл сюда или нажмите в любом месте для выбора
+                            </p>
+                        )}
+                    </>
+                )}
             </div>
 
             {/* CSS анимации в стиле */}
