@@ -3,7 +3,7 @@ import {EnhancedUploadComponent} from "@/app/upload-service/uploadComponent";
 
 const Page = () => {
     return (
-        <div>
+        <div style={{height: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
             <EnhancedUploadComponent/>
         </div>
     );

@@ -108,15 +108,15 @@ export const EnhancedUploadComponent = () => {
                 flexDirection: 'column',
                 alignItems: 'center',
                 padding: '2rem',
-                backgroundColor: isDragOver ? '#f0f9ff' : isHovered ? '#ffffff' : '#f8f9fa',
+                backgroundColor: isDragOver ? '#f0fdf4' : isHovered ? '#ffffff' : '#f8f9fa',
                 borderRadius: '16px',
                 boxShadow: isDragOver || isHovered
-                    ? '0 20px 40px rgba(0, 0, 0, 0.12)'
+                    ? '0 20px 40px rgba(96, 220, 0, 0.15)'
                     : '0 8px 25px rgba(0, 0, 0, 0.08)',
                 transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
                 maxWidth: '480px',
                 margin: '2rem auto',
-                border: `2px dashed ${isDragOver ? '#06b6d4' : isHovered ? '#3b82f6' : 'transparent'}`,
+                border: `2px dashed ${isDragOver ? '#60DC00' : isHovered ? '#60DC00' : 'transparent'}`,
                 position: 'relative',
                 overflow: 'hidden',
                 cursor: isUploading ? 'not-allowed' : 'pointer'
@@ -146,8 +146,8 @@ export const EnhancedUploadComponent = () => {
                 right: 0,
                 bottom: 0,
                 background: isDragOver
-                    ? 'linear-gradient(45deg, rgba(6, 182, 212, 0.1), rgba(59, 130, 246, 0.1))'
-                    : 'linear-gradient(45deg, rgba(59, 130, 246, 0.05), rgba(147, 51, 234, 0.05))',
+                    ? 'linear-gradient(45deg, rgba(96, 220, 0, 0.1), rgba(39, 148, 0, 0.1))'
+                    : 'linear-gradient(45deg, rgba(96, 220, 0, 0.05), rgba(39, 148, 0, 0.05))',
                 opacity: isDragOver || isHovered ? 1 : 0,
                 transition: 'opacity 0.4s ease',
                 zIndex: 1
@@ -160,12 +160,12 @@ export const EnhancedUploadComponent = () => {
                     width: '100px',
                     height: '100px',
                     borderRadius: '50%',
-                    backgroundColor: isDragOver ? '#e0f2fe' : isHovered ? '#e6f0ff' : '#f0f7ff',
+                    backgroundColor: isDragOver ? '#f0fdf4' : isHovered ? '#f0fdf4' : '#f8fafc',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     marginBottom: '1.5rem',
-                    border: `3px dashed ${isDragOver ? '#06b6d4' : isHovered ? '#3b82f6' : '#cbd5e1'}`,
+                    border: `3px dashed ${isDragOver ? '#60DC00' : isHovered ? '#60DC00' : '#cbd5e1'}`,
                     transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
                     transform: isDragOver ? 'scale(1.15) rotate(-5deg)' : isHovered ? 'scale(1.1) rotate(5deg)' : 'scale(1)',
                     position: 'relative'
@@ -175,7 +175,7 @@ export const EnhancedUploadComponent = () => {
                             width: '40px',
                             height: '40px',
                             border: '4px solid #e5e7eb',
-                            borderTop: '4px solid #3b82f6',
+                            borderTop: '4px solid #60DC00',
                             borderRadius: '50%',
                             animation: 'spin 1s linear infinite'
                         }} />
@@ -193,12 +193,12 @@ export const EnhancedUploadComponent = () => {
                 {/* Заголовок с градиентным текстом */}
                 <h2 style={{
                     background: isDragOver || isHovered
-                        ? 'linear-gradient(135deg, #3b82f6, #8b5cf6)'
+                        ? 'linear-gradient(135deg, #60DC00, #279400)'
                         : 'transparent',
                     backgroundClip: isDragOver || isHovered ? 'text' : 'unset',
                     WebkitBackgroundClip: isDragOver || isHovered ? 'text' : 'unset',
                     WebkitTextFillColor: isDragOver || isHovered ? 'transparent' : 'unset',
-                    color: isDragOver || isHovered ? 'transparent' : '#1e293b',
+                    color: isDragOver || isHovered ? 'transparent' : '#242424',
                     marginBottom: '0.75rem',
                     fontSize: '1.75rem',
                     fontWeight: '700',
@@ -213,7 +213,7 @@ export const EnhancedUploadComponent = () => {
 
                 {/* Описание */}
                 <p style={{
-                    color: '#64748b',
+                    color: '#5A7480',
                     marginBottom: '2rem',
                     textAlign: 'center',
                     fontSize: '1rem',
@@ -221,7 +221,7 @@ export const EnhancedUploadComponent = () => {
                     transition: 'color 0.3s ease'
                 }}>
                     Поддерживаемые форматы: JPG, PNG, PDF, DOC<br />
-                    <span style={{ fontSize: '0.875rem', color: '#94a3b8' }}>
+                    <span style={{ fontSize: '0.875rem', color: '#5A7480' }}>
                         Максимальный размер: 10MB
                     </span>
                 </p>
@@ -239,10 +239,10 @@ export const EnhancedUploadComponent = () => {
                             background: isUploading
                                 ? 'linear-gradient(135deg, #94a3b8 0%, #64748b 100%)'
                                 : isDragOver
-                                    ? 'linear-gradient(135deg, #06b6d4 0%, #0891b2 100%)'
+                                    ? 'linear-gradient(135deg, #279400 0%, #1a5f00 100%)'
                                     : isHovered
-                                        ? 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)'
-                                        : 'linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%)',
+                                        ? 'linear-gradient(135deg, #60DC00 0%, #279400 100%)'
+                                        : 'linear-gradient(135deg, #7de600 0%, #279400 100%)',
                             color: 'white',
                             border: 'none',
                             borderRadius: '50px',
@@ -250,8 +250,8 @@ export const EnhancedUploadComponent = () => {
                             fontWeight: '600',
                             transition: 'all 0.3s ease',
                             boxShadow: (isDragOver || isHovered) && !isUploading
-                                ? '0 15px 25px rgba(59, 130, 246, 0.4)'
-                                : '0 8px 15px rgba(59, 130, 246, 0.2)',
+                                ? '0 15px 25px rgba(96, 220, 0, 0.4)'
+                                : '0 8px 15px rgba(96, 220, 0, 0.2)',
                             position: 'relative',
                             overflow: 'hidden',
                             display: 'flex',
@@ -268,11 +268,11 @@ export const EnhancedUploadComponent = () => {
                     <div style={{
                         marginTop: '1rem',
                         padding: '1.5rem',
-                        backgroundColor: '#f8fafc',
+                        backgroundColor: '#F4F4F6',
                         borderRadius: '12px',
                         width: '100%',
                         textAlign: 'left',
-                        border: '1px solid #e2e8f0',
+                        border: '1px solid rgba(36,36,36,.2)',
                         transition: 'all 0.3s ease',
                         transform: 'scale(0.98)',
                         animation: 'fadeInUp 0.5s ease forwards'
@@ -283,7 +283,7 @@ export const EnhancedUploadComponent = () => {
                             </span>
                             <h3 style={{
                                 margin: 0,
-                                color: '#334155',
+                                color: '#242424',
                                 fontSize: '1.2rem',
                                 fontWeight: '600'
                             }}>
@@ -293,16 +293,16 @@ export const EnhancedUploadComponent = () => {
 
                         <div style={{ display: 'grid', gap: '0.5rem' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                <span style={{ color: '#64748b', fontWeight: '500' }}>Имя:</span>
-                                <span style={{ color: '#334155', fontWeight: '600' }}>{selectedFile.name}</span>
+                                <span style={{ color: '#5A7480', fontWeight: '500' }}>Имя:</span>
+                                <span style={{ color: '#242424', fontWeight: '600' }}>{selectedFile.name}</span>
                             </div>
                             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                <span style={{ color: '#64748b', fontWeight: '500' }}>Размер:</span>
-                                <span style={{ color: '#334155', fontWeight: '600' }}>{formatFileSize(selectedFile.size)}</span>
+                                <span style={{ color: '#5A7480', fontWeight: '500' }}>Размер:</span>
+                                <span style={{ color: '#242424', fontWeight: '600' }}>{formatFileSize(selectedFile.size)}</span>
                             </div>
                             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                <span style={{ color: '#64748b', fontWeight: '500' }}>Тип:</span>
-                                <span style={{ color: '#334155', fontWeight: '600' }}>{selectedFile.type || 'Неизвестно'}</span>
+                                <span style={{ color: '#5A7480', fontWeight: '500' }}>Тип:</span>
+                                <span style={{ color: '#242424', fontWeight: '600' }}>{selectedFile.type || 'Неизвестно'}</span>
                             </div>
                         </div>
 
@@ -311,13 +311,13 @@ export const EnhancedUploadComponent = () => {
                             <div style={{
                                 marginTop: '1rem',
                                 height: '6px',
-                                backgroundColor: '#e2e8f0',
+                                backgroundColor: '#E0E0E0',
                                 borderRadius: '3px',
                                 overflow: 'hidden'
                             }}>
                                 <div style={{
                                     height: '100%',
-                                    background: 'linear-gradient(90deg, #3b82f6, #8b5cf6)',
+                                    background: 'linear-gradient(90deg, #60DC00, #279400)',
                                     borderRadius: '3px',
                                     animation: 'progressBar 2s ease-in-out'
                                 }} />
@@ -329,7 +329,7 @@ export const EnhancedUploadComponent = () => {
                 {/* Подсказка */}
                 <p style={{
                     marginTop: '1.5rem',
-                    color: '#94a3b8',
+                    color: '#5A7480',
                     fontSize: '0.875rem',
                     fontStyle: 'italic',
                     textAlign: 'center',
