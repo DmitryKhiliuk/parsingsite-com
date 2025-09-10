@@ -3,6 +3,7 @@ import styles from './sectionSevenMonitoring.module.sass'
 import {Htag} from "@/components/Htag";
 import Image from "next/image";
 import {AccordionForMonitoring} from "@/app/(services)/monitoring-cen/_sectionSevenMonitoring/_accordionForMonitoring";
+import {monitoringAccordionData} from "@/data/monitoringSevice";
 
 // Компонент SectionSevenMonitoring отвечает за вывод блока "Процесс мониторинга цен: пошаговое руководство"
 export const SectionSevenMonitoring = () => {
@@ -33,7 +34,7 @@ export const SectionSevenMonitoring = () => {
                     </div>
                     <div className={styles.rightContent}>
                         {/* Аккордеон с пошаговым руководством */}
-                        <AccordionForMonitoring/>
+                        <AccordionForMonitoring data={monitoringAccordionData}/>
                     </div>
                 </div>
             </div>

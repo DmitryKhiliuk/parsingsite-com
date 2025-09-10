@@ -323,7 +323,8 @@ export const EnhancedUploadComponent = () => {
                                     color: '#242424',
                                     marginBottom: '1rem',
                                     fontSize: '1.75rem',
-                                    fontWeight: '700'
+                                    fontWeight: '700',
+                                    lineHeight: 1.2
                                 }}>
                                     Файл успешно обработан!
                                 </h2>

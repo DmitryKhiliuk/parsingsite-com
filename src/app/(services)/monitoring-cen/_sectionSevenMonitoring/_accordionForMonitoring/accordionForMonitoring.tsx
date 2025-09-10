@@ -7,7 +7,19 @@ import cn from "classnames";
 import Image from "next/image";
 import {Htag} from "@/components/Htag";
 
-export const AccordionForMonitoring = () => {
+type AccordionForMonitoringProps = {
+    data: {
+        id: string
+        title: string
+        list: {
+            subTitle: string
+            text: string
+        }[]
+    }[],
+    type?: string
+}
+    export const AccordionForMonitoring = ({data, type}: AccordionForMonitoringProps) =>
+{
 
     const [active, setActive] = useState<any>([0])
 
@@ -21,14 +33,15 @@ export const AccordionForMonitoring = () => {
 
     return (
         <div>
-            <Accordion multiple={true} activeIndex={[0]} onTabOpen={onTabOpen} onTabClose={onTabClose} collapseIcon=" " expandIcon=" ">
-                {monitoringAccordionData.map((el, index) => {
+            <Accordion multiple={true} activeIndex={[0]} onTabOpen={onTabOpen} onTabClose={onTabClose} collapseIcon=" "
+                       expandIcon=" ">
+                {data.map((el, index) => {
                     return <AccordionTab key={el.id} header={<div className={cn(styles.header, {
                         [styles.headerActive]: active.includes(index),
                     })}>
                         <div className={styles.titleBox}>
                             <span className={styles.number}>{el.id}</span>
-                            <Htag tag={'h3accord'}>{el.title}</Htag>
+                            {type ? <div style={{fontSize: 18, lineHeight: 1.2}}>{el.title}</div> : <Htag tag={'h3accord'}>{el.title}</Htag>}
                         </div>
                         <Image
                             src="/services/monitoring/iconAcc.svg"
@@ -56,5 +69,6 @@ export const AccordionForMonitoring = () => {
             </Accordion>
         </div>
     );
-};
+}
+;
 

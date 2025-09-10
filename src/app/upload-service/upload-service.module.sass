@@ -1,0 +1,56 @@
+.container
+  max-width: 1400px
+  margin: 0 auto
+
+.uploadBlock
+  height: calc(100vh - 112px)
+  display: flex
+  justify-content: space-between
+  align-items: center
+  padding-left: 25px
+  padding-right: 25px
+  @media (max-width: 1400px)
+    justify-content: center
+  @media (max-width: 768px)
+    height: auto
+    padding-top: 60px
+    padding-bottom: 60px
+
+
+.title
+  text-align: center
+.content
+  display: flex
+  flex-direction: column
+  gap: 10px
+  align-items: center
+  justify-content: center
+  flex-wrap: wrap
+  //height: 500px
+
+.tryFree
+  font-size: 32px
+  font-weight: bold
+  width: 300px
+  line-height: 1.2
+  background: #60DC00
+  color: white
+  text-align: center
+  padding: 10px 20px
+  border-radius: 15px
+
+  rotate: -15deg
+  @media (max-width: 1400px)
+    display: none
+
+.imageContainer
+  position: relative
+
+  width: 300px
+  height: 200px
+  rotate: 15deg
+  @media (max-width: 1400px)
+    display: none
+
+.image
+  object-fit: cover
