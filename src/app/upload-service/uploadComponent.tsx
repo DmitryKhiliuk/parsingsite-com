@@ -1,5 +1,5 @@
 'use client'
-import React, { useState, useRef } from 'react';
+import React, {useState, useRef} from 'react';
 
 export const EnhancedUploadComponent = () => {
     // Состояние для отслеживания наведения мыши
@@ -40,24 +40,24 @@ export const EnhancedUploadComponent = () => {
 
             if (response.ok) {
                 const result = await response.json();
-                return { success: true, data: result };
+                return {success: true, data: result};
             } else {
                 throw new Error(`Ошибка загрузки: ${response.status}`);
             }
         } catch (error) {
             console.error('Ошибка при загрузке файла:', error);
-            return { success: false, error: error instanceof Error ? error.message : 'Неизвестная ошибка' };
+            return {success: false, error: error instanceof Error ? error.message : 'Неизвестная ошибка'};
         }
     };
 
     // Функция для имитации обработки файла с прогрессом
     const simulateFileProcessing = async () => {
         const stages = [
-            { name: 'Анализ файла...', duration: 800 },
-            { name: 'Обработка изображения...', duration: 1200 },
-            { name: 'Применение фильтров...', duration: 1000 },
-            { name: 'Оптимизация...', duration: 800 },
-            { name: 'Завершение...', duration: 400 }
+            {name: 'Анализ файла...', duration: 800},
+            {name: 'Обработка изображения...', duration: 1200},
+            {name: 'Применение фильтров...', duration: 1000},
+            {name: 'Оптимизация...', duration: 800},
+            {name: 'Завершение...', duration: 400}
         ];
 
         let totalProgress = 0;
@@ -224,9 +224,12 @@ export const EnhancedUploadComponent = () => {
     const getFileIcon = (filename: string) => {
         const type = getFileType(filename);
         switch (type) {
-            case 'image': return '🖼️';
-            case 'document': return '📄';
-            default: return '📁';
+            case 'image':
+                return '🖼️';
+            case 'document':
+                return '📄';
+            default:
+                return '📁';
         }
     };
 
@@ -263,7 +266,7 @@ export const EnhancedUploadComponent = () => {
             <input
                 ref={fileInputRef}
                 type="file"
-                style={{ display: 'none' }}
+                style={{display: 'none'}}
                 onChange={handleInputChange}
                 accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.txt"
             />
@@ -281,10 +284,17 @@ export const EnhancedUploadComponent = () => {
                 opacity: isDragOver || isHovered ? 1 : 0,
                 transition: 'opacity 0.4s ease',
                 zIndex: 1
-            }} />
+            }}/>
 
             {/* Основной контент */}
-            <div style={{ position: 'relative', zIndex: 2, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <div style={{
+                position: 'relative',
+                zIndex: 2,
+                width: '100%',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center'
+            }}>
                 {/* Результат обработки */}
                 {uploadResult && (
                     <div style={{
@@ -306,7 +316,7 @@ export const EnhancedUploadComponent = () => {
                                     margin: '0 auto 1.5rem',
                                     border: '3px solid #60DC00'
                                 }}>
-                                    <span style={{ fontSize: '2.5rem' }}>✅</span>
+                                    <span style={{fontSize: '2.5rem'}}>✅</span>
                                 </div>
 
                                 <h2 style={{
@@ -326,6 +336,38 @@ export const EnhancedUploadComponent = () => {
                                     Ваш файл готов к скачиванию
                                 </p>
 
+                                {/* Блок предпросмотра */}
+                                <div style={{
+                                    marginBottom: '2rem',
+                                    padding: '1rem',
+                                    border: '1px solid #E0E0E0',
+                                    borderRadius: '12px',
+                                    backgroundColor: '#fafafa',
+                                    textAlign: 'center',
+                                    display: "flex",
+                                                justifyContent: 'center',
+                                }}>
+
+                                    {selectedFile && getFileType(selectedFile.name) === 'image' ? (
+                                        <img
+                                            src={uploadResult.downloadUrl}
+                                            alt="preview"
+                                            style={{
+                                                maxWidth: '100%',
+                                                maxHeight: '200px',
+                                                borderRadius: '8px',
+                                                objectFit: 'contain',
+                                                boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+
+                                            }}
+                                        />
+                                    ) : (
+                                        <div style={{fontSize: '3rem'}}>
+                                            {getFileIcon(selectedFile?.name || '')}
+                                        </div>
+                                    )}
+                                </div>
+
                                 {/* Кнопка скачивания */}
                                 <button
                                     onClick={handleDownload}
@@ -341,14 +383,6 @@ export const EnhancedUploadComponent = () => {
                                         transition: 'all 0.3s ease',
                                         boxShadow: '0 8px 15px rgba(96, 220, 0, 0.3)',
                                         marginBottom: '1rem'
-                                    }}
-                                    onMouseEnter={(e) => {
-                                        e.currentTarget.style.transform = 'translateY(-2px)';
-                                        e.currentTarget.style.boxShadow = '0 12px 20px rgba(96, 220, 0, 0.4)';
-                                    }}
-                                    onMouseLeave={(e) => {
-                                        e.currentTarget.style.transform = 'translateY(0)';
-                                        e.currentTarget.style.boxShadow = '0 8px 15px rgba(96, 220, 0, 0.3)';
                                     }}
                                 >
                                     📥 Скачать обработанный файл
@@ -368,14 +402,6 @@ export const EnhancedUploadComponent = () => {
                                         cursor: 'pointer',
                                         transition: 'all 0.3s ease'
                                     }}
-                                    onMouseEnter={(e) => {
-                                        e.currentTarget.style.borderColor = '#60DC00';
-                                        e.currentTarget.style.color = '#60DC00';
-                                    }}
-                                    onMouseLeave={(e) => {
-                                        e.currentTarget.style.borderColor = '#E0E0E0';
-                                        e.currentTarget.style.color = '#5A7480';
-                                    }}
                                 >
                                     🔄 Загрузить другой файл
                                 </button>
@@ -394,7 +420,7 @@ export const EnhancedUploadComponent = () => {
                                     margin: '0 auto 1.5rem',
                                     border: '3px solid #ef4444'
                                 }}>
-                                    <span style={{ fontSize: '2.5rem' }}>❌</span>
+                                    <span style={{fontSize: '2.5rem'}}>❌</span>
                                 </div>
 
                                 <h2 style={{
@@ -462,7 +488,7 @@ export const EnhancedUploadComponent = () => {
                                     borderTop: '4px solid #60DC00',
                                     borderRadius: '50%',
                                     animation: 'spin 1s linear infinite'
-                                }} />
+                                }}/>
                             ) : (
                                 <span style={{
                                     fontSize: '3rem',
@@ -525,7 +551,7 @@ export const EnhancedUploadComponent = () => {
                                     borderRadius: '4px',
                                     width: `${processingProgress}%`,
                                     transition: 'width 0.3s ease'
-                                }} />
+                                }}/>
                             </div>
                         )}
 
@@ -551,8 +577,8 @@ export const EnhancedUploadComponent = () => {
                                 lineHeight: '1.5',
                                 transition: 'color 0.3s ease'
                             }}>
-                                Поддерживаемые форматы: JPG, PNG, PDF, DOC<br />
-                                <span style={{ fontSize: '0.875rem', color: '#5A7480' }}>
+                                Поддерживаемые форматы: JPG, PNG, PDF, DOC<br/>
+                                <span style={{fontSize: '0.875rem', color: '#5A7480'}}>
                                     Максимальный размер: 10MB
                                 </span>
                             </p>
@@ -608,8 +634,8 @@ export const EnhancedUploadComponent = () => {
                                 transition: 'all 0.3s ease',
                                 animation: 'fadeInUp 0.5s ease forwards'
                             }}>
-                                <div style={{ display: 'flex', alignItems: 'center', marginBottom: '1rem' }}>
-                                    <span style={{ fontSize: '2rem', marginRight: '0.75rem' }}>
+                                <div style={{display: 'flex', alignItems: 'center', marginBottom: '1rem'}}>
+                                    <span style={{fontSize: '2rem', marginRight: '0.75rem'}}>
                                         {getFileIcon(selectedFile.name)}
                                     </span>
                                     <h3 style={{
@@ -622,18 +648,24 @@ export const EnhancedUploadComponent = () => {
                                     </h3>
                                 </div>
 
-                                <div style={{ display: 'grid', gap: '0.5rem' }}>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                        <span style={{ color: '#5A7480', fontWeight: '500' }}>Имя:</span>
-                                        <span style={{ color: '#242424', fontWeight: '600' }}>{selectedFile.name}</span>
+                                <div style={{display: 'grid', gap: '0.5rem'}}>
+                                    <div style={{display: 'flex', justifyContent: 'space-between'}}>
+                                        <span style={{color: '#5A7480', fontWeight: '500'}}>Имя:</span>
+                                        <span style={{color: '#242424', fontWeight: '600'}}>{selectedFile.name}</span>
                                     </div>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                        <span style={{ color: '#5A7480', fontWeight: '500' }}>Размер:</span>
-                                        <span style={{ color: '#242424', fontWeight: '600' }}>{formatFileSize(selectedFile.size)}</span>
+                                    <div style={{display: 'flex', justifyContent: 'space-between'}}>
+                                        <span style={{color: '#5A7480', fontWeight: '500'}}>Размер:</span>
+                                        <span style={{
+                                            color: '#242424',
+                                            fontWeight: '600'
+                                        }}>{formatFileSize(selectedFile.size)}</span>
                                     </div>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                        <span style={{ color: '#5A7480', fontWeight: '500' }}>Тип:</span>
-                                        <span style={{ color: '#242424', fontWeight: '600' }}>{selectedFile.type || 'Неизвестно'}</span>
+                                    <div style={{display: 'flex', justifyContent: 'space-between'}}>
+                                        <span style={{color: '#5A7480', fontWeight: '500'}}>Тип:</span>
+                                        <span style={{
+                                            color: '#242424',
+                                            fontWeight: '600'
+                                        }}>{selectedFile.type || 'Неизвестно'}</span>
                                     </div>
                                 </div>
                             </div>
@@ -660,10 +692,14 @@ export const EnhancedUploadComponent = () => {
             {/* CSS анимации в стиле */}
             <style jsx>{`
                 @keyframes spin {
-                    0% { transform: rotate(0deg); }
-                    100% { transform: rotate(360deg); }
+                    0% {
+                        transform: rotate(0deg);
+                    }
+                    100% {
+                        transform: rotate(360deg);
+                    }
                 }
-                
+
                 @keyframes fadeInUp {
                     from {
                         opacity: 0;
@@ -674,10 +710,14 @@ export const EnhancedUploadComponent = () => {
                         transform: translateY(0) scale(1);
                     }
                 }
-                
+
                 @keyframes progressBar {
-                    0% { width: 0; }
-                    100% { width: 100%; }
+                    0% {
+                        width: 0;
+                    }
+                    100% {
+                        width: 100%;
+                    }
                 }
             `}</style>
         </div>
