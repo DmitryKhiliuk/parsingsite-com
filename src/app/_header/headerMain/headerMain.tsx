@@ -15,6 +15,7 @@ import {Modal} from "@/components/modal";
 import {ModalForm} from "@/components/forms/modalForm";
 import {ModalBooking} from "@/app/_header/modalBooking";
 import {LogoComp} from "@/components/logoComp";
+import {ModalForForm} from "@/components/modalForForm";
 
 export const HeaderMain = () => {
     // Состояние для отображения компонента поиска
@@ -69,26 +70,23 @@ export const HeaderMain = () => {
                     </div>
                     <div className={styles.buttons}>
                         {/* Кнопка открытия поиска */}
-                        <div onClick={onClickHandler}
-                             className={cn(styles.icon, searchComp && styles.active)}>{search}</div>
-                        <ButtonComponent
-                            type={'button'}
-                            callBack={onModalHandler}
-                            flag={modal}
-                            size={'small'}
-                            apperance={'primary'}><Htag tag={'link'}>Заказать звонок</Htag></ButtonComponent>
+                        <div onClick={onClickHandler} className={cn(styles.icon, searchComp && styles.active)}>{search}</div>
+                        <ModalForForm
+                            type={'modal-form'}
+                            header={'Введите свой номер и в течение 15 минут наш менеджер вам перезвонит'}
+                            tag={'главная (шапка)'}
+                            buttonProps={
+                                {
+                                    apperance: 'primary',
+                                    size: 'small',
+                                    type: 'button',
+                                    children: <Htag tag={'link'}>Заказать звонок</Htag>
+                                }
+                        }/>
                     </div>
                     <div className={styles.mobileMenu}><MobileMenu/></div>
                 </div>
             </div>
-            {modal && <Modal callBack={onModalHandler}
-                   visible={modal}
-                   style={{width: '577px'}}
-                   closeIcon={close}
-                   header={'Введите свой номер и в течение 15 минут наш менеджер вам перезвонит'}>
-                <ModalForm callBack={onModalHandler} page={'главная (шапка)'}/>
-            </Modal>}
-            {modal && <ModalBooking visible={modal} callBack={onModalHandler}/>}
         </div>
     );
 };

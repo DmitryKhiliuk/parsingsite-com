@@ -14,6 +14,8 @@ import {oauth} from "@/utils/oauth";
 import {CrumbsType} from "@/types/types";
 import Numbers from "@/app/_numbers/numbers";
 import OrderParser from "@/app/_orderParser/orderParser";
+import {ModalForForm} from "@/components/modalForForm";
+import {ModalBooking} from "@/app/_header/modalBooking";
 
 
 const crumbs: CrumbsType[] = [
@@ -59,8 +61,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 
-
-
 const About = async () => {
     // Получаем данные страницы "О нас" с сервера
     const dataPage = await getDataPage()
@@ -81,11 +81,21 @@ const About = async () => {
                                 {data.description}
                             </div>
                             {/* Кнопка для перехода к заявке */}
-                            <Link href={CONTACTS} className={styles.titleButton}>
-                                <ButtonComponent apperance={'secondary'} type={'submit'} size={'large'}>
-                                    <Htag tag={'link'}>Оставить заявку</Htag>
-                                </ButtonComponent>
-                            </Link>
+                            <div className={styles.titleButton}>
+                                <ModalForForm
+                                    type={'catalog-form'}
+                                    buttonProps={
+                                        {
+                                            apperance: 'secondary',
+                                            size: 'large',
+                                            type: 'submit',
+                                            children: <Htag tag={'link'}>Оставить заявку</Htag>
+                                        }
+                                    }
+                                    header={'Оставьте заявку, и мы свяжемся с вами в ближайшее время'}
+                                    tag={'о нас (верхняя кнопка)'}
+                                />
+                            </div>
                         </div>
                     </div>
                     {/* Видео-блок */}
@@ -96,7 +106,8 @@ const About = async () => {
             </section>
             {/* Блок с карточками преимуществ и слайдером */}
             <section className={styles.secondSection}>
-                <CarouselComponent data={Object.values(data.block_1.cards)} title={data.block_1.sub_title} comp={'about'}/>
+                <CarouselComponent data={Object.values(data.block_1.cards)} title={data.block_1.sub_title}
+                                   comp={'about'}/>
             </section>
             {/* Блок с цифрами/статистикой */}
             <Numbers version={'black'} data={data.stata}/>
@@ -104,15 +115,23 @@ const About = async () => {
             <section className={styles.whyUns}>
                 <div className={styles.whyTitleBox}>
                     <Htag tag={'h2'}>Почему с нами?</Htag>
-                    <Link href={CONTACTS}>
-                        <ButtonComponent apperance={'primary'} size={'large'} type={'submit'}>
-                            <Htag tag={'link'}>Связаться с нами</Htag>
-                        </ButtonComponent>
-                    </Link>
+                    <ModalForForm
+                        type={'catalog-form'}
+                        buttonProps={
+                            {
+                                apperance: 'primary',
+                                size: 'large',
+                                type: 'submit',
+                                children: <Htag tag={'link'}>Связаться с нами</Htag>
+                            }
+                        }
+                        header={'Оставьте заявку, и мы свяжемся с вами в ближайшее время'}
+                        tag={'о нас (нижняя кнопка)'}
+                    />
                 </div>
                 <div className={styles.cards}>
                     {/* Карточки преимуществ */}
-                    {Object.values(data.block_2.cards).map((el:any) => {
+                    {Object.values(data.block_2.cards).map((el: any) => {
                         return <ArtCard key={el.id} id={el.id} title={el.title} url={el.url}
                                         description={el.description} type={'about'}/>
                     })}
@@ -125,9 +144,10 @@ const About = async () => {
             <section className={styles.personal} id={'personal'}>
                 <Htag tag={'h2'}>{data.block_3.sub_title}</Htag>
                 <div className={styles.personalCards}>
-                    {Object.values(data.block_3.personal).map((el:any) => {
-                            return <PersonalCard key={el.id} id={el.id} url={el.url} name={el.name} desc={el.desc} role={el.role} contacts={el.contacts}/>
-                        })}
+                    {Object.values(data.block_3.personal).map((el: any) => {
+                        return <PersonalCard key={el.id} id={el.id} url={el.url} name={el.name} desc={el.desc}
+                                             role={el.role} contacts={el.contacts}/>
+                    })}
                 </div>
                 <div className={styles.slider}>
                     <CarouselComponent data={Object.values(data.block_3.personal)} comp={'personal'}/>

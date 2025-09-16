@@ -4,6 +4,7 @@ import Image from "next/image"
 import {Htag} from "@/components/Htag";
 import Link from "next/link";
 import {ModalWrapper} from "@/components/modalWrapper";
+import {ModalForForm} from "@/components/modalForForm";
 
 interface ServiceBodySectionPropsType {
     element: number
@@ -29,7 +30,8 @@ export const ServiceBodySection = ({element, href, data}: ServiceBodySectionProp
                                         return <div key={item.title} className={styles.item}>
                                             <div className={styles.titleBox}>
                                                 <div className={styles.point}></div>
-                                                <div className={styles.title}><Htag tag={'h4accord'}>{item.title}</Htag></div>
+                                                <div className={styles.title}><Htag tag={'h4accord'}>{item.title}</Htag>
+                                                </div>
                                             </div>
                                             <div className={styles.body}>
                                                 {item.text}
@@ -39,8 +41,20 @@ export const ServiceBodySection = ({element, href, data}: ServiceBodySectionProp
                                 </div>
                             </div>
                             <div className={styles.buttons}>
-                                <ModalWrapper title={'Заказать услугу'} apperance={'primary'} page={data.name}/>
-                                <Link href={href} className={styles.link}><Htag tag={'link'}>Узнать подробнее</Htag></Link>
+                                <ModalForForm
+                                    type={'modal-form'}
+                                    header={'Введите свой номер и в течение 15 минут наш менеджер вам перезвонит'}
+                                    tag={data.name}
+                                    buttonProps={
+                                        {
+                                            apperance: 'primary',
+                                            size: 'large',
+                                            type: 'button',
+                                            children: <Htag tag={'link'}>Заказать услугу</Htag>
+                                        }
+                                    }/>
+                                <Link href={href} className={styles.link}><Htag tag={'link'}>Узнать
+                                    подробнее</Htag></Link>
                             </div>
                         </div>
                         <div className={styles.picture}>

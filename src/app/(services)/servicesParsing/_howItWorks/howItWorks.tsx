@@ -10,13 +10,14 @@ import Link from "next/link";
 import {CATALOG} from "@/const/routes";
 import {MobileCarousel} from "@/components/mobileCarousel";
 import {CarouselComponent} from "@/components/carouselComponent";
+import {ModalForForm} from "@/components/modalForForm";
 
 // Тип пропсов для компонента секции
 interface HowItWorksInterface {
     data: any
 }
 
-export const HowItWorks = ({data}:HowItWorksInterface) => {
+export const HowItWorks = ({data}: HowItWorksInterface) => {
     return (
         // Основная секция "Как это работает"
         <section className={styles.container}>
@@ -25,14 +26,28 @@ export const HowItWorks = ({data}:HowItWorksInterface) => {
                 <div className={styles.title}><Htag tag={'h2'}>{data.title}:</Htag></div>
                 {/* Кнопки: оставить заявку и посмотреть примеры */}
                 <div className={styles.buttons}>
-                    <ModalWrapper title={'Оставить заявку'} apperance={'primary'}/>
-                    <Link href={`${CATALOG}`}><ButtonComponent apperance={'secondary'} size={'large'} type={'submit'}><Htag tag={'link'}>Посмотреть примеры</Htag></ButtonComponent></Link>
+                    <ModalForForm
+                        type={'catalog-form'}
+                        header={'Оставьте заявку, и мы свяжемся с вами в ближайшее время'}
+                        tag={'Парсинг сайтов'}
+                        buttonProps={
+                            {
+                                apperance: 'primary',
+                                size: 'large',
+                                type: 'button',
+                                children: <Htag tag={'link'}>Заказать услугу</Htag>
+                            }
+                        }/>
+                    <Link href={`${CATALOG}`}><ButtonComponent apperance={'secondary'} size={'large'}
+                                                               type={'submit'}><Htag tag={'link'}>Посмотреть
+                        примеры</Htag></ButtonComponent></Link>
                 </div>
             </div>
             {/* Список карточек этапов работы */}
             <div className={styles.cards}>
                 {Object.values(data.items).map((el: any) => {
-                    return <ArtCard key={el.id} id={el.id} url={el.url} title={el.title} description={el.description} type={'pars'}/>
+                    return <ArtCard key={el.id} id={el.id} url={el.url} title={el.title} description={el.description}
+                                    type={'pars'}/>
                 })}
             </div>
             {/* Мобильный слайдер с карточками этапов */}

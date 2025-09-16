@@ -22,6 +22,7 @@ interface CatalogFormPropsType {
     title: string
     component: 'catalog' | 'contacts' | 'price' | 'service'
     idTag: string
+    callBack?: (value: boolean) => void
 }
 
 type Inputs = {
@@ -32,7 +33,7 @@ type Inputs = {
     accept: boolean
 }
 
-export const CatalogForm = ({title, component, idTag}: CatalogFormPropsType) => {
+export const CatalogForm = ({title, component, idTag, callBack}: CatalogFormPropsType) => {
 
     const toast = useRef<Toast>(null);
 
@@ -52,6 +53,7 @@ export const CatalogForm = ({title, component, idTag}: CatalogFormPropsType) => 
         })
         if (res.ok) {
             showSuccess()
+            if (callBack) setTimeout(() => callBack(false), 2000)
         } else showError()
         return res
     }
@@ -66,7 +68,7 @@ export const CatalogForm = ({title, component, idTag}: CatalogFormPropsType) => 
         control
     } = useForm<Inputs>()
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
-        console.log(data)
+
         try {
             if (component === 'catalog' || component === 'price') {
                 const result = await trigger({
@@ -116,6 +118,11 @@ export const CatalogForm = ({title, component, idTag}: CatalogFormPropsType) => 
                             "field_name": "Email",
                             "field_value": `${data.mail}`,
                             "field_type": "email"
+                        },
+                        "12": {
+                            "field_name": "tag",
+                            "field_value": `${idTag}` || '',
+                            "field_type": "text"
                         },
                         "9": {
                             "field_name": "\u0417\u0430\u0434\u0430\u0447\u0430",

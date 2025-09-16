@@ -9,6 +9,7 @@ import Image from "next/image";
 import {CONTACTS, PRICE} from "@/const/routes";
 import {CarouselComponent} from "@/components/carouselComponent";
 import {parserService} from "@/data/parserService";
+import {ModalForForm} from "@/components/modalForForm";
 
 // Компонент SectionFourMonitoring отвечает за вывод блока преимуществ мониторинга цен
 export const SectionFourMonitoring = () => {
@@ -17,9 +18,11 @@ export const SectionFourMonitoring = () => {
         <section className={styles.main}>
             <div className={styles.container}>
                 {/* Заголовок секции */}
-                <div className={styles.title}> <Htag tag={'h2'}>Преимущества мониторинга цен</Htag></div>
+                <div className={styles.title}><Htag tag={'h2'}>Преимущества мониторинга цен</Htag></div>
                 {/* Подзаголовок секции */}
-                <div className={styles.subTitle}>Мониторинг цен на товары предоставляет следующие возможности для бизнеса:</div>
+                <div className={styles.subTitle}>Мониторинг цен на товары предоставляет следующие возможности для
+                    бизнеса:
+                </div>
                 {/* Карточки преимуществ */}
                 <div className={styles.cards}>
                     {monitoringCardsService.map((el) => {
@@ -39,12 +42,20 @@ export const SectionFourMonitoring = () => {
                     <CarouselComponent data={monitoringCardsService} comp={'infoCard'}/>
                 </div>
                 {/* Кнопки для связи и перехода к ценам */}
-                <div  className={styles.buttons}>
-                    <Link href={CONTACTS}>
-                        <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}>
-                            <Htag tag={'link'}>Связаться с нами</Htag>
-                        </ButtonComponent>
-                    </Link>
+                <div className={styles.buttons}>
+                    <ModalForForm
+                        type={'catalog-form'}
+                        buttonProps={
+                            {
+                                apperance: 'primary',
+                                size: 'large',
+                                type: 'submit',
+                                children: <Htag tag={'link'}>Оставить заявку</Htag>
+                            }
+                        }
+                        header={'Оставьте заявку, и мы свяжемся с вами в ближайшее время'}
+                        tag={'о нас (верхняя кнопка)'}
+                    />
                     <Link className={styles.link} href={PRICE}><Htag tag={'link'}>Узнать цены</Htag></Link>
                 </div>
             </div>

@@ -48,7 +48,7 @@ export const Edit = ({data, wooData, type}:EditPropsType) => {
                    header={type === 'topFormProfile' ? 'Изменение личных данных' : 'Изменение данных пользователя'}>
                 <EditForm data={data} wooData={wooData} callBack={onModalHandler} type={type} />
             </Modal>
-            <ModalBooking visible={modal} callBack={onModalHandler} type={'edit'} dataType={type} data={data} wooData={wooData}/>
+            <ModalBooking visible={modal} callBack={onModalHandler} type={'edit'} dataType={type} data={data} wooData={wooData} place={'modal-form'} tag={'privat'}/>
         </>
 
     );

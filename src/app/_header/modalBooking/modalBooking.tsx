@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {Sidebar} from "primereact/sidebar";
 import {ModalForm} from "@/components/forms/modalForm";
 import {Htag} from "@/components/Htag";
@@ -6,6 +6,7 @@ import Image from "next/image";
 import styles from './modalBooking.module.sass'
 import {SideProfileMenu} from "@/app/private/_sideProfileMenu";
 import {EditForm} from "@/app/private/profile/_edit/editForm";
+import {CatalogForm} from "@/components/catalogForm";
 
 
 interface ModalBookingPropsType {
@@ -14,9 +15,13 @@ interface ModalBookingPropsType {
     type?: string
     dataType?: 'topFormProfile' | 'secondFormProfile'
     data?: any
+    tag: string
     wooData?: any
+    place: 'modal-form' | 'catalog-form'
 }
-export const ModalBooking = ({callBack, visible, type, dataType, wooData, data}: ModalBookingPropsType) => {
+export const ModalBooking = ({callBack, visible, type, dataType, wooData, data, tag, place}: ModalBookingPropsType) => {
+
+    const [modal, setModal] = useState(false)
 
     const close = <Image
         src="/icons/close.svg"
@@ -25,6 +30,11 @@ export const ModalBooking = ({callBack, visible, type, dataType, wooData, data}:
         alt="close"
     />
 
+    const forms = {
+        'modal-form': <ModalForm callBack={() => callBack(false)} page={tag}/>,
+        'catalog-form': <CatalogForm callBack={() => callBack(false)} title={''} component={'contacts'} idTag={tag}/> // 'contacts' значит не каталог
+    }
+    console.log('place', place)
     const getContent = () => {
         if (type === 'menu') {
             return <Sidebar visible={visible && window.innerWidth <= 1024}
@@ -69,7 +79,7 @@ export const ModalBooking = ({callBack, visible, type, dataType, wooData, data}:
                     <div className={styles.title}>
                         <Htag tag={'h7'}>Введите свой номер и в течение 15 минут наш менеджер вам перезвонит</Htag>
                     </div>
-                    <ModalForm callBack={() => callBack(false)}/>
+                    {forms[place]}
                 </div>
             </Sidebar>
         }

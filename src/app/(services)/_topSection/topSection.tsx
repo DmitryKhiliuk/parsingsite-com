@@ -9,7 +9,7 @@ import {FormMenu} from "@/components/formMenu/formMenu";
 import Link from "next/link";
 import Image from "next/image";
 import {CrumbsType} from "@/types/types";
-
+import {ModalForForm} from "@/components/modalForForm";
 
 
 interface TopSectionPropsType {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     description: "Ищете парсер сайтов для сбора данных или товаров с сайтов конкурентов? Закажите парсинг сайтов в таблицу Ексель, CSV JSON у нас со скидкой!",
 };
 
-export const TopSection = ({data, image}:TopSectionPropsType) => {
+export const TopSection = ({data, image}: TopSectionPropsType) => {
 
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
@@ -65,7 +65,18 @@ export const TopSection = ({data, image}:TopSectionPropsType) => {
                                 {/* Кнопки: модальное окно заявки, форма заказа, переход к ценам */}
                                 <div className={styles.topButton}>
                                     <div className={styles.modalButton}>
-                                            <ModalWrapper title={'Оставить заявку'} apperance={'secondary'} page={data.title}/>
+                                        <ModalForForm
+                                            type={'catalog-form'}
+                                            header={'Оставьте заявку, и мы свяжемся с вами в ближайшее время'}
+                                            tag={data.title}
+                                            buttonProps={
+                                                {
+                                                    apperance: 'secondary',
+                                                    size: 'large',
+                                                    type: 'button',
+                                                    children: <Htag tag={'link'}>Заказать услугу</Htag>
+                                                }
+                                            }/>
                                     </div>
                                     <div className={styles.buttonForm}>
                                         <FormMenu productName={data.title}/>

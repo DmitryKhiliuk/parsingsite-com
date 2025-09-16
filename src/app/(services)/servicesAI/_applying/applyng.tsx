@@ -8,6 +8,7 @@ import {parserUsing} from "@/data/parserService";
 import {ApplyingItem} from "@/app/(services)/servicesParsing/_applying/applyingItem";
 import {CONTACTS, PRICE} from "@/const/routes";
 import cn from "classnames";
+import {ModalForForm} from "@/components/modalForForm";
 
 interface ApplyingInterface {
     data: any
@@ -20,7 +21,7 @@ const icon = <Image
     alt="icon"
 />
 
-export const Applying = ({data}:ApplyingInterface) => {
+export const Applying = ({data}: ApplyingInterface) => {
     return (
         <section className={styles.main}>
             <div className={styles.leftBlock}>
@@ -29,10 +30,18 @@ export const Applying = ({data}:ApplyingInterface) => {
                         <Htag tag={'h2'}>{data.title}</Htag>
                     </div>
                     <div className={styles.buttons}>
-                        <Link className={styles.button} href={CONTACTS}>
-                            <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}><Htag tag={'link'}>Связаться
-                                с нами</Htag></ButtonComponent>
-                        </Link>
+                        <ModalForForm
+                            type={'catalog-form'}
+                            header={'Оставьте заявку, и мы свяжемся с вами в ближайшее время'}
+                            tag={data.title}
+                            buttonProps={
+                                {
+                                    apperance: 'primary',
+                                    size: 'large',
+                                    type: 'submit',
+                                    children: <Htag tag={'link'}>Связаться с нами</Htag>
+                                }
+                            }/>
                         <div className={styles.link}>
                             <Link href={PRICE}><Htag tag={'link'}>Узнать цены</Htag></Link>
                         </div>
@@ -54,10 +63,18 @@ export const Applying = ({data}:ApplyingInterface) => {
                 })}
             </div>
             <div className={styles.buttonsMobile}>
-                <Link className={styles.button} href={CONTACTS}>
-                    <ButtonComponent apperance={'primary'} type={'submit'} size={'large'}><Htag tag={'link'}>Связаться
-                        с нами</Htag></ButtonComponent>
-                </Link>
+                <ModalForForm
+                    type={'catalog-form'}
+                    header={'Оставьте заявку, и мы свяжемся с вами в ближайшее время'}
+                    tag={data.title}
+                    buttonProps={
+                        {
+                            apperance: 'primary',
+                            size: 'large',
+                            type: 'submit',
+                            children: <Htag tag={'link'}>Связаться с нами</Htag>
+                        }
+                    }/>
                 <div className={styles.link}>
                     <Link href={PRICE}><Htag tag={'link'}>Узнать цены</Htag></Link>
                 </div>

@@ -12,6 +12,7 @@ import gsap from "gsap";
 import {ScrollToPlugin} from "gsap/ScrollToPlugin";
 import cn from "classnames";
 import {ModalWrapper} from "@/components/modalWrapper";
+import {ModalForForm} from "@/components/modalForForm";
 
 interface OrderParserPropsType {
     topID?: string
@@ -20,7 +21,7 @@ interface OrderParserPropsType {
 }
 
 // Компонент OrderParser отвечает за вывод блока заказа парсинга и обработку скролла
-const OrderParser = ({topID,visible, type}:OrderParserPropsType) => {
+const OrderParser = ({topID, visible, type}: OrderParserPropsType) => {
     // Ссылка на DOM-элемент блока
     const elementRef = useRef<HTMLDivElement>(null);
     // Состояние позиции блока относительно окна
@@ -59,15 +60,15 @@ const OrderParser = ({topID,visible, type}:OrderParserPropsType) => {
         if (event.deltaY < 0 && position < -1) {
             gsap.to(window, {duration: 0.1, scrollTo: '#orderParser'})
         }
-        if (event.deltaY < 0  && position >= -1) {
+        if (event.deltaY < 0 && position >= -1) {
             gsap.to(window, {duration: 0, scrollTo: topID})
         }
 
     }
 
     return (
-        <section  className={styles.main} id={'orderParser'} ref={elementRef}>
-            <div  className={cn(styles.balls, !visible && styles.visBalls)} onWheel={handleScroll}>
+        <section className={styles.main} id={'orderParser'} ref={elementRef}>
+            <div className={cn(styles.balls, !visible && styles.visBalls)} onWheel={handleScroll}>
                 <Balls2 colorBall={'rgba(0,0,0,0.1)'}/>
             </div>
             <div className={styles.container}>
@@ -120,7 +121,18 @@ const OrderParser = ({topID,visible, type}:OrderParserPropsType) => {
                                         </div>
                                     </ButtonComponent>
                                 </Link>
-                                <ModalWrapper title={'Заказать услугу'} apperance={'primary'} page={type}/>
+                                <ModalForForm
+                                    type={'modal-form'}
+                                    header={'Введите свой номер и в течение 15 минут наш менеджер вам перезвонит'}
+                                    tag={type || 'заказать услугу'}
+                                    buttonProps={
+                                        {
+                                            apperance: 'primary',
+                                            size: 'large',
+                                            type: 'button',
+                                            children: <Htag tag={'link'}>Заказать услугу</Htag>
+                                        }
+                                    }/>
                             </div>
 
                         </div>
