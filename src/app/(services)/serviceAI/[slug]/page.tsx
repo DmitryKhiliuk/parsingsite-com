@@ -15,6 +15,7 @@ import {PrevArticleComp} from "@/app/blog/_prevArticleComp";
 import {TwoSection} from "@/app/(services)/serviceAI/_twoSection/twoSection";
 import {TenSection} from "@/app/(services)/serviceAI/_tenSection";
 import SectionsFaq from "@/app/_sectionsFAQ/sectionsFAQ";
+import {ModalForForm} from "@/components/modalForForm";
 
 // Функция для получения данных страницы по слагу
 async function getDataPage(slug: string) {
@@ -128,6 +129,21 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
                         return null;
                     })}
                 </article>
+                <div style={{display: 'flex', justifyContent: 'center', marginTop: '20px'}}>
+                    <ModalForForm
+                        type={'catalog-form'}
+                        header={'Оставьте заявку, и мы свяжемся с вами в ближайшее время'}
+                        tag={'ИИ' + ' ' + data.main_title}
+                        buttonProps={
+                            {
+                                apperance: 'primary',
+                                size: 'large',
+                                type: 'button',
+                                children: <Htag tag={'link'}>Заказать услугу</Htag>
+                            }
+                        }
+                    />
+                </div>
                 <div className={styles.prev}>
                     <PrevArticleComp prev={prev} next={next}/>
                 </div>
