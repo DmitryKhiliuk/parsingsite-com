@@ -44,7 +44,7 @@ export const ClientSpeakAi = ({img, link, rating, name, date, text}: PropsType) 
                 <div><Rating value={rating} readOnly cancel={false}/></div>
             </div>
             <div className={styles.text}>{text}</div>
-            <Link href={link} className={styles.link}><Htag tag={'link'}>Ссылка на кейс</Htag></Link>
+            {link && link !== '#' &&  <Link href={link} className={styles.link}><Htag tag={'link'}>Ссылка на кейс</Htag></Link>}
         </div>
     );
 };

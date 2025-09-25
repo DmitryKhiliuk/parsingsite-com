@@ -63,7 +63,7 @@ export default async function Home() {
             <Suspense fallback={<div/>}><ServicesDetail data={data.block_3}/></Suspense>
             <Suspense fallback={<div/>}><AboutMain data={data.block_4}/></Suspense>
             <Suspense fallback={<div/>}><Numbers version={'white'} data={data.stata}/></Suspense>
-            <Suspense fallback={<div/>}><ClientSpeaking data={data.clients_speaking}/></Suspense>
+            <Suspense fallback={<div/>}><ClientSpeaking data={data.section_10}/></Suspense>
             <Suspense fallback={<div/>}><SectionsFaq data={data.faq}/></Suspense>
             <Suspense fallback={<div/>}><OrderParser topID={'#FAQ'} visible={true} type={'главная'} /></Suspense>
         </main>

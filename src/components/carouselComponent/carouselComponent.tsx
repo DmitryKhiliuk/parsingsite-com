@@ -91,8 +91,8 @@ export const CarouselComponent = ({data, title, comp, size}: CarouselComponentPr
                 }} >
                     {data.map((el, index) => {
                         return <div key={index} onClick={()=>onModalHandler(true, index)}>
-                            {comp === 'client' && <ClientSpeakingCard img={el.url!} title={el.title!} desc={el.description}/>}
-                            {comp === 'clientAi' && <ClientSpeakAi text={el.text} name={el.name} link={el.link} img={el.img} rating={el.rating} date={el.date} />}
+                            {/*{comp === 'client' && <ClientSpeakingCard img={el.url!} title={el.title!} desc={el.description}/>}*/}
+                            {['clientAi', 'client'].includes(comp) && <ClientSpeakAi text={el.text} name={el.name} link={el.link} img={el.img} rating={el.rating} date={el.date} />}
                             {comp === 'about' && <AboutCard img={el.url!} title={el.title!} desc={el.description}/>}
                             {comp === 'infoCard' && <InfoCard id={el.id!}
                                                               size={size}
