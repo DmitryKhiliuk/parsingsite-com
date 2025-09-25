@@ -4,6 +4,7 @@ import Image from "next/image";
 import {Htag} from "@/components/Htag";
 import {ButtonComponent} from "@/components/button";
 import Link from "next/link";
+import cn from "classnames";
 
 interface ProductCardPropsType {
     id: string
@@ -21,8 +22,9 @@ interface ProductCardPropsType {
 export const ProductCard = ({image,title, desc, id, category, categoryId, type, slug}: ProductCardPropsType) => {
 
     const htmlText = <div dangerouslySetInnerHTML={{ __html: desc }}/>
+    const url_place = type === 'cases' ? `/cases/${slug}` : `/product/${slug}`
     return (
-        <Link href={`/product/${slug}`} className={styles.main}>
+        <Link href={url_place} className={styles.main}>
             <div className={styles.imageBox}>
                 <div className={styles.image}>
                     <Image
@@ -35,7 +37,7 @@ export const ProductCard = ({image,title, desc, id, category, categoryId, type, 
                 </div>
             </div>
             <div className={styles.text}>
-                <div className={styles.title}><Htag tag={'h3cards'}>{title}</Htag></div>
+                <div className={cn(type === 'cases' && styles.title)}><Htag tag={'h3cards'}>{title}</Htag></div>
                 <div className={styles.description}>{htmlText}</div>
             </div>
             <div className={styles.bottomBlock}>
