@@ -54,7 +54,7 @@ export const authOptions: NextAuthOptions = {
   ],
   secret: process.env.NEXTAUTH_SECRET ?? process.env.AUTH_SECRET,
   debug: process.env.NODE_ENV !== 'production',
-  trustHost: true,
+  //trustHost: true,
   callbacks: {
     async jwt({ token, account }) {
       // Первичный логин: сохраняем токены
@@ -87,16 +87,17 @@ export const authOptions: NextAuthOptions = {
       return session
     },
     async redirect({ url, baseUrl }) {
-      // Разрешаем переходы только на свой домен и относительные пути
       try {
         const to = new URL(url, baseUrl)
         if (to.origin === baseUrl) {
+          // Разрешаем любые относительные/локальные редиректы
           return to.toString()
         }
       } catch {
-        // если url относительный и сломан парсер — отправим на главную приватной зоны
+        // ignore
       }
-      return `${baseUrl}/private/main`
+      // На внешний домен не отправляем — возвращаемся на базовый URL
+      return baseUrl
     },
   },
 }

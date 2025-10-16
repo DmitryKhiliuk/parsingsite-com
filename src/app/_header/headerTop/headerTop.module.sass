@@ -41,6 +41,8 @@
     .threeItem
       @media (max-width: 1088px)
         display: none
+
+    // Существующая выпадашка для других элементов — не трогаем
     .dropElement
       background-color: var(--white)
       color: var(--black)
@@ -63,6 +65,90 @@
     .disableMenu
       visibility: hidden
       animation: ani .5s forwards
+
+    // Новый аккуратный дропдаун для меню пользователя
+    .userMenu
+      position: absolute
+      left: 0
+      top: 50%
+      transform: translateY(-50%)
+      z-index: 10
+
+      &__trigger
+        color: var(--white)
+        cursor: pointer
+        display: inline-flex
+        align-items: center
+        gap: 8px
+        padding: 6px 10px
+        border-radius: 8px
+        line-height: 1
+        transition: background-color .2s ease
+        &:hover
+          background-color: rgba(255, 255, 255, 0.08)
+
+      &__chevron
+        width: 14px
+        height: 14px
+        transition: transform .15s ease
+        fill: currentColor
+
+      &__dropdown
+        position: absolute
+        left: 0
+        top: calc(100% + 10px)
+        min-width: 220px
+        max-width: 280px
+        background-color: var(--white)
+        color: var(--black)
+        border-radius: 12px
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16)
+        padding: 8px 0
+        opacity: 0
+        visibility: hidden
+        transform: translateY(-8px)
+        transition: opacity .15s ease, transform .15s ease, visibility .15s ease
+        z-index: 15
+
+        &::before
+          content: ''
+          position: absolute
+          top: -6px
+          left: 16px
+          width: 12px
+          height: 12px
+          background: var(--white)
+          transform: rotate(45deg)
+          box-shadow: -2px -2px 2px rgba(0,0,0,0.02)
+
+      &__item
+        display: block
+        width: 100%
+        padding: 10px 14px
+        text-decoration: none
+        color: inherit
+        cursor: pointer
+        font-size: 14px
+        line-height: 1.2
+        background: transparent
+        border: none
+        text-align: left
+        &:hover
+          background-color: #F3F4F6
+          color: var(--green)
+
+      &--open
+        .userMenu__dropdown
+          opacity: 1
+          visibility: visible
+          transform: translateY(0)
+        .userMenu__chevron
+          transform: rotate(180deg)
+
+      @media (max-width: 1088px)
+        left: 25px
+        transform: translateY(-50%)
+
 @keyframes ani
   0%
     opacity: 0

@@ -1,8 +1,20 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { getToken } from 'next-auth/jwt'
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
     const { pathname, searchParams } = request.nextUrl
+
+    // Защита приватных маршрутов
+    if (pathname.startsWith('/private')) {
+        const secret = process.env.NEXTAUTH_SECRET ?? process.env.AUTH_SECRET
+        const token = await getToken({ req: request, secret })
+        if (!token) {
+            const signInUrl = new URL('/api/auth/signin', request.url)
+            signInUrl.searchParams.set('callbackUrl', request.nextUrl.toString())
+            return NextResponse.redirect(signInUrl)
+        }
+    }
 
     // Функция для создания редиректа без query параметров
     const redirectWithoutQuery = (destination: string) => {
@@ -105,36 +117,7 @@ export function middleware(request: NextRequest) {
         return redirectWithoutQuery('/product/parser-dok-ua')
     }
 
-    // Удаляем query параметры с любых конечных URL
-    /*const endpointPaths = [
-        '/blog/categories/iskusstvennyj-intelekt',
-        '/blog/categories/napolnenie',
-        '/blog/categories/all',
-        '/product/parser-es-auto-ru',
-        '/product/parser-kazanexpress-ru',
-        '/product/parsing-deal-by',
-        '/product/parser-ecoyurus-ru',
-        '/product/parser-kvt-su',
-        '/product/parser-dok-ua'
-    ]
-
-    if (endpointPaths.includes(pathname) && searchParams.toString()) {
-        return redirectWithoutQuery(pathname)
-    }*/
-
-    // Проверка cookie
-    /*const hasCookie = request.cookies.has('pstoken')
-    if (!hasCookie) {
-        return NextResponse.redirect(new URL('/auth', request.url))
-    }
-
-    // Сохраняем referer в cookie
-    const referer = request.headers.get('referer')
-    const response = NextResponse.next()
-    if (referer) {
-        response.cookies.set('previous-url', referer)
-    }
-    return response*/
+    return NextResponse.next()
 }
 
 export const config = {

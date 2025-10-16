@@ -1,21 +1,27 @@
 'use client'
 import * as  React from 'react';
 import styles from './headerTop.module.sass'
-import Image from "next/image";
 import {Htag} from "@/components/Htag";
 import Phone from '../../../../public/icons/phoneIcon.svg'
 import Drop from '../../../../public/icons/dropWhiteIcon.svg'
 import Mail from '../../../../public/icons/mailIcon.svg'
 import Point from '../../../../public/icons/mapPointIcon.svg'
 import cn from "classnames";
-import {useState} from "react";
+import {useRef, useState} from "react";
 import Link from "next/link";
-import { Button } from "primereact/button";
-import {signIn} from "next-auth/react";
+import {signIn, signOut, useSession} from "next-auth/react";
+import { UseClickOutside } from '@/utils/useClickOutside';
 
 export const HeaderTop = () => {
+    const { data: session, status } = useSession()
+
     // Состояние для отображения выпадающего меню с дополнительным телефоном
     const [openServices, setOpenServices] = useState<boolean | null>(null)
+    // Меню пользователя
+    const [openUserMenu, setOpenUserMenu] = useState<boolean>(false)
+    const userMenuRef = useRef<HTMLDivElement | null>(null)
+    UseClickOutside(userMenuRef, () => setOpenUserMenu(false))
+
     // Обработчик клика по иконке Drop: открывает/закрывает меню
     const onClickHandler = () => {
         setOpenServices(!openServices)
@@ -23,23 +29,45 @@ export const HeaderTop = () => {
 
     // Авторизация через Keycloak
     const onLoginClick = () => {
-        try {
-            const callbackUrl = `${window.location.origin}${window.location.pathname}`
-            // Перенаправляем на стандартный роут NextAuth с провайдером keycloak
-            void signIn('keycloak', { callbackUrl })
-        } catch (e) {
-            // запасной вариант прямой ссылкой, если что-то пойдёт не так
-            const fallback = `/api/auth/signin/keycloak?callbackUrl=${encodeURIComponent(window.location.origin + window.location.pathname)}`
-            window.location.href = fallback
-        }
+        // После успешной авторизации всегда идём на приватную главную
+        void signIn('keycloak', { callbackUrl: '/private/main' })
     }
+
+    const onLogoutClick = () => {
+        setOpenUserMenu(false)
+        void signOut({ callbackUrl: '/' })
+    }
+
+    const userLabel = session?.user?.name || session?.user?.email || 'Аккаунт'
 
     return (
         // Основной контейнер верхнего хедера
         <div className={styles.headerTop}>
 
             <div className={styles.container}>
-                <div style={{position: 'absolute', left: 25, cursor: "pointer"}} onClick={onLoginClick}>Войти</div>
+                {/* Меню пользователя слева, аккуратно спозиционировано */}
+                <div ref={userMenuRef} className={cn(styles.userMenu, { [styles['userMenu--open']]: openUserMenu })}>
+                    {status === 'authenticated' ? (
+                        <>
+                            <div className={styles.userMenu__trigger} onClick={() => setOpenUserMenu(v => !v)}>
+                                <span>{userLabel}</span>
+                                {/* chevron */}
+                                <svg className={styles.userMenu__chevron} viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M6.7 9.3a1 1 0 0 1 1.4 0L12 13.17l3.9-3.88a1 1 0 1 1 1.4 1.42l-4.6 4.58a1 1 0 0 1-1.4 0L6.7 10.7a1 1 0 0 1 0-1.4Z" />
+                                </svg>
+                            </div>
+                            <div className={styles.userMenu__dropdown}>
+                                <Link className={styles.userMenu__item} href={'/private/main'} onClick={() => setOpenUserMenu(false)}>Личный кабинет</Link>
+                                <button className={styles.userMenu__item} onClick={onLogoutClick}>Выйти</button>
+                            </div>
+                        </>
+                    ) : (
+                        status === 'loading' ? null : (
+                            <div className={styles.userMenu__trigger} onClick={onLoginClick}>Войти</div>
+                        )
+                    )}
+                </div>
+
                 {/* Блок с email */}
                 <div className={cn(styles.topItem, styles.oneItem)}>
                     <Mail className={styles.img}/>
