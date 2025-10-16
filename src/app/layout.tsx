@@ -8,6 +8,7 @@ import {PrimeReactProvider} from "primereact/api";
 //import "../styles/primereact-theme/themes/mytheme/theme.scss";
 import styles from './page.module.sass'
 import ThemeLoader from "@/utils/ThemeLoader";
+import Providers from "../../providers";
 
 // Подключение шрифта Manrope
 const manrope = Manrope({
@@ -41,7 +42,8 @@ export default function RootLayout({
     return (
         <html lang="ru">
             <body className={manrope.className}>
-                {/* Провайдер PrimeReact для UI-библиотеки */}
+            <Providers>
+                 {/* Провайдер PrimeReact для UI-библиотеки */}
                 <PrimeReactProvider >
                     {/* Баннер cookies, лениво загружается */}
                     <Suspense fallback={<div>loading</div>}><CookieBanner /></Suspense>
@@ -84,6 +86,7 @@ export default function RootLayout({
                         <Footer/>
                     </Suspense>
                 </PrimeReactProvider>
+            </Providers>
             </body>
         </html>
     );

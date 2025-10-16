@@ -163,7 +163,7 @@ export const Menu = () => {
                         <Htag tag={'link'}>{'Контакты'}</Htag>
                     </Link>
                 </li>
-                <li className={styles.item} onClick={() => setOpenServices(null)}>
+                {/*<li className={styles.item} onClick={() => setOpenServices(null)}>
                     <span className={styles.itemDrop}>
                         <Link
                             className={cn(styles.link, (pathname === AUTH || pathname === PROFILE || pathname === FINANCE || pathname === SUPPORT || pathname === REGISTRATION) && !openServices && styles.active)}
@@ -174,7 +174,7 @@ export const Menu = () => {
                             fill={pathname === AUTH || pathname === REGISTRATION ? '#279400' : '#242424'}
                             style={{opacity: visibleLock ? 0 : 1, cursor: 'pointer', position: 'relative', top: -1}}/>
                     </span>
-                </li>
+                </li>*/}
             </ol>
         </div>
 

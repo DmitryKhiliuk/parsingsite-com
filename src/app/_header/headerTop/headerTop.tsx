@@ -10,6 +10,8 @@ import Point from '../../../../public/icons/mapPointIcon.svg'
 import cn from "classnames";
 import {useState} from "react";
 import Link from "next/link";
+import { Button } from "primereact/button";
+import {signIn} from "next-auth/react";
 
 export const HeaderTop = () => {
     // Состояние для отображения выпадающего меню с дополнительным телефоном
@@ -19,10 +21,25 @@ export const HeaderTop = () => {
         setOpenServices(!openServices)
     }
 
+    // Авторизация через Keycloak
+    const onLoginClick = () => {
+        try {
+            const callbackUrl = `${window.location.origin}${window.location.pathname}`
+            // Перенаправляем на стандартный роут NextAuth с провайдером keycloak
+            void signIn('keycloak', { callbackUrl })
+        } catch (e) {
+            // запасной вариант прямой ссылкой, если что-то пойдёт не так
+            const fallback = `/api/auth/signin/keycloak?callbackUrl=${encodeURIComponent(window.location.origin + window.location.pathname)}`
+            window.location.href = fallback
+        }
+    }
+
     return (
         // Основной контейнер верхнего хедера
         <div className={styles.headerTop}>
+
             <div className={styles.container}>
+                <div style={{position: 'absolute', left: 25, cursor: "pointer"}} onClick={onLoginClick}>Войти</div>
                 {/* Блок с email */}
                 <div className={cn(styles.topItem, styles.oneItem)}>
                     <Mail className={styles.img}/>

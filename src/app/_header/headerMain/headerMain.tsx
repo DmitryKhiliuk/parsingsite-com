@@ -11,11 +11,9 @@ import cn from "classnames";
 import {MobileMenu} from "@/app/_header/menu/mobileMenu";
 import Link from "next/link";
 import {MAIN} from "@/const/routes";
-import {Modal} from "@/components/modal";
-import {ModalForm} from "@/components/forms/modalForm";
-import {ModalBooking} from "@/app/_header/modalBooking";
 import {LogoComp} from "@/components/logoComp";
 import {ModalForForm} from "@/components/modalForForm";
+import {signIn} from "next-auth/react";
 
 export const HeaderMain = () => {
     // Состояние для отображения компонента поиска
@@ -54,6 +52,20 @@ export const HeaderMain = () => {
         setModal(value)
     }
 
+    // Авторизация через Keycloak
+    const onLoginClick = () => {
+        try {
+            const target = `${window.location.origin}/private/main`
+            // Перенаправляем на стандартный роут NextAuth с провайдером keycloak и нужным callbackUrl
+            void signIn('keycloak', { callbackUrl: target })
+        } catch (e) {
+            // Запасной вариант: прямой переход со всеми параметрами
+            const fallback = `/api/auth/signin/keycloak?callbackUrl=${encodeURIComponent(window.location.origin + '/private/main')}`
+            window.location.href = fallback
+        }
+    }
+
+
     return (
         // Основной контейнер хедера
         <div className={styles.headerMain}>
@@ -71,6 +83,15 @@ export const HeaderMain = () => {
                     <div className={styles.buttons}>
                         {/* Кнопка открытия поиска */}
                         <div onClick={onClickHandler} className={cn(styles.icon, searchComp && styles.active)}>{search}</div>
+                        {/* Кнопка авторизации Keycloak */}
+                        <ButtonComponent
+                            apperance={'secondary'}
+                            size={'small'}
+                            type={'button'}
+                            callBack={() => onLoginClick()}
+                        >
+                            <Htag tag={'link'}>Войти</Htag>
+                        </ButtonComponent>
                         <ModalForForm
                             type={'modal-form'}
                             header={'Введите свой номер и в течение 15 минут наш менеджер вам перезвонит'}
