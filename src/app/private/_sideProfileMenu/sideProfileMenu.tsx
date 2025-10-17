@@ -10,7 +10,7 @@ import {Htag} from "@/components/Htag";
 const menuItems = [
     {name: 'Главная', href: MAINPROF},
     {name: 'Финансы', href: FINANCE},
-    {name: 'Профиль', href: PROFILE},
+    /*{name: 'Профиль', href: PROFILE},*/
     {name: 'Поддержка', href: SUPPORT},
 ]
 

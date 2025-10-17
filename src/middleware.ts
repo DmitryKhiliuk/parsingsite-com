@@ -9,7 +9,9 @@ export async function middleware(request: NextRequest) {
     if (pathname.startsWith('/private')) {
         const secret = process.env.NEXTAUTH_SECRET ?? process.env.AUTH_SECRET
         const token = await getToken({ req: request, secret })
-        if (!token) {
+
+        // Если токена нет или есть ошибка (например, RefreshAccessTokenError)
+        if (!token || (token as any).error === 'RefreshAccessTokenError') {
             const signInUrl = new URL('/api/auth/signin', request.url)
             signInUrl.searchParams.set('callbackUrl', request.nextUrl.toString())
             return NextResponse.redirect(signInUrl)

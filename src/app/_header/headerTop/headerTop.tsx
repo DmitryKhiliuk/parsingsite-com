@@ -9,12 +9,12 @@ import Point from '../../../../public/icons/mapPointIcon.svg'
 import cn from "classnames";
 import {useRef, useState} from "react";
 import Link from "next/link";
-import {signIn, signOut, useSession} from "next-auth/react";
+import {signIn, useSession} from "next-auth/react";
 import { UseClickOutside } from '@/utils/useClickOutside';
 
 export const HeaderTop = () => {
     const { data: session, status } = useSession()
-
+    console.log('data', session)
     // Состояние для отображения выпадающего меню с дополнительным телефоном
     const [openServices, setOpenServices] = useState<boolean | null>(null)
     // Меню пользователя
@@ -35,7 +35,8 @@ export const HeaderTop = () => {
 
     const onLogoutClick = () => {
         setOpenUserMenu(false)
-        void signOut({ callbackUrl: '/' })
+        // Редиректим на страницу logout, которая выполнит всю логику
+        window.location.href = '/logout'
     }
 
     const userLabel = session?.user?.name || session?.user?.email || 'Аккаунт'
