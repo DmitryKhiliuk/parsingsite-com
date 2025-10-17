@@ -30,7 +30,7 @@ export const AUTH: string = '/auth'
 export const REGISTRATION: string = '/registration'
 
 
-export const PROFILE: string = `${PRIVATE}/profile`
+export const PROFILE: string = `${PRIVATE}/userProfile`
 export const FINANCE: string = `${PRIVATE}/finance`
 export const SUPPORT: string = `${PRIVATE}/support`
 export const MAINPROF: string = `${PRIVATE}/main`

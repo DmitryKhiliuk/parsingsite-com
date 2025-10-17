@@ -10,7 +10,7 @@ import {Htag} from "@/components/Htag";
 const menuItems = [
     {name: 'Главная', href: MAINPROF},
     {name: 'Финансы', href: FINANCE},
-    /*{name: 'Профиль', href: PROFILE},*/
+    {name: 'Профиль', href: 'https://keycloak.parsingsite.ru/realms/parsingsite/account/'},
     {name: 'Поддержка', href: SUPPORT},
 ]
 
@@ -23,7 +23,7 @@ export const SideProfileMenu = () => {
             <ol className={styles.list}>
                 {menuItems.map((el) => {
                     return <li key={el.name} className={styles.item}>
-                        <Link className={cn(styles.link, pathname === el.href && styles.active)} href={el.href}>
+                        <Link className={cn(styles.link, pathname === el.href && styles.active)} href={el.href} target={el.name === 'Профиль' ? '_blank' : '_self'}>
                             <Htag tag={'link'}>{el.name}</Htag>
                         </Link>
                     </li>
