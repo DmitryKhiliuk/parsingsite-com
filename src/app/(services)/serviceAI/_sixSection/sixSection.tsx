@@ -2,6 +2,7 @@ import styles from './sixSection.module.sass';
 import {Htag} from "@/components/Htag";
 import Image from "next/image";
 import React from "react";
+import {ModalForForm} from "@/components/modalForForm";
 
 type PropsType = {
     dataSource: any;
@@ -38,7 +39,20 @@ export const SixSection = ({dataSource}: PropsType) => {
                             </div>)}
                         </div>
                         {/* Кнопка заказа услуги */}
-                        <div className={styles.link}><Htag tag={'link'}>Заказать услугу</Htag></div>
+                        {/*<div className={styles.link}><Htag tag={'link'}>Заказать услугу</Htag></div>*/}
+                        <div style={{height: 40}}></div>
+                        <ModalForForm
+                                    type={'modal-form'}
+                                    header={'Введите свой номер и в течение 15 минут наш менеджер вам перезвонит'}
+                                    tag={'ИИ'}
+                                    buttonProps={
+                                        {
+                                            apperance: 'primary',
+                                            size: 'small',
+                                            type: 'button',
+                                            children: <Htag tag={'link'}>Заказать услугу</Htag>
+                                        }
+                                    }/>
                     </div>)}
                 </div>
             </div>

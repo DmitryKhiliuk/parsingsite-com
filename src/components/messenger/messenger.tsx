@@ -1,11 +1,52 @@
 // Компонент Messenger: выводит список мессенджеров с иконками и ссылками
 import React from 'react';
 import styles from './messenger.module.sass'
-import {addressForMessenger} from "@/data/address";
 import Image from "next/image";
 import Link from "next/link";
+import {WP} from "@/const/routes";
+import {oauth} from "@/utils/oauth";
 
-const Messenger = () => {
+async function getDataPage() {
+
+    const url = `${WP}/contacts`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        cache: 'no-cache',
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+
+    return response.json()
+}
+
+const Messenger = async () => {
+    // Получаем данные страницы контактов с сервера
+    const dataPage = await getDataPage()
+    // Извлекаем объект данных из ответа
+    const data = await dataPage[0].acf
+    console.log(data)
+    const addressForMessenger = [
+        {name: 'instagram', src: '/messIcons/insta.svg', href: data.messengers.instagram},
+        {
+            name: 'facebook',
+            src: '/messIcons/facebook.svg',
+            href: data.messengers.facebook
+        },
+        {name: 'whatsapp', src: '/messIcons/whats.svg', href: data.messengers.whatsapp},
+        {name: 'telegram', src: '/messIcons/teleg.svg', href: data.messengers.telegram},
+        {name: 'bot', src: '/messIcons/bot2.svg', href: data.messengers.bot},
+    ]
     return (
         // Список мессенджеров
         <ol className={styles.main}>
