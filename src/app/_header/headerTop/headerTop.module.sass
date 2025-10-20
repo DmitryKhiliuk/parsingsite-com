@@ -68,10 +68,7 @@
 
     // Новый аккуратный дропдаун для меню пользователя
     .userMenu
-      position: absolute
-      left: 0
-      top: 50%
-      transform: translateY(-50%)
+      position: relative
       z-index: 10
 
       &__trigger
@@ -95,7 +92,7 @@
 
       &__dropdown
         position: absolute
-        left: 0
+        right: 0
         top: calc(100% + 10px)
         min-width: 220px
         max-width: 280px
@@ -114,7 +111,7 @@
           content: ''
           position: absolute
           top: -6px
-          left: 16px
+          right: 16px
           width: 12px
           height: 12px
           background: var(--white)

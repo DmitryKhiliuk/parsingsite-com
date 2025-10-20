@@ -46,7 +46,26 @@ export const HeaderTop = () => {
         <div className={styles.headerTop}>
 
             <div className={styles.container}>
-                {/* Меню пользователя слева, аккуратно спозиционировано */}
+                {/* Блок с email */}
+                <div className={cn(styles.topItem, styles.oneItem)}>
+                    <Mail className={styles.img}/>
+                    <div className={styles.text}><Link href={"mailto:info@parsingsite.ru"}><Htag tag={'link'}>info@parsingsite.ru</Htag></Link></div>
+                </div>
+                {/* Блок с телефоном РФ */}
+                <div className={styles.topItem} id={'headTopItemTwo'}>
+                    <Phone className={styles.img}/>
+                    <div className={styles.text}><Htag tag={'link'}><Link href={'tel:+7(989) 190-27-19'}>+7(989) 190-27-19</Link></Htag></div>
+                </div>
+                {/* Иконка Drop для открытия меню с телефоном BY */}
+                <Drop className={styles.imgDrop} onClick={onClickHandler}/>
+                {/* Блок с адресом */}
+                <div className={cn(styles.topItem, styles.threeItem)} id={'headTopItemThree'}>
+                    <Point className={styles.img}/>
+                    <div className={styles.text}><Link href={'https://yandex.by/maps/-/CCUVB6FFhC'}><Htag tag={'link'}>Россия, г. Москва, Ленинский пр-кт д 64/2 -
+                        146</Htag></Link></div>
+                </div>
+
+                {/* Меню пользователя справа */}
                 <div ref={userMenuRef} className={cn(styles.userMenu, { [styles['userMenu--open']]: openUserMenu })}>
                     {status === 'authenticated' ? (
                         <>
@@ -69,24 +88,6 @@ export const HeaderTop = () => {
                     )}
                 </div>
 
-                {/* Блок с email */}
-                <div className={cn(styles.topItem, styles.oneItem)}>
-                    <Mail className={styles.img}/>
-                    <div className={styles.text}><Link href={"mailto:info@parsingsite.ru"}><Htag tag={'link'}>info@parsingsite.ru</Htag></Link></div>
-                </div>
-                {/* Блок с телефоном РФ */}
-                <div className={styles.topItem} id={'headTopItemTwo'}>
-                    <Phone className={styles.img}/>
-                    <div className={styles.text}><Htag tag={'link'}><Link href={'tel:+7(989) 190-27-19'}>+7(989) 190-27-19</Link></Htag></div>
-                </div>
-                {/* Иконка Drop для открытия меню с телефоном BY */}
-                <Drop className={styles.imgDrop} onClick={onClickHandler}/>
-                {/* Блок с адресом */}
-                <div className={cn(styles.topItem, styles.threeItem)} id={'headTopItemThree'}>
-                    <Point className={styles.img}/>
-                    <div className={styles.text}><Link href={'https://yandex.by/maps/-/CCUVB6FFhC'}><Htag tag={'link'}>Россия, г. Москва, Ленинский пр-кт д 64/2 -
-                        146</Htag></Link></div>
-                </div>
                 {/* Выпадающий элемент с телефоном BY */}
                 <div className={cn(styles.dropElement, {
                     [styles.activeMenu]: openServices === true,
