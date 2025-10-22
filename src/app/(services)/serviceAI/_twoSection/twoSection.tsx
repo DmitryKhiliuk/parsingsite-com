@@ -2,7 +2,7 @@ import {Htag} from '@/components/Htag';
 import styles from './twoSection.module.sass';
 import {CardButtonAi} from "@/app/(services)/serviceAI/_twoSection/cardButtonAI/cardButtonAI";
 import Link from "next/link";
-import {AI2} from "@/const/routes";
+import {AI, AI2} from "@/const/routes";
 
 type TwoSectionProps = {
     data: any,
@@ -26,10 +26,10 @@ export const TwoSection = ({data, except, another_title}: TwoSectionProps) => {
                     {Object.values(data.cards_buttons || data).map((item: any, index) => {
                         if (except && index !== except && count < 9) {
                             count += 1
-                            return <Link href={`${AI2}/${item.slug}`} key={index}><CardButtonAi title={item.card_title || item.main_title} icon={item.img}/></Link>
+                            return <Link href={`${AI}/${item.slug}`} key={index}><CardButtonAi title={item.card_title || item.main_title} icon={item.img}/></Link>
                         }
                         // Если нет except или достигнут лимит, выводим обычную карточку
-                        return <Link href={`${AI2}/${item.slug}`} key={index}><CardButtonAi title={item.card_title || item.main_title} icon={item.img}/></Link>
+                        return <Link href={`${AI}/${item.slug}`} key={index}><CardButtonAi title={item.card_title || item.main_title} icon={item.img}/></Link>
                     })}
                 </div>
             </div>
