@@ -50,7 +50,7 @@ module.exports = {
             '/contacts',
             '/monitoring-cen',
             '/parsingceny',
-            '/servicesAI',
+            '/serviceAI',
             '/servicesAutoParts',
             '/servicesMobile',
             '/servicesParsing',
