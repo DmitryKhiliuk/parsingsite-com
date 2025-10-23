@@ -92,7 +92,7 @@ export const EnhancedUploadComponent = () => {
     const handleFileSelect = async (file: File) => {
         setSelectedFile(file);
         setUploadResult(null);
-        console.log('Выбранный файл:', file);
+
 
         // Начинаем процесс загрузки
         setIsUploading(true);

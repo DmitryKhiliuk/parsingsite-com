@@ -37,7 +37,6 @@ export const ThreeSection = ({dataSource}: PropsType) => {
     const [active, setActive] = React.useState<string>('artificial_intelligence');
     // Получаем данные товаров по активной категории
     const {data, error, isLoading} = useSWR(['products', active], ([, id]) => fetcher(id), {revalidateOnFocus: false});
-    console.log(data)
     // Индекс активной категории для навигации
     const activeIndex = Object.values(dataSource.case_nav).findIndex((item: any) => item.code === active) + 1;
     return (

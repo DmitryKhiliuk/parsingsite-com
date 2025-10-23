@@ -179,42 +179,12 @@ async function getProduct() {
 export const SearchUrlForSEO = async () => {
 
     const blogCategories = await getBlogCategories()
-    console.log('blogCategories', blogCategories.map((el) => ({
-        source: `/blog/categories/${el.id}`,
-        destination: `/blog/categories/${el.slug}`,
-        permanent: true
-    })))
     const blogTags = await getBlogTags()
-    console.log('blogTags', blogTags.map((el) => ({
-        source: `/blog/tags/${el.id}`,
-        destination: `/blog/tags/${el.slug}`,
-        permanent: true
-    })))
     const blogPosts = await getBlogPosts()
-    console.log('blogPosts', blogPosts.map((el) => ({
-        source: `/blog/${el.id}`,
-        destination: `/blog/${el.slug}`,
-        permanent: true
-    })))
     const productCategories = await getProductCategories()
-    console.log('productCategories', productCategories.map((el) => ({
-        source: `/product-category/${el.databaseId}`,
-        destination: `/product-category/${el.slug}`,
-        permanent: true
-    })))
     const productTags = await getProductTags()
-    console.log('productTags', productTags.map((el) => ({
-        source: `/product-tag/${el.databaseId}`,
-        destination: `/product-tag/${el.slug}`,
-        permanent: true
-    })))
-
     const products = await getProduct()
-    console.log('products', products.map((el) => ({
-        source: `/product/${el.id}`,
-        destination: `/product/${el.slug}`,
-        permanent: true
-    })))
+
 
 
     return (

@@ -14,7 +14,6 @@ import { UseClickOutside } from '@/utils/useClickOutside';
 
 export const HeaderTop = () => {
     const { data: session, status } = useSession()
-    console.log('data', session)
     // Состояние для отображения выпадающего меню с дополнительным телефоном
     const [openServices, setOpenServices] = useState<boolean | null>(null)
     // Меню пользователя

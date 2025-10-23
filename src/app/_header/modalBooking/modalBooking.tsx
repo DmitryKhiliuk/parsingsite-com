@@ -34,7 +34,6 @@ export const ModalBooking = ({callBack, visible, type, dataType, wooData, data, 
         'modal-form': <ModalForm callBack={() => callBack(false)} page={tag}/>,
         'catalog-form': <CatalogForm callBack={() => callBack(false)} title={''} component={'contacts'} idTag={tag}/> // 'contacts' значит не каталог
     }
-    console.log('place', place)
     const getContent = () => {
         if (type === 'menu') {
             return <Sidebar visible={visible && window.innerWidth <= 1024}

@@ -35,7 +35,7 @@ const Messenger = async () => {
     const dataPage = await getDataPage()
     // Извлекаем объект данных из ответа
     const data = await dataPage[0].acf
-    console.log(data)
+
     const addressForMessenger = [
         {name: 'instagram', src: '/messIcons/insta.svg', href: data.messengers.instagram},
         {

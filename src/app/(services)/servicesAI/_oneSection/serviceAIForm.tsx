@@ -62,7 +62,6 @@ export const ServiceAiForm = ({tasks}: PropsType) => {
     } = useForm<Inputs>()
     // Обработчик отправки формы
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
-        console.log(data)
         try {
             await trigger({
                 form_id: 2,

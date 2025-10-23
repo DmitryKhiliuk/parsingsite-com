@@ -67,7 +67,7 @@ let totalPages: string | null = ''
 
 async function getData(id: string, page: string = '1'){
     const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=9&page=${page}&category=${id}`
-    console.log(id)
+
     const requestData = {
         url,
         method: 'GET',
@@ -189,7 +189,6 @@ const Products = async ({params, searchParams}: {
 
     // Получаем список категорий для отображения
     const categories = await getCategories()
-    console.log(categories)
     // Находим категорию по slug из параметров
     const catForTitle = categories.find((el) => el.slug === params.slug)
     // Получаем id категории
@@ -202,7 +201,7 @@ const Products = async ({params, searchParams}: {
         {label: 'Каталог', url: CATALOG},
         {label: catForTitle.name, url: ''},
     ]
-    console.log('totalPages', totalPages)
+
     return (
         <>
             {/* Если есть товары и категория, отображаем страницу категории */}
