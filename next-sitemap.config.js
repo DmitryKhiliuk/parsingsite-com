@@ -5,7 +5,8 @@ const {
     getCases,
     getProductCategories,
     getProductTags,
-    getProduct
+    getProduct,
+    getAiItems
 } = require("./src/utils/requests");
 
 /** @type {import('next-sitemap').IConfig} */
@@ -50,7 +51,7 @@ module.exports = {
             '/contacts',
             '/monitoring-cen',
             '/parsingceny',
-            '/serviceAI',
+            '/servicesAI',
             '/servicesAutoParts',
             '/servicesMobile',
             '/servicesParsing',
@@ -99,6 +100,16 @@ module.exports = {
         Object.keys(cases[0].acf.cases).forEach((c) => {
             paths.push({
                 loc: `/cases/${c}`,
+                ...defaultMeta
+            });
+        });
+
+        //ИИ
+
+        const ai = await getAiItems();
+        Object.values(ai[0].acf.section_2.cards_buttons).forEach((c) => {
+            paths.push({
+                loc: `/servicesAI/${c.slug}`,
                 ...defaultMeta
             });
         });

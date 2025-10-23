@@ -1,21 +1,21 @@
 import React from 'react';
-import styles from './servicesParsing.module.sass'
-
-import type {Metadata} from "next";
+import {OneSection} from "@/app/(services)/servicesAI/_oneSection";
+import {TwoSection} from "@/app/(services)/servicesAI/_twoSection/twoSection";
 import {AI, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
-import {TopSection} from "@/app/(services)/_topSection";
-import {TopImageParsing} from "@/app/(services)/servicesAI/_topImageParsing";
-import {SecondSection} from "@/app/(services)/servicesAI/_secondSection";
-import {Advantages} from "@/app/(services)/servicesAI/_advantages";
-import {Applying} from "@/app/(services)/servicesAI/_applying";
-import {HowItWorks} from "@/app/(services)/servicesAI/_howItWorks";
-
-
+import type {Metadata} from "next";
+import {ThreeSection} from "@/app/(services)/servicesAI/_threeSection/threeSection";
+import {FourSection} from "@/app/(services)/servicesAI/_fourSection";
+import {FiveSection} from "@/app/(services)/servicesAI/_fiveSection";
+import {SevenSection} from "@/app/(services)/servicesAI/_sevenSection";
+import {SixSection} from "@/app/(services)/servicesAI/_sixSection";
+import {EightSection} from "@/app/(services)/servicesAI/_eightSection";
+import {NineSection} from "@/app/(services)/servicesAI/_nineSection";
+import {TenSection} from "@/app/(services)/servicesAI/_tenSection";
 
 async function getDataPage() {
 
-    const url = `${WP}/ai?acf_format=standard`
+    const url = `${WP}/ai-service?acf_format=standard`
 
     const requestData = {
         url,
@@ -50,20 +50,25 @@ export async function generateMetadata(): Promise<Metadata> {
     };
 }
 
-const servicesParsing = async () => {
+const ServiceAI = async () => {
 
     const dataPage = await getDataPage()
     const data = await dataPage[0].acf
 
     return (
-        <div className={styles.main}>
-            <TopSection data={data.main_block} image={<TopImageParsing data={data.main_block}/>}/>
-            <SecondSection data={data.block_2}/>
-            <Advantages data={data.block_3}/>
-            <Applying data={data.block_4}/>
-            <HowItWorks data={data.block_6}/>
+        <div>
+            <OneSection data={data.section_1}/>
+            <TwoSection data={data.section_2}/>
+            <ThreeSection dataSource={data.section_3}/>
+            <FourSection dataSource={data.section_4}/>
+            <FiveSection dataSource={data.section_5}/>
+            <SixSection dataSource={data.section_6}/>
+            <SevenSection dataSource={data.section_7}/>
+            <EightSection dataSource={data.section_8}/>
+            <NineSection dataSource={data.section_9}/>
+            <TenSection dataSource={data.section_10}/>
         </div>
     );
 };
 
-export default servicesParsing;
+export default ServiceAI;

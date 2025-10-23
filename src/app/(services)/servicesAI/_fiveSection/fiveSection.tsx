@@ -1,5 +1,5 @@
 import styles from './fiveSection.module.sass'
-import {ImageBlock} from "@/app/(services)/serviceAI/_fiveSection/imageBlock";
+import {ImageBlock} from "@/app/(services)/servicesAI/_fiveSection/imageBlock";
 import {data} from "yandex-maps";
 import Image from "next/image";
 import React from "react";

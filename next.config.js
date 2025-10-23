@@ -238,8 +238,8 @@ module.exports = {
                 permanent: false
             },
             {
-                source: '/servicesAI).',
-                destination: '/servicesAI',
+                source: '/serviceAI).',
+                destination: '/serviceAI',
                 permanent: false
             },
             {

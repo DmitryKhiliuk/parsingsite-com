@@ -1,6 +1,6 @@
 import {Htag} from '@/components/Htag';
 import styles from './twoSection.module.sass';
-import {CardButtonAi} from "@/app/(services)/serviceAI/_twoSection/cardButtonAI/cardButtonAI";
+import {CardButtonAi} from "@/app/(services)/servicesAI/_twoSection/cardButtonAI/cardButtonAI";
 import Link from "next/link";
 import {AI, AI2} from "@/const/routes";
 

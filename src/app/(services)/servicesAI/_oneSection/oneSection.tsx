@@ -2,7 +2,7 @@ import React from 'react';
 import Image from "next/image";
 import styles from './oneSection.module.sass';
 import {Htag} from "@/components/Htag";
-import {ServiceAiForm} from "@/app/(services)/serviceAI/_oneSection/serviceAIForm";
+import {ServiceAiForm} from "@/app/(services)/servicesAI/_oneSection/serviceAIForm";
 import {CrumbsType} from "@/types/types";
 import {MAIN} from "@/const/routes";
 import {BreadCrumbs} from "@/components/BreadCrumbs";
@@ -17,7 +17,7 @@ export const OneSection = ({data}: OneSectionProps) => {
     // Массив хлебных крошек для навигации
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
-        {label: 'Заказать искусственный интеллект', url: ''},
+        {label: 'Искусственный интеллект', url: ''},
     ]
 
     return (

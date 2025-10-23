@@ -1,19 +1,19 @@
 import React from "react";
 import {CrumbsType} from "@/types/types";
-import {AI2, MAIN, WP} from "@/const/routes";
+import {AI, AI2, MAIN, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import styles from './serviceAIPage.module.sass';
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
-import {ServiceAiForm} from "@/app/(services)/serviceAI/_oneSection";
+import {ServiceAiForm} from "@/app/(services)/servicesAI/_oneSection";
 import Image from "next/image";
-import {SliderArticle} from "@/app/(services)/serviceAI/[slug]/_sliderArticle/sliderArticle";
-import {BracketText} from "@/app/(services)/serviceAI/[slug]/_bracketText";
-import {AiTable} from "@/app/(services)/serviceAI/[slug]/_ai_table";
-import {AiVideo} from "@/app/(services)/serviceAI/[slug]/_ai_video/ai_video";
+import {SliderArticle} from "@/app/(services)/servicesAI/[slug]/_sliderArticle/sliderArticle";
+import {BracketText} from "@/app/(services)/servicesAI/[slug]/_bracketText";
+import {AiTable} from "@/app/(services)/servicesAI/[slug]/_ai_table";
+import {AiVideo} from "@/app/(services)/servicesAI/[slug]/_ai_video/ai_video";
 import {PrevArticleComp} from "@/app/blog/_prevArticleComp";
-import {TwoSection} from "@/app/(services)/serviceAI/_twoSection/twoSection";
-import {TenSection} from "@/app/(services)/serviceAI/_tenSection";
+import {TwoSection} from "@/app/(services)/servicesAI/_twoSection/twoSection";
+import {TenSection} from "@/app/(services)/servicesAI/_tenSection";
 import SectionsFaq from "@/app/_sectionsFAQ/sectionsFAQ";
 import {ModalForForm} from "@/components/modalForForm";
 
@@ -58,7 +58,7 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
     // Массив хлебных крошек для навигации
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
-        {label: 'Искусственный интеллект', url: AI2},
+        {label: 'Искусственный интеллект', url: AI},
         {label: data.main_title, url: ''},
     ]
 
