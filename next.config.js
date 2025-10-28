@@ -24,14 +24,14 @@ module.exports = {
         // Modify the file loader rule to ignore *.svg, since we have it handled now.
         fileLoaderRule.exclude = /\.svg$/i
         // Добавление настройки для объединения CSS в один файл
-        config.optimization.splitChunks.cacheGroups = {
+        /*config.optimization.splitChunks.cacheGroups = {
             styles: {
                 name: 'styles',
                 type: 'css/mini-extract',
                 chunks: 'all',
                 enforce: true,
             },
-        }
+        }*/
 
         return config
     },
