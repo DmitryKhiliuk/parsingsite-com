@@ -1,8 +1,7 @@
-import React from 'react';
-import {Card} from "primereact/card";
+import React from 'react'
 import styles from './autoTable.module.sass'
-import {Htag} from "@/components/Htag";
-import Image from "next/image";
+import {Htag} from "@/components/Htag"
+import Image from "next/image"
 
 interface AutoTablePropsType {
     data: any
@@ -15,8 +14,11 @@ export const AutoTable = ({data} : AutoTablePropsType) => {
             <div className={styles.main}>
 
                 <div className={styles.title}>
-                    <div className={styles.euro}><div>Евро классификация</div><div>{data.class}</div></div>
-                    <Htag tag={'h3cards'}>{data.title}</Htag>
+                    <div className={styles.euro}>
+                        <div className={styles.euroLabel}>Евро классификация</div>
+                        <div className={styles.euroValue}>{data.class}</div>
+                    </div>
+                    <div className={styles.carsName}><Htag tag={'h3cards'}>{data.title}</Htag></div>
                 </div>
                 <div className={styles.cars}>
                     {Object.values(data.models).map((model: any) => {
@@ -38,4 +40,3 @@ export const AutoTable = ({data} : AutoTablePropsType) => {
 
     );
 };
-
