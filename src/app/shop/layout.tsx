@@ -1,7 +1,7 @@
 import type {Metadata} from "next";
 import * as React from "react";
 import styles from './catalog.module.sass'
-import {SidePanel} from "@/components/sidePanel";
+import {SidePanelWrapper} from "@/components/sidePanel";
 import OrderParser from "@/app/_orderParser/orderParser";
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export default function TagsLayout({
 
                 <div className={styles.content}>
                     <div className={styles.side}>
-                        <SidePanel/>
+                        <SidePanelWrapper/>
                     </div>
                     {children}
                 </div>

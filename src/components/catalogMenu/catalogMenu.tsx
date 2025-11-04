@@ -1,13 +1,12 @@
 'use client'
-import React, {Suspense, useState} from 'react';
+import React, {useState} from 'react';
 import {Htag} from "@/components/Htag";
 import Image from "next/image";
 import styles from './catalogMenu.module.sass'
 import {Sidebar} from "primereact/sidebar";
-import {SidePanelBlog} from "@/app/blog/_sidePanel";
-import {Loader} from "@/components/loader/loader";
-import {SidePanel} from "@/components/sidePanel";
-import {SidePanelCases} from "@/app/cases/_sidePanel/sidePanelCases";
+import {SidePanelBlogClient} from "@/app/blog/_sidePanel/sidePanelBlogClient";
+import {SidePanelClient} from "@/components/sidePanel/sidePanelClient";
+import {SidePanelCasesClient} from "@/app/cases/_sidePanel/sidePanelCasesClient";
 
 
 interface CatalogMenuPropsType {
@@ -41,9 +40,9 @@ export const CatalogMenu = ({type}:CatalogMenuPropsType) => {
 
     // Функция для получения нужного контента в зависимости от типа
     const getContent = () => {
-        if (type === 'catalog') {return <SidePanel/>}
-        if (type === 'blog') {return <SidePanelBlog/>}
-        if (type === 'cases') {return <SidePanelCases/>}
+        if (type === 'catalog') {return <SidePanelClient/>}
+        if (type === 'blog') {return <SidePanelBlogClient/>}
+        if (type === 'cases') {return <SidePanelCasesClient/>}
     }
     // Контент для отображения в сайдбаре
     const content = getContent()
@@ -60,17 +59,7 @@ export const CatalogMenu = ({type}:CatalogMenuPropsType) => {
                          blockScroll={true}
                          style={{width: 1024, paddingLeft: 15, borderWidth: 1, borderColor: 'rgba(36,36,36,.2)'}}>
                     <div className={styles.content}>
-                        {/* Контент сайдбара с Suspense для асинхронной загрузки */}
-                        <Suspense fallback={
-                            <div style={{
-                                marginLeft: "100px",
-                                marginTop: "200px",
-                            }}>
-                                <Loader/>
-                            </div>
-                        }>
-                            {content}
-                        </Suspense>
+                        {content}
                     </div>
                 </Sidebar>
             </div>

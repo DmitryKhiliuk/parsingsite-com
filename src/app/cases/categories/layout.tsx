@@ -1,7 +1,7 @@
 import type {Metadata} from "next";
 import * as React from "react";
 import styles from '../cases.module.sass'
-import {SidePanelCases} from "@/app/cases/_sidePanel/sidePanelCases";
+import {SidePanelCasesWrapper} from "@/app/cases/_sidePanel/sidePanelCasesWrapper";
 
 export const metadata: Metadata = {
     title: "Кейсы",
@@ -20,7 +20,7 @@ export default function CategoriesLayout({
             <div className={styles.container} id={'catalog'}>
                 <div className={styles.content}>
                     <div className={styles.side}>
-                        <SidePanelCases />
+                        <SidePanelCasesWrapper />
                     </div>
                     {children}
                 </div>
