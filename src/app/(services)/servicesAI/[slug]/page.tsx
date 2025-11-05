@@ -50,10 +50,15 @@ async function getDataPage(slug: string) {
 const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
     // Получаем данные страницы по слагу
     const dataSource = await getDataPage(params.slug)
+    // Отрезаем последний элемент из массива данных на верхнем уровне
+    const allData = Object.values(dataSource[0].acf);
+    const filteredData = allData.slice(0, -1);
+
     // Извлекаем данные конкретной подстраницы
     const data: any = dataSource[0].acf[params.slug];
-    // Индекс текущей страницы среди всех подстраниц
-    const idx = Object.values(dataSource[0].acf).findIndex((item: any) => item.slug === params.slug)
+
+    // Индекс текущей страницы среди всех подстраниц (в отфильтрованном массиве)
+    const idx = filteredData.findIndex((item: any) => item.slug === params.slug)
 
     // Массив хлебных крошек для навигации
     const crumbs: CrumbsType[] = [
@@ -64,29 +69,36 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
 
     // Функция для получения предыдущей и следующей статьи
     function getPrevNext(arr: any[]) {
-        // Получаем данные предыдущей и следующей статьи
-        const prev_data = arr[(idx - 1 + arr.length) % arr.length];
-        const next_data = arr[(idx + 1) % arr.length];
+        const totalItems = arr.length;
+
+        // Для первой статьи (idx = 0) предыдущей будет последняя
+        // Для последней статьи следующей будет первая
+        const prevIndex = idx === 0 ? totalItems - 1 : idx - 1;
+        const nextIndex = idx === totalItems - 1 ? 0 : idx + 1;
+
+        const prev_data = arr[prevIndex];
+        const next_data = arr[nextIndex];
+
         // Формируем объект предыдущей статьи
         const prev = {
-            id: idx,
+            id: prevIndex,
             title: prev_data.main_title,
             slug: prev_data.slug,
-            link: `${AI2}/${prev_data.slug}`,
+            link: `${AI}/${prev_data.slug}`,
             image: prev_data.main_image,
         }
         // Формируем объект следующей статьи
         const next = {
-            id: idx,
+            id: nextIndex,
             title: next_data.main_title,
             slug: next_data.slug,
-            link: `${AI2}/${next_data.slug}`,
+            link: `${AI}/${next_data.slug}`,
             image: next_data.main_image,
         }
         return {prev, next};
     }
 
-    const {prev, next} = getPrevNext(Object.values(dataSource[0].acf));
+    const {prev, next} = getPrevNext(filteredData);
     return (
         <div className={styles.main}>
             <div className={styles.container}>
@@ -147,7 +159,7 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
                 <div className={styles.prev}>
                     <PrevArticleComp prev={prev} next={next}/>
                 </div>
-                <TwoSection data={dataSource[0].acf} another_title={'Изучите другие ИИ решения'} except={idx}/>
+                <TwoSection data={filteredData} another_title={'Изучите другие ИИ решения'} except={idx}/>
                 <div className={styles.faq}>
                     <SectionsFaq data={data.faq} place={'ai'}/>
                 </div>
