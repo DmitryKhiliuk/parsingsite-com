@@ -9,12 +9,13 @@ import type {Metadata} from "next";
 import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 import {CrumbsType} from "@/types/types";
 import {PaginationComp} from "@/components/paginationComp";
+import {PAGE_SIZE} from "@/const/other";
 
 
 let totalPages: string | null = ''
 
 async function getData(id: string, page: string = '1'){
-    const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=9&page=${page}&tag=${id}`
+    const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=${PAGE_SIZE}&page=${page}&tag=${id}`
 
     const requestData = {
         url,
@@ -135,7 +136,7 @@ const Products = async ({params, searchParams}: {
                     })}
                 </div>
                 {/* Пагинация, если товаров больше 9 */}
-                {cat && totalPages && +totalPages > 9  && <div className={styles.button}>
+                {cat && totalPages && +totalPages > PAGE_SIZE  && <div className={styles.button}>
                     <PaginationComp totalPages={totalPages}/>
                 </div>}
 

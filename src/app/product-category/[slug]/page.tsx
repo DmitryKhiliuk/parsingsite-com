@@ -12,6 +12,7 @@ import cn from "classnames";
 import Image from "next/image";
 import {CrumbsType} from "@/types/types";
 import {PaginationComp} from "@/components/paginationComp";
+import {PAGE_SIZE} from "@/const/other";
 
 
 async function getSecondData(slug: string) {
@@ -66,7 +67,7 @@ async function getSecondData(slug: string) {
 let totalPages: string | null = ''
 
 async function getData(id: string, page: string = '1'){
-    const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=9&page=${page}&category=${id}`
+    const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=${PAGE_SIZE}&page=${page}&category=${id}`
 
     const requestData = {
         url,
@@ -246,7 +247,7 @@ const Products = async ({params, searchParams}: {
 
                     })}
                 </div>
-                {(id !== 307 && id !== 309) && totalPages && +totalPages > 9  && <div className={styles.button}>
+                {(id !== 307 && id !== 309) && totalPages && +totalPages > PAGE_SIZE  && <div className={styles.button}>
                     <PaginationComp totalPages={totalPages}/>
                 </div>}
             </div> : <Htag tag={'h6'}>404</Htag>}

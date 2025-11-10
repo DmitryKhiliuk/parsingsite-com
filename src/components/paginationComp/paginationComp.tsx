@@ -2,6 +2,7 @@
 import React, {useEffect, useState} from 'react';
 import {usePathname} from "next/navigation";
 import { useRouter } from 'nextjs-toploader/app';
+import {PAGE_SIZE} from "@/const/other";
 
 type PaginationCompPropsType = {
     totalPages: string
@@ -12,7 +13,7 @@ export const PaginationComp = ({totalPages}: PaginationCompPropsType) => {
     const pathname = usePathname();
 
     const [rows] = useState(9);
-    const total = totalPages ? Math.ceil(+totalPages / 9) : 0;
+    const total = totalPages ? Math.ceil(+totalPages / PAGE_SIZE) : 0;
 
     const getPageFromQuery = (): number => {
         if (typeof window === 'undefined') return 1;

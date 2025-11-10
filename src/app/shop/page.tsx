@@ -10,11 +10,12 @@ import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
 import {ProductCard} from "@/components/productCard";
 import {CrumbsType} from "@/types/types";
 import {PaginationComp} from "@/components/paginationComp";
+import {PAGE_SIZE} from "@/const/other";
 
 let totalPages: string | null = ''
 
 async function getDataRest(page: string = '1'){
-    const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=9&page=${page}`
+    const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=${PAGE_SIZE}&page=${page}`
 
     const requestData = {
         url,
