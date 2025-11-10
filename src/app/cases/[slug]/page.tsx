@@ -13,6 +13,7 @@ const Page = async ({params}: { params: { slug: string } }) => {
     const res = await getDataItemPageForCases(params.slug)
     // Извлекаем объект данных кейса из ответа
     const data: any = Object.values(res[0].acf.cases)[0]
+    console.log(res)
 
     // Формируем массив хлебных крошек для навигации
     const crumbs: CrumbsType[] = [
@@ -20,7 +21,6 @@ const Page = async ({params}: { params: { slug: string } }) => {
         {label: 'Кейсы', url: `${CASES}/categories/all`},
         {label: data.short_title, url: ''},
     ]
-
     // Формируем HTML-контент кейса для вывода на страницу
     const htmlContent = <div dangerouslySetInnerHTML={{__html: data.content}} style={{whiteSpace: "pre-line"}}/>
     return (

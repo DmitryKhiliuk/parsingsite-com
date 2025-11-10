@@ -173,6 +173,7 @@ async function getCategories() {
                         name
                         count
                         slug
+                        description
                     }
                 }
             }`
@@ -202,7 +203,7 @@ const Products = async ({params, searchParams}: {
         {label: 'Каталог', url: CATALOG},
         {label: catForTitle.name, url: ''},
     ]
-
+    console.log(catForTitle)
     return (
         <>
             {/* Если есть товары и категория, отображаем страницу категории */}

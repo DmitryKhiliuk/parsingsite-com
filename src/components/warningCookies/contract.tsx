@@ -46,7 +46,7 @@ export const Contract = () => {
                 <p>
                     2.2. Перечень, описание и стоимость услуг публикуются на сайте{" "}
                     <a href="https://parsingite.ru" target="_blank" rel="noreferrer">
-                        parsingite.ru
+                        parsingsite.ru
                     </a>{" "}
                     или согласовываются с Клиентом в переписке.
                 </p>
