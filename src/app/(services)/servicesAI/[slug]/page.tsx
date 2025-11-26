@@ -16,6 +16,7 @@ import {TwoSection} from "@/app/(services)/servicesAI/_twoSection/twoSection";
 import {TenSection} from "@/app/(services)/servicesAI/_tenSection";
 import SectionsFaq from "@/app/_sectionsFAQ/sectionsFAQ";
 import {ModalForForm} from "@/components/modalForForm";
+import {NineSection} from "@/app/(services)/servicesAI/_nineSection";
 
 // Функция для получения данных страницы по слагу
 async function getDataPage(slug: string) {
@@ -46,10 +47,37 @@ async function getDataPage(slug: string) {
     return response.json()
 }
 
+async function getReviews() {
+
+    const url = `${WP}/ai-service?_fields=acf.section_9,acf.section_2&acf_format=standard`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        cache: 'no-cache',
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+
+    return response.json()
+}
+
 // Основной компонент страницы сервиса ИИ
 const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
     // Получаем данные страницы по слагу
     const dataSource = await getDataPage(params.slug)
+    // Комментарии
+    const reviewsData = await getReviews();
+    const reviews = reviewsData[0].acf;
     // Отрезаем последний элемент из массива данных на верхнем уровне
     const allData = Object.values(dataSource[0].acf);
     const filteredData = allData.slice(0, -1);
@@ -159,10 +187,11 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
                 <div className={styles.prev}>
                     <PrevArticleComp prev={prev} next={next}/>
                 </div>
-                <TwoSection data={filteredData} another_title={'Изучите другие ИИ решения'} except={idx}/>
+                <TwoSection data={reviews.section_2} another_title={'Изучите другие ИИ решения'} except={idx}/>
                 <div className={styles.faq}>
                     <SectionsFaq data={data.faq} place={'ai'}/>
                 </div>
+                <NineSection dataSource={reviews.section_9}/>
                 <TenSection dataSource={data.bottom}/>
             </div>
         </div>

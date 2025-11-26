@@ -23,6 +23,11 @@ import {AutoTable} from "@/components/autoTable";
 import {AUTOCATALOG, ORIGINALCATALOG} from "@/const/names";
 import {CrumbsType} from "@/types/types";
 import {headers} from "next/headers";
+import Instagram from "../../../../public/contactsIcons/ri_instagram-fill.svg";
+import Facebook from "../../../../public/contactsIcons/logos_facebook.svg";
+import Whatsapp from "../../../../public/contactsIcons/logos_whatsapp-icon.svg";
+import Bot from "../../../../public/contactsIcons/bot.svg";
+import Telegram from "../../../../public/contactsIcons/logos_telegram-icon.svg";
 
 
 async function getProduct(slug: string) {
@@ -115,7 +120,31 @@ async function getOriginalCatalog() {
     return response.json()
 }
 
-export async function generateMetadata({params}:{params: {slug: string}}): Promise<Metadata> {
+async function getDataPageContacts() {
+
+    const url = `${WP}/contacts`
+
+    const requestData = {
+        url,
+        method: 'GET',
+    };
+
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        cache: 'no-cache',
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+
+        },
+        method: "GET"
+    })
+
+    return response.json()
+}
+
+export async function generateMetadata({params}: { params: { slug: string } }): Promise<Metadata> {
     const products = await getProduct(params.slug)
     const product = products[0]
     return {
@@ -127,7 +156,7 @@ export async function generateMetadata({params}:{params: {slug: string}}): Promi
     }
 }
 
-const Page = async ({params}:{params: {slug: string}}) => {
+const Page = async ({params}: { params: { slug: string } }) => {
 
     // Получаем массив товаров по slug
     const products = await getProduct(params.slug)
@@ -135,6 +164,9 @@ const Page = async ({params}:{params: {slug: string}}) => {
     const product = products[0]
     // Получаем отзывы для текущего товара
     const reviews = await getReviews(product.id)
+    // Получаем данные страницы контактов с сервера
+    const dataPage = await getDataPageContacts()
+    const data = await dataPage[0].acf
 
     // Получаем предыдущий URL для хлебных крошек (если есть)
     const headersList = headers();
@@ -147,18 +179,18 @@ const Page = async ({params}:{params: {slug: string}}) => {
     ]
 
     // Формируем HTML для короткого описания и полного описания товара
-    const htmlText = <div dangerouslySetInnerHTML={{ __html: product.short_description }}/>
-    const htmlDesc = <div dangerouslySetInnerHTML={{ __html: product.description }}/>
+    const htmlText = <div dangerouslySetInnerHTML={{__html: product.short_description}}/>
+    const htmlDesc = <div dangerouslySetInnerHTML={{__html: product.description}}/>
     // Собираем массив категорий товара
-    const categories: {name: string, id: string}[] = []
+    const categories: { name: string, id: string }[] = []
     product.categories.forEach((el) => categories.push({name: el.name, id: el.id}))
     // Собираем массив тегов товара
-    const tags: {name: string, id: string}[] = []
+    const tags: { name: string, id: string }[] = []
     product.tags.forEach((el) => tags.push({name: el.name, id: el.id}))
 
     // Получаем связанные товары (related) и upsell (рекомендуемые) — максимум 4
-    const related = product.related_ids.slice(0,4)
-    const upsell = product.upsell_ids.slice(0,4)
+    const related = product.related_ids.slice(0, 4)
+    const upsell = product.upsell_ids.slice(0, 4)
 
     // Если категория — автокаталог, получаем доп. контент автокаталога
     const autoContent = categories[0]?.name === AUTOCATALOG && await getAutoCatalog()
@@ -166,9 +198,9 @@ const Page = async ({params}:{params: {slug: string}}) => {
     // @ts-ignore
     const auto: any = autoContent[0]?.acf && Object.values(Object.values(autoContent[0]?.acf)[0]).filter((el: any) => {
         return el.brand === product.name
-    } )
+    })
 
-    const htmlArticle = auto?.length ? <div dangerouslySetInnerHTML={{ __html: auto[0]?.article }}/> : <div></div>
+    const htmlArticle = auto?.length ? <div dangerouslySetInnerHTML={{__html: auto[0]?.article}}/> : <div></div>
 
     return (
         <div>
@@ -216,17 +248,31 @@ const Page = async ({params}:{params: {slug: string}}) => {
                                                     </div>
                                                 })}
                                             </div>
+                                            <div className={styles.messages}>
+                                                {/* Ссылки на мессенджеры */}
+                                                <Link href={data.messengers.instagram} target="_blank"><Instagram
+                                                    className={styles.img}/></Link>
+                                                <Link href={data.messengers.facebook} target="_blank"><Facebook
+                                                    className={styles.img}/></Link>
+                                                <Link href={data.messengers.whatsapp} target="_blank"><Whatsapp
+                                                    className={styles.img}/></Link>
+                                                <Link href={data.messengers.bot} target="_blank"><Bot
+                                                    className={styles.img}/></Link>
+                                                <Link href={data.messengers.telegram} target="_blank"><Telegram
+                                                    className={styles.img}/></Link>
+                                            </div>
                                         </div>
                                         <div className={styles.buttons}>
                                             {/* Кнопка для скачивания примера, если есть файл */}
                                             {
                                                 product.downloads.length ?
-                                                <Link href={product.downloads[0].file} download={true}
-                                                      className={styles.buttonLoad}>
-                                                    <ButtonComponent apperance={'primary'} type={'submit'} size={'small'}>
-                                                        <Htag tag={'link'}>Скачать пример</Htag>
-                                                    </ButtonComponent>
-                                                </Link> : <div></div>
+                                                    <Link href={product.downloads[0].file} download={true}
+                                                          className={styles.buttonLoad}>
+                                                        <ButtonComponent apperance={'primary'} type={'submit'}
+                                                                         size={'small'}>
+                                                            <Htag tag={'link'}>Скачать пример</Htag>
+                                                        </ButtonComponent>
+                                                    </Link> : <div></div>
                                             }
 
                                             {/* Форма заказа парсинга для текущего товара */}
