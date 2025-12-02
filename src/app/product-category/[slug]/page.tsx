@@ -13,6 +13,7 @@ import Image from "next/image";
 import {CrumbsType} from "@/types/types";
 import {PaginationComp} from "@/components/paginationComp";
 import {PAGE_SIZE} from "@/const/other";
+import {fixWordPressText} from "@/utils/descriptionFormat";
 
 
 async function getSecondData(slug: string) {
@@ -66,7 +67,7 @@ async function getSecondData(slug: string) {
 
 let totalPages: string | null = ''
 
-async function getData(id: string, page: string = '1'){
+async function getData(id: string, page: string = '1') {
     const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=${PAGE_SIZE}&page=${page}&category=${id}`
 
     const requestData = {
@@ -200,26 +201,29 @@ const Products = async ({params, searchParams}: {
     // Формируем хлебные крошки для навигации
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
-        {label: 'Каталог', url: CATALOG},
-        {label: catForTitle.name, url: ''},
+        {label: 'Портфолио', url: CATALOG},
+        {label: catForTitle.name.split(':')[0], url: ''},
     ]
-    console.log(catForTitle)
+    const fixDescription = catForTitle.description ? fixWordPressText(catForTitle.description) : ''
+    console.log(fixDescription.split('<br /><br />'))
     return (
         <>
             {/* Если есть товары и категория, отображаем страницу категории */}
-            {cat.length &&  catForTitle ? <div className={styles.main}>
+            {cat.length && catForTitle ? <div className={styles.main}>
                 <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                 <div className={styles.topPanel}>
                     <div className={styles.titleBox}>
-                        <div className={styles.title}><Htag tag={'h1'}>{catForTitle.name}</Htag></div>
-                        <div className={styles.desc}>{catForTitle.description}</div>
+                        <div className={styles.title}><Htag tag={'h1catalog'}>{catForTitle.name}</Htag></div>
+                        <div className={styles.desc}>
+                            <div dangerouslySetInnerHTML={{__html: fixDescription.split('<br /><br />')[0]}}/>
+                        </div>
                     </div>
                 </div>
-                {/* Меню каталога */}
+                {/* Меню Портфолио */}
                 <CatalogMenu type={'catalog'}/>
                 <div className={cn((id === 307 || id === 309) ? styles.autocards : styles.cards)}>
                     {/* Выводим карточки товаров по категории */}
-                    {cat&&cat.map((el) => {
+                    {cat && cat.map((el) => {
                         if ((id !== 307 && id !== 309)) {
                             return <ProductCard key={el.databaseId}
                                                 id={el.databaseId}
@@ -248,7 +252,15 @@ const Products = async ({params, searchParams}: {
 
                     })}
                 </div>
-                {(id !== 307 && id !== 309) && totalPages && +totalPages > PAGE_SIZE  && <div className={styles.button}>
+                <div style={{height: 20}}></div>
+                <div className={styles.topPanel}>
+                    <div className={styles.titleBox}>
+                        <div className={styles.desc}>
+                            <div dangerouslySetInnerHTML={{__html: fixDescription.split('<br /><br />')[1]}}/>
+                        </div>
+                    </div>
+                </div>
+                {(id !== 307 && id !== 309) && totalPages && +totalPages > PAGE_SIZE && <div className={styles.button}>
                     <PaginationComp totalPages={totalPages}/>
                 </div>}
             </div> : <Htag tag={'h6'}>404</Htag>}

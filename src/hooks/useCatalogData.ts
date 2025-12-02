@@ -13,6 +13,7 @@ interface Tag {
     name: string;
     count: number;
     slug: string;
+    category?: string;
 }
 
 interface CatalogData {

@@ -123,12 +123,12 @@ export const Menu = () => {
                     </Link>
                     <span>{separate}</span>
                 </li>
-                {/* Пункт "Каталог" */}
+                {/* Пункт "Портфолио" */}
                 <li className={styles.item} onClick={() => setOpenServices(null)}>
                     <Link
                         className={cn(styles.link, (pathname.includes(CATALOG) || pathname.includes(CATEGORY) || pathname.includes(TAG)) && !openServices && styles.active)}
                         href={CATALOG}>
-                        <Htag tag={'link'}>{'Каталог'}</Htag>
+                        <Htag tag={'link'}>{'Портфолио'}</Htag>
                     </Link>
                     <span>{separate}</span>
                 </li>

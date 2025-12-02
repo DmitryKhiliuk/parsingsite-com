@@ -14,7 +14,7 @@ import {PAGE_SIZE} from "@/const/other";
 
 let totalPages: string | null = ''
 
-async function getDataRest(page: string = '1'){
+async function getDataRest(page: string = '1') {
     const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=${PAGE_SIZE}&page=${page}`
 
     const requestData = {
@@ -60,6 +60,7 @@ async function getDataPage() {
     })
     return response.json()
 }
+
 // Генерация SEO-метаданных для страницы
 export async function generateMetadata(): Promise<Metadata> {
     const dataPage = await getDataPage();
@@ -73,19 +74,22 @@ export async function generateMetadata(): Promise<Metadata> {
         },
     };
 }
+
 const Page = async ({searchParams}: {
     searchParams: { [key: string]: string }
 }) => {
 
     // Получаем данные каталога с сервера, учитываем пагинацию
     const test = await getDataRest(searchParams.page)
+    const dataPage = await getDataPage()
+    const description = dataPage[0].acf.catalog.description
+    const descriptionBottom = dataPage[0].acf.catalog.description_bottom
 
     // Формируем хлебные крошки для навигации
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
-        {label: 'Каталог', url: ''},
+        {label: 'Портфолио', url: ''},
     ]
-
     return (
         <>
             {/* Если есть товары, отображаем каталог */}
@@ -93,7 +97,10 @@ const Page = async ({searchParams}: {
                     <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                     <div className={styles.topPanel}>
                         <div className={styles.titleBox}>
-                            <div className={styles.title}><Htag tag={'h1'}>Каталог</Htag></div>
+                            <div className={styles.title}><Htag tag={'h1catalog'}>{dataPage[0].acf.catalog.title}</Htag></div>
+                            <div className={styles.desc}>
+                                <div dangerouslySetInnerHTML={{__html: description}}/>
+                            </div>
                         </div>
                     </div>
                     {/* Меню каталога */}
@@ -118,6 +125,14 @@ const Page = async ({searchParams}: {
                     {test[1] && totalPages && <div className={styles.button}>
                         <PaginationComp totalPages={totalPages}/>
                     </div>}
+                    <div style={{height: 20}}></div>
+                    <div className={styles.topPanel}>
+                        <div className={styles.titleBox}>
+                            <div className={styles.desc}>
+                                <div dangerouslySetInnerHTML={{__html: descriptionBottom}}/>
+                            </div>
+                        </div>
+                    </div>
 
                 </div>
                 : <Htag tag={'h6'}>404</Htag>}

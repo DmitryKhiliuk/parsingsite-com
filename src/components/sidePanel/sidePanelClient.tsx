@@ -43,7 +43,7 @@ export const SidePanelClient = () => {
                             return (
                                 <div key={el.databaseId} style={{ display: 'flex', justifyContent: "space-between" }}>
                                     <div className={styles.item}>
-                                        <LinkComp name={el.name} href={`${CATEGORY}/${el.slug}`} />
+                                        <LinkComp name={el.name.split(':')[0]} href={`${CATEGORY}/${el.slug}`} />
                                     </div>
                                     {el.count}
                                 </div>

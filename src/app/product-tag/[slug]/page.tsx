@@ -104,7 +104,7 @@ const Products = async ({params, searchParams}: {
     // Формируем хлебные крошки для навигации по тегу
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
-        {label: 'Каталог', url: CATALOG},
+        {label: 'Портфолио', url: CATALOG},
         {label: catForTitle.name, url: ''},
     ]
 
@@ -116,7 +116,7 @@ const Products = async ({params, searchParams}: {
                     <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                     <div className={styles.title}><Htag tag={'h1'}>{catForTitle.name}</Htag></div>
                 </div>
-                {/* Меню каталога */}
+                {/* Меню Портфолио */}
                 <CatalogMenu type={'catalog'}/>
                 <div className={styles.cards}>
                     {/* Выводим карточки товаров по тегу */}

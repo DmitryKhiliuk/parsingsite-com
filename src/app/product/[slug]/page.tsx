@@ -174,10 +174,10 @@ const Page = async ({params}: { params: { slug: string } }) => {
     // Формируем хлебные крошки для навигации
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
-        {label: 'Каталог', url: previousUrl || CATALOG},
+        {label: 'Портфолио', url: previousUrl || CATALOG},
         {label: product.name, url: ''},
     ]
-
+    console.log(product)
     // Формируем HTML для короткого описания и полного описания товара
     const htmlText = <div dangerouslySetInnerHTML={{__html: product.short_description}}/>
     const htmlDesc = <div dangerouslySetInnerHTML={{__html: product.description}}/>
