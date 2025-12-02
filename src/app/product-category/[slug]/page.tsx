@@ -205,7 +205,7 @@ const Products = async ({params, searchParams}: {
         {label: catForTitle.name.split(':')[0], url: ''},
     ]
     const fixDescription = catForTitle.description ? fixWordPressText(catForTitle.description) : ''
-    console.log(fixDescription.split('<br /><br />'))
+
     return (
         <>
             {/* Если есть товары и категория, отображаем страницу категории */}
@@ -253,13 +253,13 @@ const Products = async ({params, searchParams}: {
                     })}
                 </div>
                 <div style={{height: 20}}></div>
-                <div className={styles.topPanel}>
+                {fixDescription.split('<br /><br />')[1] && <div className={styles.topPanel}>
                     <div className={styles.titleBox}>
                         <div className={styles.desc}>
                             <div dangerouslySetInnerHTML={{__html: fixDescription.split('<br /><br />')[1]}}/>
                         </div>
                     </div>
-                </div>
+                </div>}
                 {(id !== 307 && id !== 309) && totalPages && +totalPages > PAGE_SIZE && <div className={styles.button}>
                     <PaginationComp totalPages={totalPages}/>
                 </div>}
