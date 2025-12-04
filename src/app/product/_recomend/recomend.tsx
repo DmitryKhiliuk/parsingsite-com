@@ -1,21 +1,20 @@
-import React from 'react';
-import styles from './recomend.module.sass'
-import {HOST, URL} from "@/const/routes";
+'use client'
+
+import {useEffect, useState} from 'react';
+import {URL} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
-
+import styles from './recomend.module.sass';
 import {Htag} from "@/components/Htag";
-
 import {CarouselComponent} from "@/components/carouselComponent";
 import {ProductCard} from "@/components/productCard";
-import {Logo} from "@/app/_header/logo";
 
-interface RecomendPropsType {
-    id: string
-    related: number[]
-    unsell: number[]
+interface RecomendProps {
+    id: string;
+    related: number[];
+    unsell: number[];
 }
 
-async function getProduct(id) {
+async function getProducts(id) {
 
     const url = `${URL}/graphql`
 
@@ -60,10 +59,20 @@ async function getProduct(id) {
     return res.data?.products.nodes;
 }
 
-export const Recomend = async ({id, related, unsell}: RecomendPropsType) => {
+export const Recomend = ({id, related, unsell}: RecomendProps) => {
+    const [data, setData] = useState<{ sameProducts: any[], recProducts: any[] } | null>(null);
+    const [loading, setLoading] = useState(true);
+    console.log(data)
+    useEffect(() => {
+        Promise.all([getProducts(related), getProducts(unsell)])
+            .then(([sameProducts, recProducts]) => {
+                setData({sameProducts, recProducts});
+            })
+            .finally(() => setLoading(false));
+    }, []);
 
-    const sameProducts = await getProduct(related)
-    const recProducts = await getProduct(unsell)
+    if (loading) return <div className={styles.bottomSection}>Загрузка рекомендаций...</div>;
+    if (!data) return null;
 
     return (
         <div>
@@ -71,7 +80,7 @@ export const Recomend = async ({id, related, unsell}: RecomendPropsType) => {
             <div className={styles.title}><Htag tag={'h2'}>Похожие товары</Htag></div>
             {/* Блок рекомендуемых товаров для десктопа */}
             <div className={styles.products}>
-                {recProducts.map((el, index) => {
+                {data.recProducts.map((el, index) => {
                     // Проверяем наличие изображения и выводим карточку товара
                     if (el.image.sourceUrl) {
                         return <ProductCard key={el.databaseId}
@@ -87,13 +96,13 @@ export const Recomend = async ({id, related, unsell}: RecomendPropsType) => {
             </div>
             {/* Блок рекомендуемых товаров для мобильных устройств (карусель) */}
             <div className={styles.mobile}>
-                <CarouselComponent data={recProducts} comp={'productCard'}/>
+                <CarouselComponent data={data.recProducts} comp={'productCard'}/>
             </div>
             {/* Заголовок для блока похожих товаров */}
             <div className={styles.title}><Htag tag={'h2'}>Рекомендуем посмотреть</Htag></div>
             {/* Блок похожих товаров для десктопа */}
             <div className={styles.products}>
-                {sameProducts.map((el, index) => {
+                {data.sameProducts.map((el, index) => {
                     // Проверяем наличие изображения и выводим карточку товара
                     if (el.image.sourceUrl) {
                         return <ProductCard key={el.databaseId}
@@ -110,7 +119,7 @@ export const Recomend = async ({id, related, unsell}: RecomendPropsType) => {
             </div>
             {/* Блок похожих товаров для мобильных устройств (карусель) */}
             <div className={styles.mobile}>
-                <CarouselComponent data={sameProducts} comp={'productCard'}/>
+                <CarouselComponent data={data.sameProducts} comp={'productCard'}/>
             </div>
         </div>
 

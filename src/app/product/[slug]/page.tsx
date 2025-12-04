@@ -1,5 +1,5 @@
 import React, {Suspense} from 'react';
-import {CATALOG, CATEGORY, HOST, MAIN, OLD_URL, WP} from "@/const/routes";
+import {CATALOG, HOST, MAIN, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import styles from './productPage.module.sass';
 import {BreadCrumbs} from "@/components/BreadCrumbs";
@@ -17,10 +17,10 @@ import {CatalogForm} from "@/components/catalogForm";
 
 import type {Metadata} from "next";
 import {FormMenu} from "@/components/formMenu/formMenu";
-//import {Recomend} from "@/app/product/_recomend";
+import {Recomend} from "@/app/product/_recomend";
 //import {FeedBackForm} from "@/app/product/_feedBackForm";
 import {AutoTable} from "@/components/autoTable";
-import {AUTOCATALOG, ORIGINALCATALOG} from "@/const/names";
+import {AUTOCATALOG} from "@/const/names";
 import {CrumbsType} from "@/types/types";
 import {headers} from "next/headers";
 import Instagram from "../../../../public/contactsIcons/ri_instagram-fill.svg";
@@ -28,10 +28,9 @@ import Facebook from "../../../../public/contactsIcons/logos_facebook.svg";
 import Whatsapp from "../../../../public/contactsIcons/logos_whatsapp-icon.svg";
 import Bot from "../../../../public/contactsIcons/bot.svg";
 import Telegram from "../../../../public/contactsIcons/logos_telegram-icon.svg";
+import {LazyLoad} from "@/components/_lazyLoad";
 
-const Recomend = React.lazy(() =>
-    import("@/app/product/_recomend").then(module => ({default: module.Recomend}))
-)
+
 const FeedBackForm = React.lazy(() =>
     import("@/app/product/_feedBackForm").then(module => ({default: module.FeedBackForm}))
 )
@@ -358,7 +357,15 @@ const Page = async ({params}: { params: { slug: string } }) => {
                             <CatalogForm title={'Отправить заявку'} component={'catalog'} idTag={product.name}/>
                         </div>
                     </div>
-                    {/*---*/}
+                    {categories[0].name !== AUTOCATALOG && (
+                        <div className={styles.bottomSection}>
+                            <LazyLoad placeholder={<div className={styles.bottomSection}>
+                                <div>Загрузка рекомендаций...</div>
+                            </div>}>
+                                <Recomend id={product.id} related={related} unsell={upsell}/>
+                            </LazyLoad>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>
