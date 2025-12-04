@@ -54,7 +54,7 @@ export const ArticlePage = async ({id, previous}:ArticlePagePropsType) => {
                             className={styles.img}
                             quality={100}
                         />
-                        <p>{dayjs(post.date).format('DD MMMM YYYY, hh:mm')}</p>
+                        <p>{dayjs(post[0].date).format('DD MMMM YYYY, HH:mm')}</p>
                     </div>
                     <div className={styles.dateItem}>
                         {/* Иконка часов (время публикации) */}

@@ -30,7 +30,7 @@ export const BlogCard = ({id,date,title,url,description, slug}:BlogCard) => {
 
     return (
         <div className={styles.main}>
-            <div className={styles.content}>
+            <Link href={`/blog/${slug}`} className={styles.content}>
                 <div className={styles.image}>
                     <Image
                         src={url}
@@ -46,9 +46,9 @@ export const BlogCard = ({id,date,title,url,description, slug}:BlogCard) => {
                     </div>
                     <div className={styles.title}><Htag tag={'h7'}>{htmlTitle}</Htag></div>
                     <div className={styles.desc}>{htmlDescription}</div>
-                    <div className={styles.lastCardButton}><Link href={`/blog/${slug}`}><Htag tag={'link'}>Читать далее</Htag></Link></div>
+                    <div className={styles.lastCardButton}><Htag tag={'link'}>Читать далее</Htag></div>
                 </div>
-            </div>
+            </Link>
         </div>
     );
 };

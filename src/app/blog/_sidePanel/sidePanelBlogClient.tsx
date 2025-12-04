@@ -94,7 +94,7 @@ export const SidePanelBlogClient = () => {
 
     if (loading) {
         return (
-            <div style={{ display: 'flex', justifyContent: 'center', padding: '40px 0' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', padding: '30vh 0', width: 330 }}>
                 <Loader />
             </div>
         );
