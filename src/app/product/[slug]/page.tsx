@@ -358,13 +358,7 @@ const Page = async ({params}: { params: { slug: string } }) => {
                             <CatalogForm title={'Отправить заявку'} component={'catalog'} idTag={product.name}/>
                         </div>
                     </div>
-                    <Suspense fallback={<div>...</div>}>
-                        {categories[0].name !== AUTOCATALOG && <div className={styles.bottomSection}>
-
-                            <Recomend id={product.id} related={related} unsell={upsell}/>
-
-                        </div>}
-                    </Suspense>
+                    {/*---*/}
                 </div>
             </div>
         </div>
