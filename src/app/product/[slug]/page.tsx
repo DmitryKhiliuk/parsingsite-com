@@ -17,8 +17,8 @@ import {CatalogForm} from "@/components/catalogForm";
 
 import type {Metadata} from "next";
 import {FormMenu} from "@/components/formMenu/formMenu";
-import {Recomend} from "@/app/product/_recomend";
-import {FeedBackForm} from "@/app/product/_feedBackForm";
+//import {Recomend} from "@/app/product/_recomend";
+//import {FeedBackForm} from "@/app/product/_feedBackForm";
 import {AutoTable} from "@/components/autoTable";
 import {AUTOCATALOG, ORIGINALCATALOG} from "@/const/names";
 import {CrumbsType} from "@/types/types";
@@ -29,10 +29,17 @@ import Whatsapp from "../../../../public/contactsIcons/logos_whatsapp-icon.svg";
 import Bot from "../../../../public/contactsIcons/bot.svg";
 import Telegram from "../../../../public/contactsIcons/logos_telegram-icon.svg";
 
+const Recomend = React.lazy(() =>
+    import("@/app/product/_recomend").then(module => ({default: module.Recomend}))
+)
+const FeedBackForm = React.lazy(() =>
+    import("@/app/product/_feedBackForm").then(module => ({default: module.FeedBackForm}))
+)
+
 
 async function getProduct(slug: string) {
 
-    const url = `${HOST}/products?slug=${slug}`
+    const url = `${HOST}/products?_fields=id,name,slug,description,yoast_head_json.title,categories,tags,related_ids,upsell_ids,images,downloads,short_description&slug=${slug}`
 
     const requestData = {
         url,
@@ -340,7 +347,8 @@ const Page = async ({params}: { params: { slug: string } }) => {
                                                         впечатлениями, и оставьте отзыв, чтобы помочь нам стать лучше.
                                                     </div>
                                             }
-                                            <FeedBackForm id={product.id}/>
+                                            <Suspense fallback={<div>...</div>}><FeedBackForm
+                                                id={product.id}/></Suspense>
                                         </div>
                                     </TabPanel>
                                 </TabView>
@@ -350,11 +358,13 @@ const Page = async ({params}: { params: { slug: string } }) => {
                             <CatalogForm title={'Отправить заявку'} component={'catalog'} idTag={product.name}/>
                         </div>
                     </div>
-                    {categories[0].name !== AUTOCATALOG && <div className={styles.bottomSection}>
-                        <Suspense fallback={null}>
+                    <Suspense fallback={<div>...</div>}>
+                        {categories[0].name !== AUTOCATALOG && <div className={styles.bottomSection}>
+
                             <Recomend id={product.id} related={related} unsell={upsell}/>
-                        </Suspense>
-                    </div>}
+
+                        </div>}
+                    </Suspense>
                 </div>
             </div>
         </div>
