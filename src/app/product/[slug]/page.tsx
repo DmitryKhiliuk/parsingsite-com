@@ -171,8 +171,8 @@ const Page = async ({params}: { params: { slug: string } }) => {
     // Получаем отзывы для текущего товара
     const reviews = await getReviews(product.id)
     // Получаем данные страницы контактов с сервера
-    const dataPage = await getDataPageContacts()
-    const data = await dataPage[0].acf
+    //const dataPage = await getDataPageContacts()
+    //const data = await dataPage[0].acf
 
     // Получаем предыдущий URL для хлебных крошек (если есть)
     const headersList = headers();
@@ -183,7 +183,7 @@ const Page = async ({params}: { params: { slug: string } }) => {
         {label: 'Портфолио', url: previousUrl || CATALOG},
         {label: product.name, url: ''},
     ]
-    console.log(product)
+
     // Формируем HTML для короткого описания и полного описания товара
     const htmlText = <div dangerouslySetInnerHTML={{__html: product.short_description}}/>
     const htmlDesc = <div dangerouslySetInnerHTML={{__html: product.description}}/>
@@ -255,7 +255,19 @@ const Page = async ({params}: { params: { slug: string } }) => {
                                                 })}
                                             </div>
                                             <div className={styles.messages}>
-                                                {/* Ссылки на мессенджеры */}
+                                                 {/*Ссылки на мессенджеры*/}
+                                                <Link href={'https://www.instagram.com/parsingsite.ru/'} target="_blank"><Instagram
+                                                    className={styles.img}/></Link>
+                                                <Link href={'https://www.facebook.com/profile.php?id=100028632310964'} target="_blank"><Facebook
+                                                    className={styles.img}/></Link>
+                                                <Link href={'https://wa.me/375293778853'} target="_blank"><Whatsapp
+                                                    className={styles.img}/></Link>
+                                                <Link href={'https://t.me/Parsingsiteru_bot'} target="_blank"><Bot
+                                                    className={styles.img}/></Link>
+                                                <Link href={'https://t.me/DariaArtemchik'} target="_blank"><Telegram
+                                                    className={styles.img}/></Link>
+                                            </div>
+                                            {/*<div className={styles.messages}>
                                                 <Link href={data.messengers.instagram} target="_blank"><Instagram
                                                     className={styles.img}/></Link>
                                                 <Link href={data.messengers.facebook} target="_blank"><Facebook
@@ -266,7 +278,7 @@ const Page = async ({params}: { params: { slug: string } }) => {
                                                     className={styles.img}/></Link>
                                                 <Link href={data.messengers.telegram} target="_blank"><Telegram
                                                     className={styles.img}/></Link>
-                                            </div>
+                                            </div>*/}
                                         </div>
                                         <div className={styles.buttons}>
                                             {/* Кнопка для скачивания примера, если есть файл */}
