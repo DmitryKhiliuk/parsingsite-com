@@ -45,6 +45,12 @@ module.exports = {
             },
             {
                 protocol: 'https',
+                hostname: 'wp-test.parsingsite.ru',
+                port: '',
+                pathname: '/wp-content/uploads/**',
+            },
+            {
+                protocol: 'https',
                 hostname: 'fusion-universal-assets-production.s3.amazonaws.com',
                 port: '',
                 pathname: '/file-host/**',

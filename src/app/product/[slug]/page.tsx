@@ -173,7 +173,7 @@ const Page = async ({params}: { params: { slug: string } }) => {
     // Получаем данные страницы контактов с сервера
     //const dataPage = await getDataPageContacts()
     //const data = await dataPage[0].acf
-
+    console.log(products)
     // Получаем предыдущий URL для хлебных крошек (если есть)
     const headersList = headers();
     const previousUrl = headersList.get('referer') || null;
