@@ -1,5 +1,5 @@
 /*Страница каталога с выбором всех категорий*/
-import React from 'react';
+import React, {Suspense} from 'react';
 import {Metadata} from "next";
 import {CATALOG, HOST, MAIN, OLD_URL, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
@@ -11,11 +11,13 @@ import {ProductCard} from "@/components/productCard";
 import {CrumbsType} from "@/types/types";
 import {PaginationComp} from "@/components/paginationComp";
 import {PAGE_SIZE} from "@/const/other";
+import {Skeleton} from 'primereact/skeleton';
+const ProductsCardsListClient = React.lazy(() => import("@/components/productsCardsListClient/productsCardsListClient"));
 
 let totalPages: string | null = ''
 
 async function getDataRest(page: string = '1') {
-    const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=${PAGE_SIZE}&page=${page}`
+    const url = `${HOST}/products?_fields=id,name,slug,images,short_description&status=publish&orderby=menu_order&order=asc&per_page=${PAGE_SIZE}&page=${page}`
 
     const requestData = {
         url,
@@ -80,7 +82,7 @@ const Page = async ({searchParams}: {
 }) => {
 
     // Получаем данные каталога с сервера, учитываем пагинацию
-    const test = await getDataRest(searchParams.page)
+    //const test = await getDataRest(searchParams.page)
     const dataPage = await getDataPage()
     const description = dataPage[0].acf.catalog.description
     const descriptionBottom = dataPage[0].acf.catalog.description_bottom
@@ -93,49 +95,59 @@ const Page = async ({searchParams}: {
     return (
         <>
             {/* Если есть товары, отображаем каталог */}
-            {test.length ? <div className={styles.main}>
-                    <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
-                    <div className={styles.topPanel}>
+            <div className={styles.main}>
+                <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
+                <div className={styles.topPanel}>
+                    <Suspense fallback={<div>
+                        <Skeleton height="2rem" className="mb-2"></Skeleton>
+                        <Skeleton height="2rem" className="mb-2"></Skeleton>
+                    </div>}>
                         <div className={styles.titleBox}>
-                            <div className={styles.title}><Htag tag={'h1catalog'}>{dataPage[0].acf.catalog.title}</Htag></div>
+                            <div className={styles.title}>
+                                <Htag tag={'h1catalog'}>{dataPage[0].acf.catalog.title}</Htag>
+                            </div>
                             <div className={styles.desc}>
                                 <div dangerouslySetInnerHTML={{__html: description}}/>
                             </div>
                         </div>
-                    </div>
-                    {/* Меню каталога */}
-                    <CatalogMenu type={'catalog'}/>
-                    <div className={styles.cards}>
-                        {/* Выводим карточки товаров */}
-                        {test.map((el: any) => {
-                            if (el.images[0].src) {
-                                return <ProductCard key={el.databaseId}
-                                                    id={el.databaseId}
-                                                    image={el.images[0].src ? el.images[0].src : '/product-default.png'}
-                                                    title={el.name}
-                                                    slug={el.slug}
-                                                    desc={el.short_description}
-                                                    type={'categories'}
-                                />
-                            }
+                    </Suspense>
+                </div>
+                {/* Меню каталога */}
+                <CatalogMenu type={'catalog'}/>
+                {/*<div className={styles.cards}>
+                    {test.map((el: any) => {
+                        if (el.images[0].src) {
+                            return <ProductCard key={el.databaseId}
+                                                id={el.databaseId}
+                                                image={el.images[0].src ? el.images[0].src : '/product-default.png'}
+                                                title={el.name}
+                                                slug={el.slug}
+                                                desc={el.short_description}
+                                                type={'categories'}
+                            />
+                        }
 
-                        })}
-                    </div>
-                    {/* Пагинация, если есть несколько страниц */}
-                    {test[1] && totalPages && <div className={styles.button}>
-                        <PaginationComp totalPages={totalPages}/>
-                    </div>}
-                    <div style={{height: 20}}></div>
-                    <div className={styles.topPanel}>
-                        <div className={styles.titleBox}>
+                    })}
+                </div>*/}
+                <Suspense fallback={<div>Загрузка...</div>}>
+                    <ProductsCardsListClient page={searchParams.page}/>
+                </Suspense>
+                {/* Пагинация, если есть несколько страниц */}
+               {/* {test[1] && totalPages && <div className={styles.button}>
+                    <PaginationComp totalPages={totalPages}/>
+                </div>}*/}
+                <div style={{height: 20}}></div>
+                <div className={styles.topPanel}>
+                    <div className={styles.titleBox}>
+                        <Suspense fallback={<Skeleton height="2rem" className="mb-2"></Skeleton>}>
                             <div className={styles.desc}>
                                 <div dangerouslySetInnerHTML={{__html: descriptionBottom}}/>
                             </div>
-                        </div>
+                        </Suspense>
                     </div>
-
                 </div>
-                : <Htag tag={'h6'}>404</Htag>}
+
+            </div>
             {/* Если нет товаров, показываем 404 */}
         </>
     );
