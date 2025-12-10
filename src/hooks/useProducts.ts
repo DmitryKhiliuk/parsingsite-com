@@ -3,7 +3,7 @@ import {useEffect, useState} from 'react';
 
 type Product = any;
 
-export function useProducts(page: number | string = 1) {
+export function useProducts(page: number | string = 1, slug?: string) {
     const [products, setProducts] = useState<Product[] | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
@@ -14,7 +14,15 @@ export function useProducts(page: number | string = 1) {
         setLoading(true);
         setError(null);
 
-        fetch(`/api/products?page=${encodeURIComponent(String(page))}`, {signal: controller.signal})
+        const params = new URLSearchParams({
+            page: encodeURIComponent(String(page)),
+        });
+
+        if (slug) {
+            params.set('category_slug', slug);
+        }
+
+        fetch(`/api/products?${params.toString()}`, {signal: controller.signal})
             .then(async (res) => {
                 if (!res.ok) {
                     const txt = await res.text();
@@ -33,7 +41,7 @@ export function useProducts(page: number | string = 1) {
             .finally(() => setLoading(false));
 
         return () => controller.abort();
-    }, [page]);
+    }, [page, slug]);
 
     return {products, loading, error, total};
 }

@@ -7,11 +7,22 @@ export async function GET(request: Request) {
     try {
         const urlParsed = new URL(request.url);
         const page = urlParsed.searchParams.get('page') || '1';
+        const categorySlug = urlParsed.searchParams.get('category_slug') || undefined;
 
-        const externalUrl = `${HOST}/products?_fields=id,name,slug,images,short_description&status=publish&orderby=menu_order&order=asc&per_page=${PAGE_SIZE}&page=${encodeURIComponent(
-            page
-        )}`;
+        const params = new URLSearchParams({
+            _fields: 'id,name,slug,images,short_description',
+            status: 'publish',
+            orderby: 'menu_order',
+            order: 'asc',
+            per_page: String(PAGE_SIZE),
+            page: encodeURIComponent(page),
+        });
 
+        if (categorySlug) {
+            params.set('category_slug', categorySlug);
+        }
+
+        const externalUrl = `${HOST}/products?${params.toString()}`;
         const requestData = {url: externalUrl, method: 'GET'};
         const headers = oauth.toHeader(oauth.authorize(requestData));
 

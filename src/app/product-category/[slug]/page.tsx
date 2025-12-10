@@ -1,26 +1,25 @@
-import React from 'react';
+import React, {Suspense} from 'react';
 import {CATALOG, CATEGORY, HOST, MAIN, OLD_URL, URL} from "@/const/routes";
-import {ProductCard} from "@/components/productCard";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
 import {oauth} from "@/utils/oauth";
-import Link from "next/link";
 import type {Metadata} from "next";
 import {CatalogMenu} from "@/components/catalogMenu/catalogMenu";
-import cn from "classnames";
-import Image from "next/image";
 import {CrumbsType} from "@/types/types";
 import {PaginationComp} from "@/components/paginationComp";
 import {PAGE_SIZE} from "@/const/other";
 import {fixWordPressText} from "@/utils/descriptionFormat";
+
+const ProductsCardsListClient = React.lazy(() => import("@/components/productsCardsListClient/productsCardsListClient"));
+const ProductsAutoCardsListClient = React.lazy(() => import("@/components/productsAutoCardsListClient/productsAutoCardsListClient"));
 
 
 async function getSecondData(slug: string) {
     const url = `${URL}/graphql`
     const query = `query ProductsForCategories {
   products(
-    where: {status: "publish", orderby: {field: MENU_ORDER, order: ASC}, categoryId: ${slug}}
+    where: {status: "publish", orderby: {field: MENU_ORDER, order: ASC}, category: "${slug}"}
     first: 999
   ) {
     nodes {
@@ -67,8 +66,8 @@ async function getSecondData(slug: string) {
 
 let totalPages: string | null = ''
 
-async function getData(id: string, page: string = '1') {
-    const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=${PAGE_SIZE}&page=${page}&category=${id}`
+async function getData(slug: string, page: string = '1') {
+    const url = `${HOST}/products?status=publish&orderby=menu_order&order=asc&per_page=${PAGE_SIZE}&page=${page}&category_slug=${slug}`
 
     const requestData = {
         url,
@@ -147,7 +146,7 @@ export async function generateMetadata({params, searchParams}: {
     }
 }
 
-async function getCategories() {
+async function getCategories(slug: string) {
     //const url = `${HOST}/products/categories?hide_empty=true&per_page=100`;
     const url = `${URL}/graphql`;
 
@@ -168,7 +167,7 @@ async function getCategories() {
         method: "POST",
         body: JSON.stringify({
             query: `query ProductsCategories {
-                productCategories(where: {hideEmpty: true}, first: 100) {
+                productCategories(where: {hideEmpty: true, slug: "${slug}"}, first: 100) {
                     nodes {
                         databaseId
                         name
@@ -191,29 +190,26 @@ const Products = async ({params, searchParams}: {
 }) => {
 
     // Получаем список категорий для отображения
-    const categories = await getCategories()
-    // Находим категорию по slug из параметров
-    const catForTitle = categories.find((el) => el.slug === params.slug)
-    // Получаем id категории
-    const id = catForTitle.databaseId
+    const category = await getCategories(params.slug)
+    const id = category[0].databaseId
     // В зависимости от id выбираем источник данных (основной или альтернативный)
-    const cat = (id !== 307 && id !== 309) ? await getData(id, searchParams.page) : await getSecondData(id)
+
     // Формируем хлебные крошки для навигации
     const crumbs: CrumbsType[] = [
         {label: 'Главная', url: MAIN},
         {label: 'Портфолио', url: CATALOG},
-        {label: catForTitle.name.split(':')[0], url: ''},
+        {label: category[0].name.split(':')[0], url: ''},
     ]
-    const fixDescription = catForTitle.description ? fixWordPressText(catForTitle.description) : ''
+    const fixDescription = category[0].description ? fixWordPressText(category[0].description) : ''
 
     return (
         <>
             {/* Если есть товары и категория, отображаем страницу категории */}
-            {cat.length && catForTitle ? <div className={styles.main}>
+            <div className={styles.main}>
                 <nav className={styles.crumbs}><BreadCrumbs data={crumbs}/></nav>
                 <div className={styles.topPanel}>
                     <div className={styles.titleBox}>
-                        <div className={styles.title}><Htag tag={'h1catalog'}>{catForTitle.name}</Htag></div>
+                        <div className={styles.title}><Htag tag={'h1catalog'}>{category[0].name}</Htag></div>
                         <div className={styles.desc}>
                             <div dangerouslySetInnerHTML={{__html: fixDescription.split('<br /><br />')[0]}}/>
                         </div>
@@ -221,37 +217,16 @@ const Products = async ({params, searchParams}: {
                 </div>
                 {/* Меню Портфолио */}
                 <CatalogMenu type={'catalog'}/>
-                <div className={cn((id === 307 || id === 309) ? styles.autocards : styles.cards)}>
-                    {/* Выводим карточки товаров по категории */}
-                    {cat && cat.map((el) => {
-                        if ((id !== 307 && id !== 309)) {
-                            return <ProductCard key={el.databaseId}
-                                                id={el.databaseId}
-                                                image={el.images[0].src ? el.images[0].src : '/product-default.png'}
-                                                title={el.name}
-                                                slug={el.slug}
-                                                desc={el.short_description}
-                                                category={catForTitle.name}
-                                                type={'categories'}
-                            />
-                        } else {
-                            return <Link href={`/product/${el.slug}`} key={el.databaseId} className={styles.link}>
-                                <div className={styles.autoCard}>
-                                    <Image
-                                        src={el.image.sourceUrl}
-                                        fill={true}
-                                        alt="about"
-                                        className={styles.img}
-                                        quality={100}
-                                    />
 
-                                </div>
-                                <div className={styles.title}>{el.name}</div>
-                            </Link>
-                        }
+                {
+                    (params.slug === "avtokatalog" || params.slug === "original-catalog") ?
+                        <Suspense fallback={<div>Загрузка...</div>}> <ProductsAutoCardsListClient slug={params.slug}/></Suspense>:
+                        <Suspense fallback={<div>Загрузка...</div>}>
+                            <ProductsCardsListClient slug={params.slug} page={searchParams.page}/>
+                        </Suspense>
+                }
 
-                    })}
-                </div>
+
                 <div style={{height: 20}}></div>
                 {fixDescription.split('<br /><br />')[1] && <div className={styles.topPanel}>
                     <div className={styles.titleBox}>
@@ -263,8 +238,7 @@ const Products = async ({params, searchParams}: {
                 {(id !== 307 && id !== 309) && totalPages && +totalPages > PAGE_SIZE && <div className={styles.button}>
                     <PaginationComp totalPages={totalPages}/>
                 </div>}
-            </div> : <Htag tag={'h6'}>404</Htag>}
-            {/* Если нет товаров или категории, показываем 404 */}
+            </div>
         </>
 
 

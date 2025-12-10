@@ -1,16 +1,15 @@
 'use client'
 
 import React from 'react';
-//import styles from "@/app/product-category/[slug]/products.module.sass";
 import styles from './productCardsListClient.module.sass'
 import {ProductCard} from "@/components/productCard";
 import {useProducts} from "@/hooks/useProducts";
 import {PaginationComp} from "@/components/paginationComp";
 import {Skeleton} from "primereact/skeleton";
 
-const ProductsCardsListClient = ({page}: { page: string }) => {
+const ProductsCardsListClient = ({slug, page}: {slug?: string, page: string }) => {
 
-    const {products, loading, error, total} = useProducts(page)
+    const {products, loading, error, total} = useProducts(page, slug)
 
     const getSkeletons = (count: number) => {
         const items = Array(10).fill(null);
@@ -38,7 +37,7 @@ const ProductsCardsListClient = ({page}: { page: string }) => {
                 }) : getSkeletons(9)}
             </div>
             {
-                total && <div className={styles.button}>
+                total && total > 50 && <div className={styles.button}>
                     <PaginationComp totalPages={total.toString()}/>
                 </div>
             }

@@ -1,0 +1,27 @@
+.autocards
+  display: grid
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr
+  gap: 40px
+  @media (max-width: 1450px)
+    //gap: 10px
+    grid-template-columns: 1fr 1fr
+  @media (max-width: 768px)
+    grid-template-columns: 1fr
+    align-content: center
+    margin-bottom: 20px
+  .link
+    display: flex
+    flex-direction: column
+    align-items: center
+
+    &:hover
+      text-decoration: none
+      color: var(--dark_green)
+    .autoCard
+      width: 120px
+      height: 120px
+      position: relative
+      .img
+        object-fit: contain
+    .title
+      margin-top: 10px
