@@ -5,7 +5,8 @@ import styles from './productAutoCardsListClient.module.sass'
 import {Skeleton} from "primereact/skeleton";
 import Image from "next/image";
 import Link from "next/link";
-import {useAutoProducts} from "@/hooks/useAutoProducts";
+import {useAutoProducts} from "../../hooks/useAutoProducts";
+
 
 const ProductsAutoCardsListClient = ({slug}: { slug: string }) => {
 

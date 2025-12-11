@@ -1,0 +1,58 @@
+.title
+  max-width: 1440px
+  margin: 0 auto 20px
+  font-size: 24px
+  display: flex
+  gap: 20px
+  align-items: center
+  @media (max-width: 1450px)
+    padding: 0 25px
+.wrapper
+  width: 100%
+  overflow: hidden
+  position: relative
+
+
+.marquee
+  width: 100%
+  overflow: hidden
+  position: relative
+
+.marqueeInner
+  display: inline-flex
+  align-items: stretch
+  will-change: transform
+  animation: marquee-linear 500s linear infinite
+
+  &:hover
+    animation-play-state: paused
+
+.item
+  flex: 0 0 auto
+  width: 330px
+  margin-right: 10px
+
+@keyframes marquee-linear
+  0%
+    transform: translateX(0)
+  100%
+    transform: translateX(-50%)
+
+/* мобильный slick-слайдер */
+.mobileSlider
+  width: 100%
+
+.mobileSlide
+  display: flex !important
+  justify-content: center
+  > *
+    width: 330px
+.button
+  display: flex
+  justify-content: center
+  align-items: center
+  gap: 10px
+  .text
+    font-weight: bold
+    font-size: 18px
+

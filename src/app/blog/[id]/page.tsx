@@ -1,10 +1,10 @@
 import React from 'react';
 import {ArticlePage} from "@/app/blog/_articlePage";
 import type {Metadata} from "next";
-import {AI, BLOG, OLD_URL, WP} from "@/const/routes";
-import {oauth} from "@/utils/oauth";
+import {BLOG, OLD_URL} from "@/const/routes";
 import {headers} from "next/headers";
 import {getPost} from "@/requests/blog/forBlog";
+import {ProductsInBlog} from "@/components/productsInBlog/productsInBlog";
 
 
 // Генерируем SEO-метаданные для страницы поста блога
@@ -34,6 +34,7 @@ const Page = ({params, searchParams}: {
     // Рендерим компонент ArticlePage с передачей предыдущего URL и id поста
     return (
         <div>
+            <ProductsInBlog/>
             <ArticlePage previous={previousUrl} id={params.id}/>
         </div>
     );

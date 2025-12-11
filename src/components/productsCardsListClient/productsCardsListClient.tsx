@@ -2,10 +2,10 @@
 
 import React from 'react';
 import styles from './productCardsListClient.module.sass'
-import {ProductCard} from "@/components/productCard";
-import {useProducts} from "@/hooks/useProducts";
-import {PaginationComp} from "@/components/paginationComp";
 import {Skeleton} from "primereact/skeleton";
+import {useProducts} from "../../hooks/useProducts";
+import {ProductCard} from "../productCard";
+import {PaginationComp} from "../paginationComp";
 
 const ProductsCardsListClient = ({slug, page}: {slug?: string, page: string }) => {
 
