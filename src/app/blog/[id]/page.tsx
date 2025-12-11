@@ -34,7 +34,6 @@ const Page = ({params, searchParams}: {
     // Рендерим компонент ArticlePage с передачей предыдущего URL и id поста
     return (
         <div>
-            <ProductsInBlog/>
             <ArticlePage previous={previousUrl} id={params.id}/>
         </div>
     );

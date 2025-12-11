@@ -10,6 +10,8 @@ import {Htag} from "../Htag";
 import {ButtonComponent} from "../button";
 import Link from "next/link";
 import {CATALOG} from "../../const/routes";
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 
 export const ProductsInBlog = () => {
     const [isMobile, setIsMobile] = useState(false);
@@ -58,27 +60,33 @@ export const ProductsInBlog = () => {
     if (isMobile) {
         // мобильная версия: сдвиг на 1 блок каждые 5 сек
         return (
-            <div className={styles.wrapper}>
-                <Slider
-                    className={styles.mobileSlider}
-                    {...mobileSliderSettings}
-                >
-                    {content.length
-                        ? content.map((el: any) => (
-                            <div className={styles.mobileSlide} key={el.databaseId}>
-                                <ProductCard
-                                    id={el.databaseId}
-                                    image={el.images[0].src || '/product-default.png'}
-                                    title={el.name}
-                                    slug={el.slug}
-                                    desc={el.short_description}
-                                    type={'categories'}
-                                />
-                            </div>
-                        ))
-                        : getSkeletons(9)}
-                </Slider>
-            </div>
+            <>
+                <div className={styles.title}>
+                    <div className="pi pi-question-circle" style={{fontSize: 24,}}></div>
+                    <Htag tag={'h7'}>Кстати, мы разрабатываем парсеры на заказ. Например:</Htag>
+                </div>
+                <div className={styles.wrapper}>
+                    <Slider
+                        className={styles.mobileSlider}
+                        {...mobileSliderSettings}
+                    >
+                        {content.length
+                            ? content.map((el: any) => (
+                                <div className={styles.mobileSlide} key={el.databaseId}>
+                                    <ProductCard
+                                        id={el.databaseId}
+                                        image={el.images[0].src || '/product-default.png'}
+                                        title={el.name}
+                                        slug={el.slug}
+                                        desc={el.short_description}
+                                        type={'categories'}
+                                    />
+                                </div>
+                            ))
+                            : getSkeletons(9)}
+                    </Slider>
+                </div>
+            </>
         );
     }
 
@@ -86,7 +94,7 @@ export const ProductsInBlog = () => {
     return (
         <>
             <div className={styles.title}>
-                <div className="pi pi-question-circle" style={{ fontSize: 36, }}></div>
+                <div className="pi pi-question-circle" style={{fontSize: 36,}}></div>
                 <Htag tag={'h5'}>Кстати, мы разрабатываем парсеры на заказ. Например:</Htag>
             </div>
             <div className={styles.wrapper}>
@@ -128,8 +136,9 @@ export const ProductsInBlog = () => {
                 </div>
             </div>
             <div className={styles.button}>
-                <div className={styles.text}>Перейти в </div>
-                <Link href={CATALOG}><ButtonComponent apperance={'secondary'} type={'button'} size={'small'}><Htag tag={'link'}>Портфолио</Htag></ButtonComponent></Link>
+                <div className={styles.text}>Перейти в</div>
+                <Link href={CATALOG}><ButtonComponent apperance={'secondary'} type={'button'} size={'small'}><Htag
+                    tag={'link'}>Портфолио</Htag></ButtonComponent></Link>
             </div>
         </>
     );

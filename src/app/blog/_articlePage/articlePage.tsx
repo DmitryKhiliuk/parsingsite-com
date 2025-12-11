@@ -12,6 +12,7 @@ import {PrevArticleComp} from "@/app/blog/_prevArticleComp";
 import type {Metadata} from "next";
 import {CrumbsType} from "@/types/types";
 import {getPost} from "@/requests/blog/forBlog";
+import {ProductsInBlog} from "@/components/productsInBlog/productsInBlog";
 
 interface ArticlePagePropsType {
     id: string
@@ -35,6 +36,22 @@ export const ArticlePage = async ({id, previous}:ArticlePagePropsType) => {
         {label: 'Блог', url: previous || BLOG},
         {label: post[0].yoast_head_json.og_title, url: ''},
     ]
+    console.log(post[0].content.rendered)
+
+    const separatedContent = post[0].content.rendered.split('<p>insert</p>');
+    const getViewContent = () => {
+        if (separatedContent.length > 1) {
+            return separatedContent.map((el, i) => {
+                return <div key={i}>
+                    <div className={styles.content} dangerouslySetInnerHTML={{__html: el}} />
+                    <div className={styles.insert}>{i === 0 && <ProductsInBlog />}</div>
+                </div>
+            })
+        } else {
+            return <div className={styles.content} dangerouslySetInnerHTML={{__html: post[0].content.rendered}} />
+        }
+    }
+
 
     return (
         <article className={styles.main}>
@@ -90,9 +107,9 @@ export const ArticlePage = async ({id, previous}:ArticlePagePropsType) => {
                         </div>
                     })}
                 </div>
-                <div className={styles.content}>
-                    <div dangerouslySetInnerHTML={{__html: post[0].content.rendered}} />
-                </div>
+
+                    {getViewContent()}
+
                 <div className={styles.prev}><PrevArticleComp prev={post[0].next_post} next={post[0].previous_post}/></div>
             </div>
         </article>
