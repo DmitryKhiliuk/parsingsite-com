@@ -1,0 +1,31 @@
+.widget
+    padding: 10px
+    background: var(--white)
+    border: 2px solid var(--dark_green)
+    border-radius: 8px
+    min-height: 80px
+
+    :global(.slick-dots)
+        bottom: -25px
+
+        li
+            margin: 0 3px
+
+            button:before
+                font-size: 8px
+                color: var(--border)
+
+            &.slick-active button:before
+                color: var(--dark_green)
+
+    .slide
+        .content
+            font-size: 14px
+            line-height: 1.5
+            color: var(--black)
+            text-align: center
+
+            :global(.highlight)
+                font-weight: 700
+                color: var(--dark_green)
+

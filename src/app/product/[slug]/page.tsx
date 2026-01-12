@@ -29,6 +29,7 @@ import Whatsapp from "../../../../public/contactsIcons/logos_whatsapp-icon.svg";
 import Bot from "../../../../public/contactsIcons/bot.svg";
 import Telegram from "../../../../public/contactsIcons/logos_telegram-icon.svg";
 import {LazyLoad} from "@/components/_lazyLoad";
+import {ExampleWidget} from "@/app/product/_exampleWidget/exampleWidget";
 
 
 const FeedBackForm = React.lazy(() =>
@@ -39,7 +40,7 @@ const FeedBackForm = React.lazy(() =>
 async function getProduct(slug: string) {
 
     //const url = `http://192.168.0.200:5555/products?slug=${slug}`
-    const url = `${HOST}/products?_fields=id,name,slug,description,yoast_head_json.title,categories,tags,related_ids,upsell_ids,images,downloads,short_description&slug=${slug}`
+    const url = `${HOST}/products?_fields=id,product_widget,name,slug,description,yoast_head_json.title,categories,tags,related_ids,upsell_ids,images,downloads,short_description&slug=${slug}`
 
     const requestData = {
         url,
@@ -208,6 +209,9 @@ const Page = async ({params}: { params: { slug: string } }) => {
 
     const htmlArticle = auto?.length ? <div dangerouslySetInnerHTML={{__html: auto[0]?.article}}/> : <div></div>
 
+    const example = product.product_widget ? product.product_widget.split('comma') : null
+    console.log(example)
+
     return (
         <div>
             <div className={styles.main}>
@@ -234,38 +238,52 @@ const Page = async ({params}: { params: { slug: string } }) => {
                                         <div className={styles.text}>
                                             <div className={styles.title}><Htag tag={'h5'}>{product.name}</Htag></div>
                                             <div className={styles.shortDesc}>{htmlText}</div>
-                                            <div className={styles.categories}>
-                                                <Htag tag={'breadcrumbs'}>Категории:</Htag>
-                                                {product.categories.map((el) => {
-                                                    return <div key={el.id} className={styles.items}>
+                                            <div className={styles.actionsBlock}>
+                                                <div className={styles.leftActionsBlock}>
+                                                    <div className={styles.categories}>
+                                                        <Htag tag={'breadcrumbs'}>Категории:</Htag>
+                                                        {product.categories.map((el) => {
+                                                            return <div key={el.id} className={styles.items}>
+                                                                <Link
+                                                                    href={`/product-category/${el.slug}`}><Htag
+                                                                    tag={'breadcrumbs'}>{el.name}</Htag></Link>
+                                                            </div>
+                                                        })}
+                                                    </div>
+                                                    <div className={styles.categories}>
+                                                        <Htag tag={'breadcrumbs'}>Метки:</Htag>
+                                                        <span style={{width: '15px'}}></span>
+                                                        {product.tags.map((el) => {
+                                                            return <div key={el.id} className={styles.items}>
+                                                                <Link href={`/product-tag/${el.id}`}><Htag
+                                                                    tag={'breadcrumbs'}>{el.name}</Htag></Link>
+                                                            </div>
+                                                        })}
+                                                    </div>
+                                                    <div className={styles.messages}>
+                                                        {/*Ссылки на мессенджеры*/}
+                                                        <Link href={'https://www.instagram.com/parsingsite.ru/'}
+                                                              target="_blank"><Instagram
+                                                            className={styles.img}/></Link>
                                                         <Link
-                                                            href={`/product-category/${el.slug}`}><Htag
-                                                            tag={'breadcrumbs'}>{el.name}</Htag></Link>
+                                                            href={'https://www.facebook.com/profile.php?id=100028632310964'}
+                                                            target="_blank"><Facebook
+                                                            className={styles.img}/></Link>
+                                                        <Link href={'https://wa.me/375293778853'}
+                                                              target="_blank"><Whatsapp
+                                                            className={styles.img}/></Link>
+                                                        <Link href={'https://t.me/Parsingsiteru_bot'}
+                                                              target="_blank"><Bot
+                                                            className={styles.img}/></Link>
+                                                        <Link href={'https://t.me/DariaArtemchik'}
+                                                              target="_blank"><Telegram
+                                                            className={styles.img}/></Link>
                                                     </div>
-                                                })}
-                                            </div>
-                                            <div className={styles.categories}>
-                                                <Htag tag={'breadcrumbs'}>Метки:</Htag>
-                                                <span style={{width: '15px'}}></span>
-                                                {product.tags.map((el) => {
-                                                    return <div key={el.id} className={styles.items}>
-                                                        <Link href={`/product-tag/${el.id}`}><Htag
-                                                            tag={'breadcrumbs'}>{el.name}</Htag></Link>
-                                                    </div>
-                                                })}
-                                            </div>
-                                            <div className={styles.messages}>
-                                                 {/*Ссылки на мессенджеры*/}
-                                                <Link href={'https://www.instagram.com/parsingsite.ru/'} target="_blank"><Instagram
-                                                    className={styles.img}/></Link>
-                                                <Link href={'https://www.facebook.com/profile.php?id=100028632310964'} target="_blank"><Facebook
-                                                    className={styles.img}/></Link>
-                                                <Link href={'https://wa.me/375293778853'} target="_blank"><Whatsapp
-                                                    className={styles.img}/></Link>
-                                                <Link href={'https://t.me/Parsingsiteru_bot'} target="_blank"><Bot
-                                                    className={styles.img}/></Link>
-                                                <Link href={'https://t.me/DariaArtemchik'} target="_blank"><Telegram
-                                                    className={styles.img}/></Link>
+                                                </div>
+                                                {example && <div className={styles.rightActionsBlock}>
+                                                    <ExampleWidget data={example}/>
+                                                </div>}
+
                                             </div>
                                             {/*<div className={styles.messages}>
                                                 <Link href={data.messengers.instagram} target="_blank"><Instagram
