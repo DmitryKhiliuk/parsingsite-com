@@ -127,4 +127,8 @@ select {
     background: white !important;
 }
 
+.p-tabview-nav li {
+    display: inline-flex !important;
+}
+
 
