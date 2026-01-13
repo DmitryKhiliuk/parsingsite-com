@@ -14,6 +14,14 @@
     transition: 0.5s;
 }
 
+.mobileWidth {
+    @media (max-width: 1280px) {
+        width: calc(100vw - 50px) !important;
+        display: block;
+        box-sizing: border-box;
+    }
+}
+
 .secondary {
     background-color: var(--black);
     color: var(--white)

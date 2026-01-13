@@ -49,7 +49,7 @@ export const FormMenu = ({productName}: FormMenuPropsType) => {
                 </Sidebar>
             </div>
             <div onClick={onClickHandler}>
-                <ButtonComponent  apperance={'secondary'} type={'button'} size={'large'}><Htag tag={'link'}>Отправить заявку</Htag></ButtonComponent>
+                <ButtonComponent  apperance={'secondary'} type={'button'} size={'small'} mobileWidth={true}><Htag tag={'link'}>Отправить заявку</Htag></ButtonComponent>
             </div>
 
         </>

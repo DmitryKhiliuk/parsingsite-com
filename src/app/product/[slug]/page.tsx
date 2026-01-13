@@ -305,7 +305,7 @@ const Page = async ({params}: { params: { slug: string } }) => {
                                                     <Link href={product.downloads[0].file} download={true}
                                                           className={styles.buttonLoad}>
                                                         <ButtonComponent apperance={'primary'} type={'submit'}
-                                                                         size={'small'}>
+                                                                         size={'small'} mobileWidth={true}>
                                                             <Htag tag={'link'}>Скачать пример</Htag>
                                                         </ButtonComponent>
                                                     </Link> : <div></div>
