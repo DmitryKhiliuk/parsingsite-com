@@ -9,10 +9,11 @@ import {ModalWrapper} from "@/components/modalWrapper";
 
 type PropsType = {
     dataSource: any
+    place: string
 }
 
 // Компонент TenSection отвечает за вывод финального блока секции AI
-export const TenSection = ({dataSource}: PropsType) => {
+export const TenSection = ({dataSource, place}: PropsType) => {
     return (
         // Основной контейнер секции
         <section className={styles.main}>
@@ -48,7 +49,7 @@ export const TenSection = ({dataSource}: PropsType) => {
                     {/* Блок с изображением */}
                     <div className={styles.rightBlock}>
                         <Image
-                            src={'/ai_pic/sec_10_pic.png'}
+                            src={place === 'AI' ? '/ai_pic/sec_10_pic.png' : '/elements/orderPars.svg'}
                             alt="img"
                             width={534}
                             height={356}
