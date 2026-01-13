@@ -7,6 +7,8 @@ import {oauth} from "@/utils/oauth";
 import type {Metadata} from "next";
 import {SectionBubble} from "@/app/(services)/servicesAutoParts/_sectionBubble";
 import MainSection from "@/app/_mainSection/mainSection";
+import {SectionInterBlocks} from "@/app/(services)/servicesAutoParts/_sectionInterBlocks";
+import {SectionTable} from "@/app/(services)/servicesAutoParts/_sectionTable";
 
 // Функция для получения данных страницы автозапчастей
 async function getDataPage() {
@@ -66,7 +68,7 @@ const ServicesAutoParts = async () => {
             <SectionBook data={data}/>
             {/*<SectionInterBlocks data={data.image_blocks}/>*/}
             <SectionCards data={data.cards}/>
-            {/*<SectionTable data={data.table}/>*/}
+            <SectionTable data={data.table}/>
         </div>
     );
 };
