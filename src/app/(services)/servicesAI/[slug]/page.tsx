@@ -192,7 +192,7 @@ const ServiceAIPage = async ({params}: { params: { slug: string } }) => {
                     <SectionsFaq data={data.faq} place={'ai'}/>
                 </div>
                 <NineSection dataSource={reviews.section_9}/>
-                <TenSection dataSource={data.bottom}/>
+                <TenSection dataSource={data.bottom} place={'AI'}/>
             </div>
         </div>
     );
