@@ -1,4 +1,6 @@
-import React from 'react'
+'use client'
+
+import React, {useEffect, useState} from 'react'
 import styles from './comments.module.sass'
 import dayjs from 'dayjs'
 import 'dayjs/locale/ru'
@@ -21,8 +23,30 @@ interface CommentsProps {
     slug: string
 }
 
-export const Comments = async ({slug}: CommentsProps) => {
-    const comments: CommentType[] = await getCommentsBySlug(slug)
+export const Comments = ({slug}: CommentsProps) => {
+    const [comments, setComments] = useState<CommentType[]>([])
+    const [isLoading, setIsLoading] = useState(true)
+
+    useEffect(() => {
+        getCommentsBySlug(slug)
+            .then((data) => {
+                setComments(Array.isArray(data) ? data : [])
+            })
+            .catch(() => {
+                setComments([])
+            })
+            .finally(() => {
+                setIsLoading(false)
+            })
+    }, [slug])
+
+    if (isLoading) {
+        return (
+            <section className={styles.commentsSection}>
+                <div style={{textAlign: 'center', padding: '40px', color: '#888'}}>Загрузка комментариев...</div>
+            </section>
+        )
+    }
 
     return (
         <section className={styles.commentsSection}>

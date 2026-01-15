@@ -1,4 +1,4 @@
-import React, {Suspense} from 'react';
+import React from 'react';
 import styles from './articlePage.module.sass'
 import {BLOG, MAIN, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
@@ -14,6 +14,7 @@ import {CrumbsType} from "@/types/types";
 import {getPost} from "@/requests/blog/forBlog";
 import {ProductsInBlog} from "@/components/productsInBlog/productsInBlog";
 import {Comments} from "@/app/blog/_comments";
+import {LazyLoad} from "@/components/_lazyLoad";
 
 interface ArticlePagePropsType {
     slug: string
@@ -111,9 +112,9 @@ export const ArticlePage = async ({slug, previous}:ArticlePagePropsType) => {
 
                     {getViewContent()}
 
-                <Suspense fallback={<div style={{textAlign: 'center', padding: '40px', color: '#888'}}>Загрузка комментариев...</div>}>
+                <LazyLoad placeholder={<div style={{textAlign: 'center', padding: '40px', color: '#888'}}>Загрузка комментариев...</div>}>
                     <Comments slug={slug} />
-                </Suspense>
+                </LazyLoad>
 
                 <div className={styles.prev} style={{marginTop: 20}}><PrevArticleComp prev={post[0].next_post} next={post[0].previous_post}/></div>
             </div>
