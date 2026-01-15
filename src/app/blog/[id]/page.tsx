@@ -4,7 +4,6 @@ import type {Metadata} from "next";
 import {BLOG, OLD_URL} from "@/const/routes";
 import {headers} from "next/headers";
 import {getPost} from "@/requests/blog/forBlog";
-import {ProductsInBlog} from "@/components/productsInBlog/productsInBlog";
 
 
 // Генерируем SEO-метаданные для страницы поста блога
@@ -34,7 +33,7 @@ const Page = ({params, searchParams}: {
     // Рендерим компонент ArticlePage с передачей предыдущего URL и id поста
     return (
         <div>
-            <ArticlePage previous={previousUrl} id={params.id}/>
+            <ArticlePage previous={previousUrl} slug={params.id}/>
         </div>
     );
 };

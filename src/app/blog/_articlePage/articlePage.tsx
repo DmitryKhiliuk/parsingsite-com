@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {Suspense} from 'react';
 import styles from './articlePage.module.sass'
 import {BLOG, MAIN, WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
@@ -13,20 +13,21 @@ import type {Metadata} from "next";
 import {CrumbsType} from "@/types/types";
 import {getPost} from "@/requests/blog/forBlog";
 import {ProductsInBlog} from "@/components/productsInBlog/productsInBlog";
+import {Comments} from "@/app/blog/_comments";
 
 interface ArticlePagePropsType {
-    id: string
+    slug: string
     previous: string | null
 }
 
 dayjs.locale('ru')
 
 
-export const ArticlePage = async ({id, previous}:ArticlePagePropsType) => {
+export const ArticlePage = async ({slug, previous}:ArticlePagePropsType) => {
 
     // Получаем пост по id
-    const post = await getPost(id)
-
+    const post = await getPost(slug)
+    console.log(slug)
     // Формируем HTML для заголовка статьи
     const htmlTitle = <div dangerouslySetInnerHTML={{ __html: post[0].title.rendered }}/>
 
@@ -110,7 +111,11 @@ export const ArticlePage = async ({id, previous}:ArticlePagePropsType) => {
 
                     {getViewContent()}
 
-                <div className={styles.prev}><PrevArticleComp prev={post[0].next_post} next={post[0].previous_post}/></div>
+                <Suspense fallback={<div style={{textAlign: 'center', padding: '40px', color: '#888'}}>Загрузка комментариев...</div>}>
+                    <Comments slug={slug} />
+                </Suspense>
+
+                <div className={styles.prev} style={{marginTop: 20}}><PrevArticleComp prev={post[0].next_post} next={post[0].previous_post}/></div>
             </div>
         </article>
     );

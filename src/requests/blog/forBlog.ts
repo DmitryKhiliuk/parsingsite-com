@@ -99,6 +99,25 @@ export async function getPost(slug) {
     return response.json()
 }
 
+export async function postCommentBySlug(slug: string, authorName: string, authorEmail: string, content: string) {
+    const url = `${WP.replace('/wp/v2', '')}/custom/v1/comments/by-slug`;
+
+    const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            slug,
+            author_name: authorName,
+            author_email: authorEmail,
+            content,
+        }),
+    });
+
+    return response.json();
+}
+
 export async function getDataPageForBlogSEO() {
 
     const url = `${WP}/blog?_fields=acf.seo`
@@ -122,3 +141,15 @@ export async function getDataPageForBlogSEO() {
 
     return response.json()
 }
+
+export async function getCommentsBySlug(slug: string) {
+    const url = `${WP.replace('/wp/v2', '')}/custom/v1/comments/by-slug?slug=${slug}`
+
+    const response = await fetch(url, {
+        method: "GET",
+        cache: 'no-store'
+    })
+
+    return response.json()
+}
+
