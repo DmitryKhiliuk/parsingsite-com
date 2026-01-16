@@ -96,14 +96,14 @@ const CookieBanner = () => {
     };
 
     const accept = () => {
-        setCookie('cookieConsent', 'true', {path: '/'});
+        setCookie('cookieConsent', 'true', {path: '/', maxAge: 60 * 60 * 24 * 365}); // 1 год
         setShowBanner(false);
         //location.reload()
         toast.current?.clear();
     };
 
     const decline = () => {
-        setCookie('cookieConsent', 'false', {path: '/'});
+        setCookie('cookieConsent', 'false', {path: '/', maxAge: 60 * 60 * 24 * 365}); // 1 год
         setShowBanner(false);
         toast.current?.clear();
     };
