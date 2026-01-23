@@ -12,6 +12,7 @@ import {Toast} from "primereact/toast";
 import {OverlayPanel} from "primereact/overlaypanel";
 import {WarningCookies} from "@/components/warningCookies";
 import cn from "classnames";
+import {sendToBitrix} from "@/utils/sendToBitrix";
 
 type Inputs = {
     task: { name: string, code: string }
@@ -83,6 +84,7 @@ export const ServiceAiForm = ({tasks}: PropsType) => {
                     }
                 }
             } as any); // <--- добавлено приведение к any для обхода ошибки типов
+            sendToBitrix(2, data, 'AI страница')
         } catch (e) {
             // Ошибка отправки формы
         }

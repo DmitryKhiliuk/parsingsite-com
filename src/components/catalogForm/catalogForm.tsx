@@ -17,6 +17,7 @@ import {Checkbox} from "primereact/checkbox";
 import {logAppDirError} from "next/dist/server/dev/log-app-dir-error";
 import {WarningCookies} from "@/components/warningCookies";
 import {OverlayPanel} from "primereact/overlaypanel";
+import {sendToBitrix} from "../../utils/sendToBitrix";
 
 interface CatalogFormPropsType {
     title: string
@@ -67,8 +68,10 @@ export const CatalogForm = ({title, component, idTag, callBack}: CatalogFormProp
         formState: {errors},
         control
     } = useForm<Inputs>()
-    const onSubmit: SubmitHandler<Inputs> = async (data) => {
 
+    const onSubmit: SubmitHandler<Inputs> = async (data) => {
+        console.log(data)
+        const formId = component === 'contacts' ? 1 : 3
         try {
             if (component === 'catalog' || component === 'price') {
                 const result = await trigger({
@@ -133,6 +136,7 @@ export const CatalogForm = ({title, component, idTag, callBack}: CatalogFormProp
                     }
                 })
             }
+            sendToBitrix(formId, data, idTag)
 
         } catch (e) {
         }

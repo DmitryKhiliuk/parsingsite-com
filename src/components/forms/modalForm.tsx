@@ -12,6 +12,7 @@ import {PhoneInput} from "react-international-phone";
 import 'react-international-phone/style.css';
 import {OverlayPanel} from "primereact/overlaypanel";
 import {WarningCookies} from "@/components/warningCookies";
+import {sendToBitrix} from "../../utils/sendToBitrix";
 
 type Inputs = {
     name: string
@@ -60,6 +61,7 @@ export const ModalForm = ({callBack, page}: ModalFormPropsType) => {
         control
     } = useForm<Inputs>()
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
+        console.log(data)
         try {
             const result = await trigger({
                 "form_id": 2, "form_data": {
@@ -85,7 +87,7 @@ export const ModalForm = ({callBack, page}: ModalFormPropsType) => {
                     }
                 }
             }, /* options */)
-
+            sendToBitrix(2, data, page || 'Без тега')
         } catch (e) {
         }
     }
