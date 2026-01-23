@@ -65,12 +65,12 @@ export const CatalogForm = ({title, component, idTag, callBack}: CatalogFormProp
         register,
         handleSubmit,
         watch,
-        formState: {errors},
-        control
+        formState: {errors, isSubmitting},
+        control,
+        reset
     } = useForm<Inputs>()
 
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
-        console.log(data)
         const formId = component === 'contacts' ? 1 : 3
         try {
             if (component === 'catalog' || component === 'price') {
@@ -137,7 +137,7 @@ export const CatalogForm = ({title, component, idTag, callBack}: CatalogFormProp
                 })
             }
             sendToBitrix(formId, data, idTag)
-
+            reset()
         } catch (e) {
         }
     }
@@ -224,7 +224,7 @@ export const CatalogForm = ({title, component, idTag, callBack}: CatalogFormProp
                 </div>
                 <input type="submit" style={{display: 'none'}}/>
                 <div className={styles.button}>
-                    <ButtonComponent apperance={'secondary'} size={'large'} type={'submit'}><Htag tag={'link'}>Отправить
+                    <ButtonComponent apperance={isSubmitting ? 'ghost' : 'secondary'} size={'large'} type={'submit'}><Htag tag={'link'}>Отправить
                         заявку</Htag></ButtonComponent>
                 </div>
 

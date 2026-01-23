@@ -57,11 +57,11 @@ export const ModalForm = ({callBack, page}: ModalFormPropsType) => {
         register,
         handleSubmit,
         watch,
-        formState: {errors},
-        control
+        formState: {errors, isSubmitting},
+        control,
+        reset
     } = useForm<Inputs>()
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
-        console.log(data)
         try {
             const result = await trigger({
                 "form_id": 2, "form_data": {
@@ -88,6 +88,7 @@ export const ModalForm = ({callBack, page}: ModalFormPropsType) => {
                 }
             }, /* options */)
             sendToBitrix(2, data, page || 'Без тега')
+            reset()
         } catch (e) {
         }
     }
@@ -161,7 +162,7 @@ export const ModalForm = ({callBack, page}: ModalFormPropsType) => {
             </div>
             <input type="submit" style={{display: 'none'}}/>
             <div className={styles.button}>
-                <ButtonComponent apperance={'secondary'} size={'large'} type={'submit'}><Htag tag={'link'}>Отправить
+                <ButtonComponent apperance={isSubmitting ? 'ghost' : 'secondary'} size={'large'} type={'submit'}><Htag tag={'link'}>Отправить
                     заявку</Htag></ButtonComponent>
             </div>
 

@@ -58,8 +58,9 @@ export const ServiceAiForm = ({tasks}: PropsType) => {
         register,
         handleSubmit,
         watch,
-        formState: {errors},
-        control
+        formState: {errors, isSubmitting},
+        control,
+        reset
     } = useForm<Inputs>()
     // Обработчик отправки формы
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
@@ -85,6 +86,7 @@ export const ServiceAiForm = ({tasks}: PropsType) => {
                 }
             } as any); // <--- добавлено приведение к any для обхода ошибки типов
             sendToBitrix(2, data, 'AI страница')
+            reset()
         } catch (e) {
             // Ошибка отправки формы
         }
@@ -147,7 +149,7 @@ export const ServiceAiForm = ({tasks}: PropsType) => {
                     <div style={{color: 'red'}}>{errors.phone?.message}</div>
                 </div>
                 <div className={styles.button}>
-                    <ButtonComponent apperance={'secondary'} size={'middle'} type={'submit'} fullWidth={true}>
+                    <ButtonComponent apperance={isSubmitting ? 'ghost' : 'secondary'} size={'middle'} type={'submit'} fullWidth={true}>
                         <Htag tag={'link'}>Оставить заявку</Htag>
                     </ButtonComponent>
                 </div>
