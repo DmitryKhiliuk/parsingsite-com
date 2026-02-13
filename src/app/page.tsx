@@ -3,9 +3,10 @@ import type {Metadata} from "next";
 import {WP} from "@/const/routes";
 import {oauth} from "@/utils/oauth";
 import {lazy, Suspense} from "react";
+import MainSection from "@/app/_mainSection/mainSection";
 
 // Lazy imports для компонентов главной страницы
-const MainSection = lazy(() => import("@/app/_mainSection/mainSection"));
+//const MainSection = lazy(() => import("@/app/_mainSection/mainSection"));
 const OurServices = lazy(() => import("@/app/_ourServices/ourServices"));
 const ServicesDetail = lazy(() => import("@/app/_servicesDetail/servicesDetail"));
 const AboutMain = lazy(() => import("@/app/_aboutMain/aboutMain"));
@@ -78,7 +79,7 @@ export default async function Home() {
 
     return (
         <main>
-            <Suspense fallback={<div/>}><MainSection data={data.block_1} place={'main'}/></Suspense>
+            <MainSection data={data.block_1} place={'main'}/>
             <Suspense fallback={<div/>}><OurServices data={data.blok_2}/></Suspense>
             <Suspense fallback={<div/>}><ServicesDetail data={data.block_3}/></Suspense>
             <Suspense fallback={<div/>}><AboutMain data={data.block_4}/></Suspense>
