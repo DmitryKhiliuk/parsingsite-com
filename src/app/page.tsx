@@ -16,7 +16,7 @@ const OrderParser = lazy(() => import("@/app/_orderParser/orderParser"));
 
 
 // Получение данных для главной страницы с сервера WordPress
-async function getDataPage() {
+/*async function getDataPage() {
 
     const url = `${WP}/main?acf_format=standard`
 
@@ -38,6 +38,26 @@ async function getDataPage() {
     })
 
     return response.json()
+}*/
+
+async function getDataPage() {
+    const url = `${WP}/main?acf_format=standard`;
+    const requestData = { url, method: 'GET' };
+    const headers = oauth.toHeader(oauth.authorize(requestData));
+
+    const response = await fetch(url, {
+        // Убираем cache: 'no-cache'
+        // Вместо этого кэшируем на 1 час (3600 сек) или на 10 минут (600 сек)
+        next: { revalidate: 3600 },
+        headers: {
+            Authorization: headers['Authorization'],
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        method: "GET"
+    });
+
+    if (!response.ok) throw new Error('Failed to fetch data');
+    return response.json();
 }
 
 // Генерация SEO-метаданных для страницы
