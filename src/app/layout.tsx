@@ -48,7 +48,7 @@ export default function RootLayout({
     return (
         <html lang="ru">
             <body className={manrope.className}>
-            <ClientProviders>
+            <Providers>
                  {/* Провайдер PrimeReact для UI-библиотеки */}
                 <PrimeReactProvider >
                     {/* Баннер cookies, лениво загружается */}
@@ -92,7 +92,7 @@ export default function RootLayout({
                         <Footer/>
                     </Suspense>
                 </PrimeReactProvider>
-            </ClientProviders>
+            </Providers>
             </body>
         </html>
     );
