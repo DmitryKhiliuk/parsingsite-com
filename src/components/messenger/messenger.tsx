@@ -18,7 +18,6 @@ async function getDataPage() {
     const headers = oauth.toHeader(oauth.authorize(requestData));
 
     const response = await fetch(url, {
-        cache: 'no-cache',
         headers: {
             Authorization: headers['Authorization'],
             "Content-Type": "application/x-www-form-urlencoded"

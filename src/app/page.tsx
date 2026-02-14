@@ -5,6 +5,12 @@ import {oauth} from "@/utils/oauth";
 import {lazy, Suspense} from "react";
 import MainSection from "@/app/_mainSection/mainSection";
 
+// 1. Указываем интервал обновления (например, 3600 секунд = 1 час)
+// Это превращает страницу в ISR (Incremental Static Regeneration)
+export const revalidate = 3600;
+
+
+
 // Lazy imports для компонентов главной страницы
 //const MainSection = lazy(() => import("@/app/_mainSection/mainSection"));
 const OurServices = lazy(() => import("@/app/_ourServices/ourServices"));

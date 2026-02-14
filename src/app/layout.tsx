@@ -9,6 +9,7 @@ import {PrimeReactProvider} from "primereact/api";
 import styles from './page.module.sass'
 import ThemeLoader from "@/utils/ThemeLoader";
 import Providers from "../../providers";
+import dynamic from 'next/dynamic';
 
 // Подключение шрифта Manrope
 const manrope = Manrope({
@@ -32,6 +33,11 @@ export const metadata: Metadata = {
   description: "Ищете парсер сайтов для сбора данных или товаров с сайтов конкурентов? Закажите парсинг сайтов в таблицу Ексель, CSV JSON у нас со скидкой!",
 };
 
+// Загружаем провайдеры только на клиенте
+const ClientProviders = dynamic(() => import("./ClientProviders"), {
+  ssr: false, // Это критически важно для SSG
+});
+
 // Основная функция layout, оборачивает все страницы приложения
 export default function RootLayout({
   children,
@@ -42,7 +48,7 @@ export default function RootLayout({
     return (
         <html lang="ru">
             <body className={manrope.className}>
-            <Providers>
+            <ClientProviders>
                  {/* Провайдер PrimeReact для UI-библиотеки */}
                 <PrimeReactProvider >
                     {/* Баннер cookies, лениво загружается */}
@@ -86,7 +92,7 @@ export default function RootLayout({
                         <Footer/>
                     </Suspense>
                 </PrimeReactProvider>
-            </Providers>
+            </ClientProviders>
             </body>
         </html>
     );
