@@ -52,7 +52,10 @@ export const InputSearch = ({onClose}: InputSearchPropsType) => {
             }
             // Добавляем ссылку для типа 'post'
             if (el.subtype === 'post') {
-                links.push({name: el.title, href: `/blog/${el.id}?type=categories&category=Все%20категории&categoryId=all`})
+                let arr: string[] = el.url.replace('wp.', '').split('/')
+                arr.splice(4, 1)
+                const link = arr.join('/')
+                links.push({name: el.title, href: link})
             }
             // Добавляем ссылку для типа 'page'
             if (el.subtype === 'page') {
