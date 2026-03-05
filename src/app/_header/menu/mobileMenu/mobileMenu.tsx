@@ -14,7 +14,6 @@ export const MobileMenu = () => {
     const burgerHandler = (value: boolean) => {
         setVisible(value)
     }
-
     return (
         <div className="card flex justify-content-center">
             <Sidebar visible={visible}
