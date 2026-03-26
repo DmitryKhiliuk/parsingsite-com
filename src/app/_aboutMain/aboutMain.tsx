@@ -15,6 +15,14 @@ const AboutMain = ({data}: any) => {
 
     const elementRef = useRef<HTMLDivElement>(null);
     const [position, setPosition] = useState(0);
+    const [isDesktop, setIsDesktop] = useState(false);
+
+    useEffect(() => {
+        const check = () => setIsDesktop(window.innerWidth > 768);
+        check();
+        window.addEventListener('resize', check);
+        return () => window.removeEventListener('resize', check);
+    }, []);
     gsap.registerPlugin(ScrollToPlugin)
 
     useEffect(() => {
@@ -58,9 +66,11 @@ const AboutMain = ({data}: any) => {
         // Основной контейнер секции "О компании"
         <section className={styles.about} id={'aboutMain'} ref={elementRef}>
             {/* Декоративные шары */}
-            <div onWheel={handleScroll} className={styles.balls}>
-                <Balls2 colorBall={'rgba(39, 148, 0, 0.5)'}/>
-            </div>
+            {isDesktop && (
+                <div onWheel={handleScroll} className={styles.balls}>
+                    <Balls2 colorBall={'rgba(39, 148, 0, 0.5)'}/>
+                </div>
+            )}
             <div className={styles.container}>
                 <div className={styles.titleBox}>
                     {/* Заголовок секции */}

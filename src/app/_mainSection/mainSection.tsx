@@ -16,15 +16,17 @@ const Balls2 = dynamic(() => import("@/components/balls").then(mod => ({ default
     loading: () => null
 });
 
-// Хук для проверки размера экрана (isDesktop)
-const useIsDesktop = () => {
+// Хук для проверки размера экрана (isDesktop / isMobile)
+const useScreenSize = () => {
     const [isDesktop, setIsDesktop] = useState(false);
+    const [isMobile, setIsMobile] = useState(false);
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
         setMounted(true);
         const checkScreenSize = () => {
             setIsDesktop(window.innerWidth > 1400);
+            setIsMobile(window.innerWidth <= 768);
         };
 
         checkScreenSize();
@@ -33,7 +35,7 @@ const useIsDesktop = () => {
         return () => window.removeEventListener('resize', checkScreenSize);
     }, []);
 
-    return { isDesktop, mounted };
+    return { isDesktop, isMobile, mounted };
 };
 
 interface MainSectionPropsType {
@@ -44,7 +46,7 @@ interface MainSectionPropsType {
 // Основной компонент главной секции
 const MainSection = ({data, place}: MainSectionPropsType) => {
     // Получаем информацию о размере экрана
-    const { isDesktop, mounted } = useIsDesktop();
+    const { isDesktop, isMobile, mounted } = useScreenSize();
 
     // Регистрируем GSAP ScrollToPlugin для анимации скролла
     gsap.registerPlugin(ScrollToPlugin)
@@ -94,9 +96,11 @@ const MainSection = ({data, place}: MainSectionPropsType) => {
                         })}
                     </ol>
                 </header>
-                <div className={styles.slider}>
-                    <Suspense fallback={<div/>}><Slider data={data.slider}/></Suspense>
-                </div>
+                {mounted && !isMobile && (
+                    <div className={styles.slider}>
+                        <Suspense fallback={<div/>}><Slider data={data.slider}/></Suspense>
+                    </div>
+                )}
             </div>
         </section>
     );
