@@ -1,10 +1,22 @@
 import React from 'react';
+import {Metadata} from "next";
 import {CASES, MAIN, WP} from "@/const/routes";
 import styles from './casesItem.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {CrumbsType} from "@/types/types";
 import {Htag} from '@/components/Htag';
 import {getDataItemPageForCases} from "@/requests/cases";
+
+
+export async function generateMetadata({params}: { params: { slug: string } }): Promise<Metadata> {
+    const res = await getDataItemPageForCases(params.slug);
+    const data: any = Object.values(res[0].acf.cases)[0];
+    const h1 = data.title;
+    return {
+        title: `Кейсы: ${h1} – parsingsite.ru`,
+        description: `Подробный кейс на тему: ${h1} – работаем по всей России и СНГ`,
+    };
+}
 
 
 const Page = async ({params}: { params: { slug: string } }) => {

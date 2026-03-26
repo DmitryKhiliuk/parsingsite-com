@@ -77,7 +77,7 @@ export const Recomend = ({id, related, unsell}: RecomendProps) => {
     return (
         <div>
             {/* Заголовок для блока рекомендуемых товаров */}
-            <div className={styles.title}><Htag tag={'h2'}>Похожие товары</Htag></div>
+            <div className={styles.title}><Htag tag={'h2'}>Ещё парсеры в нашем портфолио</Htag></div>
             {/* Блок рекомендуемых товаров для десктопа */}
             <div className={styles.products}>
                 {data.recProducts.map((el, index) => {
@@ -99,7 +99,7 @@ export const Recomend = ({id, related, unsell}: RecomendProps) => {
                 <CarouselComponent data={data.recProducts} comp={'productCard'}/>
             </div>
             {/* Заголовок для блока похожих товаров */}
-            <div className={styles.title}><Htag tag={'h2'}>Рекомендуем посмотреть</Htag></div>
+            <div className={styles.title}><Htag tag={'h2'}>Узнайте больше про другие наши парсеры</Htag></div>
             {/* Блок похожих товаров для десктопа */}
             <div className={styles.products}>
                 {data.sameProducts.map((el, index) => {

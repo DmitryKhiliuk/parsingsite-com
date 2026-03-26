@@ -1,5 +1,6 @@
 import React from 'react';
-import {BLOG, CASES, MAIN} from "@/const/routes";
+import {Metadata} from "next";
+import {CASES, MAIN} from "@/const/routes";
 import styles from './products.module.sass'
 import {BreadCrumbs} from "@/components/BreadCrumbs";
 import {Htag} from "@/components/Htag";
@@ -9,31 +10,23 @@ import {getDataCustomCases} from "@/requests/cases";
 import {CaseCard} from "@/app/cases/_caseCard";
 
 
-/*export async function generateMetadata({params, searchParams}: {
+export async function generateMetadata({params}: {
     params: { category: string },
-    searchParams: { [key: string]: string }
 }): Promise<Metadata> {
-    const catForTitle = await getCategory(params.category)
-    const dataPage = await getDataPage();
-    const seo = dataPage[0].acf.seo;
     if (params.category === 'all') {
         return {
-            title: seo.title,
-            description: seo.description,
-            keywords: seo.keywords,
-            alternates: {
-                canonical: `${OLD_URL}${BLOG}/categories/${params.category}`,
-            },
+            title: 'Кейсы parsingsite.ru: Веб-приложения, ИИ-решения, и интеллектуальные решения для парсинга данных',
+            keywords: 'кейсы веб-приложения, кейсы парсинг, кейсы ИИ',
+            description: ''
         };
     }
+    const data = await getDataCustomCases(params.category);
+    const h1 = data[0].case.category.name;
     return {
-        title: catForTitle[0].yoast_head_json.title,
-        description: catForTitle[0].yoast_head_json.description,
-        alternates: {
-            canonical: `${OLD_URL}${BLOG}/categories/${params.category}`,
-        },
-    }
-}*/
+        title: `Кейсы: ${h1} – parsingsite.ru`,
+        description: `${h1} – работаем по всей России и СНГ`,
+    };
+}
 
 
 const Products = async ({params, searchParams}: {
@@ -45,7 +38,7 @@ const Products = async ({params, searchParams}: {
 
     const data = await getDataCustomCases(params.category)
 
-    const title = params.category !== 'all' ? data[0].case.category.name : 'Все категории';
+    const title = params.category !== 'all' ? data[0].case.category.name : 'Наши Кейсы';
 
 
     const crumbs: CrumbsType[] = [
