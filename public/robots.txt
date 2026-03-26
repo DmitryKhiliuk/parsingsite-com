@@ -21,6 +21,8 @@ Disallow: /wlwmanifest.xml     # xml-файл манифеста Windows Live Wr
 Disallow: /xmlrpc.php          # файл WordPress API
 Disallow: /*utm_*=             # ссылки с utm-метками
 Disallow: /*openstat=          # ссылки с метками openstat
+Disallow: /auth					# закрываем авторизацию
+Disallow: /auth/				# закрываем авторизацию
 Allow: */uploads               # открываем папку с файлами uploads
 Allow: /*.js$                  # открываем файлы скриптов js
 Allow: /*.css$                 # открываем файлы css
