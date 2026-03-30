@@ -65,12 +65,12 @@ export const HeaderTop = () => {
                 </div>
 
                 {/* Меню пользователя справа */}
-                <div ref={userMenuRef} className={cn(styles.userMenu, { [styles['userMenu--open']]: openUserMenu })}>
+                {/*<div ref={userMenuRef} className={cn(styles.userMenu, { [styles['userMenu--open']]: openUserMenu })}>
                     {status === 'authenticated' ? (
                         <>
                             <div className={styles.userMenu__trigger} onClick={() => setOpenUserMenu(v => !v)}>
                                 <span>{userLabel}</span>
-                                {/* chevron */}
+                                 chevron
                                 <svg className={styles.userMenu__chevron} viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M6.7 9.3a1 1 0 0 1 1.4 0L12 13.17l3.9-3.88a1 1 0 1 1 1.4 1.42l-4.6 4.58a1 1 0 0 1-1.4 0L6.7 10.7a1 1 0 0 1 0-1.4Z" />
                                 </svg>
@@ -85,7 +85,7 @@ export const HeaderTop = () => {
                             <div className={styles.userMenu__trigger} onClick={onLoginClick}>Войти</div>
                         )
                     )}
-                </div>
+                </div>*/}
 
                 {/* Выпадающий элемент с телефоном BY */}
                 <div className={cn(styles.dropElement, {

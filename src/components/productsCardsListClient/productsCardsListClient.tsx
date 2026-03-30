@@ -23,7 +23,7 @@ const ProductsCardsListClient = ({slug, page}: {slug?: string, page: string }) =
             <div className={styles.cards}>
                 {/* Выводим карточки товаров */}
                 {products ? products.map((el: any) => {
-                    if (el.images[0].src) {
+                    if (el.images[0]?.src) {
                         return <ProductCard key={el.databaseId}
                                             id={el.databaseId}
                                             image={el.images[0].src ? el.images[0].src : '/product-default.png'}
