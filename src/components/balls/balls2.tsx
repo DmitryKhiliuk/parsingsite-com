@@ -96,7 +96,6 @@ export const Balls2 = ({colorBall}:BallsProps) => {
                 if (body.label === 'Circle Body') {
                     //body.render.fillStyle = 'rgba(96,220,0,0.6)';
                     body.render.fillStyle = colorBall;
-                    body.render.strokeWidth = 10
                     //body.render.strokeStyle = 'rgba(96,220,0,1)';
                     //body.render.strokeStyle = 'rgba(0,0,0,1)';
                     body.render.lineWidth = 1;
