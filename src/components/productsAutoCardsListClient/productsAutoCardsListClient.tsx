@@ -28,7 +28,7 @@ const ProductsAutoCardsListClient = ({slug}: { slug: string }) => {
                         return <Link href={`/product/${el.slug}`} key={el.databaseId} className={styles.link}>
                             <div className={styles.autoCard}>
                                 <Image
-                                    src={el.image.sourceUrl}
+                                    src={el.image?.sourceUrl}
                                     fill={true}
                                     alt="about"
                                     className={styles.img}

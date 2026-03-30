@@ -91,7 +91,7 @@ export const Example = async ({id}:ExamplePropsType) => {
                         {product.map((el, index) => {
                                 return <ProductCard key={el.databaseId}
                                                             id={el.databaseId}
-                                                            image={el.image.sourceUrl ? el.image.sourceUrl : '/product-default.png'}
+                                                            image={el.image?.sourceUrl ? el.image?.sourceUrl : '/product-default.png'}
                                                             title={el.name}
                                                             slug={el.slug}
                                                             desc={el.shortDescription}

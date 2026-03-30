@@ -82,10 +82,10 @@ export const Recomend = ({id, related, unsell}: RecomendProps) => {
             <div className={styles.products}>
                 {data.recProducts.map((el, index) => {
                     // Проверяем наличие изображения и выводим карточку товара
-                    if (el.image.sourceUrl) {
+                    if (el.image?.sourceUrl) {
                         return <ProductCard key={el.databaseId}
                                                     id={el.databaseId}
-                                                    image={el.image.sourceUrl ? el.image.sourceUrl : '/product-default.png'}
+                                                    image={el.image?.sourceUrl ? el.image?.sourceUrl : '/product-default.png'}
                                                     title={el.name}
                                                     slug={el.slug}
                                                     desc={el.shortDescription}
@@ -107,7 +107,7 @@ export const Recomend = ({id, related, unsell}: RecomendProps) => {
                     if (el.image.sourceUrl) {
                         return <ProductCard key={el.databaseId}
                                                     id={el.databaseId}
-                                                    image={el.image.sourceUrl ? el.image.sourceUrl : '/product-default.png'}
+                                                    image={el.image?.sourceUrl ? el.image?.sourceUrl : '/product-default.png'}
                                                     title={el.name}
                                                     slug={el.slug}
                                                     desc={el.shortDescription}
