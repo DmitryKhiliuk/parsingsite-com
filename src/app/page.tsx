@@ -71,10 +71,21 @@ async function getDataPage() {
 export async function generateMetadata(): Promise<Metadata> {
     const dataPage = await getDataPage();
     const seo = dataPage[0].acf.seo; // Предполагается, что seo находится внутри acf
+    console.log(seo)
     return {
+        metadataBase: new URL('https://parsingsite.ru/'),
         title: seo.title,
         description: seo.description,
         keywords: seo.keywords,
+        openGraph: {
+            title: seo.title,
+            description: seo.description,
+            url: '/',
+            siteName: 'parsingsite.ru',
+            images: seo.openGraphImage,
+            locale: 'ru_RU',
+            type: 'website',
+        },
     };
 }
 
