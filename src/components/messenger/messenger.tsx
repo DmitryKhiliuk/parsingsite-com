@@ -53,7 +53,7 @@ const Messenger = async () => {
             {addressForMessenger.map((el) => {
                 return <li className={styles.item} key={el.name}>
                     {/* Ссылка на мессенджер с иконкой */}
-                    <Link href={el.href} className={styles.link}>
+                    <Link href={el.href} className={styles.link} target={"_blank"}>
                         <Image
                             src={el.src}
                             fill={true}
