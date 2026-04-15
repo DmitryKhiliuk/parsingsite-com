@@ -44,6 +44,7 @@ const Messenger = async () => {
         },
         {name: 'whatsapp', src: '/messIcons/whats.svg', href: data.messengers.whatsapp},
         {name: 'telegram', src: '/messIcons/teleg.svg', href: data.messengers.telegram},
+        {name: 'max', src: '/messIcons/max.svg', href: data.messengers.max || 'https://max.ru/u/f9LHodD0cOLO3Dunv4eHrHpQ6eqPT4f_VG3yZHYM80JNFKVls8mTuEHnCgc'},
         {name: 'bot', src: '/messIcons/bot2.svg', href: data.messengers.bot},
     ]
     return (
