@@ -31,7 +31,7 @@ const iconClose = <Image
 const Dial = () => {
     // Формируем список пунктов для SpeedDial из адресов мессенджеров
     const items:MenuItem[] = []
-    addressForMessenger.forEach((el) => {
+    addressForMessenger.reverse().forEach((el) => {
         items.push({
             label: el.name,
             icon: <Image
