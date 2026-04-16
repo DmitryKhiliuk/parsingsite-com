@@ -36,16 +36,17 @@ const Messenger = async () => {
     const data = await dataPage[0].acf
 
     const addressForMessenger = [
+        {name: 'telegram', src: '/messIcons/teleg.svg', href: data.messengers.telegram},
+        {name: 'max', src: '/messIcons/max.svg', href: data.messengers.max || 'https://max.ru/u/f9LHodD0cOLO3Dunv4eHrHpQ6eqPT4f_VG3yZHYM80JNFKVls8mTuEHnCgc'},
+        {name: 'whatsapp', src: '/messIcons/whats.svg', href: data.messengers.whatsapp},
+        {name: 'bot', src: '/messIcons/bot2.svg', href: data.messengers.bot},
         {name: 'instagram', src: '/messIcons/insta.svg', href: data.messengers.instagram},
         {
             name: 'facebook',
             src: '/messIcons/facebook.svg',
             href: data.messengers.facebook
         },
-        {name: 'whatsapp', src: '/messIcons/whats.svg', href: data.messengers.whatsapp},
-        {name: 'telegram', src: '/messIcons/teleg.svg', href: data.messengers.telegram},
-        {name: 'max', src: '/messIcons/max.svg', href: data.messengers.max || 'https://max.ru/u/f9LHodD0cOLO3Dunv4eHrHpQ6eqPT4f_VG3yZHYM80JNFKVls8mTuEHnCgc'},
-        {name: 'bot', src: '/messIcons/bot2.svg', href: data.messengers.bot},
+
     ]
     return (
         // Список мессенджеров
