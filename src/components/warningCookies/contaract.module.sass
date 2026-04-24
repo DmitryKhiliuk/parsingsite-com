@@ -1,6 +1,7 @@
 $ink: #000
 $muted: #444
 $maxw: 900px
+$accent: #16a34a
 
 .offer
   max-width: $maxw
@@ -38,8 +39,17 @@ $maxw: 900px
     > p
       margin: 8px 0
 
+  &__list
+    margin: 6px 0 10px 24px
+    padding: 0
+    list-style: disc
+
+    > li
+      margin: 6px 0
+
   a
-    color: $ink
+    color: $accent
+    font-weight: 600
     text-decoration: underline
 
 
