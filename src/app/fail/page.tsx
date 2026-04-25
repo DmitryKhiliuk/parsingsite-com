@@ -31,7 +31,7 @@ const FailPage = () => {
                     >
                         info@parsingsite.ru
                     </Link>
-                    . Повторите, пожалуйста, оплату.
+                    .
                 </p>
 
                 <div className={styles.cta}>
