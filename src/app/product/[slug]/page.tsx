@@ -40,7 +40,7 @@ const FeedBackForm = React.lazy(() =>
 async function getProduct(slug: string) {
 
     //const url = `http://192.168.0.200:5555/products?slug=${slug}`
-    const url = `${HOST}/products?_fields=id,product_widget,name,slug,description,yoast_head_json.title,categories,tags,related_ids,upsell_ids,images,downloads,short_description&slug=${slug}`
+    const url = `${HOST}/products?_fields=id,product_widget,name,slug,description,yoast_head_json.title,yoast_head_json.description,categories,tags,related_ids,upsell_ids,images,downloads,short_description&slug=${slug}`
 
     const requestData = {
         url,
@@ -155,6 +155,7 @@ async function getDataPageContacts() {
 export async function generateMetadata({params}: { params: { slug: string } }): Promise<Metadata> {
     const products = await getProduct(params.slug)
     const product = products[0]
+    console.log(products[0].yoast_head_json)
     return {
         title: product.yoast_head_json.title,
         description: product.yoast_head_json.description,
