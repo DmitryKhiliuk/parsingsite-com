@@ -10,7 +10,7 @@ import { TenSection } from "@/app/(services)/servicesAI/_tenSection";
 import { ProductsInBlog } from "@/components/productsInBlog/productsInBlog";
 
 const viewData = {
-    title: "Закажите парсер для бизнеса",
+    title: "Закажите разработку решений для вашего бизнеса",
     list: {
         item_1: "Напишите нам и наш менеджер свяжется с вами",
         item_2: "Бесплатно проконсультируем по всем вопросам",
