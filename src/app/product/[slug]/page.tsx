@@ -26,7 +26,7 @@ import {headers} from "next/headers";
 import Instagram from "../../../../public/contactsIcons/ri_instagram-fill.svg";
 import Facebook from "../../../../public/contactsIcons/logos_facebook.svg";
 import Whatsapp from "../../../../public/contactsIcons/logos_whatsapp-icon.svg";
-import Bot from "../../../../public/contactsIcons/bot.svg";
+import Max from "../../../../public/contactsIcons/max.svg";
 import Telegram from "../../../../public/contactsIcons/logos_telegram-icon.svg";
 import {LazyLoad} from "@/components/_lazyLoad";
 import {ExampleWidget} from "@/app/product/_exampleWidget/exampleWidget";
@@ -263,6 +263,12 @@ const Page = async ({params}: { params: { slug: string } }) => {
                                                     </div>
                                                     <div className={styles.messages}>
                                                         {/*Ссылки на мессенджеры*/}
+                                                        <Link href={'https://t.me/Parsingsiteru_bot'}
+                                                              target="_blank"><Telegram
+                                                            className={styles.img}/></Link>
+                                                         <Link href={"https://max.ru/u/f9LHodD0cOLO3Dunv4eHrHpQ6eqPT4f_VG3yZHYM80JNFKVls8mTuEHnCgc"}
+                                                              target="_blank"><Max
+                                                            className={styles.img}/></Link>   
                                                         <Link href={'https://www.instagram.com/parsingsite.ru/'}
                                                               target="_blank"><Instagram
                                                             className={styles.img}/></Link>
@@ -273,12 +279,8 @@ const Page = async ({params}: { params: { slug: string } }) => {
                                                         <Link href={'https://wa.me/375293778853'}
                                                               target="_blank"><Whatsapp
                                                             className={styles.img}/></Link>
-                                                        <Link href={'https://t.me/Parsingsiteru_bot'}
-                                                              target="_blank"><Bot
-                                                            className={styles.img}/></Link>
-                                                        <Link href={'https://t.me/DariaArtemchik'}
-                                                              target="_blank"><Telegram
-                                                            className={styles.img}/></Link>
+                                                       
+                                                        
                                                     </div>
                                                 </div>
                                                 {example && <div className={styles.rightActionsBlock}>

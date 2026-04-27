@@ -51,7 +51,7 @@ const Messenger = async () => {
             src: "/messIcons/whats.svg",
             href: data.messengers.whatsapp,
         },
-        { name: "bot", src: "/messIcons/bot2.svg", href: data.messengers.bot },
+        //{ name: "bot", src: "/messIcons/bot2.svg", href: data.messengers.bot },
         {
             name: "instagram",
             src: "/messIcons/insta.svg",

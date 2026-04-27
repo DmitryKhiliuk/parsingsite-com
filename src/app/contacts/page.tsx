@@ -140,25 +140,6 @@ const Contacts = async () => {
                             <div className={styles.messages}>
                                 {/* Ссылки на мессенджеры */}
                                 <Link
-                                    href={data.messengers.instagram}
-                                    target="_blank"
-                                >
-                                    <Instagram className={styles.img} />
-                                </Link>
-                                <Link
-                                    href={data.messengers.facebook}
-                                    target="_blank"
-                                >
-                                    <Facebook className={styles.img} />
-                                </Link>
-                                <Link
-                                    href={data.messengers.whatsapp}
-                                    target="_blank"
-                                >
-                                    <Whatsapp className={styles.img} />
-                                </Link>
-                                {/* <Link href={data.messengers.bot} target="_blank"><Bot className={styles.img}/></Link> */}
-                                <Link
                                     href={data.messengers.telegram}
                                     target="_blank"
                                 >
@@ -170,6 +151,26 @@ const Contacts = async () => {
                                 >
                                     <Max className={styles.img} />
                                 </Link>
+                                <Link
+                                    href={data.messengers.whatsapp}
+                                    target="_blank"
+                                >
+                                    <Whatsapp className={styles.img} />
+                                </Link>
+                                <Link
+                                    href={data.messengers.instagram}
+                                    target="_blank"
+                                >
+                                    <Instagram className={styles.img} />
+                                </Link>
+                                <Link
+                                    href={data.messengers.facebook}
+                                    target="_blank"
+                                >
+                                    <Facebook className={styles.img} />
+                                </Link>
+
+                                {/* <Link href={data.messengers.bot} target="_blank"><Bot className={styles.img}/></Link> */}
                             </div>
                         </div>
                     </div>
