@@ -10,6 +10,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@next/third-parties": "^16.2.4",
     "@pbe/react-yandex-maps": "^1.2.5",
     "@types/react-slick": "^0.23.13",
     "animate.css": "^4.1.1",
