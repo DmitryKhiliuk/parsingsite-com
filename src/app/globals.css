@@ -45,6 +45,10 @@ dd {
     margin: 0;
 }
 
+html {
+    color-scheme: only light;
+}
+
 html,
 body {
     min-height: 100vh;
@@ -54,6 +58,7 @@ body {
     line-height: 140%;
     font-size: 16px;
     font-weight: 400;
+    background-color: var(--white);
 }
 @media screen and (max-width: 1024px) {
     body {
