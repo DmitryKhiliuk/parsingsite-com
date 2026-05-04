@@ -73,7 +73,7 @@ export const FiveSection = ({dataSource}: PropsType) => {
                                 <div className={styles.price}>
                                     {/* Блок с ценой и сроком выполнения */}
                                     <div>
-                                        От <span className={styles.price_numb}>{block.price} РУБ</span> /
+                                        От <span className={styles.price_numb}>{block.price}</span> /
                                         от {block.term} дней
                                     </div>
                                 </div>

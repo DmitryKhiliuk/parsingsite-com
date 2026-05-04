@@ -58,7 +58,7 @@ export const FourSection = ({dataSource}: PropsType) => {
                             {/* Блок с ценой и сроком */}
                             <div className={styles.price}>
                                 <div>
-                                    От <span className={styles.price_numb}>{currentData.price} РУБ</span> / от 10 дней
+                                    От <span className={styles.price_numb}>{currentData.price}</span> / от 10 дней
                                 </div>
                             </div>
                             {/* Призыв к действию */}
