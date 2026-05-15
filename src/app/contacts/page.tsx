@@ -83,12 +83,18 @@ const Contacts = async () => {
                             <div className={styles.itemTitle}>
                                 <Htag tag={"h7"}>ПОЧТА</Htag>
                             </div>
-                            <Link
-                                href={"mailto:info@parsingsite.ru"}
-                                className={styles.itemText}
-                            >
-                                {data.email}
-                            </Link>
+                           <div style={{display: 'flex', flexDirection: 'column'}} className={styles.itemText}>
+                                <Link
+                                        href={`mailto:${data.email}`}
+                                    >
+                                        {data.email}
+                                </Link>
+                                <Link
+                                    href={`mailto:${data.email2}`}
+                                >
+                                    {data.email2}
+                                </Link>
+                           </div>
                         </div>
                         {/* Блок с названием компании */}
                         <div className={styles.item}>
