@@ -31,7 +31,7 @@ export const FourSection = ({dataSource}: PropsType) => {
                         <div className={styles.picture}>
                             <div className={styles.shadow}></div>
                             <Image
-                                src="/ai_pic/certificate.jpg"
+                                src={currentData.image || "/ai_pic/certificate.jpg"}
                                 alt="certificate"
                                 className={styles.img}
                                 width={450}
