@@ -1,8 +1,6 @@
 import React from 'react';
 import styles from './numbers.module.sass'
 import {RunningLine} from "@/app/_numbers/runningLine";
-import {Htag} from "@/components/Htag";
-import {Balls2} from "@/components/balls";
 
 interface NumbersPropsType {
     version: 'white' | 'black',
@@ -43,7 +41,7 @@ const Numbers = ({version,data}: NumbersPropsType) => {
                 <div className={styles.item}>
                     <div className={styles.line}></div>
                     <div className={styles.text}><p>{data.item_4.desc}</p></div>
-                    <div className={styles.value}><p className={styles.numb}>+</p><p>{data.item_4.number}</p></div>
+                    <div className={styles.value}><p>{data.item_4.number}</p></div>
                 </div>
             </div>
         </section>
