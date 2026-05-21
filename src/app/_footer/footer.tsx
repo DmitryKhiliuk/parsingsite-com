@@ -1,21 +1,22 @@
-import React from 'react';
+import React, {Suspense} from 'react';
 import styles from './footer.module.sass'
 import {Logo} from "@/app/_header/logo";
 import {Htag} from "@/components/Htag";
-import {list} from "postcss";
 import Link from "next/link";
-import {dropDownLinks, links, linksFooter} from "@/data/menuItems";
+import {dropDownLinks, linksFooter} from "@/data/menuItems";
 import cn from "classnames";
 import {Accordion, AccordionTab} from "primereact/accordion";
-import {BLOG, CONTACTS} from "@/const/routes";
 import {WarningCookies} from "@/components/warningCookies";
+import {CONTACTS} from "@/const/routes";
+import {FooterFeedbackProvider, FooterRatingLink} from "@/app/_footer/footerFeedback";
 
 // Компонент Footer отвечает за вывод подвала сайта
 const contacts = ['info@parsingsite.ru', '+7(989)190-27-19', 'Россия, г. Москва, Ленинский пр-кт д 64/2 - 146']
 
 const Footer = () => {
     return (
-        // Основной контейнер подвала
+        <Suspense>
+            <FooterFeedbackProvider>
         <footer className={styles.main} id={'footer'}>
             <div className={styles.container}>
                 <div className={styles.logoBox}>
@@ -54,9 +55,11 @@ const Footer = () => {
                                 </ol>
                             </AccordionTab>
                         </Accordion>
-                        {/* Ссылка для обратной связи на мобильной версии */}
                         <div className={styles.linkMob}>
-                            <Link href={'#'}><Htag tag={'link'}>Написать нам</Htag></Link>
+                            <div className={styles.linkRow}>
+                                <Link href={CONTACTS} className={styles.footerLink}><Htag tag="link">Написать нам</Htag></Link>
+                                <FooterRatingLink/>
+                            </div>
                         </div>
                     </div>
                     {/* Копирайт */}
@@ -89,13 +92,17 @@ const Footer = () => {
                     </ol>
                     <div style={{marginTop: 10}}><WarningCookies text={'Политика конфиденциальности'}/></div>
                     <div style={{marginTop: 10}}><WarningCookies text={'Договор-оферта'} type={'contract'}/></div>
-                    {/* Ссылка для обратной связи для десктопа */}
                     <div className={styles.link}>
-                        <Link href={CONTACTS}><Htag tag={'link'}>Написать нам</Htag></Link>
+                        <div className={styles.linkRow}>
+                            <Link href={CONTACTS} className={styles.footerLink}><Htag tag="link">Написать нам</Htag></Link>
+                            <FooterRatingLink/>
+                        </div>
                     </div>
                 </div>
             </div>
         </footer>
+            </FooterFeedbackProvider>
+        </Suspense>
     );
 };
 
