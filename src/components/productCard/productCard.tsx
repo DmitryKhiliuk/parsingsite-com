@@ -33,6 +33,7 @@ export const ProductCard = ({image,title, desc, id, category, categoryId, type, 
                         alt="img"
                         className={styles.img}
                         priority={true}
+                        //quality={100}
                     />
                 </div>
             </div>

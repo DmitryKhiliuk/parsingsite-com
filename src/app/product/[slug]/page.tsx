@@ -230,7 +230,7 @@ const Page = async ({params}: { params: { slug: string } }) => {
                                                 sizes={''}
                                                 alt="img"
                                                 //className={styles.img}
-                                                style={{objectFit: categories[0]?.name !== AUTOCATALOG ? 'cover' : 'contain'}}
+                                                style={{objectFit: categories[0]?.name !== AUTOCATALOG ? 'fill' : 'contain'}}
                                                 priority={true}
                                             />
                                         </div>
