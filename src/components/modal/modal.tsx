@@ -8,7 +8,7 @@ import {IconType} from "primereact/utils";
 interface ModalPropsType {
     callBack: (value: boolean) => void
     visible: boolean
-    header: string
+    header?: string
     style?: {}
     headerStyle?: {}
     contentStyle?: {}
@@ -38,7 +38,8 @@ export const Modal = ({callBack,
 
     return (
         <>
-            <Dialog header={<div style={{width: '440px'}}><Htag tag={'h7'}>{header}</Htag></div>}
+            <Dialog header={header ? <div style={{width: '440px'}}><Htag tag={'h7'}>{header}</Htag></div> : undefined}
+                    showHeader={!!header}
                     visible={visible&&window.innerWidth>1024}
                     style={style}
                     headerStyle={headerStyle}

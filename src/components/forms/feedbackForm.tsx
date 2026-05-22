@@ -1,5 +1,5 @@
 'use client'
-import React, {useRef} from 'react';
+import React, {useRef, useState} from 'react';
 import {Controller, SubmitHandler, useForm} from "react-hook-form"
 import {InputText} from "primereact/inputtext";
 import modalStyles from './modalForm.module.sass'
@@ -7,15 +7,13 @@ import formStyles from './feedbackForm.module.sass'
 import {ButtonComponent} from "@/components/button";
 import {Htag} from "@/components/Htag";
 import useSWRMutation from 'swr/mutation'
-import {Toast} from "primereact/toast";
-import {GF, MAIN} from "@/const/routes";
+import {GF} from "@/const/routes";
 import {PhoneInput} from "react-international-phone";
 import 'react-international-phone/style.css';
 import {OverlayPanel} from "primereact/overlaypanel";
 import {WarningCookies} from "@/components/warningCookies";
 import {Rating} from "primereact/rating";
-import {useRouter} from "next/navigation";
-import {FeedbackMessengers} from "@/components/forms/feedbackMessengers";
+import {FeedbackErrorResult, FeedbackSuccessResult} from "@/components/forms/feedbackFormResult";
 
 const CONSENT_LABEL = 'условия обработки персональных данных'
 const CONSENT_DESCRIPTION =
@@ -28,21 +26,14 @@ type Inputs = {
     accept: boolean
 }
 
+type SubmitStatus = 'form' | 'success' | 'error'
+
 interface FeedbackFormProps {
     callBack: (value: boolean) => void
 }
 
 export const FeedbackForm = ({callBack}: FeedbackFormProps) => {
-    const toast = useRef<Toast>(null);
-    const router = useRouter();
-
-    const showSuccess = () => {
-        toast.current?.show({severity: 'success', summary: 'Success', detail: 'Спасибо за отзыв!', life: 3000});
-    }
-
-    const showError = () => {
-        toast.current?.show({severity: 'error', summary: 'Error', detail: 'Произошла ошибка', life: 3000});
-    }
+    const [status, setStatus] = useState<SubmitStatus>('form')
 
     async function setData(url: string, {arg}: { arg: Record<string, unknown> }) {
         const res = await fetch(url, {
@@ -50,14 +41,7 @@ export const FeedbackForm = ({callBack}: FeedbackFormProps) => {
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify(arg)
         })
-        if (res.ok) {
-            showSuccess()
-            setTimeout(() => {
-                callBack(false)
-                router.push(MAIN)
-            }, 2000)
-        } else showError()
-        return res
+        return {ok: res.ok}
     }
 
     const {trigger} = useSWRMutation(`${GF}/feedback`, setData)
@@ -69,6 +53,16 @@ export const FeedbackForm = ({callBack}: FeedbackFormProps) => {
         control,
         reset
     } = useForm<Inputs>()
+
+    const handleClose = () => {
+        setStatus('form')
+        reset()
+        callBack(false)
+    }
+
+    const handleRetry = () => {
+        setStatus('form')
+    }
 
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
         const formData: Record<string, unknown> = {
@@ -105,19 +99,33 @@ export const FeedbackForm = ({callBack}: FeedbackFormProps) => {
         }
 
         try {
-            await trigger({form_id: 4, form_data: formData})
-            reset()
+            const result = await trigger({form_id: 4, form_data: formData})
+            if (result?.ok) {
+                reset()
+                setStatus('success')
+            } else {
+                setStatus('error')
+            }
         } catch {
+            setStatus('error')
         }
     }
 
     const link = <WarningCookies text={CONSENT_LABEL}/>
     const op = useRef<OverlayPanel>(null)
 
+    if (status === 'success') {
+        return <FeedbackSuccessResult onClose={handleClose}/>
+    }
+
+    if (status === 'error') {
+        return <FeedbackErrorResult onClose={handleClose} onRetry={handleRetry}/>
+    }
+
     return (
         <form onSubmit={handleSubmit(onSubmit)} className={modalStyles.forms}>
-            <Toast ref={toast} position="bottom-center"/>
             <div className={formStyles.ratingBlock}>
+                <p className={formStyles.ratingLabel}>Ваша оценка</p>
                 <Controller
                     name="rating"
                     control={control}
@@ -198,11 +206,10 @@ export const FeedbackForm = ({callBack}: FeedbackFormProps) => {
             </div>
             <input type="submit" style={{display: 'none'}}/>
             <div className={modalStyles.button}>
-                <ButtonComponent apperance={isSubmitting ? 'ghost' : 'secondary'} size="large" type="submit">
+                <ButtonComponent apperance={isSubmitting ? 'ghost' : 'primary'} size="large" type="submit">
                     <Htag tag="link">Отправить</Htag>
                 </ButtonComponent>
             </div>
-            <FeedbackMessengers/>
         </form>
     )
 }

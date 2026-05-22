@@ -9,7 +9,6 @@ import {usePathname, useRouter, useSearchParams} from "next/navigation";
 import footerStyles from './footer.module.sass'
 
 export const FEEDBACK_QUERY = 'feedback'
-const MODAL_HEADER = 'Оставьте оценку'
 
 type FeedbackContextType = {
     openModal: (e?: React.MouseEvent) => void
@@ -19,6 +18,7 @@ const FeedbackContext = createContext<FeedbackContextType | null>(null)
 
 export const FooterFeedbackProvider = ({children}: { children: React.ReactNode }) => {
     const [modal, setModal] = useState(false)
+    const [formKey, setFormKey] = useState(0)
     const searchParams = useSearchParams()
     const pathname = usePathname()
     const router = useRouter()
@@ -29,6 +29,7 @@ export const FooterFeedbackProvider = ({children}: { children: React.ReactNode }
 
     const closeModal = useCallback(() => {
         setModal(false)
+        setFormKey((k) => k + 1)
         if (searchParams.get(FEEDBACK_QUERY)) {
             const params = new URLSearchParams(searchParams.toString())
             params.delete(FEEDBACK_QUERY)
@@ -48,6 +49,8 @@ export const FooterFeedbackProvider = ({children}: { children: React.ReactNode }
         }
     }, [searchParams])
 
+    const form = <FeedbackForm key={formKey} callBack={closeModal}/>
+
     return (
         <FeedbackContext.Provider value={{openModal}}>
             {children}
@@ -56,14 +59,13 @@ export const FooterFeedbackProvider = ({children}: { children: React.ReactNode }
                 visible={modal}
                 style={{width: '577px'}}
                 closeIcon={closeIcon}
-                header={MODAL_HEADER}
             >
-                <FeedbackForm callBack={closeModal}/>
+                {form}
             </Modal>
             <Sidebar
                 visible={modal && typeof window !== 'undefined' && window.innerWidth <= 1024}
                 closeIcon={closeIcon}
-                header={<Htag tag="h5">{MODAL_HEADER}</Htag>}
+                showCloseIcon
                 onHide={closeModal}
                 baseZIndex={0}
                 blockScroll
@@ -76,7 +78,7 @@ export const FooterFeedbackProvider = ({children}: { children: React.ReactNode }
                     borderColor: 'rgba(36,36,36,.2)'
                 }}
             >
-                <FeedbackForm callBack={closeModal}/>
+                {form}
             </Sidebar>
         </FeedbackContext.Provider>
     )
