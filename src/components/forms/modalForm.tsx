@@ -1,5 +1,5 @@
 'use client'
-import React, {useRef} from 'react';
+import React, {useEffect, useRef} from 'react';
 import {Controller, SubmitHandler, useForm} from "react-hook-form"
 import {InputText} from "primereact/inputtext";
 import styles from './modalForm.module.sass'
@@ -13,11 +13,13 @@ import 'react-international-phone/style.css';
 import {OverlayPanel} from "primereact/overlaypanel";
 import {WarningCookies} from "@/components/warningCookies";
 import {sendToBitrix} from "../../utils/sendToBitrix";
+import {getUtmSource} from "@/utils/utmSource";
 
 type Inputs = {
     name: string
     phone: string
     accept: boolean
+    trafficSource: string
 }
 
 interface ModalFormPropsType {
@@ -59,35 +61,48 @@ export const ModalForm = ({callBack, page}: ModalFormPropsType) => {
         watch,
         formState: {errors, isSubmitting},
         control,
-        reset
-    } = useForm<Inputs>()
+        reset,
+        setValue
+    } = useForm<Inputs>({
+        defaultValues: {trafficSource: ''}
+    })
+
+    useEffect(() => {
+        setValue('trafficSource', getUtmSource())
+    }, [setValue])
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
+        const trafficSource = data.trafficSource || getUtmSource()
         try {
             const result = await trigger({
                 "form_id": 2, "form_data": {
                     "4.3": {
-                        "field_name": "\u0418\u043c\u044f (\u0418\u043c\u044f)",
+                        "field_name": "Имя (Имя)",
                         "field_value": `${data.name}`,
                         "field_type": "name"
                     },
                     "6": {
-                        "field_name": "\u0422\u0435\u043b\u0435\u0444\u043e\u043d",
+                        "field_name": "Телефон",
                         "field_value": `${data.phone}`,
-                        "field_type": "телефон"
+                        "field_type": "phone"
                     },
                     "7": {
-                        "field_name": "\u0422\u0435\u0433",
+                        "field_name": "Тег",
                         "field_value": `${page}`,
                         "field_type": "text"
                     },
                     "8.1": {
-                        "field_name": "\u042f \u0441\u043e\u0433\u043b\u0430\u0441\u0435\u043d \u043d\u0430 \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0443 \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u0445 \u0434\u0430\u043d\u043d\u044b\u0445",
+                        "field_name": "Я согласен на обработку персональных данных",
                         "field_value": `${data.accept}`,
                         "field_type": "checkbox"
+                    },
+                    "9": {
+                        "field_name": "Источник перехода",
+                        "field_value": trafficSource,
+                        "field_type": "text"
                     }
                 }
             }, /* options */)
-            sendToBitrix(2, data, page || 'Без тега')
+            sendToBitrix(2, {...data, trafficSource}, page || 'Без тега')
             reset()
         } catch (e) {
         }
@@ -99,6 +114,7 @@ export const ModalForm = ({callBack, page}: ModalFormPropsType) => {
     return (
 
         <form onSubmit={handleSubmit(onSubmit)} className={styles.forms}>
+            <input type="hidden" {...register('trafficSource')}/>
             <Toast ref={toast} position="bottom-center"/>
             <div className={styles.form}>
                 <label htmlFor="name"><p>Имя</p></label>

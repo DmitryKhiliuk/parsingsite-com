@@ -1,5 +1,5 @@
 'use client'
-import React, {useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {Controller, SubmitHandler, useForm} from "react-hook-form"
 import {InputText} from "primereact/inputtext";
 import modalStyles from './modalForm.module.sass'
@@ -14,7 +14,7 @@ import {OverlayPanel} from "primereact/overlaypanel";
 import {WarningCookies} from "@/components/warningCookies";
 import {Rating} from "primereact/rating";
 import {FeedbackErrorResult, FeedbackSuccessResult} from "@/components/forms/feedbackFormResult";
-
+import {getUtmSource} from "@/utils/utmSource";
 const CONSENT_LABEL = 'условия обработки персональных данных'
 const CONSENT_DESCRIPTION =
     'Нажимая кнопку Отправить, я даю согласие Частному торговому унитарному предприятию «ВараниСтройМаркет» (УНП: 591007296) на обработку моих персональных данных (имя, телефон, email) для связи по коммерческому запросу. Я осознаю, что мои данные могут передаваться и обрабатываться на территории Республики Беларусь, где физически размещён сервер оператора. Также я согласен(на) с обработкой моих данных с помощью сервисов веб-аналитики Google Analytics и Яндекс.Метрика, которые собирают обезличенную информацию о взаимодействии с сайтом и могут передавать данные за пределы России и Беларуси в соответствии с их политиками конфиденциальности. Обработка данных после заключения договора регулируется его условиями. Я ознакомлен(а) с Политикой конфиденциальности и даю согласие на трансграничную передачу моих персональных данных в соответствии с законодательством РФ и РБ. Я могу отозвать согласие, направив запрос на [info@parsingsite.ru].'
@@ -24,6 +24,7 @@ type Inputs = {
     phone: string
     rating: number
     accept: boolean
+    trafficSource: string
 }
 
 type SubmitStatus = 'form' | 'success' | 'error'
@@ -51,8 +52,15 @@ export const FeedbackForm = ({callBack}: FeedbackFormProps) => {
         handleSubmit,
         formState: {errors, isSubmitting},
         control,
-        reset
-    } = useForm<Inputs>()
+        reset,
+        setValue
+    } = useForm<Inputs>({
+        defaultValues: {trafficSource: ''}
+    })
+
+    useEffect(() => {
+        setValue('trafficSource', getUtmSource())
+    }, [setValue])
 
     const handleClose = () => {
         setStatus('form')
@@ -65,6 +73,7 @@ export const FeedbackForm = ({callBack}: FeedbackFormProps) => {
     }
 
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
+        const trafficSource = data.trafficSource || getUtmSource()
         const formData: Record<string, unknown> = {
             "1": {
                 field_name: "Имя",
@@ -95,6 +104,11 @@ export const FeedbackForm = ({callBack}: FeedbackFormProps) => {
                 field_name: "Согласие (Описание)",
                 field_value: CONSENT_DESCRIPTION,
                 field_type: "consent"
+            },
+            "9": {
+                field_name: "Источник перехода",
+                field_value: trafficSource,
+                field_type: "text"
             }
         }
 
@@ -124,6 +138,7 @@ export const FeedbackForm = ({callBack}: FeedbackFormProps) => {
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className={modalStyles.forms}>
+            <input type="hidden" {...register('trafficSource')}/>
             <div className={formStyles.ratingBlock}>
                 <p className={formStyles.ratingLabel}>Ваша оценка</p>
                 <Controller

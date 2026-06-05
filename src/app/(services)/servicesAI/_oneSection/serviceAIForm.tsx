@@ -1,6 +1,6 @@
 'use client'
 import {Htag} from "@/components/Htag";
-import React, {useRef} from "react";
+import React, {useEffect, useRef} from "react";
 import {Controller, SubmitHandler, useForm} from "react-hook-form";
 import {PhoneInput} from "react-international-phone";
 import {ButtonComponent} from "@/components/button";
@@ -13,11 +13,13 @@ import {OverlayPanel} from "primereact/overlaypanel";
 import {WarningCookies} from "@/components/warningCookies";
 import cn from "classnames";
 import {sendToBitrix} from "@/utils/sendToBitrix";
+import {getUtmSource} from "@/utils/utmSource";
 
 type Inputs = {
     task: { name: string, code: string }
     phone: string,
     accept: boolean
+    trafficSource: string
 }
 
 
@@ -60,10 +62,19 @@ export const ServiceAiForm = ({tasks}: PropsType) => {
         watch,
         formState: {errors, isSubmitting},
         control,
-        reset
-    } = useForm<Inputs>()
+        reset,
+        setValue
+    } = useForm<Inputs>({
+        defaultValues: {trafficSource: ''}
+    })
+
+    useEffect(() => {
+        setValue('trafficSource', getUtmSource())
+    }, [setValue])
+
     // Обработчик отправки формы
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
+        const trafficSource = data.trafficSource || getUtmSource()
         try {
             await trigger({
                 form_id: 2,
@@ -76,16 +87,26 @@ export const ServiceAiForm = ({tasks}: PropsType) => {
                     "6": {
                         field_name: "Телефон",
                         field_value: data.phone,
-                        field_type: "телефон"
+                        field_type: "phone"
                     },
                     "7": {
                         field_name: "Тег",
                         field_value: "страница ai",
                         field_type: "text"
+                    },
+                    "8.1": {
+                        field_name: "Я согласен на обработку персональных данных",
+                        field_value: `${data.accept}`,
+                        field_type: "checkbox"
+                    },
+                    "9": {
+                        field_name: "Источник перехода",
+                        field_value: trafficSource,
+                        field_type: "text"
                     }
                 }
             } as any); // <--- добавлено приведение к any для обхода ошибки типов
-            sendToBitrix(2, data, 'AI страница')
+            sendToBitrix(2, {...data, trafficSource}, 'AI страница')
             reset()
         } catch (e) {
             // Ошибка отправки формы
@@ -99,6 +120,7 @@ export const ServiceAiForm = ({tasks}: PropsType) => {
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
+            <input type="hidden" {...register('trafficSource')}/>
             <Toast ref={toast} position="bottom-center"/>
             <div className={styles.forms}>
                 {tasks && <div className={styles.form}>

@@ -27,6 +27,7 @@ const Metrika1 = React.lazy(() => import("@/utils/metrika1"));
 const NextTopLoader = React.lazy(() => import("nextjs-toploader"));
 const CookieBanner = React.lazy(() => import("@/components/warningCookies/cookieBanner"));
 import { GoogleTagManager } from '@next/third-parties/google';
+import {UtmSourceCapture} from '@/components/UtmSourceCapture';
 
 // Метаданные для SEO
 export const metadata: Metadata = {
@@ -55,6 +56,7 @@ export default function RootLayout({
             <Providers>
                  {/* Провайдер PrimeReact для UI-библиотеки */}
                 <PrimeReactProvider >
+                    <Suspense fallback={null}><UtmSourceCapture /></Suspense>
                     {/* Баннер cookies, лениво загружается */}
                     <Suspense fallback={<div>loading</div>}><CookieBanner /></Suspense>
                     {/* Загрузка темы */}

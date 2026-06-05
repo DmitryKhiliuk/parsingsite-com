@@ -1,5 +1,5 @@
 'use client'
-import React, {useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import styles from './catalogForm.module.sass'
 import {InputText} from "primereact/inputtext";
 import {InputMask} from "primereact/inputmask";
@@ -18,6 +18,11 @@ import {logAppDirError} from "next/dist/server/dev/log-app-dir-error";
 import {WarningCookies} from "@/components/warningCookies";
 import {OverlayPanel} from "primereact/overlaypanel";
 import {sendToBitrix} from "../../utils/sendToBitrix";
+import {getUtmSource} from "@/utils/utmSource";
+
+const CONSENT_LABEL = 'условия обработки персональных данных'
+const CONSENT_DESCRIPTION =
+    'Нажимая кнопку Отправить, я даю согласие Частному торговому унитарному предприятию «ВараниСтройМаркет» (УНП: 591007296) на обработку моих персональных данных (имя, телефон, email) для связи по коммерческому запросу. Я осознаю, что мои данные могут передаваться и обрабатываться на территории Республики Беларусь, где физически размещён сервер оператора. Также я согласен(на) с обработкой моих данных с помощью сервисов веб-аналитики Google Analytics и Яндекс.Метрика, которые собирают обезличенную информацию о взаимодействии с сайтом и могут передавать данные за пределы России и Беларуси в соответствии с их политиками конфиденциальности. Обработка данных после заключения договора регулируется его условиями. Я ознакомлен(а) с Политикой конфиденциальности и даю согласие на трансграничную передачу моих персональных данных в соответствии с законодательством РФ и РБ. Я могу отозвать согласие, направив запрос на [info@parsingsite.ru].'
 
 interface CatalogFormPropsType {
     title: string
@@ -32,6 +37,7 @@ type Inputs = {
     mail: string
     message?: string
     accept: boolean
+    trafficSource: string
 }
 
 export const CatalogForm = ({title, component, idTag, callBack}: CatalogFormPropsType) => {
@@ -67,39 +73,52 @@ export const CatalogForm = ({title, component, idTag, callBack}: CatalogFormProp
         watch,
         formState: {errors, isSubmitting},
         control,
-        reset
-    } = useForm<Inputs>()
+        reset,
+        setValue
+    } = useForm<Inputs>({
+        defaultValues: {trafficSource: ''}
+    })
+
+    useEffect(() => {
+        setValue('trafficSource', getUtmSource())
+    }, [setValue])
 
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
         const formId = component === 'contacts' ? 1 : 3
+        const trafficSource = data.trafficSource || getUtmSource()
         try {
             if (component === 'catalog' || component === 'price') {
                 const result = await trigger({
                     "form_id": 3, "form_data": {
                         "1": {
-                            "field_name": "\u0418\u043c\u044f",
+                            "field_name": "Имя",
                             "field_value": `${data.name}`,
                             "field_type": "text"
                         },
                         "3": {
-                            "field_name": "\u0422\u0435\u043b\u0435\u0444\u043e\u043d",
+                            "field_name": "Телефон",
                             "field_value": `${data.phone}`,
                             "field_type": "text"
                         },
                         "4": {
-                            "field_name": "\u041f\u043e\u0447\u0442\u0430",
+                            "field_name": "Почта",
                             "field_value": `${data.mail}`,
                             "field_type": "text"
                         },
                         "5": {
-                            "field_name": "\u0411\u0435\u0437 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044f",
+                            "field_name": "Тег",
                             "field_value": `${idTag}`,
                             "field_type": "text"
                         },
                         "6.1": {
-                            "field_name": "\u0421\u043e\u0433\u043b\u0430\u0441\u0438\u0435 \u043d\u0430 \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0443 \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u0445 \u0434\u0430\u043d\u043d\u044b\u0445",
+                            "field_name": "Согласие на обработку персональных данных",
                             "field_value": `${data.accept}`,
                             "field_type": "checkbox"
+                        },
+                        "7": {
+                            "field_name": "Источник перехода",
+                            "field_value": trafficSource,
+                            "field_type": "text"
                         }
                     }
                 })
@@ -108,19 +127,19 @@ export const CatalogForm = ({title, component, idTag, callBack}: CatalogFormProp
                 const result = await trigger({
                     "form_id": 1, "form_data": {
                         "4.3": {
-                            "field_name": "\u0418\u043c\u044f (\u0418\u043c\u044f)",
+                            "field_name": "Имя (Имя)",
                             "field_value": `${data.name}`,
                             "field_type": "name"
                         },
                         "6": {
-                            "field_name": "\u0422\u0435\u043b\u0435\u0444\u043e\u043d",
+                            "field_name": "Телефон",
                             "field_value": `${data.phone}`,
                             "field_type": "phone"
                         },
                         "11": {
-                            "field_name": "Email",
+                            "field_name": "Почта",
                             "field_value": `${data.mail}`,
-                            "field_type": "email"
+                            "field_type": "text"
                         },
                         "12": {
                             "field_name": "tag",
@@ -128,15 +147,34 @@ export const CatalogForm = ({title, component, idTag, callBack}: CatalogFormProp
                             "field_type": "text"
                         },
                         "9": {
-                            "field_name": "\u0417\u0430\u0434\u0430\u0447\u0430",
+                            "field_name": "Задача",
                             "field_value": `${data.message}`,
                             "field_type": "textarea"
                         },
-                        "10.1": { "field_name": "\u0421\u043e\u0433\u043b\u0430\u0441\u0438\u0435 \u043d\u0430 \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0443 \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u0445 \u0434\u0430\u043d\u043d\u044b\u0445 (\u0421\u043e\u0433\u043b\u0430\u0441\u0438\u0435)", "field_value": `${data.accept}`, "field_type": "consent" },
+                        "10.1": {
+                            "field_name": "Согласие на обработку персональных данных (Согласие)",
+                            "field_value": `${data.accept}`,
+                            "field_type": "consent"
+                        },
+                        "10.2": {
+                            "field_name": "Согласие на обработку персональных данных (Текст)",
+                            "field_value": CONSENT_LABEL,
+                            "field_type": "consent"
+                        },
+                        "10.3": {
+                            "field_name": "Согласие на обработку персональных данных (Описание)",
+                            "field_value": CONSENT_DESCRIPTION,
+                            "field_type": "consent"
+                        },
+                        "13": {
+                            "field_name": "Источник перехода",
+                            "field_value": trafficSource,
+                            "field_type": "text"
+                        }
                     }
                 })
             }
-            sendToBitrix(formId, data, idTag)
+            sendToBitrix(formId, {...data, trafficSource}, idTag)
             reset()
         } catch (e) {
         }
@@ -152,6 +190,7 @@ export const CatalogForm = ({title, component, idTag, callBack}: CatalogFormProp
                 tag={'h7'}>{title}</Htag></div>
             <Toast ref={toast} position="bottom-center"/>
             <form onSubmit={handleSubmit(onSubmit)} className={styles.forms}>
+                <input type="hidden" {...register('trafficSource')}/>
                 <div className={styles.form}>
                     <label htmlFor="name"><Htag tag={'breadcrumbs'}>Имя</Htag></label>
                     <InputText id="name" aria-describedby="username-help"
