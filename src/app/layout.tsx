@@ -35,7 +35,10 @@ export const metadata: Metadata = {
   title: "Парсер сайтов, товаров, данных в Excel CSV JSON",
   description: "Ищете парсер сайтов для сбора данных или товаров с сайтов конкурентов? Закажите парсинг сайтов в таблицу Ексель, CSV JSON у нас со скидкой!",
   icons: {
-    icon: "/favicon.svg",
+    icon: [
+        { url: "/favicon.svg", type: "image/svg+xml" },
+        { url: "/favicon-120x120.png", sizes: "120x120", type: "image/png" },
+      ],
   },
 };
 
