@@ -28,6 +28,7 @@ const NextTopLoader = React.lazy(() => import("nextjs-toploader"));
 const CookieBanner = React.lazy(() => import("@/components/warningCookies/cookieBanner"));
 import { GoogleTagManager } from '@next/third-parties/google';
 import {UtmSourceCapture} from '@/components/UtmSourceCapture';
+import type { Viewport } from 'next';
 
 // Метаданные для SEO
 export const metadata: Metadata = {
@@ -36,6 +37,11 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.svg",
   },
+};
+
+export const viewport: Viewport = {
+    width: 'device-width',
+    initialScale: 1,
 };
 
 // Загружаем провайдеры только на клиенте
