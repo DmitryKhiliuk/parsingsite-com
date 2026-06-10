@@ -69,7 +69,7 @@ export async function generateMetadata({params, searchParams}: {
     const catForTitle = await getCategory(params.tag)
     return {
         title: catForTitle[0].yoast_head_json.title,
-        description: catForTitle[0].yoast_head_json.metaDesc,
+        description: catForTitle[0].yoast_head_json.description,
         alternates: {
             canonical: `${OLD_URL}${BLOG}/tags/${params.tag}`,
         },

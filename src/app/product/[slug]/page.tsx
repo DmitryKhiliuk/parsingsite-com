@@ -155,7 +155,6 @@ async function getDataPageContacts() {
 export async function generateMetadata({params}: { params: { slug: string } }): Promise<Metadata> {
     const products = await getProduct(params.slug)
     const product = products[0]
-    console.log(products[0].yoast_head_json)
     return {
         title: product.yoast_head_json.title,
         description: product.yoast_head_json.description,

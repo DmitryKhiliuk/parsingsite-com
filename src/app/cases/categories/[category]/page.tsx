@@ -17,7 +17,7 @@ export async function generateMetadata({params}: {
         return {
             title: 'Кейсы parsingsite.ru: Веб-приложения, ИИ-решения, и интеллектуальные решения для парсинга данных',
             keywords: 'кейсы веб-приложения, кейсы парсинг, кейсы ИИ',
-            description: ''
+            description: 'Кейсы parsingsite.ru: Веб-приложения, ИИ-решения, и интеллектуальные решения для парсинга данных'
         };
     }
     const data = await getDataCustomCases(params.category);
